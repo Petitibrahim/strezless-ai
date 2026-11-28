@@ -38,6 +38,12 @@
       font-size: 25px;
     }
 
+    h2 {
+      color: #38d9c2;
+      font-size: 21px;
+      margin-top: 30px;
+    }
+
     .muted {
       color: #b5c5d5;
     }
@@ -69,16 +75,34 @@
       background: #20344b;
     }
 
-    textarea {
+    textarea,
+    input,
+    select {
       width: 100%;
-      min-height: 90px;
+      margin-top: 8px;
+      margin-bottom: 16px;
       padding: 13px;
       color: white;
       background: #07111f;
       border: 1px solid #35516d;
       border-radius: 8px;
       font: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
       resize: vertical;
+    }
+
+    select option {
+      background: #102238;
+      color: white;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      color: #dce8f3;
     }
 
     button {
@@ -99,14 +123,40 @@
       cursor: not-allowed;
     }
 
-    #status {
+    #status,
+    #enquiryStatus {
       color: #38d9c2;
       overflow-wrap: anywhere;
     }
 
     .turnstile-container {
       margin-top: 18px;
+      margin-bottom: 18px;
       overflow-x: auto;
+    }
+
+    .enquiry-section {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid #35516d;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .consent-row input {
+      width: auto;
+      margin: 3px 0 0;
+    }
+
+    .consent-row label {
+      margin: 0;
+      line-height: 1.5;
+      font-size: 14px;
     }
 
     footer {
@@ -128,11 +178,15 @@
       Powered by STREZLESS AI
     </p>
 
+    <!-- PUBLIC CHAT MESSAGES -->
+
     <div id="chatMessages" aria-live="polite">
       <p class="muted">
         Hello! Send a message to start your conversation.
       </p>
     </div>
+
+    <!-- PUBLIC CHAT FORM -->
 
     <form id="publicChatForm">
 
@@ -145,20 +199,118 @@
         required
       ></textarea>
 
-      <div class="turnstile-container">
-        <div
-          class="cf-turnstile"
-          data-sitekey="0x4AAAAAAGM1M0164QW-fsbR">
-        </div>
-      </div>
-
       <button type="submit" id="sendButton">
         Send Message
       </button>
 
     </form>
 
+    <!-- ONE SHARED TURNSTILE WIDGET FOR BOTH FORMS -->
+
+    <div class="turnstile-container">
+      <div
+        class="cf-turnstile"
+        data-sitekey="0x4AAAAAAGM1M0164QW-fsbR">
+      </div>
+    </div>
+
     <p id="status" role="status" aria-live="polite"></p>
+
+    <!-- CUSTOMER ENQUIRY FORM -->
+
+    <section class="enquiry-section">
+
+      <h2>Request a Quotation</h2>
+
+      <p class="muted">
+        Interested in a service? Send your project details
+        directly to this business.
+      </p>
+
+      <form id="enquiryForm">
+
+        <label for="customerName">
+          Your Full Name
+        </label>
+
+        <input
+          type="text"
+          id="customerName"
+          maxlength="100"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for="customerContact">
+          Phone Number or Email
+        </label>
+
+        <input
+          type="text"
+          id="customerContact"
+          maxlength="200"
+          placeholder="Enter your phone number or email"
+          required
+        >
+
+        <label for="serviceRequested">
+          Service You Need
+        </label>
+
+        <input
+          type="text"
+          id="serviceRequested"
+          maxlength="150"
+          placeholder="Example: Website Development"
+          required
+        >
+
+        <label for="projectDescription">
+          Describe Your Project
+        </label>
+
+        <textarea
+          id="projectDescription"
+          maxlength="3000"
+          placeholder="Explain what you need..."
+          required
+        ></textarea>
+
+        <label for="projectBudget">
+          Estimated Budget (Optional)
+        </label>
+
+        <input
+          type="text"
+          id="projectBudget"
+          maxlength="100"
+          placeholder="Example: 50,000 FCFA"
+        >
+
+        <div class="consent-row">
+
+          <input
+            type="checkbox"
+            id="enquiryConsent"
+            required
+          >
+
+          <label for="enquiryConsent">
+            I agree that my information can be shared
+            with this business so they can respond to my enquiry.
+          </label>
+
+        </div>
+
+        <button type="submit" id="enquiryButton">
+          Submit Enquiry
+        </button>
+
+      </form>
+
+      <p id="enquiryStatus" role="status" aria-live="polite"></p>
+
+    </section>
 
     <footer>
       AI assistance provided by STREZLESS AI
@@ -167,9 +319,15 @@
   </main>
 
   <script>
+
+    // BUSINESS IDENTIFICATION
+
     const businessId = new URLSearchParams(
       window.location.search
     ).get("business_id");
+
+
+    // CHAT ELEMENTS
 
     const form = document.getElementById("publicChatForm");
     const input = document.getElementById("chatInput");
@@ -179,13 +337,48 @@
 
     const history = [];
 
-    if (!businessId) {
-      status.textContent =
-        "This chatbot link is incomplete. Please contact the business.";
-      sendButton.disabled = true;
+
+    // ENQUIRY ELEMENTS
+
+    const enquiryForm = document.getElementById("enquiryForm");
+    const enquiryButton = document.getElementById("enquiryButton");
+    const enquiryStatus = document.getElementById("enquiryStatus");
+
+
+    // SHARED TURNSTILE TOKEN
+
+    function getTurnstileToken() {
+      return document.querySelector(
+        '[name="cf-turnstile-response"]'
+      )?.value || "";
     }
 
+    function resetTurnstile() {
+      if (window.turnstile) {
+        window.turnstile.reset();
+      }
+    }
+
+
+    // CHECK BUSINESS ID
+
+    if (!businessId) {
+
+      status.textContent =
+        "This chatbot link is incomplete. Please contact the business.";
+
+      enquiryStatus.textContent =
+        "This enquiry link is incomplete. Please contact the business.";
+
+      sendButton.disabled = true;
+      enquiryButton.disabled = true;
+    }
+
+
+    // DISPLAY CHAT MESSAGES
+
     function addMessage(role, content) {
+
       const element = document.createElement("div");
 
       element.className =
@@ -194,37 +387,47 @@
           : "message bot-message";
 
       const label = document.createElement("strong");
+
       label.textContent =
         role === "user" ? "You: " : "Assistant: ";
 
       const text = document.createElement("span");
+
       text.textContent = content;
 
       element.append(label, text);
+
       messages.appendChild(element);
+
       messages.scrollTop = messages.scrollHeight;
     }
 
+
+    // PUBLIC AI CHAT
+
     form.addEventListener("submit", async (event) => {
+
       event.preventDefault();
 
       const message = input.value.trim();
 
       if (!message || !businessId) return;
 
-      const turnstileToken = form.querySelector(
-        '[name="cf-turnstile-response"]'
-      )?.value;
+      const turnstileToken = getTurnstileToken();
 
       if (!turnstileToken) {
+
         status.textContent =
           "Please complete the security verification.";
+
         return;
       }
 
       sendButton.disabled = true;
       sendButton.textContent = "Sending...";
-      status.textContent = "Your assistant is thinking...";
+
+      status.textContent =
+        "Your assistant is thinking...";
 
       addMessage("user", message);
 
@@ -233,25 +436,34 @@
       input.value = "";
 
       try {
+
         const response = await fetch("/api/public-chat", {
+
           method: "POST",
+
           headers: {
             "Content-Type": "application/json"
           },
+
           body: JSON.stringify({
+
             business_id: businessId,
             message,
             history: previousHistory,
             turnstile_token: turnstileToken
+
           })
+
         });
 
         const result = await response.json();
 
         if (!response.ok || !result.success) {
+
           throw new Error(
             result.error || "Could not contact the assistant."
           );
+
         }
 
         document.getElementById("chatTitle").textContent =
@@ -265,22 +477,157 @@
         );
 
         if (history.length > 20) {
+
           history.splice(0, history.length - 20);
+
         }
 
         status.textContent = "";
 
       } catch (error) {
+
         input.value = message;
+
         status.textContent = error.message;
+
       } finally {
-        if (window.turnstile) {
-          window.turnstile.reset();
-        }
+
+        resetTurnstile();
 
         sendButton.disabled = false;
+
         sendButton.textContent = "Send Message";
+
       }
+
+    });
+
+
+    // CUSTOMER ENQUIRY SUBMISSION
+
+    enquiryForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      if (!businessId) return;
+
+      const turnstileToken = getTurnstileToken();
+
+      if (!turnstileToken) {
+
+        enquiryStatus.textContent =
+          "Please complete the security verification before submitting.";
+
+        return;
+      }
+
+      const customerName =
+        document.getElementById("customerName").value.trim();
+
+      const customerContact =
+        document.getElementById("customerContact").value.trim();
+
+      const serviceRequested =
+        document.getElementById("serviceRequested").value.trim();
+
+      const projectDescription =
+        document.getElementById("projectDescription").value.trim();
+
+      const projectBudget =
+        document.getElementById("projectBudget").value.trim();
+
+      const consentGiven =
+        document.getElementById("enquiryConsent").checked;
+
+
+      if (
+        !customerName ||
+        !customerContact ||
+        !serviceRequested ||
+        !projectDescription ||
+        !consentGiven
+      ) {
+
+        enquiryStatus.textContent =
+          "Please complete all required fields and accept the consent.";
+
+        return;
+      }
+
+      enquiryButton.disabled = true;
+
+      enquiryButton.textContent = "Submitting...";
+
+      enquiryStatus.textContent =
+        "Submitting your enquiry securely...";
+
+
+      try {
+
+        const response = await fetch("/api/submit-enquiry", {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+
+            business_id: businessId,
+
+            customer_name: customerName,
+
+            customer_contact: customerContact,
+
+            service_requested: serviceRequested,
+
+            project_description: projectDescription,
+
+            project_budget: projectBudget,
+
+            consent_given: consentGiven,
+
+            turnstile_token: turnstileToken
+
+          })
+
+        });
+
+
+        const result = await response.json();
+
+
+        if (!response.ok || !result.success) {
+
+          throw new Error(
+            result.error || "Your enquiry could not be submitted."
+          );
+
+        }
+
+
+        enquiryStatus.textContent =
+          "Thank you! Your enquiry has been submitted successfully. The business can now review your request.";
+
+
+        enquiryForm.reset();
+
+
+      } catch (error) {
+
+        enquiryStatus.textContent = error.message;
+
+      } finally {
+
+        resetTurnstile();
+
+        enquiryButton.disabled = false;
+
+        enquiryButton.textContent = "Submit Enquiry";
+
+      }
+
     });
 
   </script>
