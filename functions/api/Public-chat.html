@@ -337,6 +337,59 @@
 
     const history = [];
 
+// INTELLIGENT LEAD PREFILL
+
+function prefillEnquiryForm() {
+
+  if (history.length === 0) return;
+
+  const conversation = history
+    .map(item => item.content)
+    .join("\n");
+
+  const serviceField =
+    document.getElementById("serviceRequested");
+
+  const descriptionField =
+    document.getElementById("projectDescription");
+
+  const websiteKeywords =
+    /website|web development|web design|e-commerce|online store/i;
+
+  const appKeywords =
+    /mobile app|application development|android app|ios app/i;
+
+  const chatbotKeywords =
+    /chatbot|AI assistant|artificial intelligence|automation/i;
+
+  if (!serviceField.value.trim()) {
+
+    if (websiteKeywords.test(conversation)) {
+      serviceField.value = "Website Development";
+    } else if (appKeywords.test(conversation)) {
+      serviceField.value = "Application Development";
+    } else if (chatbotKeywords.test(conversation)) {
+      serviceField.value = "AI Chatbot and Automation";
+    }
+
+  }
+
+  if (!descriptionField.value.trim()) {
+
+    const userMessages = history
+      .filter(item => item.role === "user")
+      .map(item => item.content);
+
+    if (userMessages.length > 0) {
+      descriptionField.value =
+        "Project details discussed with Petitibraheem Assistant:\n\n" +
+        userMessages.join("\n\n");
+    }
+
+  }
+
+}
+
 
     // ENQUIRY ELEMENTS
 
@@ -344,6 +397,11 @@
     const enquiryButton = document.getElementById("enquiryButton");
     const enquiryStatus = document.getElementById("enquiryStatus");
 
+// AUTOMATICALLY PREFILL WHEN CUSTOMER OPENS THE FORM
+
+enquiryForm.addEventListener("focusin", () => {
+  prefillEnquiryForm();
+});
 
     // SHARED TURNSTILE TOKEN
 
