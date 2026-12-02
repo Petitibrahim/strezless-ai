@@ -5,423 +5,468 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
-
   <title>STREZLESS Marketplace | Shop Africa</title>
-
   <meta name="description" content="Discover products and connect with sellers across Africa through STREZLESS Marketplace.">
 
   <style>
     :root {
-      --bg: #07111f;
-      --panel: #101d2e;
-      --panel2: #142438;
-      --accent: #38d9c2;
-      --text: #f4f8fc;
-      --muted: #9aabc0;
-      --border: #26384d;
-      --danger: #ff7272;
+      --bg:#07111f;
+      --panel:#101d2e;
+      --panel2:#142438;
+      --accent:#38d9c2;
+      --text:#f4f8fc;
+      --muted:#9aabc0;
+      --border:#26384d;
+      --danger:#ff7272;
     }
 
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial,sans-serif;
+      min-height:100vh;
     }
 
-    button, input, select {
-      font: inherit;
+    button,input,select {
+      font:inherit;
     }
 
     button {
-      cursor: pointer;
+      cursor:pointer;
     }
 
     a {
-      color: inherit;
-      text-decoration: none;
+      color:inherit;
+      text-decoration:none;
     }
 
     header {
-      border-bottom: 1px solid var(--border);
-      padding: 17px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
+      border-bottom:1px solid var(--border);
+      padding:17px 5%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      flex-wrap:wrap;
     }
 
     .brand {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      font-size:23px;
+      font-weight:800;
+      letter-spacing:1px;
     }
 
     .brand span {
-      color: var(--accent);
+      color:var(--accent);
     }
 
     .nav {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
     }
 
-    .nav a, .nav button {
-      color: var(--muted);
-      background: none;
-      border: none;
-      font-size: 14px;
+    .nav a,.nav button {
+      color:var(--muted);
+      background:none;
+      border:none;
+      font-size:14px;
     }
 
-    .nav a:hover, .nav button:hover {
-      color: var(--accent);
+    .nav a:hover,.nav button:hover {
+      color:var(--accent);
     }
 
     .primary {
-      background: var(--accent);
-      color: #06151a !important;
-      border: none;
-      border-radius: 9px;
-      padding: 11px 17px;
-      font-weight: 700;
+      background:var(--accent);
+      color:#06151a !important;
+      border:none;
+      border-radius:9px;
+      padding:11px 17px;
+      font-weight:700;
     }
 
     main {
-      max-width: 1200px;
-      margin: auto;
-      padding: 25px 5% 60px;
+      max-width:1200px;
+      margin:auto;
+      padding:25px 5% 60px;
     }
 
     .hero {
-      background: linear-gradient(120deg, #102c3a, #142438, #102033);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 45px 30px;
-      margin: 15px 0 30px;
+      background:linear-gradient(120deg,#102c3a,#142438,#102033);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:45px 30px;
+      margin:15px 0 30px;
     }
 
     .hero h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      max-width: 650px;
-      line-height: 1.15;
-      margin-bottom: 15px;
+      font-size:clamp(30px,5vw,48px);
+      max-width:650px;
+      line-height:1.15;
+      margin-bottom:15px;
     }
 
     .hero h1 span {
-      color: var(--accent);
+      color:var(--accent);
     }
 
     .hero p {
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 620px;
-      margin-bottom: 23px;
+      color:var(--muted);
+      line-height:1.7;
+      max-width:620px;
+      margin-bottom:23px;
     }
 
     .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
     }
 
     .secondary {
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 11px 17px;
-      border-radius: 9px;
-      font-weight: 700;
+      background:transparent;
+      border:1px solid var(--accent);
+      color:var(--accent);
+      padding:11px 17px;
+      border-radius:9px;
+      font-weight:700;
     }
 
     .controls {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 30px;
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:12px;
+      margin-bottom:30px;
     }
 
-    .controls input, .controls select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--panel);
-      color: var(--text);
-      outline: none;
-      min-width: 0;
+    .controls input,.controls select {
+      width:100%;
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      background:var(--panel);
+      color:var(--text);
+      outline:none;
+      min-width:0;
     }
 
-    .controls input:focus, .controls select:focus {
-      border-color: var(--accent);
+    .controls input:focus,.controls select:focus {
+      border-color:var(--accent);
     }
 
     .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 17px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:17px;
     }
 
     .section-heading h2 {
-      font-size: 22px;
+      font-size:22px;
     }
 
     .section-heading p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 5px;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:5px;
     }
 
     .categories {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      display:flex;
+      gap:10px;
+      overflow-x:auto;
+      padding-bottom:16px;
+      margin-bottom:20px;
     }
 
     .category {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      border-radius: 25px;
-      padding: 10px 16px;
-      background: var(--panel);
-      color: var(--muted);
+      flex-shrink:0;
+      border:1px solid var(--border);
+      border-radius:25px;
+      padding:10px 16px;
+      background:var(--panel);
+      color:var(--muted);
     }
 
-    .category.active, .category:hover {
-      background: var(--accent);
-      color: #06151a;
-      border-color: var(--accent);
+    .category.active,.category:hover {
+      background:var(--accent);
+      color:#06151a;
+      border-color:var(--accent);
     }
 
     .products {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:18px;
     }
 
     .product {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      overflow: hidden;
-      min-width: 0;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:13px;
+      overflow:hidden;
+      min-width:0;
     }
 
     .product-image {
-      width: 100%;
-      height: 175px;
-      background: var(--panel2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 55px;
+      width:100%;
+      height:175px;
+      background:var(--panel2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:55px;
     }
 
     .product-info {
-      padding: 14px;
+      padding:14px;
     }
 
     .product-info h3 {
-      font-size: 15px;
-      margin-bottom: 7px;
+      font-size:15px;
+      margin-bottom:7px;
     }
 
     .product-info p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:8px;
     }
 
     .price {
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 800;
-      margin: 12px 0;
+      color:var(--accent);
+      font-size:17px;
+      font-weight:800;
+      margin:12px 0;
     }
 
     .product-info button {
-      width: 100%;
-      padding: 11px;
-      background: var(--accent);
-      color: #06151a;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
+      width:100%;
+      padding:11px;
+      background:var(--accent);
+      color:#06151a;
+      border:none;
+      border-radius:8px;
+      font-weight:700;
+    }
+
+    .product-info button:disabled {
+      opacity:.5;
+      cursor:not-allowed;
     }
 
     .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 10px;
-      color: var(--muted);
+      grid-column:1/-1;
+      text-align:center;
+      padding:40px 10px;
+      color:var(--muted);
     }
 
     .notice {
-      background: #182c3d;
-      border: 1px solid var(--border);
-      padding: 17px;
-      border-radius: 11px;
-      margin-top: 35px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
+      background:#182c3d;
+      border:1px solid var(--border);
+      padding:20px;
+      border-radius:11px;
+      margin-top:35px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
     }
 
     .notice strong {
-      color: var(--accent);
+      color:var(--accent);
+    }
+
+    .seller-registration {
+      margin-top:20px;
+      padding-top:20px;
+      border-top:1px solid var(--border);
+    }
+
+    .seller-registration h2 {
+      color:var(--text);
+      margin-bottom:8px;
+    }
+
+    .seller-registration form {
+      display:grid;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .seller-registration label {
+      color:var(--text);
+      font-weight:600;
+    }
+
+    .seller-registration input,
+    .seller-registration select {
+      width:100%;
+      padding:13px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:var(--panel);
+      color:var(--text);
+      min-width:0;
+    }
+
+    .seller-registration button {
+      margin-top:8px;
+    }
+
+    #sellerRegistrationMessage {
+      color:var(--accent);
+      overflow-wrap:anywhere;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 25px;
-      color: var(--muted);
-      font-size: 13px;
+      border-top:1px solid var(--border);
+      text-align:center;
+      padding:25px;
+      color:var(--muted);
+      font-size:13px;
     }
 
     .cart-panel {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: min(390px, 100%);
-      height: 100%;
-      background: var(--panel);
-      border-left: 1px solid var(--border);
-      z-index: 10;
-      padding: 22px;
-      transition: right .25s ease;
-      overflow-y: auto;
+      position:fixed;
+      top:0;
+      right:-100%;
+      width:min(390px,100%);
+      height:100%;
+      background:var(--panel);
+      border-left:1px solid var(--border);
+      z-index:10;
+      padding:22px;
+      transition:right .25s ease;
+      overflow-y:auto;
     }
 
     .cart-panel.open {
-      right: 0;
+      right:0;
     }
 
     .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
     }
 
     .close-cart {
-      border: none;
-      background: none;
-      color: var(--text);
-      font-size: 26px;
+      border:none;
+      background:none;
+      color:var(--text);
+      font-size:26px;
     }
 
     .cart-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 0;
+      border-bottom:1px solid var(--border);
+      font-size:13px;
     }
 
     .cart-item button {
-      background: none;
-      border: none;
-      color: var(--danger);
-      margin-top: 6px;
+      background:none;
+      border:none;
+      color:var(--danger);
+      margin-top:6px;
     }
 
     .cart-total {
-      margin: 22px 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--accent);
+      margin:22px 0;
+      font-size:18px;
+      font-weight:800;
+      color:var(--accent);
     }
 
     .cart-empty {
-      color: var(--muted);
-      line-height: 1.6;
+      color:var(--muted);
+      line-height:1.6;
     }
 
     .cart-action {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #06151a;
-      font-weight: 800;
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:9px;
+      background:var(--accent);
+      color:#06151a;
+      font-weight:800;
     }
 
     .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.65);
-      z-index: 9;
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.65);
+      z-index:9;
     }
 
     .overlay.open {
-      display: block;
+      display:block;
     }
 
-    @media (max-width: 850px) {
+    @media(max-width:850px) {
       .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:repeat(2,minmax(0,1fr));
       }
 
       .controls {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns:1fr 1fr;
       }
 
       .controls input {
-        grid-column: 1 / -1;
+        grid-column:1/-1;
       }
     }
 
-    @media (max-width: 480px) {
+    @media(max-width:480px) {
       header {
-        padding: 15px 4%;
+        padding:15px 4%;
       }
 
       .brand {
-        font-size: 19px;
+        font-size:19px;
       }
 
       .nav {
-        gap: 13px;
+        gap:13px;
       }
 
       main {
-        padding: 15px 4% 40px;
+        padding:15px 4% 40px;
       }
 
       .hero {
-        padding: 30px 19px;
+        padding:30px 19px;
       }
 
       .controls {
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
       }
 
       .controls input {
-        grid-column: auto;
+        grid-column:auto;
       }
 
       .product-image {
-        height: 130px;
+        height:130px;
       }
 
       .product-info {
-        padding: 11px;
+        padding:11px;
       }
     }
   </style>
@@ -438,7 +483,9 @@
     <a href="index.html">Home</a>
     <a href="#products">Shop</a>
     <a href="#seller">Become a Seller</a>
-    <button id="cartButton">Cart (<span id="cartCount">0</span>)</button>
+    <button id="cartButton">
+      Cart (<span id="cartCount">0</span>)
+    </button>
   </nav>
 </header>
 
@@ -502,74 +549,71 @@
       <button class="category" data-category="Crafts">Crafts</button>
     </div>
 
-    <div class="products" id="productGrid"></div>
+    <div class="products" id="productGrid">
+      <div class="empty">Loading marketplace products...</div>
+    </div>
   </section>
 
   <section id="seller" class="notice">
     <strong>Want to sell on STREZLESS?</strong>
     <br>
-    We plan to welcome registered businesses and verified
-    individual sellers from supported African countries.
+    We welcome applications from individual sellers and
+    registered businesses in supported African countries.
+    Seller accounts are reviewed before activation.
 
-    Seller registration will become available when the
-    verification and marketplace systems are ready.
+    <div class="seller-registration">
+      <h2>Become a Seller on STREZLESS</h2>
+      <p>Register as an individual seller or a registered business.</p>
 
-    <br><br>
+      <form id="sellerRegistrationForm">
 
-<section class="seller-registration">
-  <h2>Become a Seller on STREZLESS</h2>
-  <p>Register as an individual seller or a registered business.</p>
+        <label for="sellerType">Seller Type</label>
+        <select id="sellerType" required>
+          <option value="">Choose seller type</option>
+          <option value="individual">Individual</option>
+          <option value="business">Registered Business</option>
+        </select>
 
-  
+        <label for="sellerName">Seller or Business Name</label>
+        <input
+          type="text"
+          id="sellerName"
+          placeholder="Enter your name or business name"
+          required
+        >
 
-<form id="sellerRegistrationForm">
+        <label for="sellerCountry">Country</label>
+        <select id="sellerCountry" required>
+          <option value="">Choose country</option>
+          <option value="Cameroon">Cameroon</option>
+          <option value="Nigeria">Nigeria</option>
+          <option value="Ghana">Ghana</option>
+          <option value="Kenya">Kenya</option>
+        </select>
 
-    <label for="sellerType">Seller Type</label>
-    <select id="sellerType" required>
-      <option value="">Choose seller type</option>
-      <option value="individual">Individual</option>
-      <option value="business">Registered Business</option>
-    </select>
+        <label for="sellerPhone">Phone Number</label>
+        <input
+          type="tel"
+          id="sellerPhone"
+          placeholder="Enter your phone number"
+          required
+        >
 
-    <label for="sellerName">Seller or Business Name</label>
-    <input
-      type="text"
-      id="sellerName"
-      placeholder="Enter your name or business name"
-      required
-    >
+        <button type="submit" class="secondary">
+          Register as Seller
+        </button>
 
-    <label for="sellerCountry">Country</label>
-    <select id="sellerCountry" required>
-      <option value="">Choose country</option>
-      <option value="Cameroon">Cameroon</option>
-      <option value="Nigeria">Nigeria</option>
-      <option value="Ghana">Ghana</option>
-      <option value="Kenya">Kenya</option>
-    </select>
+        <p id="sellerRegistrationMessage" aria-live="polite"></p>
 
-    <label for="sellerPhone">Phone Number</label>
-    <input
-      type="tel"
-      id="sellerPhone"
-      placeholder="Enter your phone number"
-      required
-    >
-
-    <button type="submit" class="secondary">
-      Register as Seller
-    </button>
-
-    <p id="sellerRegistrationMessage"></p>
-
-  </form>
-</section>
+      </form>
+    </div>
   </section>
 
   <div class="notice">
-    <strong>Marketplace preview:</strong>
-    Product information and prices currently use demonstration
-    data. Currency selection does not perform live conversion.
+    <strong>Marketplace information:</strong>
+    Product listings are loaded from STREZLESS databases.
+    Currency conversion, secure checkout, payments and
+    delivery integration are not yet available.
     No real payments or orders are processed in this version.
   </div>
 
@@ -584,7 +628,6 @@
   </div>
 
   <div id="cartItems"></div>
-
   <div class="cart-total" id="cartTotal"></div>
 
   <button class="cart-action" id="checkoutButton">
@@ -597,55 +640,41 @@
   Connecting African businesses and customers.
 </footer>
 
-<script>
-window.addEventListener("error", function(event) {
-  const box = document.createElement("div");
-
-  box.style.cssText =
-    "position:fixed;top:10px;left:10px;right:10px;" +
-    "background:#7f1d1d;color:white;padding:15px;" +
-    "z-index:999999;font-size:14px;";
-
-  box.textContent =
-    "ERROR: " + event.message +
-    " | Line: " + event.lineno;
-
-  document.body.appendChild(box);
-});
-</script>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+(() => {
+  "use strict";
 
-// SUPABASE CONNECTION
-const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
+  // SUPABASE CONNECTION
+  const SUPABASE_URL =
+    "https://irmeakzndaszehoowecf.supabase.co";
 
-// Copy the same public publishable key from index.html
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+  // Replace this placeholder with your existing PUBLIC PUBLISHABLE KEY.
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 
-window.onerror = function(message, source, line, column) {
-  const errorBox = document.createElement("div");
+  if (!window.supabase) {
+    document.getElementById("productGrid").textContent =
+      "Unable to load the Supabase library. Please refresh the page.";
+    return;
+  }
 
-  errorBox.style.cssText =
-    "position:fixed;top:10px;left:10px;right:10px;" +
-    "background:#7f1d1d;color:white;padding:15px;" +
-    "z-index:999999;font-size:14px;";
+  if (
+    SUPABASE_PUBLISHABLE_KEY ===
+    "PASTE_YOUR_EXISTING_PUBLIC_PUBLISHABLE_KEY_HERE"
+  ) {
+    document.getElementById("productGrid").textContent =
+      "Supabase publishable key has not been added yet.";
+    return;
+  }
 
-  errorBox.textContent =
-    "JavaScript Error: " + message +
-    " | Line: " + line;
-
-  document.body.appendChild(errorBox);
-};
-
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
   let products = [];
-
   let activeCategory = "All";
   let cart = [];
 
@@ -657,310 +686,335 @@ const supabase = window.supabase.createClient(
     USD: "$"
   };
 
-  
-function formatPrice(price, currency = "XAF") {
-  const symbol = currencySymbols[currency] || currency;
+  function formatPrice(price, currency = "XAF") {
+    const symbol = currencySymbols[currency] || currency;
 
-  return Number(price).toLocaleString("en-US") +
-    " " + symbol;
-}
+    return Number(price).toLocaleString("en-US") +
+      " " + symbol;
+  }
 
+  // LOAD APPROVED PRODUCTS FROM SUPABASE
+  async function loadProducts() {
+    const grid = document.getElementById("productGrid");
 
-// LOAD APPROVED PRODUCTS FROM SUPABASE
-async function loadProducts() {
-  const grid = document.getElementById("productGrid");
-
-  grid.innerHTML = '<div class="empty">Loading marketplace products...</div>';
-
-  const { data, error } = await supabase
-    .from("marketplace_products")
-    .select("id, product_name, description, category, price, currency, image_url, stock_quantity, country")
-    .eq("approval_status", "approved")
-    .eq("is_active", true)
-    .gt("stock_quantity", 0)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Marketplace loading error:", error);
     grid.innerHTML =
-      '<div class="empty">Unable to load products. Please try again later.</div>';
-    return;
+      '<div class="empty">Loading marketplace products...</div>';
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("marketplace_products")
+        .select(
+          "id, product_name, description, category, price, currency, image_url, stock_quantity, country"
+        )
+        .eq("approval_status", "approved")
+        .eq("is_active", true)
+        .gt("stock_quantity", 0)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      products = (data || []).map(item => ({
+        id: item.id,
+        name: item.product_name,
+        description: item.description || "",
+        category: item.category,
+        country: item.country,
+        price: Number(item.price),
+        currency: item.currency || "XAF",
+        image_url: item.image_url,
+        stock_quantity: Number(item.stock_quantity || 0)
+      }));
+
+      renderProducts();
+
+    } catch (error) {
+      console.error("Marketplace loading error:", error);
+
+      grid.innerHTML =
+        '<div class="empty">Unable to load products. Please try again later.</div>';
+    }
   }
 
-  products = data.map(item => ({
-    id: item.id,
-    name: item.product_name,
-    description: item.description || "",
-    category: item.category,
-    country: item.country,
-    price: Number(item.price),
-    currency: item.currency || "XAF",
-    image_url: item.image_url,
-    icon: "📦"
-  }));
+  // DISPLAY AND FILTER PRODUCTS
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("searchInput")
+      .value.trim().toLowerCase();
 
-  renderProducts();
-}
+    const country = document.getElementById("countryFilter").value;
 
-  
-function renderProducts() {
-  const grid = document.getElementById("productGrid");
-  const search = document.getElementById("searchInput").value.toLowerCase();
-  const country = document.getElementById("countryFilter").value;
+    const filtered = products.filter(product => {
+      const matchesSearch =
+        (product.name || "").toLowerCase().includes(search) ||
+        (product.description || "").toLowerCase().includes(search);
 
-  const filtered = products.filter(product => {
-    const matchesSearch =
-      (product.name || "").toLowerCase().includes(search);
+      const matchesCategory =
+        activeCategory === "All" ||
+        product.category === activeCategory;
 
-    const matchesCategory =
-      activeCategory === "All" ||
-      product.category === activeCategory;
+      const matchesCountry =
+        country === "all" ||
+        product.country === country;
 
-    const matchesCountry =
-      country === "all" || product.country === country;
+      return matchesSearch && matchesCategory && matchesCountry;
+    });
 
-    return matchesSearch && matchesCategory && matchesCountry;
-  });
+    grid.replaceChildren();
 
-  grid.replaceChildren();
-
-  if (filtered.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "No products found. Try another search.";
-    grid.appendChild(empty);
-    return;
-  }
-
-  filtered.forEach(product => {
-    const article = document.createElement("article");
-    article.className = "product";
-
-    const imageContainer = document.createElement("div");
-    imageContainer.className = "product-image";
-
-    if (product.image_url) {
-      try {
-        const imageUrl = new URL(product.image_url);
-
-        if (imageUrl.protocol === "https:") {
-          const image = document.createElement("img");
-          image.src = imageUrl.href;
-          image.alt = product.name || "Product image";
-          image.loading = "lazy";
-          image.style.width = "100%";
-          image.style.height = "100%";
-          image.style.objectFit = "cover";
-          imageContainer.appendChild(image);
-        } else {
-          imageContainer.textContent = "📦";
-        }
-      } catch {
-        imageContainer.textContent = "📦";
-      }
-    } else {
-      imageContainer.textContent = "📦";
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent =
+        "No products found. Try another search.";
+      grid.appendChild(empty);
+      return;
     }
 
-    const info = document.createElement("div");
-    info.className = "product-info";
+    filtered.forEach(product => {
+      const article = document.createElement("article");
+      article.className = "product";
 
-    const name = document.createElement("h3");
-    name.textContent = product.name || "Unnamed product";
+      const imageContainer = document.createElement("div");
+      imageContainer.className = "product-image";
 
-    const details = document.createElement("p");
-    details.textContent =
-      `${product.category || "Other"} · ${product.country || "Unknown"}`;
+      if (product.image_url) {
+        try {
+          const imageUrl = new URL(product.image_url);
 
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = formatPrice(
-      product.price,
-      product.currency || "XAF"
-    );
+          if (imageUrl.protocol === "https:") {
+            const image = document.createElement("img");
+            image.src = imageUrl.href;
+            image.alt = product.name || "Product image";
+            image.loading = "lazy";
+            image.style.width = "100%";
+            image.style.height = "100%";
+            image.style.objectFit = "cover";
+            imageContainer.appendChild(image);
+          } else {
+            imageContainer.textContent = "📦";
+          }
+        } catch {
+          imageContainer.textContent = "📦";
+        }
+      } else {
+        imageContainer.textContent = "📦";
+      }
 
-    const button = document.createElement("button");
-    button.textContent = "Add to Cart";
-    button.dataset.add = product.id;
+      const info = document.createElement("div");
+      info.className = "product-info";
 
-    info.append(name, details, price, button);
-    article.append(imageContainer, info);
-    grid.appendChild(article);
-  });
-}
+      const name = document.createElement("h3");
+      name.textContent = product.name || "Unnamed product";
 
+      const details = document.createElement("p");
+      details.textContent =
+        `${product.category || "Other"} · ${product.country || "Unknown"}`;
 
-  
-function updateCart() {
-  document.getElementById("cartCount").textContent =
-    cart.reduce((sum, item) => sum + item.quantity, 0);
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = formatPrice(
+        product.price,
+        product.currency
+      );
 
-  const container = document.getElementById("cartItems");
-  const total = document.getElementById("cartTotal");
+      const button = document.createElement("button");
+      button.textContent = "Add to Cart";
+      button.dataset.add = product.id;
 
-  container.replaceChildren();
-
-  if (cart.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "cart-empty";
-    empty.textContent = "Your shopping cart is empty.";
-    container.appendChild(empty);
-    total.textContent = "";
-    return;
+      info.append(name, details, price, button);
+      article.append(imageContainer, info);
+      grid.appendChild(article);
+    });
   }
 
-  const subtotals = new Map();
+  // UPDATE SHOPPING CART
+  function updateCart() {
+    document.getElementById("cartCount").textContent =
+      cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  cart.forEach(item => {
-    const currency = item.currency || "XAF";
-    const amount = Number(item.price) * item.quantity;
+    const container = document.getElementById("cartItems");
+    const total = document.getElementById("cartTotal");
 
-    subtotals.set(
-      currency,
-      (subtotals.get(currency) || 0) + amount
-    );
+    container.replaceChildren();
 
-    const cartItem = document.createElement("div");
-    cartItem.className = "cart-item";
+    if (cart.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "cart-empty";
+      empty.textContent = "Your shopping cart is empty.";
+      container.appendChild(empty);
+      total.textContent = "";
+      return;
+    }
 
-    const details = document.createElement("div");
+    const subtotals = new Map();
 
-    const name = document.createElement("strong");
-    name.textContent = item.name;
+    cart.forEach(item => {
+      const currency = item.currency || "XAF";
+      const amount = Number(item.price) * item.quantity;
 
-    const quantity = document.createElement("p");
-    quantity.textContent =
-      `${item.quantity} × ${formatPrice(item.price, currency)}`;
+      subtotals.set(
+        currency,
+        (subtotals.get(currency) || 0) + amount
+      );
 
-    const removeButton = document.createElement("button");
-    removeButton.textContent = "Remove";
-    removeButton.dataset.remove = item.id;
+      const cartItem = document.createElement("div");
+      cartItem.className = "cart-item";
 
-    const itemTotal = document.createElement("strong");
-    itemTotal.textContent = formatPrice(amount, currency);
+      const details = document.createElement("div");
 
-    details.append(name, quantity, removeButton);
-    cartItem.append(details, itemTotal);
-    container.appendChild(cartItem);
-  });
+      const name = document.createElement("strong");
+      name.textContent = item.name;
 
-  const subtotalLines = [];
+      const quantity = document.createElement("p");
+      quantity.textContent =
+        `${item.quantity} × ${formatPrice(item.price, currency)}`;
 
-  subtotals.forEach((amount, currency) => {
-    subtotalLines.push(formatPrice(amount, currency));
-  });
+      const removeButton = document.createElement("button");
+      removeButton.textContent = "Remove";
+      removeButton.dataset.remove = item.id;
 
-  total.textContent = "Subtotal: " + subtotalLines.join(" + ");
-}
+      const itemTotal = document.createElement("strong");
+      itemTotal.textContent = formatPrice(amount, currency);
 
+      details.append(name, quantity, removeButton);
+      cartItem.append(details, itemTotal);
+      container.appendChild(cartItem);
+    });
+
+    const subtotalLines = [];
+
+    subtotals.forEach((amount, currency) => {
+      subtotalLines.push(formatPrice(amount, currency));
+    });
+
+    total.textContent =
+      "Subtotal: " + subtotalLines.join(" + ");
+  }
 
   function openCart() {
-    document.getElementById("cartPanel").classList.add("open");
-    document.getElementById("overlay").classList.add("open");
+    document.getElementById("cartPanel")
+      .classList.add("open");
+
+    document.getElementById("overlay")
+      .classList.add("open");
   }
 
   function closeCart() {
-    document.getElementById("cartPanel").classList.remove("open");
-    document.getElementById("overlay").classList.remove("open");
+    document.getElementById("cartPanel")
+      .classList.remove("open");
+
+    document.getElementById("overlay")
+      .classList.remove("open");
   }
 
-  
-document.getElementById("productGrid").addEventListener("click", event => {
-  const button = event.target.closest("[data-add]");
-  if (!button) return;
+  // ADD PRODUCTS TO CART
+  document.getElementById("productGrid")
+    .addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
 
-  const product = products.find(
-    item => String(item.id) === button.dataset.add
-  );
+      const product = products.find(
+        item => String(item.id) === button.dataset.add
+      );
 
-  if (!product) return;
+      if (!product) return;
 
-  const existing = cart.find(item => item.id === product.id);
+      const existing = cart.find(
+        item => item.id === product.id
+      );
 
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({
-      ...product,
-      quantity: 1
-    });
-  }
+      const currentQuantity = existing
+        ? existing.quantity
+        : 0;
 
-  updateCart();
-  openCart();
-});
+      if (currentQuantity >= product.stock_quantity) {
+        alert("You have added all available stock of this product.");
+        return;
+      }
 
-  
-document.getElementById("cartItems").addEventListener("click", event => {
-  const button = event.target.closest("[data-remove]");
-  if (!button) return;
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({
+          ...product,
+          quantity: 1
+        });
+      }
 
-  cart = cart.filter(
-    item => String(item.id) !== button.dataset.remove
-  );
-
-  updateCart();
-});
-
-  document.getElementById("categories").addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
-
-    activeCategory = button.dataset.category;
-
-    document.querySelectorAll(".category").forEach(item => {
-      item.classList.toggle("active", item === button);
+      updateCart();
+      openCart();
     });
 
-    renderProducts();
-  });
+  // REMOVE PRODUCTS FROM CART
+  document.getElementById("cartItems")
+    .addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
 
-  document.getElementById("searchInput").addEventListener(
-    "input", renderProducts
+      cart = cart.filter(
+        item => String(item.id) !== button.dataset.remove
+      );
+
+      updateCart();
+    });
+
+  // CATEGORY FILTER
+  document.getElementById("categories")
+    .addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+
+      activeCategory = button.dataset.category;
+
+      document.querySelectorAll(".category")
+        .forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+      renderProducts();
+    });
+
+  // SEARCH AND COUNTRY FILTER
+  document.getElementById("searchInput")
+    .addEventListener("input", renderProducts);
+
+  document.getElementById("countryFilter")
+    .addEventListener("change", renderProducts);
+
+  // CURRENCY SELECTION
+  document.getElementById("currencySelect")
+    .addEventListener("change", () => {
+      alert(
+        "Live currency conversion is coming soon. " +
+        "Products are currently displayed in the seller's original currency."
+      );
+
+      document.getElementById("currencySelect").value = "XAF";
+    });
+
+  // CART CONTROLS
+  document.getElementById("cartButton")
+    .addEventListener("click", openCart);
+
+  document.getElementById("closeCart")
+    .addEventListener("click", closeCart);
+
+  document.getElementById("overlay")
+    .addEventListener("click", closeCart);
+
+  document.getElementById("checkoutButton")
+    .addEventListener("click", () => {
+      alert(
+        "Secure checkout is coming soon. No payment has been made."
+      );
+    });
+
+  // SELLER REGISTRATION
+  const sellerForm = document.getElementById(
+    "sellerRegistrationForm"
   );
 
-  document.getElementById("countryFilter").addEventListener(
-    "change", renderProducts
-  );
-
-  
-document.getElementById("currencySelect").addEventListener(
-  "change",
-  () => {
-    alert(
-      "Currency conversion is coming soon. " +
-      "For now, each product is displayed in the seller's original currency."
-    );
-
-    document.getElementById("currencySelect").value = "XAF";
-  }
-);
-
-  document.getElementById("cartButton").addEventListener(
-    "click", openCart
-  );
-
-  document.getElementById("closeCart").addEventListener(
-    "click", closeCart
-  );
-
-  document.getElementById("overlay").addEventListener(
-    "click", closeCart
-  );
-
-  document.getElementById("checkoutButton").addEventListener(
-    "click", () => {
-      alert("Secure checkout is coming soon. No payment has been made.");
-    }
-  );
-
-  
-
-// SELLER REGISTRATION
-const sellerForm = document.getElementById("sellerRegistrationForm");
-
-if (sellerForm) {
-  sellerForm.addEventListener("submit", async function(event) {
+  sellerForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const message = document.getElementById(
@@ -978,7 +1032,7 @@ if (sellerForm) {
       const {
         data: { user },
         error: authError
-      } = await supabase.auth.getUser();
+      } = await supabaseClient.auth.getUser();
 
       if (authError) throw authError;
 
@@ -988,40 +1042,46 @@ if (sellerForm) {
         return;
       }
 
-      const { error } = await supabase
+      const sellerData = {
+        seller_type: document.getElementById("sellerType").value,
+        seller_name: document.getElementById("sellerName").value.trim(),
+        country: document.getElementById("sellerCountry").value,
+        phone: document.getElementById("sellerPhone").value.trim(),
+        user_id: user.id
+      };
+
+      const { error } = await supabaseClient
         .from("seller_profiles")
-        .insert({
-          seller_type: document.getElementById("sellerType").value,
-          seller_name: document.getElementById("sellerName").value.trim(),
-          country: document.getElementById("sellerCountry").value,
-          phone: document.getElementById("sellerPhone").value.trim(),
-          user_id: user.id
-        });
+        .insert(sellerData);
 
       if (error) throw error;
 
       message.textContent =
-        "Registration submitted! Your account is awaiting verification.";
+        "Registration submitted successfully! Your account is awaiting verification.";
 
       sellerForm.reset();
 
     } catch (error) {
       console.error("Seller registration error:", error);
 
-      message.textContent =
-        error.code === "23505"
-          ? "You may already have a seller profile."
-          : "Registration failed: " + error.message;
+      if (error.code === "23505") {
+        message.textContent =
+          "A seller profile may already exist for your account.";
+      } else {
+        message.textContent =
+          "Registration failed: " + error.message;
+      }
 
     } finally {
       submitButton.disabled = false;
     }
   });
-}
 
-loadProducts();
-updateCart();
- 
+  // INITIALIZE MARKETPLACE
+  updateCart();
+  loadProducts();
+
+})();
 </script>
 
 </body>
