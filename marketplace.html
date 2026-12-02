@@ -918,75 +918,70 @@ document.getElementById("currencySelect").addEventListener(
     }
   );
 
-  document.getElementById("sellerButton").addEventListener(
-    "click", () => {
-      alert("Seller registration is coming soon.");
-    }
-  );
+  
 
 // SELLER REGISTRATION
-document.getElementById("sellerRegistrationForm").addEventListener(
-  "submit",
-  async function(event) {
+const sellerForm = document.getElementById("sellerRegistrationForm");
+
+if (sellerForm) {
+  sellerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = document.getElementById(
       "sellerRegistrationMessage"
     );
 
+    const submitButton = sellerForm.querySelector(
+      'button[type="submit"]'
+    );
+
     message.textContent = "Submitting registration...";
+    submitButton.disabled = true;
 
-    const {
-      data: { user },
-      error: authError
-    } = await supabase.auth.getUser();
+    try {
+      const {
+        data: { user },
+        error: authError
+      } = await supabase.auth.getUser();
 
-    if (authError || !user) {
+      if (authError) throw authError;
+
+      if (!user) {
+        message.textContent =
+          "Please sign in to your STREZLESS account first.";
+        return;
+      }
+
+      const { error } = await supabase
+        .from("seller_profiles")
+        .insert({
+          seller_type: document.getElementById("sellerType").value,
+          seller_name: document.getElementById("sellerName").value.trim(),
+          country: document.getElementById("sellerCountry").value,
+          phone: document.getElementById("sellerPhone").value.trim(),
+          user_id: user.id
+        });
+
+      if (error) throw error;
+
       message.textContent =
-        "Please sign in to your STREZLESS account before registering.";
-      return;
-    }
+        "Registration submitted! Your account is awaiting verification.";
 
-    const sellerType =
-      document.getElementById("sellerType").value;
+      sellerForm.reset();
 
-    const sellerName =
-      document.getElementById("sellerName").value.trim();
-
-    const country =
-      document.getElementById("sellerCountry").value;
-
-    const phone =
-      document.getElementById("sellerPhone").value.trim();
-
-    const { error } = await supabase
-      .from("seller_profiles")
-      .insert({
-        seller_type: sellerType,
-        seller_name: sellerName,
-        country: country,
-        phone: phone,
-        user_id: user.id
-      });
-
-    if (error) {
+    } catch (error) {
       console.error("Seller registration error:", error);
 
       message.textContent =
         error.code === "23505"
           ? "You may already have a seller profile."
-          : "Registration failed. Please try again.";
-      return;
+          : "Registration failed: " + error.message;
+
+    } finally {
+      submitButton.disabled = false;
     }
-
-    message.textContent =
-      "Registration submitted! Your seller account is awaiting verification.";
-
-    document.getElementById(
-      "sellerRegistrationForm"
-    ).reset();
-  }
-);
+  });
+}
 
 loadProducts();
 updateCart();
