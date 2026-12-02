@@ -515,9 +515,53 @@
     verification and marketplace systems are ready.
 
     <br><br>
-    <button class="secondary" id="sellerButton">
-      Seller Registration — Coming Soon
+
+<section class="seller-registration">
+  <h2>Become a Seller on STREZLESS</h2>
+  <p>Register as an individual seller or a registered business.</p>
+
+  <form id="sellerRegistrationForm">
+
+    <label for="sellerType">Seller Type</label>
+    <select id="sellerType" required>
+      <option value="">Choose seller type</option>
+      <option value="individual">Individual</option>
+      <option value="business">Registered Business</option>
+    </select>
+
+    <label for="sellerName">Seller or Business Name</label>
+    <input
+      type="text"
+      id="sellerName"
+      placeholder="Enter your name or business name"
+      required
+    >
+
+    <label for="sellerCountry">Country</label>
+    <select id="sellerCountry" required>
+      <option value="">Choose country</option>
+      <option value="Cameroon">Cameroon</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Ghana">Ghana</option>
+      <option value="Kenya">Kenya</option>
+    </select>
+
+    <label for="sellerPhone">Phone Number</label>
+    <input
+      type="tel"
+      id="sellerPhone"
+      placeholder="Enter your phone number"
+      required
+    >
+
+    <button type="submit" class="secondary">
+      Register as Seller
     </button>
+
+    <p id="sellerRegistrationMessage"></p>
+
+  </form>
+</section>
   </section>
 
   <div class="notice">
@@ -879,6 +923,71 @@ document.getElementById("currencySelect").addEventListener(
       alert("Seller registration is coming soon.");
     }
   );
+
+// SELLER REGISTRATION
+document.getElementById("sellerRegistrationForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById(
+      "sellerRegistrationMessage"
+    );
+
+    message.textContent = "Submitting registration...";
+
+    const {
+      data: { user },
+      error: authError
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent =
+        "Please sign in to your STREZLESS account before registering.";
+      return;
+    }
+
+    const sellerType =
+      document.getElementById("sellerType").value;
+
+    const sellerName =
+      document.getElementById("sellerName").value.trim();
+
+    const country =
+      document.getElementById("sellerCountry").value;
+
+    const phone =
+      document.getElementById("sellerPhone").value.trim();
+
+    const { error } = await supabase
+      .from("seller_profiles")
+      .insert({
+        seller_type: sellerType,
+        seller_name: sellerName,
+        country: country,
+        phone: phone,
+        user_id: user.id
+      });
+
+    if (error) {
+      console.error("Seller registration error:", error);
+
+      message.textContent =
+        error.code === "23505"
+          ? "You may already have a seller profile."
+          : "Registration failed. Please try again.";
+      return;
+    }
+
+    message.textContent =
+      "Registration submitted! Your seller account is awaiting verification.";
+
+    document.getElementById(
+      "sellerRegistrationForm"
+    ).reset();
+  }
+);
+
 loadProducts();
 updateCart();
  
