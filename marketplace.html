@@ -603,6 +603,21 @@ const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
 // Copy the same public publishable key from index.html
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 
+window.onerror = function(message, source, line, column) {
+  const errorBox = document.createElement("div");
+
+  errorBox.style.cssText =
+    "position:fixed;top:10px;left:10px;right:10px;" +
+    "background:#7f1d1d;color:white;padding:15px;" +
+    "z-index:999999;font-size:14px;";
+
+  errorBox.textContent =
+    "JavaScript Error: " + message +
+    " | Line: " + line;
+
+  document.body.appendChild(errorBox);
+};
+
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
