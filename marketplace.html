@@ -550,82 +550,21 @@
   © 2026 STREZLESS AI Marketplace.
   Connecting African businesses and customers.
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const products = [
-    {
-      id: 1,
-      name: "African Fashion Outfit",
-      category: "Fashion",
-      country: "Nigeria",
-      price: 25000,
-      currency: "XAF",
-      icon: "👗"
-    },
-    {
-      id: 2,
-      name: "Wireless Headphones",
-      category: "Electronics",
-      country: "Cameroon",
-      price: 35000,
-      currency: "XAF",
-      icon: "🎧"
-    },
-    {
-      id: 3,
-      name: "African Handmade Crafts",
-      category: "Crafts",
-      country: "Ghana",
-      price: 18000,
-      currency: "XAF",
-      icon: "🧺"
-    },
-    {
-      id: 4,
-      name: "Natural Beauty Products",
-      category: "Beauty",
-      country: "Kenya",
-      price: 12000,
-      currency: "XAF",
-      icon: "🧴"
-    },
-    {
-      id: 5,
-      name: "Traditional African Food",
-      category: "Food",
-      country: "Cameroon",
-      price: 8500,
-      currency: "XAF",
-      icon: "🌶️"
-    },
-    {
-      id: 6,
-      name: "Modern Home Decoration",
-      category: "Home",
-      country: "Côte d'Ivoire",
-      price: 30000,
-      currency: "XAF",
-      icon: "🏠"
-    },
-    {
-      id: 7,
-      name: "Smart Watch",
-      category: "Electronics",
-      country: "Nigeria",
-      price: 45000,
-      currency: "XAF",
-      icon: "⌚"
-    },
-    {
-      id: 8,
-      name: "Handmade African Bag",
-      category: "Fashion",
-      country: "Ghana",
-      price: 22000,
-      currency: "XAF",
-      icon: "👜"
-    }
-  ];
+
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
+
+// Copy the same public publishable key from index.html
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+  let products = [];
 
   let activeCategory = "All";
   let cart = [];
@@ -638,82 +577,202 @@
     USD: "$"
   };
 
-  function formatPrice(price) {
-    return Number(price).toLocaleString("en-US") +
-      " " + currencySymbols.XAF;
+  
+function formatPrice(price, currency = "XAF") {
+  const symbol = currencySymbols[currency] || currency;
+
+  return Number(price).toLocaleString("en-US") +
+    " " + symbol;
+}
+
+
+// LOAD APPROVED PRODUCTS FROM SUPABASE
+async function loadProducts() {
+  const grid = document.getElementById("productGrid");
+
+  grid.innerHTML = '<div class="empty">Loading marketplace products...</div>';
+
+  const { data, error } = await supabase
+    .from("marketplace_products")
+    .select("id, product_name, description, category, price, currency, image_url, stock_quantity, country")
+    .eq("approval_status", "approved")
+    .eq("is_active", true)
+    .gt("stock_quantity", 0)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Marketplace loading error:", error);
+    grid.innerHTML =
+      '<div class="empty">Unable to load products. Please try again later.</div>';
+    return;
   }
 
-  function renderProducts() {
-    const grid = document.getElementById("productGrid");
-    const search = document.getElementById("searchInput")
-      .value.toLowerCase();
+  products = data.map(item => ({
+    id: item.id,
+    name: item.product_name,
+    description: item.description || "",
+    category: item.category,
+    country: item.country,
+    price: Number(item.price),
+    currency: item.currency || "XAF",
+    image_url: item.image_url,
+    icon: "📦"
+  }));
 
-    const country = document.getElementById("countryFilter").value;
+  renderProducts();
+}
 
-    const filtered = products.filter(product => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(search);
+  
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const country = document.getElementById("countryFilter").value;
 
-      const matchesCategory =
-        activeCategory === "All" ||
-        product.category === activeCategory;
+  const filtered = products.filter(product => {
+    const matchesSearch =
+      (product.name || "").toLowerCase().includes(search);
 
-      const matchesCountry =
-        country === "all" || product.country === country;
+    const matchesCategory =
+      activeCategory === "All" ||
+      product.category === activeCategory;
 
-      return matchesSearch && matchesCategory && matchesCountry;
-    });
+    const matchesCountry =
+      country === "all" || product.country === country;
 
-    if (filtered.length === 0) {
-      grid.innerHTML =
-        '<div class="empty">No products found. Try another search.</div>';
-      return;
-    }
+    return matchesSearch && matchesCategory && matchesCountry;
+  });
 
-    grid.innerHTML = filtered.map(product => `
-      <article class="product">
-        <div class="product-image">${product.icon}</div>
-        <div class="product-info">
-          <h3>${product.name}</h3>
-          <p>${product.category} · ${product.country}</p>
-          <div class="price">${formatPrice(product.price)}</div>
-          <button data-add="${product.id}">Add to Cart</button>
-        </div>
-      </article>
-    `).join("");
+  grid.replaceChildren();
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No products found. Try another search.";
+    grid.appendChild(empty);
+    return;
   }
 
-  function updateCart() {
-    document.getElementById("cartCount").textContent =
-      cart.reduce((sum, item) => sum + item.quantity, 0);
+  filtered.forEach(product => {
+    const article = document.createElement("article");
+    article.className = "product";
 
-    const container = document.getElementById("cartItems");
-    const total = document.getElementById("cartTotal");
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "product-image";
 
-    if (cart.length === 0) {
-      container.innerHTML =
-        '<p class="cart-empty">Your shopping cart is empty.</p>';
-      total.textContent = "";
-      return;
+    if (product.image_url) {
+      try {
+        const imageUrl = new URL(product.image_url);
+
+        if (imageUrl.protocol === "https:") {
+          const image = document.createElement("img");
+          image.src = imageUrl.href;
+          image.alt = product.name || "Product image";
+          image.loading = "lazy";
+          image.style.width = "100%";
+          image.style.height = "100%";
+          image.style.objectFit = "cover";
+          imageContainer.appendChild(image);
+        } else {
+          imageContainer.textContent = "📦";
+        }
+      } catch {
+        imageContainer.textContent = "📦";
+      }
+    } else {
+      imageContainer.textContent = "📦";
     }
 
-    container.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <div>
-          <strong>${item.name}</strong>
-          <p>${item.quantity} × ${formatPrice(item.price)}</p>
-          <button data-remove="${item.id}">Remove</button>
-        </div>
-        <strong>${formatPrice(item.price * item.quantity)}</strong>
-      </div>
-    `).join("");
+    const info = document.createElement("div");
+    info.className = "product-info";
 
-    const amount = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
+    const name = document.createElement("h3");
+    name.textContent = product.name || "Unnamed product";
+
+    const details = document.createElement("p");
+    details.textContent =
+      `${product.category || "Other"} · ${product.country || "Unknown"}`;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = formatPrice(
+      product.price,
+      product.currency || "XAF"
     );
 
-    total.textContent = "Subtotal: " + formatPrice(amount);
+    const button = document.createElement("button");
+    button.textContent = "Add to Cart";
+    button.dataset.add = product.id;
+
+    info.append(name, details, price, button);
+    article.append(imageContainer, info);
+    grid.appendChild(article);
+  });
+}
+
+
+  
+function updateCart() {
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const container = document.getElementById("cartItems");
+  const total = document.getElementById("cartTotal");
+
+  container.replaceChildren();
+
+  if (cart.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "cart-empty";
+    empty.textContent = "Your shopping cart is empty.";
+    container.appendChild(empty);
+    total.textContent = "";
+    return;
   }
+
+  const subtotals = new Map();
+
+  cart.forEach(item => {
+    const currency = item.currency || "XAF";
+    const amount = Number(item.price) * item.quantity;
+
+    subtotals.set(
+      currency,
+      (subtotals.get(currency) || 0) + amount
+    );
+
+    const cartItem = document.createElement("div");
+    cartItem.className = "cart-item";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const quantity = document.createElement("p");
+    quantity.textContent =
+      `${item.quantity} × ${formatPrice(item.price, currency)}`;
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.dataset.remove = item.id;
+
+    const itemTotal = document.createElement("strong");
+    itemTotal.textContent = formatPrice(amount, currency);
+
+    details.append(name, quantity, removeButton);
+    cartItem.append(details, itemTotal);
+    container.appendChild(cartItem);
+  });
+
+  const subtotalLines = [];
+
+  subtotals.forEach((amount, currency) => {
+    subtotalLines.push(formatPrice(amount, currency));
+  });
+
+  total.textContent = "Subtotal: " + subtotalLines.join(" + ");
+}
+
 
   function openCart() {
     document.getElementById("cartPanel").classList.add("open");
@@ -725,38 +784,43 @@
     document.getElementById("overlay").classList.remove("open");
   }
 
-  document.getElementById("productGrid").addEventListener("click", event => {
-    const button = event.target.closest("[data-add]");
-    if (!button) return;
+  
+document.getElementById("productGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-add]");
+  if (!button) return;
 
-    const product = products.find(
-      item => item.id === Number(button.dataset.add)
-    );
+  const product = products.find(
+    item => String(item.id) === button.dataset.add
+  );
 
-    if (!product) return;
+  if (!product) return;
 
-    const existing = cart.find(item => item.id === product.id);
+  const existing = cart.find(item => item.id === product.id);
 
-    if (existing) {
-      existing.quantity++;
-    } else {
-      cart.push({...product, quantity: 1});
-    }
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
 
-    updateCart();
-    openCart();
-  });
+  updateCart();
+  openCart();
+});
 
-  document.getElementById("cartItems").addEventListener("click", event => {
-    const button = event.target.closest("[data-remove]");
-    if (!button) return;
+  
+document.getElementById("cartItems").addEventListener("click", event => {
+  const button = event.target.closest("[data-remove]");
+  if (!button) return;
 
-    cart = cart.filter(
-      item => item.id !== Number(button.dataset.remove)
-    );
+  cart = cart.filter(
+    item => String(item.id) !== button.dataset.remove
+  );
 
-    updateCart();
-  });
+  updateCart();
+});
 
   document.getElementById("categories").addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
@@ -779,12 +843,18 @@
     "change", renderProducts
   );
 
-  document.getElementById("currencySelect").addEventListener(
-    "change", () => {
-      alert("Live currency conversion will be added after payment-provider integration.");
-      document.getElementById("currencySelect").value = "XAF";
-    }
-  );
+  
+document.getElementById("currencySelect").addEventListener(
+  "change",
+  () => {
+    alert(
+      "Currency conversion is coming soon. " +
+      "For now, each product is displayed in the seller's original currency."
+    );
+
+    document.getElementById("currencySelect").value = "XAF";
+  }
+);
 
   document.getElementById("cartButton").addEventListener(
     "click", openCart
@@ -809,9 +879,9 @@
       alert("Seller registration is coming soon.");
     }
   );
-
-  renderProducts();
-  updateCart();
+loadProducts();
+updateCart();
+ 
 </script>
 
 </body>
