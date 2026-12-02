@@ -606,6 +606,91 @@
         <p id="sellerRegistrationMessage" aria-live="polite"></p>
 
       </form>
+
+<hr style="margin:25px 0;">
+
+<h2>List a New Product</h2>
+<p>Verified sellers can submit products for marketplace approval.</p>
+
+<form id="productListingForm">
+
+  <label for="productName">Product Name</label>
+  <input
+    type="text"
+    id="productName"
+    placeholder="Enter product name"
+    required
+  >
+
+  <label for="productDescription">Description</label>
+  <textarea
+    id="productDescription"
+    placeholder="Describe your product"
+    required
+  ></textarea>
+
+  <label for="productCategory">Category</label>
+  <select id="productCategory" required>
+    <option value="">Choose category</option>
+    <option value="Fashion">Fashion</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Home">Home & Living</option>
+    <option value="Beauty">Beauty</option>
+    <option value="Food">Food</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <label for="productPrice">Price</label>
+  <input
+    type="number"
+    id="productPrice"
+    min="0"
+    step="0.01"
+    placeholder="Enter price"
+    required
+  >
+
+  <label for="productCurrency">Currency</label>
+  <select id="productCurrency" required>
+    <option value="XAF">XAF - Central African CFA</option>
+    <option value="NGN">NGN - Nigerian Naira</option>
+    <option value="GHS">GHS - Ghanaian Cedi</option>
+    <option value="KES">KES - Kenyan Shilling</option>
+  </select>
+
+  <label for="productCountry">Product Country</label>
+  <select id="productCountry" required>
+    <option value="">Choose country</option>
+    <option value="Cameroon">Cameroon</option>
+    <option value="Nigeria">Nigeria</option>
+    <option value="Ghana">Ghana</option>
+    <option value="Kenya">Kenya</option>
+  </select>
+
+  <label for="productStock">Available Stock</label>
+  <input
+    type="number"
+    id="productStock"
+    min="0"
+    step="1"
+    value="1"
+    required
+  >
+
+  <label for="productImage">Product Image URL</label>
+  <input
+    type="url"
+    id="productImage"
+    placeholder="https://example.com/image.jpg"
+  >
+
+  <button type="submit" class="secondary">
+    Submit Product for Approval
+  </button>
+
+  <p id="productListingMessage"></p>
+
+</form>
     </div>
   </section>
 
@@ -1076,6 +1161,83 @@
       submitButton.disabled = false;
     }
   });
+
+// PRODUCT LISTING
+const productForm = document.getElementById("productListingForm");
+
+productForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("productListingMessage");
+  const submitButton = productForm.querySelector('button[type="submit"]');
+
+  message.textContent = "Submitting product...";
+
+  submitButton.disabled = true;
+
+  try {
+    const {
+      data: { user },
+      error: authError
+    } = await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error("Please sign in before listing a product.");
+    }
+
+    const { data: seller, error: sellerError } = await supabaseClient
+      .from("seller_profiles")
+      .select("id, verification_status, is_active")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (sellerError) throw sellerError;
+
+    if (!seller) {
+      throw new Error("Please register as a seller first.");
+    }
+
+    if (
+      seller.verification_status !== "approved" ||
+      seller.is_active !== true
+    ) {
+      throw new Error("Your seller account must be approved and activated before listing products.");
+    }
+
+    const imageUrl = document.getElementById("productImage").value.trim();
+
+    if (imageUrl && !imageUrl.startsWith("https://")) {
+      throw new Error("Please use a secure HTTPS image URL.");
+    }
+
+    const { error } = await supabaseClient
+      .from("marketplace_products")
+      .insert({
+        seller_id: seller.id,
+        product_name: document.getElementById("productName").value.trim(),
+        description: document.getElementById("productDescription").value.trim(),
+        category: document.getElementById("productCategory").value,
+        price: Number(document.getElementById("productPrice").value),
+        currency: document.getElementById("productCurrency").value,
+        country: document.getElementById("productCountry").value,
+        stock_quantity: Number(document.getElementById("productStock").value),
+        image_url: imageUrl || null
+      });
+
+    if (error) throw error;
+
+    message.textContent =
+      "Product submitted successfully! It is awaiting marketplace approval.";
+
+    productForm.reset();
+
+  } catch (error) {
+    console.error("Product submission error:", error);
+    message.textContent = error.message || "Unable to submit product.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
 
   // INITIALIZE MARKETPLACE
   updateCart();
