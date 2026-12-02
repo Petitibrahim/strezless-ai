@@ -520,7 +520,8 @@
   <h2>Become a Seller on STREZLESS</h2>
   <p>Register as an individual seller or a registered business.</p>
 
-  <form id="sellerRegistrationForm">
+  
+<form id="sellerRegistrationForm" onsubmit="event.preventDefault(); document.getElementById('sellerRegistrationMessage').textContent='Form is responding!';">
 
     <label for="sellerType">Seller Type</label>
     <select id="sellerType" required>
