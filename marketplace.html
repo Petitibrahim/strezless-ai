@@ -691,6 +691,31 @@
   <p id="productListingMessage"></p>
 
 </form>
+
+<hr style="margin:30px 0;">
+
+<section id="marketplaceAdminDashboard" class="notice">
+
+  <h2>STREZLESS Marketplace Admin</h2>
+
+  <p>
+    Manage seller registrations and marketplace verification.
+  </p>
+
+  <button
+    type="button"
+    class="secondary"
+    id="loadMarketplaceSellers"
+  >
+    Load Seller Registrations
+  </button>
+
+  <p id="marketplaceAdminMessage"></p>
+
+  <div id="marketplaceSellerList"></div>
+
+</section>
+
     </div>
   </section>
 
@@ -1238,6 +1263,165 @@ productForm.addEventListener("submit", async function(event) {
     submitButton.disabled = false;
   }
 });
+
+
+
+  // MARKETPLACE ADMIN DASHBOARD
+  const loadSellersButton = document.getElementById(
+    "loadMarketplaceSellers"
+  );
+
+  const adminMessage = document.getElementById(
+    "marketplaceAdminMessage"
+  );
+
+  const sellerList = document.getElementById(
+    "marketplaceSellerList"
+  );
+
+  async function marketplaceAdminRequest(method = "GET", body = null) {
+    const {
+      data: { session },
+      error
+    } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      throw new Error("Please sign in to your STREZLESS account first.");
+    }
+
+    const response = await fetch(
+      "/api/marketplace-admin-sellers",
+      {
+        method,
+        headers: {
+          "Authorization": `Bearer ${session.access_token}`,
+          "Content-Type": "application/json"
+        },
+        ...(body ? { body: JSON.stringify(body) } : {})
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Administrator request failed.");
+    }
+
+    return result;
+  }
+
+  function displayMarketplaceSellers(sellers) {
+    sellerList.replaceChildren();
+
+    if (!sellers.length) {
+      sellerList.textContent = "No seller registrations found.";
+      return;
+    }
+
+    sellers.forEach(seller => {
+      const card = document.createElement("div");
+
+      card.style.cssText =
+        "background:#102235;padding:16px;margin:15px 0;border-radius:10px;border:1px solid #28445b;";
+
+      const heading = document.createElement("h3");
+      heading.textContent = seller.seller_name || "Unnamed seller";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Type: " + seller.seller_type +
+        " | Country: " + seller.country +
+        " | Phone: " + seller.phone;
+
+      const status = document.createElement("p");
+      status.textContent =
+        "Verification: " + seller.verification_status +
+        " | Active: " + (seller.is_active ? "Yes" : "No");
+
+      card.append(heading, details, status);
+
+      if (seller.verification_status === "pending") {
+        const approveButton = document.createElement("button");
+        approveButton.type = "button";
+        approveButton.textContent = "Approve Seller";
+
+        approveButton.addEventListener("click", () => {
+          updateSellerApproval(seller.id, "approve");
+        });
+
+        const rejectButton = document.createElement("button");
+        rejectButton.type = "button";
+        rejectButton.textContent = "Reject Seller";
+        rejectButton.className = "secondary";
+        rejectButton.style.marginLeft = "8px";
+
+        rejectButton.addEventListener("click", () => {
+          updateSellerApproval(seller.id, "reject");
+        });
+
+        card.append(approveButton, rejectButton);
+      }
+
+      sellerList.appendChild(card);
+    });
+  }
+
+  async function loadMarketplaceSellers() {
+    loadSellersButton.disabled = true;
+    adminMessage.textContent = "Loading seller registrations...";
+
+    try {
+      const result = await marketplaceAdminRequest("GET");
+
+      displayMarketplaceSellers(result.sellers || []);
+
+      adminMessage.textContent =
+        "Seller registrations loaded successfully.";
+
+    } catch (error) {
+      console.error("Marketplace admin error:", error);
+      adminMessage.textContent = error.message;
+
+    } finally {
+      loadSellersButton.disabled = false;
+    }
+  }
+
+  async function updateSellerApproval(sellerId, action) {
+    const confirmation = action === "approve"
+      ? "Approve and activate this seller?"
+      : "Reject this seller registration?";
+
+    if (!window.confirm(confirmation)) return;
+
+    adminMessage.textContent = "Updating seller account...";
+
+    try {
+      const result = await marketplaceAdminRequest(
+        "POST",
+        {
+          seller_id: sellerId,
+          action: action
+        }
+      );
+
+      adminMessage.textContent = result.message;
+
+      await loadMarketplaceSellers();
+
+    } catch (error) {
+      console.error("Seller approval error:", error);
+      adminMessage.textContent = error.message;
+    }
+  }
+
+  loadSellersButton.addEventListener(
+    "click",
+    loadMarketplaceSellers
+  );
+
 
   // INITIALIZE MARKETPLACE
   updateCart();
