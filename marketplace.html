@@ -757,6 +757,51 @@
   </div>
 
   <div id="cartItems"></div>
+
+
+<div id="checkoutFormContainer" style="margin-top:20px;">
+  <h3>Delivery Details</h3>
+
+  <form id="marketplaceCheckoutForm">
+    <label for="checkoutBuyerName">Full Name</label>
+    <input
+      type="text"
+      id="checkoutBuyerName"
+      maxlength="150"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label for="checkoutBuyerPhone">Phone Number</label>
+    <input
+      type="tel"
+      id="checkoutBuyerPhone"
+      maxlength="40"
+      placeholder="Enter your phone number"
+      required
+    >
+
+    <label for="checkoutDeliveryCountry">Delivery Country</label>
+    <select id="checkoutDeliveryCountry" required>
+      <option value="">Choose country</option>
+      <option value="Cameroon">Cameroon</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Ghana">Ghana</option>
+      <option value="Kenya">Kenya</option>
+    </select>
+
+    <label for="checkoutDeliveryAddress">Full Delivery Address</label>
+    <textarea
+      id="checkoutDeliveryAddress"
+      maxlength="1000"
+      placeholder="Enter your city, area, street and delivery details"
+      required
+    ></textarea>
+
+    <p id="marketplaceCheckoutMessage"></p>
+  </form>
+</div>
+
   <div class="cart-total" id="cartTotal"></div>
 
   <button class="cart-action" id="checkoutButton">
@@ -1131,12 +1176,94 @@
   document.getElementById("overlay")
     .addEventListener("click", closeCart);
 
-  document.getElementById("checkoutButton")
-    .addEventListener("click", () => {
+  
+  // SECURE MARKETPLACE CHECKOUT
+
+  const checkoutButton = document.getElementById("checkoutButton");
+  const checkoutForm = document.getElementById("marketplaceCheckoutForm");
+  const checkoutMessage = document.getElementById("marketplaceCheckoutMessage");
+
+  checkoutButton.addEventListener("click", async function() {
+    if (cart.length === 0) {
+      checkoutMessage.textContent = "Your shopping cart is empty.";
+      return;
+    }
+
+    if (!checkoutForm.reportValidity()) {
+      return;
+    }
+
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Submitting Order...";
+    checkoutMessage.textContent = "Securely submitting your order...";
+
+    try {
+      const {
+        data: { session },
+        error: sessionError
+      } = await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!session) {
+        throw new Error("Please sign in before placing an order.");
+      }
+
+      const orderData = {
+        buyer_name: document.getElementById("checkoutBuyerName").value.trim(),
+        buyer_phone: document.getElementById("checkoutBuyerPhone").value.trim(),
+        delivery_country: document.getElementById("checkoutDeliveryCountry").value,
+        delivery_address: document.getElementById("checkoutDeliveryAddress").value.trim(),
+        items: cart.map(item => ({
+          product_id: item.id,
+          quantity: item.quantity
+        }))
+      };
+
+      const response = await fetch("/api/create-marketplace-order", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${session.access_token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(orderData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to submit your order.");
+      }
+
+      checkoutMessage.textContent =
+        result.message || "Your order was created successfully.";
+
       alert(
-        "Secure checkout is coming soon. No payment has been made."
+        "Order submitted successfully!\n\n" +
+        "Order ID: " + result.order.order_id + "\n" +
+        "Total: " + formatPrice(
+          result.order.total_amount,
+          result.order.currency
+        ) +
+        "\nPayment status: Pending"
       );
-    });
+
+      cart = [];
+      updateCart();
+      checkoutForm.reset();
+      await loadProducts();
+
+    } catch (error) {
+      console.error("Marketplace checkout error:", error);
+      checkoutMessage.textContent =
+        error.message || "Unable to submit your order.";
+
+    } finally {
+      checkoutButton.disabled = false;
+      checkoutButton.textContent = "Checkout";
+    }
+  });
+
 
   // SELLER REGISTRATION
   const sellerForm = document.getElementById(
