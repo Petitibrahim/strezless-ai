@@ -16,7 +16,9 @@ export async function onRequestGet({ request, env }) {
     const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !anonKey || !serviceKey) {
-      return json({ error: "Order history service is not configured." }, 500);
+      return json({
+        error: "Order history service is not configured."
+      }, 500);
     }
 
     const authorization = request.headers.get("Authorization") || "";
@@ -25,41 +27,52 @@ export async function onRequestGet({ request, env }) {
       : "";
 
     if (!token) {
-      return json({ error: "Please sign in to view your orders." }, 401);
+      return json({
+        error: "Please sign in to view your orders."
+      }, 401);
     }
 
-    // Verify the customer's session with Supabase.
-    const userResponse = await fetch(`${supabaseUrl}/auth/v1/user`, {
-      headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${token}`
+    // Verify the customer's session.
+    const userResponse = await fetch(
+      `${supabaseUrl}/auth/v1/user`,
+      {
+        headers: {
+          apikey: anonKey,
+          Authorization: `Bearer ${token}`
+        }
       }
-    });
+    );
 
     if (!userResponse.ok) {
-      return json({ error: "Your session is invalid. Please sign in again." }, 401);
+      return json({
+        error: "Your session is invalid. Please sign in again."
+      }, 401);
     }
 
     const user = await userResponse.json();
 
     if (!user || !user.id) {
-      return json({ error: "Unable to verify your account." }, 401);
+      return json({
+        error: "Unable to verify your account."
+      }, 401);
     }
+
+    const headers = {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`
+    };
 
     // Retrieve only this customer's orders.
     const ordersResponse = await fetch(
       `${supabaseUrl}/rest/v1/marketplace_orders?buyer_id=eq.${encodeURIComponent(user.id)}&select=id,created_at,buyer_name,buyer_phone,delivery_country,delivery_address,total_amount,order_currency,payment_status,order_status&order=created_at.desc`,
-      {
-        headers: {
-          apikey: serviceKey,
-          Authorization: `Bearer ${serviceKey}`
-        }
-      }
+      { headers }
     );
 
     if (!ordersResponse.ok) {
-      const error = await ordersResponse.json();
-      console.error("Order history database error:", error);
+      console.error(
+        "Order history database error:",
+        await ordersResponse.text()
+      );
 
       return json({
         error: "Unable to load your orders. Please try again."
@@ -68,7 +81,7 @@ export async function onRequestGet({ request, env }) {
 
     const orders = await ordersResponse.json();
 
-    if (orders.length === 0) {
+    if (!orders || orders.length === 0) {
       return json({
         orders: [],
         message: "You have not placed any orders yet."
@@ -77,18 +90,17 @@ export async function onRequestGet({ request, env }) {
 
     const orderIds = orders.map(order => order.id);
 
+    // Retrieve the products purchased in these orders.
     const itemsResponse = await fetch(
       `${supabaseUrl}/rest/v1/marketplace_order_items?order_id=in.(${orderIds.join(",")})&select=id,order_id,product_id,product_name,quantity,unit_price,currency&order=created_at.asc`,
-      {
-        headers: {
-          apikey: serviceKey,
-          Authorization: `Bearer ${serviceKey}`
-        }
-      }
+      { headers }
     );
 
     if (!itemsResponse.ok) {
-      console.error("Order items database error:", await itemsResponse.text());
+      console.error(
+        "Order items database error:",
+        await itemsResponse.text()
+      );
 
       return json({
         error: "Unable to load your order items."
@@ -97,13 +109,125 @@ export async function onRequestGet({ request, env }) {
 
     const items = await itemsResponse.json();
 
-    const ordersWithItems = orders.map(order => ({
-      ...order,
-      items: items.filter(item => item.order_id === order.id)
-    }));
+    const productIds = [
+      ...new Set(items.map(item => item.product_id).filter(Boolean))
+    ];
+
+    let products = [];
+
+    if (productIds.length > 0) {
+      const productsResponse = await fetch(
+        `${supabaseUrl}/rest/v1/marketplace_products?id=in.(${productIds.join(",")})&select=id,seller_id`,
+        { headers }
+      );
+
+      if (!productsResponse.ok) {
+        console.error(
+          "Order seller lookup error:",
+          await productsResponse.text()
+        );
+
+        return json({
+          error: "Unable to load seller information for your orders."
+        }, 500);
+      }
+
+      products = await productsResponse.json();
+    }
+
+    const sellerIds = [
+      ...new Set(products.map(product => product.seller_id).filter(Boolean))
+    ];
+
+    let sellers = [];
+    let savedStatuses = [];
+
+    if (sellerIds.length > 0) {
+      // Retrieve seller display names.
+      const sellersResponse = await fetch(
+        `${supabaseUrl}/rest/v1/seller_profiles?id=in.(${sellerIds.join(",")})&select=id,seller_name`,
+        { headers }
+      );
+
+      if (!sellersResponse.ok) {
+        console.error(
+          "Seller name lookup error:",
+          await sellersResponse.text()
+        );
+
+        return json({
+          error: "Unable to load seller details."
+        }, 500);
+      }
+
+      sellers = await sellersResponse.json();
+
+      // Retrieve seller-specific order statuses.
+      const statusesResponse = await fetch(
+        `${supabaseUrl}/rest/v1/seller_order_status?order_id=in.(${orderIds.join(",")})&seller_id=in.(${sellerIds.join(",")})&select=order_id,seller_id,status,updated_at`,
+        { headers }
+      );
+
+      if (!statusesResponse.ok) {
+        console.error(
+          "Seller status lookup error:",
+          await statusesResponse.text()
+        );
+
+        return json({
+          error: "Unable to load order progress."
+        }, 500);
+      }
+
+      savedStatuses = await statusesResponse.json();
+    }
+
+    // Attach purchased items and seller-specific progress to each order.
+    const ordersWithDetails = orders.map(order => {
+      const orderItems = items.filter(
+        item => item.order_id === order.id
+      );
+
+      const orderProductIds = new Set(
+        orderItems.map(item => item.product_id)
+      );
+
+      const orderSellerIds = [
+        ...new Set(
+          products
+            .filter(product => orderProductIds.has(product.id))
+            .map(product => product.seller_id)
+            .filter(Boolean)
+        )
+      ];
+
+      const sellerUpdates = orderSellerIds.map(sellerId => {
+        const seller = sellers.find(
+          entry => entry.id === sellerId
+        );
+
+        const savedStatus = savedStatuses.find(
+          entry =>
+            entry.order_id === order.id &&
+            entry.seller_id === sellerId
+        );
+
+        return {
+          seller_name: seller?.seller_name || "Marketplace Seller",
+          status: savedStatus ? savedStatus.status : "pending",
+          updated_at: savedStatus ? savedStatus.updated_at : null
+        };
+      });
+
+      return {
+        ...order,
+        items: orderItems,
+        seller_updates: sellerUpdates
+      };
+    });
 
     return json({
-      orders: ordersWithItems,
+      orders: ordersWithDetails,
       message: "Your orders loaded successfully."
     });
 
