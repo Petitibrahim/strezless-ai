@@ -1368,6 +1368,7 @@
           card.appendChild(paragraph);
         });
 
+        
         // SELLER ORDER PROGRESS
 
         const progressHeading = document.createElement("h4");
@@ -1383,21 +1384,112 @@
             const sellerCard = document.createElement("div");
 
             sellerCard.style.cssText =
-              "background:#142438;padding:12px;margin:10px 0;border-radius:8px;";
+              "background:#142438;padding:14px;margin:10px 0;border-radius:10px;";
 
             const sellerName = document.createElement("p");
             sellerName.textContent =
-              "Seller: " + update.seller_name;
+              "Seller: " + (update.seller_name || "Marketplace Seller");
+            sellerName.style.fontWeight = "bold";
 
-            const sellerStatus = document.createElement("p");
-            sellerStatus.textContent =
-              "Progress: " +
-              update.status.charAt(0).toUpperCase() +
-              update.status.slice(1);
+            const status = String(update.status || "pending")
+              .toLowerCase()
+              .trim();
+
+            const stages = [
+              "pending",
+              "confirmed",
+              "processing",
+              "shipped",
+              "delivered"
+            ];
+
+            const stageLabels = [
+              "Pending",
+              "Confirmed",
+              "Processing",
+              "Shipped",
+              "Delivered"
+            ];
+
+            const currentIndex = stages.indexOf(status);
+
+            const timeline = document.createElement("div");
+
+            timeline.style.cssText =
+              "display:flex;align-items:flex-start;width:100%;margin:18px 0 12px;";
+
+            if (status === "cancelled") {
+              const cancelledMessage = document.createElement("p");
+              cancelledMessage.textContent =
+                "Order cancelled by seller.";
+              cancelledMessage.style.cssText =
+                "color:#ff7777;font-weight:bold;margin:12px 0;";
+              timeline.appendChild(cancelledMessage);
+            } else {
+              stages.forEach((stage, index) => {
+                const stageContainer = document.createElement("div");
+
+                stageContainer.style.cssText =
+                  "display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;";
+
+                const circle = document.createElement("div");
+
+                const completed = index <= currentIndex;
+
+                circle.textContent = completed ? "✓" : String(index + 1);
+
+                circle.style.cssText =
+                  "width:23px;height:23px;border-radius:50%;" +
+                  "display:flex;align-items:center;justify-content:center;" +
+                  "font-size:12px;font-weight:bold;" +
+                  "background:" +
+                  (completed ? "#38d9c2" : "#405168") +
+                  ";color:" +
+                  (completed ? "#07111f" : "#ffffff") +
+                  ";";
+
+                const label = document.createElement("span");
+                label.textContent = stageLabels[index];
+
+                label.style.cssText =
+                  "font-size:10px;text-align:center;margin-top:7px;" +
+                  "color:" +
+                  (completed ? "#38d9c2" : "#9aabc0") +
+                  ";";
+
+                stageContainer.append(circle, label);
+                timeline.appendChild(stageContainer);
+
+                if (index < stages.length - 1) {
+                  const connector = document.createElement("div");
+
+                  connector.style.cssText =
+                    "height:3px;flex:0.45;margin-top:10px;border-radius:3px;" +
+                    "background:" +
+                    (index < currentIndex ? "#38d9c2" : "#405168") +
+                    ";";
+
+                  timeline.appendChild(connector);
+                }
+              });
+            }
+
+            const currentStatus = document.createElement("p");
+
+            currentStatus.textContent =
+              "Current status: " +
+              status.charAt(0).toUpperCase() +
+              status.slice(1);
+
+            currentStatus.style.cssText =
+              "font-weight:bold;color:" +
+              (status === "cancelled" ? "#ff7777" : "#38d9c2") +
+              ";margin:10px 0;";
 
             const updatedAt = document.createElement("p");
-            updatedAt.style.color = "#9aabc0";
-            updatedAt.style.fontSize = "12px";
+
+            updatedAt.style.cssText =
+              "color:#9aabc0;font-size:12px;";
 
             updatedAt.textContent = update.updated_at
               ? "Last updated: " +
@@ -1406,7 +1498,8 @@
 
             sellerCard.append(
               sellerName,
-              sellerStatus,
+              timeline,
+              currentStatus,
               updatedAt
             );
 
@@ -1414,10 +1507,15 @@
           });
         } else {
           const waitingMessage = document.createElement("p");
+
           waitingMessage.textContent =
             "Seller progress is not available yet.";
+
           card.appendChild(waitingMessage);
         }
+
+     
+
 
         // ORDERED PRODUCTS
 
