@@ -1303,11 +1303,20 @@
   const myOrdersMessage = document.getElementById("myOrdersMessage");
   const myOrdersList = document.getElementById("myOrdersList");
 
-  loadMyOrdersButton.addEventListener("click", async function() {
-    loadMyOrdersButton.disabled = true;
-    loadMyOrdersButton.textContent = "Loading Orders...";
-    myOrdersMessage.textContent = "Retrieving your orders...";
-    myOrdersList.replaceChildren();
+  let customerOrdersLoaded = false;
+  let customerOrdersRefreshing = false;
+
+  async function loadCustomerOrders(silent = false) {
+    if (customerOrdersRefreshing) return;
+
+    customerOrdersRefreshing = true;
+
+    if (!silent) {
+      loadMyOrdersButton.disabled = true;
+      loadMyOrdersButton.textContent = "Loading Orders...";
+      myOrdersMessage.textContent = "Retrieving your orders...";
+      myOrdersList.replaceChildren();
+    }
 
     try {
       const {
@@ -1321,26 +1330,35 @@
         throw new Error("Please sign in to view your orders.");
       }
 
-      const response = await fetch("/api/get-my-marketplace-orders", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${session.access_token}`
+      const response = await fetch(
+        "/api/get-my-marketplace-orders",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${session.access_token}`
+          }
         }
-      });
+      );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Unable to load your orders.");
+        throw new Error(
+          result.error || "Unable to load your orders."
+        );
       }
 
       if (!result.orders || result.orders.length === 0) {
+        myOrdersList.replaceChildren();
+
         myOrdersMessage.textContent =
           result.message || "You have not placed any orders yet.";
+
+        customerOrdersLoaded = true;
         return;
       }
 
-      myOrdersMessage.textContent = result.message;
+      const newOrderCards = document.createDocumentFragment();
 
       result.orders.forEach(order => {
         const card = document.createElement("div");
@@ -1368,7 +1386,6 @@
           card.appendChild(paragraph);
         });
 
-        
         // SELLER ORDER PROGRESS
 
         const progressHeading = document.createElement("h4");
@@ -1388,7 +1405,9 @@
 
             const sellerName = document.createElement("p");
             sellerName.textContent =
-              "Seller: " + (update.seller_name || "Marketplace Seller");
+              "Seller: " +
+              (update.seller_name || "Marketplace Seller");
+
             sellerName.style.fontWeight = "bold";
 
             const status = String(update.status || "pending")
@@ -1419,15 +1438,21 @@
               "display:flex;align-items:flex-start;width:100%;margin:18px 0 12px;";
 
             if (status === "cancelled") {
-              const cancelledMessage = document.createElement("p");
+              const cancelledMessage =
+                document.createElement("p");
+
               cancelledMessage.textContent =
                 "Order cancelled by seller.";
+
               cancelledMessage.style.cssText =
                 "color:#ff7777;font-weight:bold;margin:12px 0;";
+
               timeline.appendChild(cancelledMessage);
+
             } else {
               stages.forEach((stage, index) => {
-                const stageContainer = document.createElement("div");
+                const stageContainer =
+                  document.createElement("div");
 
                 stageContainer.style.cssText =
                   "display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;";
@@ -1436,7 +1461,8 @@
 
                 const completed = index <= currentIndex;
 
-                circle.textContent = completed ? "✓" : String(index + 1);
+                circle.textContent =
+                  completed ? "✓" : String(index + 1);
 
                 circle.style.cssText =
                   "width:23px;height:23px;border-radius:50%;" +
@@ -1449,6 +1475,7 @@
                   ";";
 
                 const label = document.createElement("span");
+
                 label.textContent = stageLabels[index];
 
                 label.style.cssText =
@@ -1461,7 +1488,8 @@
                 timeline.appendChild(stageContainer);
 
                 if (index < stages.length - 1) {
-                  const connector = document.createElement("div");
+                  const connector =
+                    document.createElement("div");
 
                   connector.style.cssText =
                     "height:3px;flex:0.45;margin-top:10px;border-radius:3px;" +
@@ -1505,6 +1533,7 @@
 
             card.appendChild(sellerCard);
           });
+
         } else {
           const waitingMessage = document.createElement("p");
 
@@ -1514,14 +1543,13 @@
           card.appendChild(waitingMessage);
         }
 
-     
-
-
         // ORDERED PRODUCTS
 
         const itemsHeading = document.createElement("h4");
+
         itemsHeading.textContent = "Products";
         itemsHeading.style.marginTop = "18px";
+
         card.appendChild(itemsHeading);
 
         (order.items || []).forEach(item => {
@@ -1535,21 +1563,53 @@
           card.appendChild(paragraph);
         });
 
-        myOrdersList.appendChild(card);
+        newOrderCards.appendChild(card);
       });
+
+      myOrdersList.replaceChildren(newOrderCards);
+
+      myOrdersMessage.textContent =
+        "Your orders loaded successfully. Progress refreshes automatically every 30 seconds.";
+
+      customerOrdersLoaded = true;
 
     } catch (error) {
       console.error("Customer order history error:", error);
 
-      myOrdersMessage.textContent =
-        error.message || "Unable to load your orders.";
+      if (!silent) {
+        myOrdersMessage.textContent =
+          error.message || "Unable to load your orders.";
+      }
 
     } finally {
-      loadMyOrdersButton.disabled = false;
-      loadMyOrdersButton.textContent = "Load My Orders";
-    }
-  });
+      customerOrdersRefreshing = false;
 
+      if (!silent) {
+        loadMyOrdersButton.disabled = false;
+        loadMyOrdersButton.textContent = "Load My Orders";
+      }
+    }
+  }
+
+  loadMyOrdersButton.addEventListener(
+    "click",
+    function() {
+      loadCustomerOrders(false);
+    }
+  );
+
+  // AUTOMATIC CUSTOMER ORDER REFRESH
+
+  window.setInterval(function() {
+    if (
+      customerOrdersLoaded &&
+      document.visibilityState === "visible"
+    ) {
+      loadCustomerOrders(true);
+    }
+  }, 30000);
+
+  
 
   // SELLER ORDER MANAGEMENT
 
