@@ -580,6 +580,23 @@
   <div id="myOrdersList"></div>
 </section>
 
+
+<!-- SELLER ORDER MANAGEMENT -->
+<section id="sellerOrderManagement" style="margin:30px 0;">
+  <h2>My Seller Orders</h2>
+
+  <p>View customer orders containing your products.</p>
+
+  <button type="button" id="loadSellerOrders">
+    Load Seller Orders
+  </button>
+
+  <p id="sellerOrdersMessage"></p>
+
+  <div id="sellerOrdersList"></div>
+</section>
+
+
       <form id="sellerRegistrationForm">
 
         <label for="sellerType">Seller Type</label>
@@ -1376,6 +1393,125 @@
     }
   });
 
+
+  // SELLER ORDER MANAGEMENT
+
+  const loadSellerOrdersButton =
+    document.getElementById("loadSellerOrders");
+
+  const sellerOrdersMessage =
+    document.getElementById("sellerOrdersMessage");
+
+  const sellerOrdersList =
+    document.getElementById("sellerOrdersList");
+
+  loadSellerOrdersButton.addEventListener("click", async function() {
+    loadSellerOrdersButton.disabled = true;
+    loadSellerOrdersButton.textContent = "Loading Orders...";
+    sellerOrdersMessage.textContent = "Retrieving your customer orders...";
+    sellerOrdersList.replaceChildren();
+
+    try {
+      const {
+        data: { session },
+        error: sessionError
+      } = await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!session) {
+        throw new Error("Please sign in to view seller orders.");
+      }
+
+      const response = await fetch("/api/get-my-seller-orders", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`
+        }
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load seller orders.");
+      }
+
+      if (!result.orders || result.orders.length === 0) {
+        sellerOrdersMessage.textContent =
+          result.message || "No customer orders found.";
+        return;
+      }
+
+      sellerOrdersMessage.textContent = result.message;
+
+      result.orders.forEach(order => {
+        const card = document.createElement("div");
+
+        card.style.cssText =
+          "border:1px solid #334155;padding:16px;margin:15px 0;border-radius:12px;";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Order #" + order.id;
+        card.appendChild(heading);
+
+        const details = [
+          "Date: " + new Date(order.created_at).toLocaleString(),
+          "Customer: " + order.buyer_name,
+          "Phone: " + order.buyer_phone,
+          "Delivery country: " + order.delivery_country,
+          "Delivery address: " + order.delivery_address,
+          "Payment status: " + order.payment_status,
+          "Order status: " + order.order_status
+        ];
+
+        details.forEach(detail => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = detail;
+          card.appendChild(paragraph);
+        });
+
+        const productsHeading = document.createElement("h4");
+        productsHeading.textContent = "Your Products in This Order";
+        card.appendChild(productsHeading);
+
+        let sellerSubtotal = 0;
+
+        (order.items || []).forEach(item => {
+          const paragraph = document.createElement("p");
+
+          paragraph.textContent =
+            item.product_name + " × " + item.quantity +
+            " — " + Number(item.unit_price).toLocaleString() +
+            " " + item.currency;
+
+          card.appendChild(paragraph);
+
+          sellerSubtotal +=
+            Number(item.unit_price) * Number(item.quantity);
+        });
+
+        const subtotal = document.createElement("p");
+        subtotal.textContent =
+          "Your products subtotal: " +
+          sellerSubtotal.toLocaleString() +
+          " " + (order.items[0]?.currency || order.order_currency);
+
+        card.appendChild(subtotal);
+
+        sellerOrdersList.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error("Seller order loading error:", error);
+
+      sellerOrdersMessage.textContent =
+        error.message || "Unable to load seller orders.";
+
+    } finally {
+      loadSellerOrdersButton.disabled = false;
+      loadSellerOrdersButton.textContent = "Load Seller Orders";
+    }
+  });
 
 
 
