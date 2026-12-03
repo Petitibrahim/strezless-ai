@@ -565,6 +565,21 @@
       <h2>Become a Seller on STREZLESS</h2>
       <p>Register as an individual seller or a registered business.</p>
 
+<!-- CUSTOMER ORDER HISTORY -->
+<section id="customerOrderHistory" style="margin:30px 0;">
+  <h2>My Orders</h2>
+
+  <p>View your marketplace orders and track their progress.</p>
+
+  <button type="button" id="loadMyOrders">
+    Load My Orders
+  </button>
+
+  <p id="myOrdersMessage"></p>
+
+  <div id="myOrdersList"></div>
+</section>
+
       <form id="sellerRegistrationForm">
 
         <label for="sellerType">Seller Type</label>
@@ -1263,6 +1278,105 @@
       checkoutButton.textContent = "Checkout";
     }
   });
+
+  // CUSTOMER ORDER HISTORY
+
+  const loadMyOrdersButton = document.getElementById("loadMyOrders");
+  const myOrdersMessage = document.getElementById("myOrdersMessage");
+  const myOrdersList = document.getElementById("myOrdersList");
+
+  loadMyOrdersButton.addEventListener("click", async function() {
+    loadMyOrdersButton.disabled = true;
+    loadMyOrdersButton.textContent = "Loading Orders...";
+    myOrdersMessage.textContent = "Retrieving your orders...";
+    myOrdersList.replaceChildren();
+
+    try {
+      const {
+        data: { session },
+        error: sessionError
+      } = await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!session) {
+        throw new Error("Please sign in to view your orders.");
+      }
+
+      const response = await fetch("/api/get-my-marketplace-orders", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`
+        }
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load your orders.");
+      }
+
+      if (!result.orders || result.orders.length === 0) {
+        myOrdersMessage.textContent =
+          result.message || "You have not placed any orders yet.";
+        return;
+      }
+
+      myOrdersMessage.textContent = result.message;
+
+      result.orders.forEach(order => {
+        const card = document.createElement("div");
+        card.style.cssText =
+          "border:1px solid #334155;padding:16px;margin:15px 0;border-radius:12px;";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Order #" + order.id;
+        card.appendChild(heading);
+
+        const details = [
+          "Date: " + new Date(order.created_at).toLocaleString(),
+          "Total: " + Number(order.total_amount).toLocaleString() +
+            " " + order.order_currency,
+          "Payment status: " + order.payment_status,
+          "Order status: " + order.order_status,
+          "Delivery country: " + order.delivery_country,
+          "Delivery address: " + order.delivery_address
+        ];
+
+        details.forEach(detail => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = detail;
+          card.appendChild(paragraph);
+        });
+
+        const itemsHeading = document.createElement("h4");
+        itemsHeading.textContent = "Products";
+        card.appendChild(itemsHeading);
+
+        (order.items || []).forEach(item => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent =
+            item.product_name + " × " + item.quantity +
+            " — " + Number(item.unit_price).toLocaleString() +
+            " " + item.currency;
+          card.appendChild(paragraph);
+        });
+
+        myOrdersList.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error("Customer order history error:", error);
+      myOrdersMessage.textContent =
+        error.message || "Unable to load your orders.";
+
+    } finally {
+      loadMyOrdersButton.disabled = false;
+      loadMyOrdersButton.textContent = "Load My Orders";
+    }
+  });
+
+
 
 
   // SELLER REGISTRATION
