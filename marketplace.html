@@ -1296,6 +1296,7 @@
     }
   });
 
+  
   // CUSTOMER ORDER HISTORY
 
   const loadMyOrdersButton = document.getElementById("loadMyOrders");
@@ -1343,6 +1344,7 @@
 
       result.orders.forEach(order => {
         const card = document.createElement("div");
+
         card.style.cssText =
           "border:1px solid #334155;padding:16px;margin:15px 0;border-radius:12px;";
 
@@ -1355,7 +1357,7 @@
           "Total: " + Number(order.total_amount).toLocaleString() +
             " " + order.order_currency,
           "Payment status: " + order.payment_status,
-          "Order status: " + order.order_status,
+          "Overall order status: " + order.order_status,
           "Delivery country: " + order.delivery_country,
           "Delivery address: " + order.delivery_address
         ];
@@ -1366,16 +1368,72 @@
           card.appendChild(paragraph);
         });
 
+        // SELLER ORDER PROGRESS
+
+        const progressHeading = document.createElement("h4");
+        progressHeading.textContent = "Seller Order Progress";
+        progressHeading.style.marginTop = "18px";
+        card.appendChild(progressHeading);
+
+        if (
+          order.seller_updates &&
+          order.seller_updates.length > 0
+        ) {
+          order.seller_updates.forEach(update => {
+            const sellerCard = document.createElement("div");
+
+            sellerCard.style.cssText =
+              "background:#142438;padding:12px;margin:10px 0;border-radius:8px;";
+
+            const sellerName = document.createElement("p");
+            sellerName.textContent =
+              "Seller: " + update.seller_name;
+
+            const sellerStatus = document.createElement("p");
+            sellerStatus.textContent =
+              "Progress: " +
+              update.status.charAt(0).toUpperCase() +
+              update.status.slice(1);
+
+            const updatedAt = document.createElement("p");
+            updatedAt.style.color = "#9aabc0";
+            updatedAt.style.fontSize = "12px";
+
+            updatedAt.textContent = update.updated_at
+              ? "Last updated: " +
+                new Date(update.updated_at).toLocaleString()
+              : "Waiting for seller confirmation.";
+
+            sellerCard.append(
+              sellerName,
+              sellerStatus,
+              updatedAt
+            );
+
+            card.appendChild(sellerCard);
+          });
+        } else {
+          const waitingMessage = document.createElement("p");
+          waitingMessage.textContent =
+            "Seller progress is not available yet.";
+          card.appendChild(waitingMessage);
+        }
+
+        // ORDERED PRODUCTS
+
         const itemsHeading = document.createElement("h4");
         itemsHeading.textContent = "Products";
+        itemsHeading.style.marginTop = "18px";
         card.appendChild(itemsHeading);
 
         (order.items || []).forEach(item => {
           const paragraph = document.createElement("p");
+
           paragraph.textContent =
             item.product_name + " × " + item.quantity +
             " — " + Number(item.unit_price).toLocaleString() +
             " " + item.currency;
+
           card.appendChild(paragraph);
         });
 
@@ -1384,6 +1442,7 @@
 
     } catch (error) {
       console.error("Customer order history error:", error);
+
       myOrdersMessage.textContent =
         error.message || "Unable to load your orders.";
 
