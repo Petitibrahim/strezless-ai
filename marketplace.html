@@ -1498,6 +1498,115 @@
 
         card.appendChild(subtotal);
 
+
+        // SELLER ORDER STATUS CONTROLS
+
+        const statusHeading = document.createElement("h4");
+        statusHeading.textContent = "Update Your Order Status";
+        card.appendChild(statusHeading);
+
+        const currentStatus = [
+          "pending",
+          "confirmed",
+          "processing",
+          "shipped",
+          "delivered",
+          "cancelled"
+        ].includes(order.seller_status)
+          ? order.seller_status
+          : "pending";
+
+        const statusSelect = document.createElement("select");
+
+        [
+          "pending",
+          "confirmed",
+          "processing",
+          "shipped",
+          "delivered",
+          "cancelled"
+        ].forEach(status => {
+          const option = document.createElement("option");
+          option.value = status;
+          option.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+          if (status === currentStatus) {
+            option.selected = true;
+          }
+
+          statusSelect.appendChild(option);
+        });
+
+        card.appendChild(statusSelect);
+
+        const updateStatusButton = document.createElement("button");
+        updateStatusButton.type = "button";
+        updateStatusButton.textContent = "Update Order Status";
+
+        const statusMessage = document.createElement("p");
+        card.appendChild(statusMessage);
+
+        updateStatusButton.addEventListener("click", async function() {
+          updateStatusButton.disabled = true;
+          updateStatusButton.textContent = "Updating...";
+          statusMessage.textContent = "Saving your status...";
+
+          try {
+            const {
+              data: { session },
+              error: sessionError
+            } = await supabaseClient.auth.getSession();
+
+            if (sessionError) throw sessionError;
+
+            if (!session) {
+              throw new Error("Please sign in first.");
+            }
+
+            const updateResponse = await fetch(
+              "/api/update-seller-order-status",
+              {
+                method: "POST",
+                headers: {
+                  "Authorization": `Bearer ${session.access_token}`,
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  order_id: order.id,
+                  status: statusSelect.value
+                })
+              }
+            );
+
+            const updateResult = await updateResponse.json();
+
+            if (!updateResponse.ok) {
+              throw new Error(
+                updateResult.error || "Unable to update order status."
+              );
+            }
+
+            statusMessage.textContent =
+              "Order status updated successfully: " +
+              updateResult.status;
+
+          } catch (error) {
+            console.error("Seller status update error:", error);
+
+            statusMessage.textContent =
+              error.message || "Unable to update order status.";
+
+          } finally {
+            updateStatusButton.disabled = false;
+            updateStatusButton.textContent = "Update Order Status";
+          }
+        });
+
+        card.appendChild(updateStatusButton);
+
+
+
         sellerOrdersList.appendChild(card);
       });
 
