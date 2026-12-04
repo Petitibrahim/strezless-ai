@@ -1203,6 +1203,7 @@
     });
 
   // SEARCH AND COUNTRY FILTER
+
   document.getElementById("searchInput")
     .addEventListener("input", renderProducts);
 
@@ -1210,6 +1211,7 @@
     .addEventListener("change", renderProducts);
 
   // CURRENCY SELECTION
+
   document.getElementById("currencySelect")
     .addEventListener("change", () => {
       alert(
@@ -1221,6 +1223,7 @@
     });
 
   // CART CONTROLS
+
   document.getElementById("cartButton")
     .addEventListener("click", openCart);
 
@@ -1791,6 +1794,25 @@ loadNotificationsButton.addEventListener(
   "click",
   loadMarketplaceNotifications
 );
+
+// AUTOMATIC NOTIFICATION REFRESH
+
+let notificationsHaveBeenLoaded = false;
+
+loadNotificationsButton.addEventListener("click", function() {
+  notificationsHaveBeenLoaded = true;
+});
+
+window.setInterval(function() {
+
+  if (
+    notificationsHaveBeenLoaded &&
+    document.visibilityState === "visible"
+  ) {
+    loadMarketplaceNotifications();
+  }
+
+}, 30000);
 
 
   // SELLER ORDER MANAGEMENT
