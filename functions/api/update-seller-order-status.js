@@ -21,14 +21,19 @@ export async function onRequestPost({ request, env }) {
       }, 500);
     }
 
-    // Verify the customer's authenticated session.
-    const authorization = request.headers.get("Authorization") || "";
+    // VERIFY AUTHENTICATED SELLER
+
+    const authorization =
+      request.headers.get("Authorization") || "";
+
     const token = authorization.startsWith("Bearer ")
       ? authorization.slice(7)
       : "";
 
     if (!token) {
-      return json({ error: "Please sign in first." }, 401);
+      return json({
+        error: "Please sign in first."
+      }, 401);
     }
 
     const userResponse = await fetch(
@@ -55,7 +60,8 @@ export async function onRequestPost({ request, env }) {
       }, 401);
     }
 
-    // Read and validate the requested update.
+    // VALIDATE REQUEST
+
     const body = await request.json();
 
     const orderId = String(body.order_id || "");
@@ -73,11 +79,15 @@ export async function onRequestPost({ request, env }) {
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
     if (!uuidPattern.test(orderId)) {
-      return json({ error: "Invalid order ID." }, 400);
+      return json({
+        error: "Invalid order ID."
+      }, 400);
     }
 
     if (!validStatuses.includes(newStatus)) {
-      return json({ error: "Invalid order status." }, 400);
+      return json({
+        error: "Invalid order status."
+      }, 400);
     }
 
     const headers = {
@@ -85,10 +95,10 @@ export async function onRequestPost({ request, env }) {
       Authorization: `Bearer ${serviceKey}`
     };
 
-    // Find only approved and active seller profiles
-    // belonging to this authenticated user.
+    // VERIFY SELLER PROFILES
+
     const sellerResponse = await fetch(
-      `${supabaseUrl}/rest/v1/seller_profiles?user_id=eq.${encodeURIComponent(user.id)}&verification_status=eq.approved&is_active=eq.true&select=id`,
+      `${supabaseUrl}/rest/v1/seller_profiles?user_id=eq.${encodeURIComponent(user.id)}&verification_status=eq.approved&is_active=eq.true&select=id,seller_name`,
       { headers }
     );
 
@@ -113,7 +123,8 @@ export async function onRequestPost({ request, env }) {
 
     const sellerIds = sellers.map(seller => seller.id);
 
-    // Retrieve products belonging to these seller profiles.
+    // GET SELLER PRODUCTS
+
     const productResponse = await fetch(
       `${supabaseUrl}/rest/v1/marketplace_products?seller_id=in.(${sellerIds.join(",")})&select=id,seller_id`,
       { headers }
@@ -140,8 +151,8 @@ export async function onRequestPost({ request, env }) {
 
     const productIds = products.map(product => product.id);
 
-    // Confirm this order contains products belonging
-    // to this authenticated seller.
+    // VERIFY ORDER OWNERSHIP
+
     const itemResponse = await fetch(
       `${supabaseUrl}/rest/v1/marketplace_order_items?order_id=eq.${encodeURIComponent(orderId)}&product_id=in.(${productIds.join(",")})&select=product_id`,
       { headers }
@@ -166,8 +177,6 @@ export async function onRequestPost({ request, env }) {
       }, 403);
     }
 
-    // Identify only the seller profiles whose products
-    // actually appear in this order.
     const matchingProductIds = new Set(
       matchingItems.map(item => item.product_id)
     );
@@ -182,11 +191,43 @@ export async function onRequestPost({ request, env }) {
 
     if (matchingSellerIds.length === 0) {
       return json({
-        error: "No matching seller profile was found for this order."
+        error: "No matching seller profile was found."
       }, 403);
     }
 
-    // Save the status separately for each matching seller.
+    // CHECK PREVIOUS SELLER STATUSES
+
+    const previousResponse = await fetch(
+      `${supabaseUrl}/rest/v1/seller_order_status?order_id=eq.${encodeURIComponent(orderId)}&seller_id=in.(${matchingSellerIds.join(",")})&select=seller_id,status`,
+      { headers }
+    );
+
+    if (!previousResponse.ok) {
+      console.error(
+        "Previous status lookup error:",
+        await previousResponse.text()
+      );
+
+      return json({
+        error: "Unable to check the previous order status."
+      }, 500);
+    }
+
+    const previousStatuses = await previousResponse.json();
+
+    const previousStatusMap = new Map(
+      previousStatuses.map(row => [
+        row.seller_id,
+        row.status
+      ])
+    );
+
+    const changedSellerIds = matchingSellerIds.filter(
+      sellerId => previousStatusMap.get(sellerId) !== newStatus
+    );
+
+    // SAVE SELLER STATUS
+
     const statusRows = matchingSellerIds.map(sellerId => ({
       order_id: orderId,
       seller_id: sellerId,
@@ -218,11 +259,95 @@ export async function onRequestPost({ request, env }) {
       }, 500);
     }
 
+    // CREATE CUSTOMER NOTIFICATIONS
+    // Only notify when a seller's status actually changes.
+
+    let notificationsCreated = 0;
+
+    if (changedSellerIds.length > 0) {
+
+      // Find the actual customer who placed the order.
+
+      const orderResponse = await fetch(
+        `${supabaseUrl}/rest/v1/marketplace_orders?id=eq.${encodeURIComponent(orderId)}&select=id,buyer_id`,
+        { headers }
+      );
+
+      if (!orderResponse.ok) {
+        console.error(
+          "Customer order lookup error:",
+          await orderResponse.text()
+        );
+
+      } else {
+        const orders = await orderResponse.json();
+        const customerId = orders[0]?.buyer_id;
+
+        if (customerId) {
+
+          const matchingSellers = sellers.filter(
+            seller => changedSellerIds.includes(seller.id)
+          );
+
+          const notifications = matchingSellers.map(seller => {
+            const sellerName =
+              seller.seller_name || "A marketplace seller";
+
+            const statusLabel =
+              newStatus.charAt(0).toUpperCase() +
+              newStatus.slice(1);
+
+            return {
+              user_id: customerId,
+              order_id: orderId,
+              seller_id: seller.id,
+              title: "Order Update",
+              message:
+                sellerName +
+                " updated your order to " +
+                statusLabel +
+                ".",
+              is_read: false
+            };
+          });
+
+          if (notifications.length > 0) {
+            const notificationResponse = await fetch(
+              `${supabaseUrl}/rest/v1/marketplace_notifications`,
+              {
+                method: "POST",
+                headers: {
+                  ...headers,
+                  "Content-Type": "application/json",
+                  Prefer: "return=representation"
+                },
+                body: JSON.stringify(notifications)
+              }
+            );
+
+            if (notificationResponse.ok) {
+              const created = await notificationResponse.json();
+
+              notificationsCreated =
+                Array.isArray(created) ? created.length : 0;
+
+            } else {
+              console.error(
+                "Notification creation error:",
+                await notificationResponse.text()
+              );
+            }
+          }
+        }
+      }
+    }
+
     return json({
       success: true,
       message: "Your order status was updated successfully.",
       order_id: orderId,
-      status: newStatus
+      status: newStatus,
+      notifications_created: notificationsCreated
     });
 
   } catch (error) {
