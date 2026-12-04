@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="STREZLESS AI helps businesses connect with customers through intelligent AI assistants and automation.">
-  <title>STREZLESS AI | Business Automation</title>
+  <meta name="description" content="STREZLESS AI is a connected digital ecosystem for business AI, commerce, finance, travel and education.">
+  <title>STREZLESS AI | One Connected Digital Ecosystem</title>
 
   <style>
     * {
@@ -92,7 +91,7 @@ section {
   box-sizing: border-box;
   padding: 65px 7%;
 }
-    
+
     .section-heading p {
       color: #bdcbd9;
       margin-top: 10px;
@@ -162,7 +161,7 @@ section {
   margin: auto;
   box-sizing: border-box;
 }
-    
+
     label {
       display: block;
       margin: 12px 0 5px;
@@ -217,7 +216,6 @@ section {
       border-radius: 8px;
       overflow-wrap: anywhere;
     }
-
     #workspaceEditor {
       display: none;
       margin-top: 25px;
@@ -355,11 +353,61 @@ section {
   }
 
 }
-    
+
 #petitibraheemEnquiries {
   display: block !important;
   visibility: visible !important;
 }
+
+
+/* STREZLESS AI ECOSYSTEM LAYER */
+.ecosystem-section {
+  background: linear-gradient(180deg, #0a1929 0%, #07111f 100%);
+}
+.ecosystem-intro { max-width: 760px; margin-bottom: 28px; }
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 18px;
+}
+.ecosystem-card {
+  min-width: 0;
+  padding: 23px;
+  border-radius: 15px;
+  background: #102239;
+  border: 1px solid #294761;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.ecosystem-card p { color: #bdcbd9; font-size: 14px; }
+.ecosystem-card .module-status {
+  align-self: flex-start;
+  display: inline-block;
+  border: 1px solid #35516d;
+  border-radius: 30px;
+  padding: 4px 10px;
+  color: #b9c9d9;
+  font-size: 12px;
+}
+.ecosystem-card .module-status.current {
+  border-color: #38d9c2;
+  color: #38d9c2;
+}
+.ecosystem-card .module-link { margin-top: auto; padding-top: 5px; }
+.ecosystem-note {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-left: 3px solid #38d9c2;
+  background: #0b192a;
+  color: #bdcbd9;
+  border-radius: 8px;
+}
+@media (max-width: 650px) {
+  nav { flex-wrap: wrap; }
+  .ecosystem-card { padding: 18px; }
+}
+
   </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -373,9 +421,10 @@ section {
 
   <nav>
     <a href="#home">Home</a>
+    <a href="#ecosystem">Ecosystem</a>
     <a href="#features">Features</a>
-    <a href="marketplace.html">Marketplace</a>
-    <a href="#account">Account</a>
+    <a href="#account">My Account</a>
+    <a href="#contact-business">Discover Businesses</a>
     <a href="#about">About</a>
   </nav>
 </header>
@@ -394,9 +443,67 @@ section {
 
     <a href="#account" class="button">Create Your Account</a>
     <a href="#features" class="button secondary">Explore Features</a>
-  
+
 <a href="#contact-business" class="button secondary">Contact a Business</a>
 </section>
+
+  <!-- STREZLESS AI CONNECTED ECOSYSTEM HUB -->
+  <section id="ecosystem" class="ecosystem-section">
+    <div class="section-heading ecosystem-intro">
+      <div class="tag">ONE ACCOUNT • CONNECTED SERVICES</div>
+      <h2>One Ecosystem. Six Connected Possibilities.</h2>
+      <p>STREZLESS AI is being developed as one connected digital platform for people, entrepreneurs and businesses in Africa and around the world. Start with the services available today and explore the modules planned for the wider ecosystem.</p>
+    </div>
+
+    <div class="ecosystem-grid">
+      <article class="ecosystem-card">
+        <span class="module-status current">Core foundation</span>
+        <h3>🌐 STREZLESS Core</h3>
+        <p>Your central entry point for account access, business workspaces and the platform experience. The existing account and dashboard are the starting foundation for a unified ecosystem.</p>
+        <div class="module-link"><a class="button" href="#account">Open Account</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>🛍️ STREZLESS Marketplace</h3>
+        <p>A future marketplace for discovering products and services, connecting with sellers, managing orders and building trusted customer relationships.</p>
+        <div class="module-link"><a class="button secondary" href="#contact-business">Discover Businesses</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status current">Existing features to expand</span>
+        <h3>🤖 STREZLESS Business AI</h3>
+        <p>Build business chatbots, organize customer enquiries and use the existing business dashboard and intelligence tools. More automation and integrations can be added in stages.</p>
+        <div class="module-link"><a class="button" href="#account">Go to Business AI</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>💳 STREZLESS Finance</h3>
+        <p>A planned finance area for payment connections, transaction history, currency tools and wallet services. Secure financial features will require verified providers and server-side controls.</p>
+        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>✈️ STREZLESS Travel</h3>
+        <p>A planned travel hub for discovering travel services, flight options, transport and useful destination or visa information through trusted providers.</p>
+        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>🎓 STREZLESS Education</h3>
+        <p>A planned learning space for digital skills, courses, practical resources and opportunities that help people develop their knowledge and careers.</p>
+        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+      </article>
+    </div>
+
+    <div class="ecosystem-note">
+      <strong>Development transparency:</strong> Core account and Business AI capabilities are present in this codebase. Marketplace, Finance, Travel and Education are currently roadmap modules, not completed services. Payment processing, wallets, bookings, courses and other transactional features must be implemented and security-tested before launch.
+    </div>
+  </section>
+
   <section id="features">
     <div class="section-heading">
       <h2>One Platform. More Possibilities.</h2>
@@ -520,35 +627,6 @@ section {
 
       <h2 style="margin-top:25px;">Your Businesses</h2>
       <div id="businessList">Loading your businesses...</div>
-
-
-<div id="petitibraheemEnquiries" style="margin-top:30px;">
-
-  <hr style="border-color:#35516d;margin:20px 0;">
-
-  <h2>Petitibraheem Customer Enquiries</h2>
-
-  <p class="muted">
-    View and manage enquiries submitted through your public website.
-  </p>
-
-  <button id="loadPetitibraheemEnquiries" type="button">
-    Load Customer Enquiries
-  </button>
-
-  <p id="petitibraheemEnquiriesMessage"></p>
-
-  <div id="petitibraheemEnquiriesList">
-    Your customer enquiries will appear here.
-  </div>
-
-<!-- STREZLESS AI BUSINESS INTELLIGENCE DASHBOARD -->
-
-<section id="businessIntelligenceDashboard" style="margin-top:40px;">
-
-  <hr style="border-color:#35516d;margin:20px 0;">
-
-  <h2>STREZLESS AI Business Intelligence</h2>
 
   <p class="muted">
     Monitor your business enquiries, customer activity and performance
@@ -770,6 +848,7 @@ section {
             rows="4"
             maxlength="2000"
           ></textarea>
+          ></textarea>
 
           <label for="editPhone">Phone Number</label>
           <input id="editPhone" type="tel">
@@ -890,7 +969,7 @@ section {
 
           <p id="chatbotMessage" class="message" aria-live="polite"></p>
 
-    
+
 <div id="aiChatPanel" style="margin-top:24px;padding:16px;border:1px solid #ccc;border-radius:12px;">
   <h3>Test Your AI Chatbot</h3>
 
@@ -948,8 +1027,7 @@ section {
       <h2>Our Vision</h2>
 
       <p>
-        We are building useful AI and automation tools for businesses
-        in Cameroon and beyond.
+        We are building a connected digital ecosystem for businesses and individuals in Cameroon, across Africa and beyond — bringing business AI together with future marketplace, finance, travel and education services.
       </p>
     </div>
   </section>
@@ -990,6 +1068,10 @@ section {
       type="text"
       id="publicCustomerContact"
       maxlength="200"
+      required
+      placeholder="Enter your contact details"
+    >
+
       required
       placeholder="Enter your contact details"
     >
@@ -1145,7 +1227,7 @@ section {
 
   // Add your Supabase public Publishable/anon key here when ready.
   // Never place a service-role or secret key in this browser file.
-  const SUPABASE_PUBLISHABLE_KEY = "hidden";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 
 
   const supabase = SUPABASE_PUBLISHABLE_KEY
@@ -1430,6 +1512,7 @@ $("toggleBusinessStatus").addEventListener("click", async () => {
 
     showMessage(
       "workspaceMessage",
+
       data.is_active
         ? "Business reactivated successfully!"
         : "Business deactivated successfully!"
@@ -1650,6 +1733,7 @@ window.historicalStatusChart = new Chart(statusCanvas, {
   data: {
     labels: ["New", "Contacted", "In Progress", "Completed"],
     datasets: [{
+
       data: [
         newCount,
         contactedCount,
@@ -1870,6 +1954,7 @@ function renderEnquiries() {
 
   const searchTerm = searchInput.value.trim().toLowerCase();
   const selectedBusiness = businessFilter.value;
+
   const selectedStatus = statusFilter.value;
 
   const filteredEnquiries = enquiries.filter(function (enquiry) {
@@ -2014,7 +2099,7 @@ updateSucceeded = true;
       } catch (error) {
         statusMessage.textContent =
           error.message || "Something went wrong.";
-      
+
 
 } finally {
   updateButton.disabled = false;
@@ -2090,6 +2175,7 @@ message.textContent =
 
       if (sessionError || !sessionData.session) {
         throw new Error("Please log in again.");
+
       }
 
       const response = await fetch(
@@ -2383,7 +2469,7 @@ message.textContent =
 
     const { data, error } = await supabase
       .from("chatbots")
-      
+
 .select(
   "id, business_id, bot_name, welcome_message, business_information, custom_instructions, is_active"
 )
@@ -2530,6 +2616,7 @@ $("botInstructions").value = "";
   // ==========================================
 
   let aiChatHistory = [];
+
   let aiChatHistoryBusinessId = null;
 
   // START A NEW CONVERSATION
@@ -2751,6 +2838,7 @@ $("botInstructions").value = "";
 
     const typing = document.createElement("p");
 
+
     typing.id = "aiTypingIndicator";
     typing.textContent = "STREZLESS AI is typing...";
     typing.style.color = "#263b50";
@@ -2923,7 +3011,7 @@ $("botInstructions").value = "";
   // END STREZLESS AI CHAT TEST
   // ==========================================
 
-  
+
   // REGISTER A BUSINESS
 
   $("businessForm").addEventListener("submit", async (event) => {
@@ -3069,113 +3157,6 @@ customerEnquiryForm.addEventListener("submit", async function (event) {
   }
 });
 
-
-// PRIVATE ENQUIRY LIST + STATUS MANAGEMENT (ONE CLICK LISTENER)
-document.getElementById("loadPetitibraheemEnquiries").addEventListener("click", async function () {
-  if (!window.requireSupabase("petitibraheemEnquiriesMessage")) return;
-  const client = window.supabaseClient;
-  const button = this;
-  const message = document.getElementById("petitibraheemEnquiriesMessage");
-  const list = document.getElementById("petitibraheemEnquiriesList");
-  button.disabled = true;
-  button.textContent = "Loading...";
-  message.textContent = "";
-  list.textContent = "Retrieving enquiries...";
-
-  try {
-    const { data: sessionData, error: sessionError } = await client.auth.getSession();
-    if (sessionError || !sessionData.session) throw new Error("Please log in again.");
-
-    const response = await fetch("/api/get-petitibraheem-enquiries", {
-      method: "GET",
-      headers: { "Authorization": "Bearer " + sessionData.session.access_token }
-    });
-    const raw = await response.text();
-    let result;
-    try { result = JSON.parse(raw); }
-    catch { throw new Error("Enquiry API returned a non-JSON response. Backend endpoint may be missing."); }
-    if (!response.ok || !result.success) throw new Error(result.error || "Could not load enquiries.");
-
-    list.replaceChildren();
-    const enquiries = Array.isArray(result.enquiries) ? result.enquiries : [];
-    if (!enquiries.length) list.textContent = "No customer enquiries yet.";
-
-    enquiries.forEach((enquiry) => {
-      const card = document.createElement("div");
-      card.className = "business-item";
-      const fields = [
-        ["Customer", enquiry.customer_name], ["Contact", enquiry.customer_contact],
-        ["Service", enquiry.service_requested], ["Description", enquiry.project_description],
-        ["Budget", enquiry.project_budget || "Not provided"], ["Status", enquiry.enquiry_status || "new"]
-      ];
-      fields.forEach(([labelText, value]) => {
-        const line = document.createElement("p");
-        const label = document.createElement("strong");
-        label.textContent = labelText + ": ";
-        line.append(label, document.createTextNode(value || ""));
-        card.appendChild(line);
-      });
-
-      const statusLabel = document.createElement("label");
-      statusLabel.textContent = "Update enquiry status: ";
-      const select = document.createElement("select");
-      ["new", "contacted", "in_progress", "completed"].forEach((status) => {
-        const option = document.createElement("option");
-        option.value = status;
-        option.textContent = status.replace("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
-        select.appendChild(option);
-      });
-      select.value = enquiry.enquiry_status || "new";
-      statusLabel.appendChild(select);
-      card.appendChild(statusLabel);
-
-      const updateButton = document.createElement("button");
-      updateButton.type = "button";
-      updateButton.textContent = "Update Status";
-      const statusMessage = document.createElement("p");
-      updateButton.addEventListener("click", async () => {
-        updateButton.disabled = true;
-        updateButton.textContent = "Updating...";
-        statusMessage.textContent = "";
-        try {
-          const { data: latestSession, error: latestSessionError } = await client.auth.getSession();
-          if (latestSessionError || !latestSession.session) throw new Error("Please log in again.");
-          const updateResponse = await fetch("/api/update-petitibraheem-enquiry", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": "Bearer " + latestSession.session.access_token
-            },
-            body: JSON.stringify({ id: enquiry.id, enquiry_status: select.value })
-          });
-          const updateRaw = await updateResponse.text();
-          let updateResult;
-          try { updateResult = JSON.parse(updateRaw); }
-          catch { throw new Error("Status API returned a non-JSON response."); }
-          if (!updateResponse.ok || !updateResult.success) throw new Error(updateResult.error || "Could not update status.");
-          enquiry.enquiry_status = select.value;
-          statusMessage.textContent = "Status updated successfully!";
-        } catch (error) {
-          statusMessage.textContent = error.message || "Status update failed.";
-        } finally {
-          updateButton.disabled = false;
-          updateButton.textContent = "Update Status";
-        }
-      });
-      card.appendChild(updateButton);
-      card.appendChild(statusMessage);
-      list.appendChild(card);
-    });
-    message.textContent = "Enquiries loaded successfully: " + enquiries.length;
-  } catch (error) {
-    list.textContent = "";
-    message.textContent = error.message || "Something went wrong.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Load Customer Enquiries";
-  }
-});
-</script>
 <script>
 // UNIVERSAL PUBLIC BUSINESS ENQUIRY SYSTEM
 
@@ -3383,149 +3364,142 @@ if (businessIntelligenceButton) {
       const content =
         document.getElementById("businessIntelligenceContent");
 
-
       content.replaceChildren();
 
-      
-const enquiries = result.enquiries || [];
+      const enquiries = result.enquiries || [];
 
-// BUSINESS INTELLIGENCE DATE FILTER
+      // BUSINESS INTELLIGENCE DATE FILTER
 
-const dateRange = document.getElementById("businessDateRange");
+      const dateRange = document.getElementById("businessDateRange");
 
-const selectedRange = dateRange
-  ? dateRange.value
-  : "all";
+      const selectedRange = dateRange
+        ? dateRange.value
+        : "all";
 
-const now = new Date();
+      const now = new Date();
 
-let filteredEnquiries = enquiries;
+      let filteredEnquiries = enquiries;
 
-if (selectedRange === "today") {
-  filteredEnquiries = enquiries.filter(item => {
-    const date = new Date(item.created_at);
+      if (selectedRange === "today") {
+        filteredEnquiries = enquiries.filter(item => {
+          const date = new Date(item.created_at);
 
-    return (
-      !isNaN(date.getTime()) &&
-      date.getFullYear() === now.getFullYear() &&
-      date.getMonth() === now.getMonth() &&
-      date.getDate() === now.getDate()
-    );
-  });
-}
+          return (
+            !isNaN(date.getTime()) &&
+            date.getFullYear() === now.getFullYear() &&
+            date.getMonth() === now.getMonth() &&
+            date.getDate() === now.getDate()
+          );
+        });
+      }
 
-if (selectedRange === "7" || selectedRange === "30") {
-  const days = Number(selectedRange);
+      if (selectedRange === "7" || selectedRange === "30") {
+        const days = Number(selectedRange);
 
-  const startDate = new Date(now);
-  startDate.setDate(startDate.getDate() - (days - 1));
-  startDate.setHours(0, 0, 0, 0);
+        const startDate = new Date(now);
+        startDate.setDate(startDate.getDate() - (days - 1));
+        startDate.setHours(0, 0, 0, 0);
 
-  filteredEnquiries = enquiries.filter(item => {
-    const date = new Date(item.created_at);
+        filteredEnquiries = enquiries.filter(item => {
+          const date = new Date(item.created_at);
 
-    return (
-      !isNaN(date.getTime()) &&
-      date >= startDate &&
-      date <= now
-    );
-  });
-}
+          return (
+            !isNaN(date.getTime()) &&
+            date >= startDate &&
+            date <= now
+          );
+        });
+      }
 
-// PREPARE BUSINESS INTELLIGENCE CHART DATA
+      // PREPARE BUSINESS INTELLIGENCE CHART DATA
 
+      const statusLabels = [
+        "New",
+        "Contacted",
+        "In Progress",
+        "Completed"
+      ];
 
-const statusLabels = [
-  "New",
-  "Contacted",
-  "In Progress",
-  "Completed"
-];
+      const statusValues = [
+        filteredEnquiries.filter(item => item.enquiry_status === "new").length,
+        filteredEnquiries.filter(item => item.enquiry_status === "contacted").length,
+        filteredEnquiries.filter(item => item.enquiry_status === "in_progress").length,
+        filteredEnquiries.filter(item => item.enquiry_status === "completed").length
+      ];
 
-const statusValues = [
-  filteredEnquiries.filter(item => item.enquiry_status === "new").length,
-  filteredEnquiries.filter(item => item.enquiry_status === "contacted").length,
-  filteredEnquiries.filter(item => item.enquiry_status === "in_progress").length,
-  filteredEnquiries.filter(item => item.enquiry_status === "completed").length
-];
+      const businessChartCounts = {};
 
-// GROUP ENQUIRIES BY BUSINESS
+      filteredEnquiries.forEach(item => {
+        const name = item.business_name || "Unknown Business";
+        businessChartCounts[name] =
+          (businessChartCounts[name] || 0) + 1;
+      });
 
-const businessChartCounts = {};
+      // PREPARE ENQUIRY TREND DATA
 
-filteredEnquiries.forEach(item => {
-  const name = item.business_name || "Unknown Business";
+      const dailyTrend = {};
+      const weeklyTrend = {};
+      const monthlyTrend = {};
 
-  businessChartCounts[name] =
-    (businessChartCounts[name] || 0) + 1;
-});
+      filteredEnquiries.forEach(item => {
+        if (!item.created_at) return;
 
-// PREPARE DAILY, WEEKLY AND MONTHLY TRENDS
+        const date = new Date(item.created_at);
 
-const dailyTrend = {};
-const weeklyTrend = {};
-const monthlyTrend = {};
+        if (isNaN(date.getTime())) return;
 
-filteredEnquiries.forEach(item => {
-  if (!item.created_at) return;
+        const dailyKey =
+          date.getFullYear() + "-" +
+          String(date.getMonth() + 1).padStart(2, "0") + "-" +
+          String(date.getDate()).padStart(2, "0");
 
-  const date = new Date(item.created_at);
+        const monthlyKey =
+          date.getFullYear() + "-" +
+          String(date.getMonth() + 1).padStart(2, "0");
 
-  if (isNaN(date.getTime())) return;
+        const weekDate = new Date(date);
+        weekDate.setHours(0, 0, 0, 0);
 
-  const dailyKey =
-    date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0") + "-" +
-    String(date.getDate()).padStart(2, "0");
+        const day = weekDate.getDay();
 
-  const monthlyKey =
-    date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0");
+        weekDate.setDate(
+          weekDate.getDate() - ((day + 6) % 7)
+        );
 
-  const weekDate = new Date(date);
-  weekDate.setHours(0, 0, 0, 0);
+        const weeklyKey =
+          weekDate.getFullYear() + "-" +
+          String(weekDate.getMonth() + 1).padStart(2, "0") + "-" +
+          String(weekDate.getDate()).padStart(2, "0");
 
-  const day = weekDate.getDay();
-
-  weekDate.setDate(
-    weekDate.getDate() - ((day + 6) % 7)
-  );
-
-  const weeklyKey =
-    weekDate.getFullYear() + "-" +
-    String(weekDate.getMonth() + 1).padStart(2, "0") + "-" +
-    String(weekDate.getDate()).padStart(2, "0");
-
-  dailyTrend[dailyKey] = (dailyTrend[dailyKey] || 0) + 1;
-  weeklyTrend[weeklyKey] = (weeklyTrend[weeklyKey] || 0) + 1;
-  monthlyTrend[monthlyKey] = (monthlyTrend[monthlyKey] || 0) + 1;
-});
+        dailyTrend[dailyKey] = (dailyTrend[dailyKey] || 0) + 1;
+        weeklyTrend[weeklyKey] = (weeklyTrend[weeklyKey] || 0) + 1;
+        monthlyTrend[monthlyKey] = (monthlyTrend[monthlyKey] || 0) + 1;
+      });
 
       const sources = result.sources || {};
 
-// CALCULATE DATE-FILTERED ENQUIRY SOURCES
+      // CALCULATE DATE-FILTERED ENQUIRY SOURCES
 
-const filteredSources = {
-  petitibraheem: filteredEnquiries.filter(
-    item => item.source === "petitibraheem"
-  ).length,
+      const filteredSources = {
+        petitibraheem: filteredEnquiries.filter(
+          item => item.source === "petitibraheem"
+        ).length,
 
-  current_businesses: filteredEnquiries.filter(
-    item => item.source === "current_business"
-  ).length,
+        current_businesses: filteredEnquiries.filter(
+          item => item.source === "current_business"
+        ).length,
 
-  historical_businesses: filteredEnquiries.filter(
-    item => item.source === "historical_business"
-  ).length
-};
-
+        historical_businesses: filteredEnquiries.filter(
+          item => item.source === "historical_business"
+        ).length
+      };
 
       const total = filteredEnquiries.length;
 
-const countStatus = status =>
-  filteredEnquiries.filter(
-    item => item.enquiry_status === status
-  ).length;
+      const countStatus = status =>
+        filteredEnquiries.filter(
+          item => item.enquiry_status === status
+        ).length;
 
       const newCount = countStatus("new");
       const contactedCount = countStatus("contacted");
@@ -3577,11 +3551,10 @@ const countStatus = status =>
 
       content.appendChild(summary);
 
+
 // BUSINESS INTELLIGENCE STATUS CHART
 
 // CHECK BUSINESS INTELLIGENCE CHART ELEMENTS
-
-
 
 if (window.businessStatusChart instanceof Chart) {
   window.businessStatusChart.destroy();
@@ -3599,7 +3572,7 @@ window.businessStatusChart = new Chart(
     },
     options: {
       responsive: true,
-maintainAspectRatio: false,
+      maintainAspectRatio: false,
       plugins: {
         legend: {
           position: "bottom"
@@ -3628,9 +3601,9 @@ window.businessPerformanceChart = new Chart(
       }]
     },
     options: {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
         legend: {
           display: false
         }
@@ -3688,9 +3661,9 @@ function renderBusinessTrendChart() {
         }]
       },
       options: {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
           legend: {
             position: "bottom"
           }
@@ -3716,74 +3689,76 @@ if (trendSelector) {
     renderBusinessTrendChart
   );
 }
-      // ENQUIRY SOURCE SUMMARY
 
-      const sourceHeading = document.createElement("h3");
-      sourceHeading.textContent = "Enquiries by Source";
-      sourceHeading.style.marginTop = "25px";
+// ENQUIRY SOURCE SUMMARY
 
-      content.appendChild(sourceHeading);
+const sourceHeading = document.createElement("h3");
+sourceHeading.textContent = "Enquiries by Source";
+sourceHeading.style.marginTop = "25px";
 
-      const sourceList = document.createElement("ul");
+content.appendChild(sourceHeading);
 
-      [
+const sourceList = document.createElement("ul");
+
+[
   ["Petitibraheem Direct", filteredSources.petitibraheem],
   ["Current Businesses", filteredSources.current_businesses],
   ["Historical Businesses", filteredSources.historical_businesses]
 ].forEach(([label, value]) => {
-        const item = document.createElement("li");
-        item.textContent = label + ": " + value;
-        sourceList.appendChild(item);
-      });
+  const item = document.createElement("li");
+  item.textContent = label + ": " + value;
+  sourceList.appendChild(item);
+});
 
-      content.appendChild(sourceList);
+content.appendChild(sourceList);
 
-      // BUSINESS PERFORMANCE
+// BUSINESS PERFORMANCE
 
-      const businessHeading = document.createElement("h3");
-      businessHeading.textContent = "Business Performance";
-      businessHeading.style.marginTop = "25px";
+const businessHeading = document.createElement("h3");
+businessHeading.textContent = "Business Performance";
+businessHeading.style.marginTop = "25px";
 
-      content.appendChild(businessHeading);
+content.appendChild(businessHeading);
 
-      const businessCounts = {};
+const businessCounts = {};
 
-      filteredEnquiries.forEach(item => {
-        const name = item.business_name || "Unknown Business";
+filteredEnquiries.forEach(item => {
+  const name = item.business_name || "Unknown Business";
 
-        businessCounts[name] =
-          (businessCounts[name] || 0) + 1;
-      });
+  businessCounts[name] =
+    (businessCounts[name] || 0) + 1;
+});
 
-      Object.entries(businessCounts).forEach(([name, count]) => {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = name + ": " + count + " enquiries";
-        content.appendChild(paragraph);
-      });
+Object.entries(businessCounts).forEach(([name, count]) => {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = name + ": " + count + " enquiries";
+  content.appendChild(paragraph);
+});
 
-      if (Object.keys(businessCounts).length === 0) {
-        const empty = document.createElement("p");
-        empty.textContent = "No business enquiries available yet.";
-        content.appendChild(empty);
-      }
+if (Object.keys(businessCounts).length === 0) {
+  const empty = document.createElement("p");
+  empty.textContent = "No business enquiries available yet.";
+  content.appendChild(empty);
+}
 
-      document.getElementById("businessIntelligenceMessage").textContent =
-        "Business intelligence report loaded successfully.";
+document.getElementById("businessIntelligenceMessage").textContent =
+  "Business intelligence report loaded successfully.";
 
-    } catch (error) {
-      document.getElementById("businessIntelligenceMessage").textContent =
-        error.message || "Could not load your report.";
+} catch (error) {
+  document.getElementById("businessIntelligenceMessage").textContent =
+    error.message || "Could not load your report.";
 
-      document.getElementById("businessIntelligenceContent").textContent =
-        "Please try again.";
+  document.getElementById("businessIntelligenceContent").textContent =
+    "Please try again.";
 
-    } finally {
-      businessIntelligenceButton.disabled = false;
-      businessIntelligenceButton.textContent =
-        "Load Business Intelligence";
-    }
+} finally {
+  businessIntelligenceButton.disabled = false;
+  businessIntelligenceButton.textContent =
+    "Load Business Intelligence";
+}
   });
 }
+
 // RELOAD BUSINESS INTELLIGENCE WHEN DATE FILTER CHANGES
 
 const businessDateRange =
