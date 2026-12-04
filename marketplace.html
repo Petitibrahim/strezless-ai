@@ -581,6 +581,28 @@
 </section>
 
 
+<!-- MARKETPLACE NOTIFICATIONS -->
+
+<section id="marketplaceNotifications" style="margin:30px 0;">
+  <h2>My Notifications</h2>
+
+  <p>Stay updated when sellers make progress on your orders.</p>
+
+  <p>
+    Unread notifications:
+    <strong id="notificationUnreadCount">0</strong>
+  </p>
+
+  <button type="button" id="loadMarketplaceNotifications">
+    Load Notifications
+  </button>
+
+  <p id="marketplaceNotificationsMessage"></p>
+
+  <div id="marketplaceNotificationsList"></div>
+</section>
+
+
 <!-- SELLER ORDER MANAGEMENT -->
 <section id="sellerOrderManagement" style="margin:30px 0;">
   <h2>My Seller Orders</h2>
@@ -1609,7 +1631,167 @@
     }
   }, 30000);
 
-  
+
+  // MARKETPLACE NOTIFICATIONS
+
+const loadNotificationsButton = document.getElementById(
+  "loadMarketplaceNotifications"
+);
+
+const notificationsMessage = document.getElementById(
+  "marketplaceNotificationsMessage"
+);
+
+const notificationsList = document.getElementById(
+  "marketplaceNotificationsList"
+);
+
+const unreadNotificationCount = document.getElementById(
+  "notificationUnreadCount"
+);
+
+
+// LOAD CUSTOMER NOTIFICATIONS
+
+async function loadMarketplaceNotifications() {
+
+  notificationsMessage.textContent =
+    "Loading your notifications...";
+
+  notificationsList.innerHTML = "";
+
+  try {
+
+    const {
+      data: { user },
+      error: authError
+    } = await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      notificationsMessage.textContent =
+        "Please sign in to view your notifications.";
+      unreadNotificationCount.textContent = "0";
+      return;
+    }
+
+    const { data: notifications, error } =
+      await supabaseClient
+        .from("marketplace_notifications")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+    if (error) {
+      throw error;
+    }
+
+    const unreadCount = notifications.filter(
+      notification => !notification.is_read
+    ).length;
+
+    unreadNotificationCount.textContent = unreadCount;
+
+    if (notifications.length === 0) {
+
+      notificationsMessage.textContent =
+        "You have no notifications yet.";
+
+      return;
+    }
+
+    notificationsMessage.textContent =
+      "Your notifications loaded successfully.";
+
+    notifications.forEach(notification => {
+
+      const card = document.createElement("div");
+
+      card.style.cssText =
+        "padding:15px;margin:12px 0;border:1px solid #38d9c2;border-radius:10px;background:#07111f;";
+
+      const title = document.createElement("h3");
+      title.textContent = notification.title;
+
+      const message = document.createElement("p");
+      message.textContent = notification.message;
+
+      const date = document.createElement("small");
+      date.textContent =
+        new Date(notification.created_at).toLocaleString();
+
+      const status = document.createElement("p");
+      status.textContent = notification.is_read
+        ? "Read"
+        : "Unread";
+
+      const markReadButton = document.createElement("button");
+
+      markReadButton.type = "button";
+
+      markReadButton.textContent = notification.is_read
+        ? "Already Read"
+        : "Mark as Read";
+
+      markReadButton.disabled = notification.is_read;
+
+      markReadButton.addEventListener("click", async function() {
+
+        markReadButton.disabled = true;
+        markReadButton.textContent = "Updating...";
+
+        const { error: updateError } =
+          await supabaseClient
+            .from("marketplace_notifications")
+            .update({ is_read: true })
+            .eq("id", notification.id);
+
+        if (updateError) {
+
+          markReadButton.disabled = false;
+          markReadButton.textContent = "Mark as Read";
+
+          alert(
+            "Unable to mark notification as read: " +
+            updateError.message
+          );
+
+          return;
+        }
+
+        await loadMarketplaceNotifications();
+
+      });
+
+      card.appendChild(title);
+      card.appendChild(message);
+      card.appendChild(date);
+      card.appendChild(status);
+      card.appendChild(markReadButton);
+
+      notificationsList.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Notification error:", error);
+
+    notificationsMessage.textContent =
+      "Unable to load notifications: " + error.message;
+
+  }
+
+}
+
+
+// LOAD BUTTON
+
+loadNotificationsButton.addEventListener(
+  "click",
+  loadMarketplaceNotifications
+);
+
 
   // SELLER ORDER MANAGEMENT
 
