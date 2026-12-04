@@ -1798,22 +1798,46 @@ loadNotificationsButton.addEventListener(
 // AUTOMATIC NOTIFICATION REFRESH
 
 let notificationsHaveBeenLoaded = false;
+let notificationRefreshRunning = false;
 
 loadNotificationsButton.addEventListener("click", function() {
   notificationsHaveBeenLoaded = true;
 });
 
-window.setInterval(function() {
+async function refreshMarketplaceNotifications() {
 
   if (
-    notificationsHaveBeenLoaded &&
-    document.visibilityState === "visible"
+    !notificationsHaveBeenLoaded ||
+    document.visibilityState !== "visible" ||
+    notificationRefreshRunning
   ) {
-    loadMarketplaceNotifications();
+    return;
   }
 
-}, 30000);
+  notificationRefreshRunning = true;
 
+  try {
+    await loadMarketplaceNotifications();
+  } catch (error) {
+    console.error(
+      "Automatic notification refresh failed:",
+      error
+    );
+  } finally {
+    notificationRefreshRunning = false;
+  }
+}
+
+window.setInterval(
+  refreshMarketplaceNotifications,
+  10000
+);
+
+document.addEventListener("visibilitychange", function() {
+  if (document.visibilityState === "visible") {
+    refreshMarketplaceNotifications();
+  }
+});
 
   // SELLER ORDER MANAGEMENT
 
