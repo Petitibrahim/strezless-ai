@@ -137,6 +137,105 @@ async function isBlocked(env, firstUser, secondUser) {
   return rows.length > 0;
 }
 
+
+// CHECK WHETHER A USER CAN BE FOUND IN MARKETPLACE SEARCH
+async function isDiscoverableUser(env, targetUserId) {
+  if (!isUuid(targetUserId)) return false;
+
+  const profiles = await db(env, "profiles", "GET", {
+    id: `eq.${targetUserId}`,
+    select: "id,is_discoverable",
+    limit: "1"
+  });
+
+  if (!profiles.length) return false;
+
+  if (profiles[0].is_discoverable === true) {
+    return true;
+  }
+
+  const sellers = await db(env, "seller_profiles", "GET", {
+    user_id: `eq.${targetUserId}`,
+    is_active: "eq.true",
+    verification_status: "eq.approved",
+    select: "user_id",
+    limit: "1"
+  });
+
+  return sellers.length > 0;
+}
+
+
+// SEARCH MARKETPLACE USERS
+async function searchMarketplaceUsers(env, currentUserId, body) {
+  const term = String(body.search_term || "")
+    .trim()
+    .slice(0, 60);
+
+  if (term.length < 2) {
+    throw new Error("Enter at least two characters to search.");
+  }
+
+  const users = await db(
+    env,
+    "rpc/search_marketplace_users",
+    "POST",
+    {},
+    { search_term: term }
+  );
+
+  return users
+    .filter(item => item.user_id !== currentUserId)
+    .slice(0, 20)
+    .map(item => ({
+      user_id: item.user_id,
+      display_name: item.display_name || "Marketplace User",
+      country: item.country || null,
+      account_type: item.account_type
+    }));
+}
+
+
+// GET CUSTOMER DISCOVERABILITY SETTING
+async function getDiscoverability(env, userId) {
+  const rows = await db(env, "profiles", "GET", {
+    id: `eq.${userId}`,
+    select: "is_discoverable",
+    limit: "1"
+  });
+
+  if (!rows.length) {
+    throw new Error("Your marketplace profile could not be found.");
+  }
+
+  return {
+    is_discoverable: rows[0].is_discoverable === true
+  };
+}
+
+
+// UPDATE CUSTOMER DISCOVERABILITY SETTING
+async function setDiscoverability(env, userId, body) {
+  if (typeof body.is_discoverable !== "boolean") {
+    throw new Error("Invalid discovery setting.");
+  }
+
+  const updated = await db(env, "profiles", "PATCH", {
+    id: `eq.${userId}`
+  }, {
+    is_discoverable: body.is_discoverable
+  });
+
+  if (!updated.length) {
+    throw new Error("Your marketplace profile could not be updated.");
+  }
+
+  return {
+    is_discoverable: updated[0].is_discoverable === true
+  };
+}
+
+
 async function addMember(env, conversationId, userId, role = "member") {
   const existing = await db(
     env,
@@ -191,6 +290,20 @@ async function getUserConversations(env, userId) {
 
   const results = [];
 
+  const unreadReceipts = await db(
+    env,
+    "marketplace_message_receipts",
+    "GET",
+    {
+      user_id: `eq.${userId}`,
+      read_at: "is.null",
+      select: "message_id",
+      limit: "500"
+    }
+  );
+
+  const unreadMessageIds = unreadReceipts.map(item => item.message_id);
+
   for (const membership of memberships) {
     const conversation = await getConversation(
       env,
@@ -206,30 +319,16 @@ async function getUserConversations(env, userId) {
       limit: "1"
     });
 
-    const unreadReceipts = await db(
-      env,
-      "marketplace_message_receipts",
-      "GET",
-      {
-        user_id: `eq.${userId}`,
-        read_at: "is.null",
-        select: "message_id",
-        limit: "500"
-      }
-    );
-
     let unreadCount = 0;
 
-    if (unreadReceipts.length) {
-      const messageIds = unreadReceipts.map(item => item.message_id);
-
+    if (unreadMessageIds.length) {
       const unreadMessages = await db(
         env,
         "marketplace_messages",
         "GET",
         {
           conversation_id: `eq.${conversation.id}`,
-          id: `in.(${messageIds.join(",")})`,
+          id: `in.(${unreadMessageIds.join(",")})`,
           select: "id",
           limit: "500"
         }
@@ -251,13 +350,22 @@ async function getUserConversations(env, userId) {
   return results;
 }
 
+
 async function createPrivate(env, userId, targetUserId) {
   if (!isUuid(targetUserId) || targetUserId === userId) {
     throw new Error("Please provide a valid other participant.");
   }
 
+  if (!(await isDiscoverableUser(env, targetUserId))) {
+    throw new Error(
+      "This user is not available for marketplace messaging."
+    );
+  }
+
   if (await isBlocked(env, userId, targetUserId)) {
-    throw new Error("This conversation cannot be created because a participant has blocked the other.");
+    throw new Error(
+      "This conversation cannot be created because a participant has blocked the other."
+    );
   }
 
   const existingMemberships = await db(
@@ -309,6 +417,7 @@ async function createPrivate(env, userId, targetUserId) {
   return conversation;
 }
 
+
 async function createGroup(env, userId, body) {
   const title = String(body.title || "").trim();
   const description = String(body.description || "").trim();
@@ -330,11 +439,21 @@ async function createGroup(env, userId, body) {
 
   const members = [...new Set(requestedMembers)];
 
+  if (members.length === 0) {
+    throw new Error("Select at least one person for your group.");
+  }
+
   if (members.some(id => !isUuid(id) || id === userId)) {
     throw new Error("One or more group member IDs are invalid.");
   }
 
   for (const memberId of members) {
+    if (!(await isDiscoverableUser(env, memberId))) {
+      throw new Error(
+        "One of the selected users is not available for marketplace messaging."
+      );
+    }
+
     if (await isBlocked(env, userId, memberId)) {
       throw new Error("A group member cannot be added because of a block.");
     }
@@ -358,6 +477,7 @@ async function createGroup(env, userId, body) {
 
   return conversation;
 }
+
 
 async function createOrderConversation(env, userId, body) {
   const orderId = body.order_id;
@@ -450,6 +570,7 @@ async function createOrderConversation(env, userId, body) {
   return conversation;
 }
 
+
 async function sendMessage(env, userId, body) {
   const conversationId = body.conversation_id;
   const message = String(body.message || "").trim();
@@ -474,7 +595,9 @@ async function sendMessage(env, userId, body) {
   for (const member of members) {
     if (member.user_id !== userId &&
         await isBlocked(env, userId, member.user_id)) {
-      throw new Error("This message cannot be sent because of a participant block.");
+      throw new Error(
+        "This message cannot be sent because of a participant block."
+      );
     }
   }
 
@@ -528,6 +651,7 @@ async function sendMessage(env, userId, body) {
   return newMessage;
 }
 
+
 async function loadMessages(env, userId, body) {
   const conversationId = body.conversation_id;
 
@@ -570,6 +694,7 @@ async function loadMessages(env, userId, body) {
     message: item.deleted_at ? "This message was deleted." : item.message
   }));
 }
+
 
 async function markRead(env, userId, body) {
   const conversationId = body.conversation_id;
@@ -616,6 +741,7 @@ async function markRead(env, userId, body) {
   return { marked_read: true, read_at: now };
 }
 
+
 async function editMessage(env, userId, body) {
   const messageId = body.message_id;
   const newText = String(body.message || "").trim();
@@ -654,6 +780,7 @@ async function editMessage(env, userId, body) {
   return updated[0];
 }
 
+
 async function deleteMessage(env, userId, body) {
   const messageId = body.message_id;
 
@@ -684,6 +811,7 @@ async function deleteMessage(env, userId, body) {
 
   return { deleted: true, message: updated[0] };
 }
+
 
 async function manageGroup(env, userId, body, action) {
   const conversationId = body.conversation_id;
@@ -751,6 +879,12 @@ async function manageGroup(env, userId, body, action) {
       throw new Error("A valid user ID is required.");
     }
 
+    if (!(await isDiscoverableUser(env, target))) {
+      throw new Error(
+        "This user is not available for marketplace messaging."
+      );
+    }
+
     if (await isBlocked(env, userId, target)) {
       throw new Error("This user cannot be added because of a block.");
     }
@@ -807,6 +941,7 @@ async function manageGroup(env, userId, body, action) {
 
   throw new Error("Unsupported group action.");
 }
+
 
 export async function onRequestPost({ request, env }) {
   try {
@@ -874,6 +1009,18 @@ export async function onRequestPost({ request, env }) {
       case "remove_member":
       case "update_group":
         result = await manageGroup(env, user.id, body, action);
+        break;
+
+      case "search_users":
+        result = await searchMarketplaceUsers(env, user.id, body);
+        break;
+
+      case "get_discoverability":
+        result = await getDiscoverability(env, user.id);
+        break;
+
+      case "set_discoverability":
+        result = await setDiscoverability(env, user.id, body);
         break;
 
       default:
