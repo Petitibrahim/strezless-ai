@@ -2609,367 +2609,535 @@ productForm.addEventListener("submit", async function(event) {
     loadMarketplaceProducts
   );
 
-  // STREZLESS ADVANCED MARKETPLACE MESSENGER
 
-  const messengerMessage = document.getElementById("messengerMessage");
-  const conversationList = document.getElementById("messengerConversationList");
-  const messagesContainer = document.getElementById("messengerMessages");
-  const conversationTitle = document.getElementById("messengerConversationTitle");
-  const messageInput = document.getElementById("messengerMessageInput");
+// STREZLESS ADVANCED MARKETPLACE MESSENGER
 
-  let activeConversationId = null;
-  let messengerRefreshRunning = false;
+const messengerMessage = document.getElementById("messengerMessage");
+const conversationList = document.getElementById("messengerConversationList");
+const messagesContainer = document.getElementById("messengerMessages");
+const conversationTitle = document.getElementById("messengerConversationTitle");
+const messageInput = document.getElementById("messengerMessageInput");
 
-  async function messengerRequest(action, extra = {}) {
+const discoverableToggle = document.getElementById("messengerDiscoverableToggle");
+const discoverabilityMessage = document.getElementById("messengerDiscoverabilityMessage");
+const userSearchInput = document.getElementById("messengerUserSearchInput");
+const searchMessage = document.getElementById("messengerSearchMessage");
+const searchResults = document.getElementById("messengerSearchResults");
+const selectedGroupMembersContainer = document.getElementById("messengerSelectedGroupMembers");
+
+let activeConversationId = null;
+let messengerRefreshRunning = false;
+let selectedGroupMembers = [];
+
+async function messengerRequest(action, extra = {}) {
+  const {
+    data: { session },
+    error
+  } = await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  if (!session) {
+    throw new Error("Please sign in to use the marketplace messenger.");
+  }
+
+  const response = await fetch("/api/marketplace-messages", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${session.access_token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      action,
+      ...extra
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.error || "Messenger request failed.");
+  }
+
+  return result.data;
+}
+
+function messengerShowError(error) {
+  console.error("Marketplace messenger error:", error);
+  messengerMessage.textContent =
+    error.message || "Something went wrong. Please try again.";
+}
+
+function messengerFormatDate(date) {
+  if (!date) return "";
+  return new Date(date).toLocaleString();
+}
+
+// PRIVACY SETTINGS
+
+async function loadMessengerDiscoverability() {
+  try {
+    const result = await messengerRequest("get_discoverability");
+
+    discoverableToggle.checked = Boolean(result.is_discoverable);
+
+    discoverabilityMessage.textContent =
+      result.is_discoverable
+        ? "Other marketplace users can find you."
+        : "You are not discoverable in user searches.";
+
+  } catch (error) {
+    console.error("Discoverability loading error:", error);
+    discoverabilityMessage.textContent =
+      "Privacy settings could not be loaded. Please check your profile.";
+  }
+}
+
+discoverableToggle.addEventListener("change", async () => {
+  discoverableToggle.disabled = true;
+  discoverabilityMessage.textContent = "Saving privacy setting...";
+
+  try {
+    const result = await messengerRequest("set_discoverability", {
+      is_discoverable: discoverableToggle.checked
+    });
+
+    discoverableToggle.checked = Boolean(result.is_discoverable);
+
+    discoverabilityMessage.textContent =
+      result.is_discoverable
+        ? "Your profile is now discoverable."
+        : "Your profile is no longer discoverable.";
+
+  } catch (error) {
+    messengerShowError(error);
+    await loadMessengerDiscoverability();
+
+  } finally {
+    discoverableToggle.disabled = false;
+  }
+});
+
+// USER SEARCH
+
+function displayMessengerSearchResults(users) {
+  searchResults.replaceChildren();
+
+  if (!users || users.length === 0) {
+    searchResults.textContent = "No discoverable users found.";
+    return;
+  }
+
+  users.forEach(user => {
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "padding:12px;margin:8px 0;background:#183047;border-radius:9px;";
+
+    const name = document.createElement("strong");
+    name.textContent = user.display_name || "Marketplace User";
+
+    const details = document.createElement("p");
+    details.textContent =
+      (user.account_type || "user") +
+      (user.country ? " | " + user.country : "");
+
+    const privateButton = document.createElement("button");
+    privateButton.type = "button";
+    privateButton.textContent = "Start Private Chat";
+
+    privateButton.addEventListener("click", async () => {
+      privateButton.disabled = true;
+
+      try {
+        searchMessage.textContent = "Creating private conversation...";
+
+        const conversation = await messengerRequest("create_private", {
+          target_user_id: user.user_id
+        });
+
+        await loadMessengerConversations();
+
+        await openMessengerConversation(
+          conversation.id,
+          conversation.title || user.display_name || "Private Conversation"
+        );
+
+        searchMessage.textContent = "Private conversation opened.";
+
+      } catch (error) {
+        messengerShowError(error);
+
+      } finally {
+        privateButton.disabled = false;
+      }
+    });
+
+    const groupLabel = document.createElement("label");
+    groupLabel.style.cssText =
+      "display:block;margin-top:10px;";
+
+    const groupCheckbox = document.createElement("input");
+    groupCheckbox.type = "checkbox";
+    groupCheckbox.checked =
+      selectedGroupMembers.includes(user.user_id);
+
+    groupCheckbox.addEventListener("change", () => {
+      if (groupCheckbox.checked) {
+        if (!selectedGroupMembers.includes(user.user_id)) {
+          selectedGroupMembers.push(user.user_id);
+        }
+      } else {
+        selectedGroupMembers =
+          selectedGroupMembers.filter(id => id !== user.user_id);
+      }
+
+      displaySelectedGroupMembers();
+    });
+
+    groupLabel.append(
+      groupCheckbox,
+      document.createTextNode(" Add to group")
+    );
+
+    card.append(name, details, privateButton, groupLabel);
+    searchResults.appendChild(card);
+  });
+}
+
+async function searchMarketplaceUsers() {
+  const searchTerm = userSearchInput.value.trim();
+
+  if (searchTerm.length < 2) {
+    searchMessage.textContent =
+      "Enter at least two characters to search.";
+    return;
+  }
+
+  searchMessage.textContent = "Searching marketplace users...";
+  searchResults.replaceChildren();
+
+  try {
+    const users = await messengerRequest("search_users", {
+      search_term: searchTerm
+    });
+
+    displayMessengerSearchResults(users);
+
+    searchMessage.textContent =
+      users.length + " user(s) found.";
+
+  } catch (error) {
+    messengerShowError(error);
+  }
+}
+
+document.getElementById("searchMarketplaceUsers")
+  .addEventListener("click", searchMarketplaceUsers);
+
+userSearchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    searchMarketplaceUsers();
+  }
+});
+
+// GROUP MEMBER SELECTION
+
+function displaySelectedGroupMembers() {
+  selectedGroupMembersContainer.replaceChildren();
+
+  if (selectedGroupMembers.length === 0) {
+    selectedGroupMembersContainer.textContent =
+      "No members selected.";
+    return;
+  }
+
+  const count = document.createElement("p");
+  count.textContent =
+    selectedGroupMembers.length + " participant(s) selected.";
+
+  selectedGroupMembersContainer.appendChild(count);
+}
+
+async function createMessengerGroup() {
+  const title = window.prompt("Enter your group name:");
+
+  if (!title || !title.trim()) return;
+
+  if (selectedGroupMembers.length === 0) {
+    messengerMessage.textContent =
+      "Search for users and add at least one group member first.";
+    return;
+  }
+
+  try {
+    messengerMessage.textContent = "Creating group conversation...";
+
+    const conversation = await messengerRequest("create_group", {
+      title: title.trim(),
+      member_ids: selectedGroupMembers
+    });
+
+    selectedGroupMembers = [];
+    displaySelectedGroupMembers();
+
+    await loadMessengerConversations();
+
+    await openMessengerConversation(
+      conversation.id,
+      conversation.title || title.trim()
+    );
+
+    messengerMessage.textContent =
+      "Group conversation created successfully.";
+
+  } catch (error) {
+    messengerShowError(error);
+  }
+}
+
+document.getElementById("newGroupConversation")
+  .addEventListener("click", createMessengerGroup);
+
+// CONVERSATION INBOX
+
+function displayMessengerConversations(conversations) {
+  conversationList.replaceChildren();
+
+  if (!conversations || conversations.length === 0) {
+    conversationList.textContent = "No conversations yet.";
+    return;
+  }
+
+  conversations.forEach(conversation => {
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.style.cssText =
+      "display:block;width:100%;text-align:left;padding:13px;margin:8px 0;background:#102235;color:white;border:1px solid #29465e;border-radius:9px;";
+
+    const heading = document.createElement("strong");
+
+    heading.textContent =
+      conversation.title ||
+      (conversation.conversation_type === "private"
+        ? "Private Conversation"
+        : conversation.conversation_type === "order"
+          ? "Order Conversation"
+          : conversation.conversation_type === "group"
+            ? "Group Conversation"
+            : "Support Conversation");
+
+    const preview = document.createElement("p");
+    preview.style.margin = "7px 0";
+    preview.textContent =
+      conversation.last_message?.message || "No messages yet.";
+
+    const details = document.createElement("small");
+    details.textContent =
+      messengerFormatDate(conversation.last_message_at) +
+      " | Unread: " + (conversation.unread_count || 0);
+
+    card.append(heading, preview, details);
+
+    card.addEventListener("click", () => {
+      openMessengerConversation(conversation.id, heading.textContent);
+    });
+
+    conversationList.appendChild(card);
+  });
+}
+
+async function loadMessengerConversations() {
+  messengerMessage.textContent = "Loading conversations...";
+
+  try {
+    const conversations = await messengerRequest("inbox");
+
+    displayMessengerConversations(conversations);
+
+    messengerMessage.textContent =
+      "Your conversations loaded successfully.";
+
+  } catch (error) {
+    messengerShowError(error);
+  }
+}
+
+document.getElementById("loadMarketplaceConversations")
+  .addEventListener("click", loadMessengerConversations);
+
+// MESSAGES
+
+function displayMessengerMessages(messages, currentUserId) {
+  messagesContainer.replaceChildren();
+
+  if (!messages || messages.length === 0) {
+    messagesContainer.textContent =
+      "No messages yet. Send the first message.";
+    return;
+  }
+
+  messages.forEach(message => {
+    const card = document.createElement("div");
+    const isMine = message.sender_id === currentUserId;
+
+    card.style.cssText =
+      "max-width:90%;margin:10px 0;padding:12px;border-radius:10px;" +
+      (isMine
+        ? "margin-left:auto;background:#075b55;"
+        : "margin-right:auto;background:#183047;");
+
+    const sender = document.createElement("strong");
+    sender.textContent = isMine ? "You" : "Other participant";
+
+    const content = document.createElement("p");
+    content.style.whiteSpace = "pre-wrap";
+    content.textContent =
+      message.deleted_at
+        ? "This message was deleted."
+        : message.message;
+
+    const date = document.createElement("small");
+    date.textContent =
+      messengerFormatDate(message.created_at) +
+      (message.edited_at ? " | Edited" : "");
+
+    card.append(sender, content, date);
+    messagesContainer.appendChild(card);
+  });
+
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+async function openMessengerConversation(id, title) {
+  activeConversationId = id;
+
+  conversationTitle.textContent = title;
+  messagesContainer.textContent = "Loading messages...";
+  messengerMessage.textContent = "";
+
+  try {
     const {
-      data: { session },
+      data: { user },
       error
-    } = await supabaseClient.auth.getSession();
+    } = await supabaseClient.auth.getUser();
 
     if (error) throw error;
 
-    if (!session) {
-      throw new Error("Please sign in to use the marketplace messenger.");
-    }
-
-    const response = await fetch("/api/marketplace-messages", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${session.access_token}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        action,
-        ...extra
-      })
+    const messages = await messengerRequest("messages", {
+      conversation_id: id
     });
 
-    const result = await response.json();
+    displayMessengerMessages(messages, user.id);
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Messenger request failed.");
-    }
-
-    return result.data;
-  }
-
-  function messengerShowError(error) {
-    console.error("Marketplace messenger error:", error);
-    messengerMessage.textContent = error.message ||
-      "Something went wrong. Please try again.";
-  }
-
-  function messengerFormatDate(date) {
-    if (!date) return "";
-
-    return new Date(date).toLocaleString();
-  }
-
-  function displayMessengerConversations(conversations) {
-    conversationList.replaceChildren();
-
-    if (!conversations.length) {
-      conversationList.textContent =
-        "No conversations yet. Start a private chat or create a group.";
-      return;
-    }
-
-    conversations.forEach(conversation => {
-      const card = document.createElement("button");
-
-      card.type = "button";
-      card.style.cssText =
-        "display:block;width:100%;text-align:left;padding:13px;margin:8px 0;background:#102235;color:white;border:1px solid #29465e;border-radius:9px;";
-
-      const heading = document.createElement("strong");
-
-      heading.textContent =
-        conversation.title ||
-        (conversation.conversation_type === "private"
-          ? "Private Conversation"
-          : conversation.conversation_type === "order"
-            ? "Order Conversation"
-            : "Support Conversation");
-
-      const preview = document.createElement("p");
-
-      preview.style.margin = "7px 0";
-      preview.textContent =
-        conversation.last_message?.message ||
-        "No messages yet.";
-
-      const details = document.createElement("small");
-
-      details.textContent =
-        messengerFormatDate(conversation.last_message_at) +
-        " | Unread: " + (conversation.unread_count || 0);
-
-      card.append(heading, preview, details);
-
-      card.addEventListener("click", () => {
-        openMessengerConversation(conversation.id, heading.textContent);
-      });
-
-      conversationList.appendChild(card);
-    });
-  }
-
-  function displayMessengerMessages(messages, currentUserId) {
-    messagesContainer.replaceChildren();
-
-    if (!messages.length) {
-      messagesContainer.textContent =
-        "No messages yet. Send the first message.";
-      return;
-    }
-
-    messages.forEach(message => {
-      const card = document.createElement("div");
-
-      const isMine = message.sender_id === currentUserId;
-
-      card.style.cssText =
-        "max-width:90%;margin:10px 0;padding:12px;border-radius:10px;" +
-        (isMine
-          ? "margin-left:auto;background:#075b55;"
-          : "margin-right:auto;background:#183047;");
-
-      const sender = document.createElement("strong");
-
-      sender.textContent = isMine ? "You" : "Other participant";
-
-      const content = document.createElement("p");
-
-      content.style.whiteSpace = "pre-wrap";
-      content.textContent = message.message;
-
-      const date = document.createElement("small");
-
-      date.textContent =
-        messengerFormatDate(message.created_at) +
-        (message.edited_at ? " | Edited" : "");
-
-      card.append(sender, content, date);
-
-      messagesContainer.appendChild(card);
+    await messengerRequest("mark_read", {
+      conversation_id: id
     });
 
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    await loadMessengerConversations();
+
+  } catch (error) {
+    messengerShowError(error);
+  }
+}
+
+async function sendMessengerMessage() {
+  const message = messageInput.value.trim();
+
+  if (!activeConversationId) {
+    messengerMessage.textContent =
+      "Please select a conversation first.";
+    return;
   }
 
-  async function loadMessengerConversations() {
-    messengerMessage.textContent = "Loading conversations...";
-
-    try {
-      const conversations = await messengerRequest("inbox");
-
-      displayMessengerConversations(conversations);
-
-      messengerMessage.textContent =
-        "Your conversations loaded successfully.";
-
-    } catch (error) {
-      messengerShowError(error);
-    }
+  if (!message) {
+    messengerMessage.textContent = "Please enter a message.";
+    return;
   }
 
-  async function openMessengerConversation(id, title) {
-    activeConversationId = id;
+  const sendButton = document.getElementById("sendMessengerMessage");
 
-    conversationTitle.textContent = title;
-    messagesContainer.textContent = "Loading messages...";
-    messengerMessage.textContent = "";
+  sendButton.disabled = true;
+  messengerMessage.textContent = "Sending message...";
 
-    try {
-      const {
-        data: { user },
-        error
-      } = await supabaseClient.auth.getUser();
+  try {
+    await messengerRequest("send", {
+      conversation_id: activeConversationId,
+      message
+    });
 
-      if (error) throw error;
+    messageInput.value = "";
 
-      const messages = await messengerRequest("messages", {
-        conversation_id: id
-      });
-
-      displayMessengerMessages(messages, user.id);
-
-      await messengerRequest("mark_read", {
-        conversation_id: id
-      });
-
-      await loadMessengerConversations();
-
-    } catch (error) {
-      messengerShowError(error);
-    }
-  }
-
-  async function sendMessengerMessage() {
-    const message = messageInput.value.trim();
-
-    if (!activeConversationId) {
-      messengerMessage.textContent =
-        "Please select a conversation first.";
-      return;
-    }
-
-    if (!message) {
-      messengerMessage.textContent =
-        "Please enter a message.";
-      return;
-    }
-
-    const sendButton = document.getElementById("sendMessengerMessage");
-
-    sendButton.disabled = true;
-    messengerMessage.textContent = "Sending message...";
-
-    try {
-      await messengerRequest("send", {
-        conversation_id: activeConversationId,
-        message
-      });
-
-      messageInput.value = "";
-
-      await openMessengerConversation(
-        activeConversationId,
-        conversationTitle.textContent
-      );
-
-      messengerMessage.textContent =
-        "Message sent successfully.";
-
-    } catch (error) {
-      messengerShowError(error);
-
-    } finally {
-      sendButton.disabled = false;
-    }
-  }
-
-  async function createMessengerPrivateChat() {
-    const targetUserId = window.prompt(
-      "Enter the other participant's STREZLESS account user ID:"
+    await openMessengerConversation(
+      activeConversationId,
+      conversationTitle.textContent
     );
 
-    if (!targetUserId) return;
+    messengerMessage.textContent = "Message sent successfully.";
 
-    try {
-      messengerMessage.textContent = "Creating private conversation...";
+  } catch (error) {
+    messengerShowError(error);
 
-      const conversation = await messengerRequest("create_private", {
-        target_user_id: targetUserId.trim()
-      });
+  } finally {
+    sendButton.disabled = false;
+  }
+}
 
-      await loadMessengerConversations();
+document.getElementById("sendMessengerMessage")
+  .addEventListener("click", sendMessengerMessage);
 
-      await openMessengerConversation(
-        conversation.id,
-        "Private Conversation"
-      );
+messageInput.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessengerMessage();
+  }
+});
 
-    } catch (error) {
-      messengerShowError(error);
-    }
+// AUTOMATIC MESSAGE REFRESH
+
+async function refreshActiveMessengerConversation() {
+  if (
+    !activeConversationId ||
+    document.visibilityState !== "visible" ||
+    messengerRefreshRunning
+  ) {
+    return;
   }
 
-  async function createMessengerGroup() {
-    const title = window.prompt("Enter your group name:");
+  messengerRefreshRunning = true;
 
-    if (!title || !title.trim()) return;
+  try {
+    const {
+      data: { user },
+      error
+    } = await supabaseClient.auth.getUser();
 
-    const memberInput = window.prompt(
-      "Enter participant account user IDs separated by commas:"
-    );
+    if (error) throw error;
 
-    if (memberInput === null) return;
+    const messages = await messengerRequest("messages", {
+      conversation_id: activeConversationId
+    });
 
-    const memberIds = memberInput
-      .split(",")
-      .map(id => id.trim())
-      .filter(Boolean);
+    displayMessengerMessages(messages, user.id);
 
-    try {
-      messengerMessage.textContent = "Creating group conversation...";
+  } catch (error) {
+    console.error("Messenger refresh error:", error);
 
-      const conversation = await messengerRequest("create_group", {
-        title: title.trim(),
-        member_ids: memberIds
-      });
-
-      await loadMessengerConversations();
-
-      await openMessengerConversation(
-        conversation.id,
-        conversation.title
-      );
-
-      messengerMessage.textContent =
-        "Group conversation created successfully.";
-
-    } catch (error) {
-      messengerShowError(error);
-    }
+  } finally {
+    messengerRefreshRunning = false;
   }
+}
 
-  document.getElementById("loadMarketplaceConversations")
-    .addEventListener("click", loadMessengerConversations);
+window.setInterval(refreshActiveMessengerConversation, 8000);
 
-  document.getElementById("newPrivateConversation")
-    .addEventListener("click", createMessengerPrivateChat);
+// INITIALIZE MESSENGER
 
-  document.getElementById("newGroupConversation")
-    .addEventListener("click", createMessengerGroup);
+loadMessengerDiscoverability();
 
-  document.getElementById("sendMessengerMessage")
-    .addEventListener("click", sendMessengerMessage);
 
-  messageInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      sendMessengerMessage();
-    }
-  });
-
-  // AUTOMATIC MESSENGER REFRESH
-
-  async function refreshActiveMessengerConversation() {
-    if (
-      !activeConversationId ||
-      document.visibilityState !== "visible" ||
-      messengerRefreshRunning
-    ) {
-      return;
-    }
-
-    messengerRefreshRunning = true;
-
-    try {
-      const {
-        data: { user },
-        error
-      } = await supabaseClient.auth.getUser();
-
-      if (error) throw error;
-
-      const messages = await messengerRequest("messages", {
-        conversation_id: activeConversationId
-      });
-
-      displayMessengerMessages(messages, user.id);
-
-    } catch (error) {
-      console.error("Messenger refresh error:", error);
-
-    } finally {
-      messengerRefreshRunning = false;
-    }
-  }
-
-  window.setInterval(refreshActiveMessengerConversation, 8000);
-
+  
   // INITIALIZE MARKETPLACE
 
   updateCart();
