@@ -566,6 +566,7 @@
       <p>Register as an individual seller or a registered business.</p>
 
 <!-- CUSTOMER ORDER HISTORY -->
+
 <section id="customerOrderHistory" style="margin:30px 0;">
   <h2>My Orders</h2>
 
@@ -580,6 +581,65 @@
   <div id="myOrdersList"></div>
 </section>
 
+<!-- STREZLESS ADVANCED MARKETPLACE MESSENGER -->
+<section id="marketplaceMessenger" style="margin:30px 0;padding:20px;border:1px solid #294052;border-radius:14px;background:#0b1928;color:#fff;">
+
+  <h2>STREZLESS Marketplace Messenger</h2>
+
+  <p>Chat privately, communicate with sellers and support, and create group conversations.</p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;">
+    <button type="button" id="loadMarketplaceConversations">
+      Load Conversations
+    </button>
+
+    <button type="button" id="newPrivateConversation">
+      New Private Chat
+    </button>
+
+    <button type="button" id="newGroupConversation">
+      Create Group
+    </button>
+  </div>
+
+  <p id="messengerMessage"></p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px;">
+
+    <div>
+      <h3>My Conversations</h3>
+      <div id="messengerConversationList">
+        <p>Your conversations will appear here.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 id="messengerConversationTitle">Select a conversation</h3>
+
+      <div id="messengerMessages"
+        style="height:350px;overflow-y:auto;padding:12px;background:#07111f;border-radius:10px;">
+        <p>Select a conversation to view messages.</p>
+      </div>
+
+      <div style="margin-top:12px;">
+        <textarea
+          id="messengerMessageInput"
+          rows="3"
+          maxlength="5000"
+          placeholder="Write your message..."
+          style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;">
+        </textarea>
+
+        <button type="button" id="sendMessengerMessage" style="margin-top:8px;">
+          Send Message
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- END STREZLESS ADVANCED MARKETPLACE MESSENGER -->
 
 <!-- MARKETPLACE NOTIFICATIONS -->
 
@@ -2070,6 +2130,7 @@ document.addEventListener("visibilitychange", function() {
 
 
   // SELLER REGISTRATION
+
   const sellerForm = document.getElementById(
     "sellerRegistrationForm"
   );
@@ -2138,6 +2199,7 @@ document.addEventListener("visibilitychange", function() {
   });
 
 // PRODUCT LISTING
+
 const productForm = document.getElementById("productListingForm");
 
 productForm.addEventListener("submit", async function(event) {
@@ -2217,6 +2279,7 @@ productForm.addEventListener("submit", async function(event) {
 
 
   // MARKETPLACE ADMIN DASHBOARD
+
   const loadSellersButton = document.getElementById(
     "loadMarketplaceSellers"
   );
@@ -2546,8 +2609,369 @@ productForm.addEventListener("submit", async function(event) {
     loadMarketplaceProducts
   );
 
+  // STREZLESS ADVANCED MARKETPLACE MESSENGER
+
+  const messengerMessage = document.getElementById("messengerMessage");
+  const conversationList = document.getElementById("messengerConversationList");
+  const messagesContainer = document.getElementById("messengerMessages");
+  const conversationTitle = document.getElementById("messengerConversationTitle");
+  const messageInput = document.getElementById("messengerMessageInput");
+
+  let activeConversationId = null;
+  let messengerRefreshRunning = false;
+
+  async function messengerRequest(action, extra = {}) {
+    const {
+      data: { session },
+      error
+    } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      throw new Error("Please sign in to use the marketplace messenger.");
+    }
+
+    const response = await fetch("/api/marketplace-messages", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${session.access_token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action,
+        ...extra
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Messenger request failed.");
+    }
+
+    return result.data;
+  }
+
+  function messengerShowError(error) {
+    console.error("Marketplace messenger error:", error);
+    messengerMessage.textContent = error.message ||
+      "Something went wrong. Please try again.";
+  }
+
+  function messengerFormatDate(date) {
+    if (!date) return "";
+
+    return new Date(date).toLocaleString();
+  }
+
+  function displayMessengerConversations(conversations) {
+    conversationList.replaceChildren();
+
+    if (!conversations.length) {
+      conversationList.textContent =
+        "No conversations yet. Start a private chat or create a group.";
+      return;
+    }
+
+    conversations.forEach(conversation => {
+      const card = document.createElement("button");
+
+      card.type = "button";
+      card.style.cssText =
+        "display:block;width:100%;text-align:left;padding:13px;margin:8px 0;background:#102235;color:white;border:1px solid #29465e;border-radius:9px;";
+
+      const heading = document.createElement("strong");
+
+      heading.textContent =
+        conversation.title ||
+        (conversation.conversation_type === "private"
+          ? "Private Conversation"
+          : conversation.conversation_type === "order"
+            ? "Order Conversation"
+            : "Support Conversation");
+
+      const preview = document.createElement("p");
+
+      preview.style.margin = "7px 0";
+      preview.textContent =
+        conversation.last_message?.message ||
+        "No messages yet.";
+
+      const details = document.createElement("small");
+
+      details.textContent =
+        messengerFormatDate(conversation.last_message_at) +
+        " | Unread: " + (conversation.unread_count || 0);
+
+      card.append(heading, preview, details);
+
+      card.addEventListener("click", () => {
+        openMessengerConversation(conversation.id, heading.textContent);
+      });
+
+      conversationList.appendChild(card);
+    });
+  }
+
+  function displayMessengerMessages(messages, currentUserId) {
+    messagesContainer.replaceChildren();
+
+    if (!messages.length) {
+      messagesContainer.textContent =
+        "No messages yet. Send the first message.";
+      return;
+    }
+
+    messages.forEach(message => {
+      const card = document.createElement("div");
+
+      const isMine = message.sender_id === currentUserId;
+
+      card.style.cssText =
+        "max-width:90%;margin:10px 0;padding:12px;border-radius:10px;" +
+        (isMine
+          ? "margin-left:auto;background:#075b55;"
+          : "margin-right:auto;background:#183047;");
+
+      const sender = document.createElement("strong");
+
+      sender.textContent = isMine ? "You" : "Other participant";
+
+      const content = document.createElement("p");
+
+      content.style.whiteSpace = "pre-wrap";
+      content.textContent = message.message;
+
+      const date = document.createElement("small");
+
+      date.textContent =
+        messengerFormatDate(message.created_at) +
+        (message.edited_at ? " | Edited" : "");
+
+      card.append(sender, content, date);
+
+      messagesContainer.appendChild(card);
+    });
+
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  async function loadMessengerConversations() {
+    messengerMessage.textContent = "Loading conversations...";
+
+    try {
+      const conversations = await messengerRequest("inbox");
+
+      displayMessengerConversations(conversations);
+
+      messengerMessage.textContent =
+        "Your conversations loaded successfully.";
+
+    } catch (error) {
+      messengerShowError(error);
+    }
+  }
+
+  async function openMessengerConversation(id, title) {
+    activeConversationId = id;
+
+    conversationTitle.textContent = title;
+    messagesContainer.textContent = "Loading messages...";
+    messengerMessage.textContent = "";
+
+    try {
+      const {
+        data: { user },
+        error
+      } = await supabaseClient.auth.getUser();
+
+      if (error) throw error;
+
+      const messages = await messengerRequest("messages", {
+        conversation_id: id
+      });
+
+      displayMessengerMessages(messages, user.id);
+
+      await messengerRequest("mark_read", {
+        conversation_id: id
+      });
+
+      await loadMessengerConversations();
+
+    } catch (error) {
+      messengerShowError(error);
+    }
+  }
+
+  async function sendMessengerMessage() {
+    const message = messageInput.value.trim();
+
+    if (!activeConversationId) {
+      messengerMessage.textContent =
+        "Please select a conversation first.";
+      return;
+    }
+
+    if (!message) {
+      messengerMessage.textContent =
+        "Please enter a message.";
+      return;
+    }
+
+    const sendButton = document.getElementById("sendMessengerMessage");
+
+    sendButton.disabled = true;
+    messengerMessage.textContent = "Sending message...";
+
+    try {
+      await messengerRequest("send", {
+        conversation_id: activeConversationId,
+        message
+      });
+
+      messageInput.value = "";
+
+      await openMessengerConversation(
+        activeConversationId,
+        conversationTitle.textContent
+      );
+
+      messengerMessage.textContent =
+        "Message sent successfully.";
+
+    } catch (error) {
+      messengerShowError(error);
+
+    } finally {
+      sendButton.disabled = false;
+    }
+  }
+
+  async function createMessengerPrivateChat() {
+    const targetUserId = window.prompt(
+      "Enter the other participant's STREZLESS account user ID:"
+    );
+
+    if (!targetUserId) return;
+
+    try {
+      messengerMessage.textContent = "Creating private conversation...";
+
+      const conversation = await messengerRequest("create_private", {
+        target_user_id: targetUserId.trim()
+      });
+
+      await loadMessengerConversations();
+
+      await openMessengerConversation(
+        conversation.id,
+        "Private Conversation"
+      );
+
+    } catch (error) {
+      messengerShowError(error);
+    }
+  }
+
+  async function createMessengerGroup() {
+    const title = window.prompt("Enter your group name:");
+
+    if (!title || !title.trim()) return;
+
+    const memberInput = window.prompt(
+      "Enter participant account user IDs separated by commas:"
+    );
+
+    if (memberInput === null) return;
+
+    const memberIds = memberInput
+      .split(",")
+      .map(id => id.trim())
+      .filter(Boolean);
+
+    try {
+      messengerMessage.textContent = "Creating group conversation...";
+
+      const conversation = await messengerRequest("create_group", {
+        title: title.trim(),
+        member_ids: memberIds
+      });
+
+      await loadMessengerConversations();
+
+      await openMessengerConversation(
+        conversation.id,
+        conversation.title
+      );
+
+      messengerMessage.textContent =
+        "Group conversation created successfully.";
+
+    } catch (error) {
+      messengerShowError(error);
+    }
+  }
+
+  document.getElementById("loadMarketplaceConversations")
+    .addEventListener("click", loadMessengerConversations);
+
+  document.getElementById("newPrivateConversation")
+    .addEventListener("click", createMessengerPrivateChat);
+
+  document.getElementById("newGroupConversation")
+    .addEventListener("click", createMessengerGroup);
+
+  document.getElementById("sendMessengerMessage")
+    .addEventListener("click", sendMessengerMessage);
+
+  messageInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      sendMessengerMessage();
+    }
+  });
+
+  // AUTOMATIC MESSENGER REFRESH
+
+  async function refreshActiveMessengerConversation() {
+    if (
+      !activeConversationId ||
+      document.visibilityState !== "visible" ||
+      messengerRefreshRunning
+    ) {
+      return;
+    }
+
+    messengerRefreshRunning = true;
+
+    try {
+      const {
+        data: { user },
+        error
+      } = await supabaseClient.auth.getUser();
+
+      if (error) throw error;
+
+      const messages = await messengerRequest("messages", {
+        conversation_id: activeConversationId
+      });
+
+      displayMessengerMessages(messages, user.id);
+
+    } catch (error) {
+      console.error("Messenger refresh error:", error);
+
+    } finally {
+      messengerRefreshRunning = false;
+    }
+  }
+
+  window.setInterval(refreshActiveMessengerConversation, 8000);
 
   // INITIALIZE MARKETPLACE
+
   updateCart();
   loadProducts();
 
