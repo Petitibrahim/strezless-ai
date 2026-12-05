@@ -1,0 +1,3929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STREZLESS AI is a connected digital ecosystem for business AI, commerce, finance, travel and education.">
+  <title>STREZLESS AI | One Connected Digital Ecosystem</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+    header {
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b192a;
+      border-bottom: 1px solid #1d3047;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #38d9c2;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #d5e1ef;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: #38d9c2; }
+
+    .hero {
+      padding: 85px 7%;
+      text-align: center;
+      background: radial-gradient(circle at top, #153c51, #07111f 65%);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid #38d9c2;
+      border-radius: 30px;
+      color: #38d9c2;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.15;
+    }
+
+    h1 span, h2, h3 { color: #38d9c2; }
+
+    .hero p {
+      max-width: 650px;
+      margin: 20px auto;
+      color: #bdcbd9;
+    }
+section {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 65px 7%;
+}
+
+    .section-heading p {
+      color: #bdcbd9;
+      margin-top: 10px;
+    }
+
+    .features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+    .feature-card, .panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #102239;
+  border: 1px solid #203b56;
+  padding: 22px;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+    .feature-card h3 { margin: 10px 0; }
+
+    .feature-card p, .muted {
+      color: #bdcbd9;
+      font-size: 14px;
+    }
+
+    .button, button {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #38d9c2;
+  color: #07111f;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px 3px;
+  overflow-wrap: anywhere;
+}
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid #38d9c2;
+      color: #38d9c2;
+    }
+
+    .auth-area { background: #0b192a; }
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: #d5e1ef;
+    }
+
+    input, textarea, select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #35516d;
+  background: #07111f;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #38d9c2;
+      border-color: #38d9c2;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: #38d9c2;
+    }
+
+    .panel h2 { margin-bottom: 12px; }
+
+    .message {
+      margin-top: 12px;
+      color: #38d9c2;
+      overflow-wrap: anywhere;
+    }
+
+    .error { color: #ff9b9b; }
+
+    #dashboard { display: none; }
+
+    .business-item {
+      padding: 14px;
+      margin-top: 10px;
+      background: #07111f;
+      border: 1px solid #203b56;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+    #workspaceEditor {
+      display: none;
+      margin-top: 25px;
+    }
+
+    #chatbotSection {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #35516d;
+    }
+
+    .chatbot-status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #173d39;
+      color: #38d9c2;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    footer {
+      padding: 25px 7%;
+      text-align: center;
+      background: #0b192a;
+      color: #91a3b7;
+      font-size: 13px;
+    }
+
+/* RESPONSIVE HISTORICAL SUMMARY CARDS */
+
+.historical-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.historical-summary-cards .summary-card {
+  min-width: 0;
+  padding: 18px;
+  background: #0b192a;
+  border: 1px solid #1d3047;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.historical-summary-cards .summary-card h4 {
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.historical-summary-cards .summary-card p {
+  font-size: 24px;
+  font-weight: bold;
+  color: #38d9c2;
+}
+/* RESPONSIVE ANALYTICS CHARTS */
+
+.responsive-chart {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 300px;
+  margin: 20px 0;
+  padding: 15px;
+  background: #0b192a;
+  border: 1px solid #1d3047;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.responsive-chart canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 650px) {
+
+  /* MOBILE NAVIGATION */
+
+  header {
+    padding: 16px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    width: 100%;
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  /* MOBILE SECTIONS */
+
+  .hero {
+    padding: 55px 5%;
+  }
+
+  section {
+    padding: 40px 5%;
+  }
+
+  /* MOBILE ANALYTICS CHARTS */
+
+  .responsive-chart {
+    height: 260px;
+    padding: 10px;
+  }
+
+  /* MOBILE SUMMARY CARDS */
+
+  .historical-summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .historical-summary-cards .summary-card {
+    padding: 12px;
+  }
+
+  .historical-summary-cards .summary-card h4 {
+    font-size: 12px;
+  }
+
+  .historical-summary-cards .summary-card p {
+    font-size: 21px;
+  }
+
+}
+
+#petitibraheemEnquiries {
+  display: block !important;
+  visibility: visible !important;
+}
+
+
+/* STREZLESS AI ECOSYSTEM LAYER */
+.ecosystem-section {
+  background: linear-gradient(180deg, #0a1929 0%, #07111f 100%);
+}
+.ecosystem-intro { max-width: 760px; margin-bottom: 28px; }
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 18px;
+}
+.ecosystem-card {
+  min-width: 0;
+  padding: 23px;
+  border-radius: 15px;
+  background: #102239;
+  border: 1px solid #294761;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.ecosystem-card p { color: #bdcbd9; font-size: 14px; }
+.ecosystem-card .module-status {
+  align-self: flex-start;
+  display: inline-block;
+  border: 1px solid #35516d;
+  border-radius: 30px;
+  padding: 4px 10px;
+  color: #b9c9d9;
+  font-size: 12px;
+}
+.ecosystem-card .module-status.current {
+  border-color: #38d9c2;
+  color: #38d9c2;
+}
+.ecosystem-card .module-link { margin-top: auto; padding-top: 5px; }
+.ecosystem-note {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-left: 3px solid #38d9c2;
+  background: #0b192a;
+  color: #bdcbd9;
+  border-radius: 8px;
+}
+@media (max-width: 650px) {
+  nav { flex-wrap: wrap; }
+  .ecosystem-card { padding: 18px; }
+}
+
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      padding: 10px 14px;
+      background: #38d9c2;
+      color: #07111f;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .skip-link:focus { left: 8px; }
+
+    :root {
+      color-scheme: dark;
+      --strez-bg: #07111f;
+      --strez-panel: #102239;
+      --strez-accent: #38d9c2;
+      --strez-border: #294761;
+      --strez-muted: #bdcbd9;
+    }
+
+    body { min-height: 100vh; }
+    a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--strez-accent);
+      outline-offset: 3px;
+    }
+    button:hover, .button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    button, .button { transition: transform .18s ease, filter .18s ease, opacity .18s ease; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading h2 { line-height: 1.2; }
+    .feature-card, .panel, .ecosystem-card, .business-item {
+      box-shadow: 0 10px 28px rgba(0,0,0,.14);
+    }
+    .panel { overflow: hidden; }
+    .responsive-chart { min-width: 0; }
+    .responsive-chart canvas { display: block; width: 100% !important; }
+    .business-item button { margin-top: 10px; }
+    #aiChatMessages { overflow-wrap: anywhere; }
+    #aiChatMessages p, #aiChatMessages li { line-height: 1.6; }
+    form button[type="submit"] { min-height: 44px; }
+    .ecosystem-note { line-height: 1.7; }
+
+    @media (max-width: 650px) {
+      header { position: relative; }
+      nav { row-gap: 10px; }
+      nav a { padding: 5px 2px; }
+      .hero h1 { font-size: clamp(32px, 10vw, 46px); }
+      .auth-grid { grid-template-columns: minmax(0, 1fr); }
+      .historical-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .responsive-chart { height: 250px; }
+      .panel { padding: 16px; }
+      .button, button { min-height: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+<header>
+  <div class="logo">STREZLESS AI</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#ecosystem">Ecosystem</a>
+    <a href="#features">Features</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="#account">My Account</a>
+    <a href="#contact-business">Discover Businesses</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <section class="hero" id="home">
+    <div class="tag">THE FUTURE OF BUSINESS INTELLIGENCE</div>
+
+    <h1>Make Your Business <span>Smarter</span> With AI</h1>
+
+    <p>
+      Build intelligent business assistants, manage customer
+      conversations and simplify everyday tasks with STREZLESS AI.
+    </p>
+
+    <a href="#account" class="button">Create Your Account</a>
+    <a href="#features" class="button secondary">Explore Features</a>
+
+<a href="#contact-business" class="button secondary">Contact a Business</a>
+</section>
+
+  <!-- STREZLESS AI CONNECTED ECOSYSTEM HUB -->
+  <section id="ecosystem" class="ecosystem-section">
+    <div class="section-heading ecosystem-intro">
+      <div class="tag">ONE ACCOUNT • CONNECTED SERVICES</div>
+      <h2>One Ecosystem. Six Connected Possibilities.</h2>
+      <p>STREZLESS AI is being developed as one connected digital platform for people, entrepreneurs and businesses in Africa and around the world. Start with the services available today and explore the modules planned for the wider ecosystem.</p>
+    </div>
+
+    <div class="ecosystem-grid">
+      <article class="ecosystem-card">
+        <span class="module-status current">Core foundation</span>
+        <h3>🌐 STREZLESS Core</h3>
+        <p>Your central entry point for account access, business workspaces and the platform experience. The existing account and dashboard are the starting foundation for a unified ecosystem.</p>
+        <div class="module-link"><a class="button" href="#account">Open Account</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status current">Marketplace page available</span>
+        <h3>🛍️ STREZLESS Marketplace</h3>
+        <p>Explore the STREZLESS Marketplace to discover products, connect with sellers, submit orders and manage marketplace activity.</p>
+        <div class="module-link"><a class="button" href="marketplace.html">Open Marketplace</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status current">Existing features to expand</span>
+        <h3>🤖 STREZLESS Business AI</h3>
+        <p>Build business chatbots, organize customer enquiries and use the existing business dashboard and intelligence tools. More automation and integrations can be added in stages.</p>
+        <div class="module-link"><a class="button" href="#account">Go to Business AI</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>💳 STREZLESS Finance</h3>
+        <p>A planned finance area for payment connections, transaction history, currency tools and wallet services. Secure financial features will require verified providers and server-side controls.</p>
+        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>✈️ STREZLESS Travel</h3>
+        <p>A planned travel hub for discovering travel services, flight options, transport and useful destination or visa information through trusted providers.</p>
+        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="module-status">Expansion planned</span>
+        <h3>🎓 STREZLESS Education</h3>
+        <p>A planned learning space for digital skills, courses, practical resources and opportunities that help people develop their knowledge and careers.</p>
+        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+      </article>
+    </div>
+
+    <div class="ecosystem-note">
+      <strong>Development transparency:</strong> Core account and Business AI capabilities are present in this codebase. Marketplace, Finance, Travel and Education are currently roadmap modules, not completed services. Payment processing, wallets, bookings, courses and other transactional features must be implemented and security-tested before launch.
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-heading">
+      <h2>One Platform. More Possibilities.</h2>
+      <p>Tools designed to help businesses grow.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>🤖 Intelligent AI</h3>
+        <p>Build assistants for business questions and general conversations.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>⚡ Automation</h3>
+        <p>Simplify repetitive tasks and customer conversations.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>💬 Messaging</h3>
+        <p>Organize customer conversations in one place.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>📊 Business Dashboard</h3>
+        <p>Manage your business workspaces and activity.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>👥 Customer Management</h3>
+        <p>Keep customer information organized.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>🌍 Multi-Business Platform</h3>
+        <p>Manage separate businesses under your account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-area" id="account">
+
+    <div class="section-heading">
+      <h2>Your STREZLESS AI Account</h2>
+      <p>Create an account or sign in to access your business workspace.</p>
+    </div>
+
+    <div id="authForms" class="auth-grid">
+
+      <div class="panel">
+        <h2>Create Account</h2>
+
+        <form id="signupForm">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" autocomplete="name" required>
+
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" autocomplete="email" required>
+
+          <label for="signupPassword">Password (at least 8 characters)</label>
+          <input
+            id="signupPassword"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button type="submit">Register</button>
+        </form>
+
+        <p id="signupMessage" class="message" aria-live="polite"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Login</h2>
+
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" autocomplete="email" required>
+
+          <label for="loginPassword">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit">Login</button>
+        </form>
+
+        <p id="loginMessage" class="message" aria-live="polite"></p>
+      </div>
+
+    </div>
+
+    <div id="dashboard" class="panel" style="max-width:900px;margin:auto;">
+
+      <h2>Your Business Dashboard</h2>
+      <p id="welcomeMessage"></p>
+
+      <button id="logoutButton" type="button">Logout</button>
+
+      <hr style="border-color:#35516d;margin:20px 0;">
+
+      <h2>Register a Business</h2>
+
+      <form id="businessForm">
+        <label for="businessName">Business name</label>
+        <input
+          id="businessName"
+          type="text"
+          maxlength="120"
+          required
+        >
+
+        <button type="submit">Add Business</button>
+      </form>
+
+      <p id="businessMessage" class="message" aria-live="polite"></p>
+
+      <h2 style="margin-top:25px;">Your Businesses</h2>
+      <div id="businessList">Loading your businesses...</div>
+
+  <p class="muted">
+    Monitor your business enquiries, customer activity and performance
+    across all your registered businesses.
+  </p>
+
+  <button id="loadBusinessIntelligence" type="button">
+    Load Business Intelligence
+  </button>
+
+  <p id="businessIntelligenceMessage"></p>
+
+<!-- BUSINESS INTELLIGENCE DATE FILTER -->
+
+<div style="margin-top:20px;">
+
+  <label for="businessDateRange">
+    Filter Enquiries by Date
+  </label>
+
+  <select
+    id="businessDateRange"
+    style="width:100%;padding:12px;margin-top:8px;"
+  >
+    <option value="all">All Time</option>
+    <option value="today">Today</option>
+    <option value="7">Last 7 Days</option>
+    <option value="30">Last 30 Days</option>
+  </select>
+
+</div>
+
+
+  <div id="businessIntelligenceContent">
+    Your business intelligence report will appear here.
+  </div>
+
+  <!-- BUSINESS INTELLIGENCE CHARTS -->
+
+  <div id="businessIntelligenceCharts" style="margin-top:30px;">
+
+    <hr style="border-color:#35516d;margin:20px 0;">
+
+    <h3>Business Intelligence Analytics</h3>
+
+    <div class="responsive-chart">
+      <h4>Enquiries by Status</h4>
+      <canvas id="businessStatusChart"></canvas>
+    </div>
+
+<div class="responsive-chart">
+      <h4>Business Performance</h4>
+      <canvas id="businessPerformanceChart"></canvas>
+    </div>
+
+    <div class="responsive-chart">
+      <h4>Enquiry Trends</h4>
+
+      <select
+        id="businessTrendPeriod"
+        style="width:100%;padding:12px;margin-bottom:15px;"
+      >
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+
+      <canvas id="businessTrendChart"></canvas>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STREZLESS AI INTELLIGENCE INSIGHTS -->
+
+<section id="businessIntelligenceInsights" style="margin-top:40px;">
+
+  <hr style="border-color:#35516d;margin:20px 0;">
+
+  <h2>STREZLESS AI Intelligence Insights</h2>
+
+  <p class="muted">
+    Get AI-powered analysis of your business enquiries,
+    performance and customer activity.
+  </p>
+
+  <button id="generateBusinessInsights" type="button">
+    Generate AI Insights
+  </button>
+
+  <p id="businessInsightsMessage"></p>
+
+  <div
+    id="businessInsightsContent"
+    style="margin-top:20px;"
+  >
+    Your AI business insights will appear here.
+  </div>
+
+</section>
+
+<!-- HISTORICAL CUSTOMER ENQUIRIES -->
+
+<div id="historicalEnquiries" style="margin-top:30px;">
+
+  <hr style="border-color:#35516d;margin:20px 0;">
+
+  <h2>Historical Customer Enquiries</h2>
+
+  <p class="muted">
+    View customer enquiries preserved from businesses that have been permanently deleted.
+  </p>
+
+  <button
+    id="loadHistoricalEnquiries"
+    type="button"
+  >
+    Load Historical Enquiries
+  </button>
+
+  <p id="historicalEnquiriesMessage"></p>
+
+  <div id="historicalEnquiriesList">
+    Your historical enquiries will appear here.
+</div>
+<!-- HISTORICAL ENQUIRY SUMMARY -->
+
+<div id="historicalEnquirySummary" style="margin-top:25px;">
+
+  <h3>Enquiry Summary</h3>
+
+<div class="historical-summary-cards">
+
+  <div class="summary-card">
+    <h4>Total Historical Enquiries</h4>
+    <p id="historicalTotal">0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>New</h4>
+    <p id="historicalNew">0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>Contacted</h4>
+    <p id="historicalContacted">0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>In Progress</h4>
+    <p id="historicalInProgress">0</p>
+  </div>
+
+  <div class="summary-card">
+    <h4>Completed</h4>
+    <p id="historicalCompleted">0</p>
+  </div>
+
+</div>
+
+  <h3>Enquiries by Business</h3>
+
+  <div id="historicalBusinessSummary">
+    Business summaries will appear here.
+  </div>
+<!-- HISTORICAL ENQUIRY ANALYTICS -->
+
+<h3>Enquiry Analytics</h3>
+
+<div class="responsive-chart">
+  <h4>Enquiries by Status</h4>
+  <canvas id="historicalStatusChart"></canvas>
+</div>
+
+<div class="responsive-chart">
+  <h4>Enquiry Trends Over Time</h4>
+
+<select id="historicalTrendPeriod" style="width:100%;padding:12px;margin-bottom:15px;">
+  <option value="daily">Daily</option>
+  <option value="weekly">Weekly</option>
+  <option value="monthly">Monthly</option>
+</select>
+
+<canvas id="historicalTrendChart"></canvas>
+</div>
+<div class="responsive-chart">
+  <h4>Enquiries by Business</h4>
+  <canvas id="historicalBusinessChart"></canvas>
+</div>
+</div>
+  </div>
+
+</div>
+      <div id="workspaceEditor">
+
+        <hr style="border-color:#35516d;margin:20px 0;">
+
+        <h2>Edit Business Workspace</h2>
+
+        <p class="muted">
+          Update the information belonging to the selected business.
+        </p>
+
+        <form id="workspaceForm">
+
+          <label for="editBusinessName">Business Name</label>
+          <input
+            id="editBusinessName"
+            type="text"
+            maxlength="120"
+            required
+          >
+
+          <label for="editDescription">Business Description</label>
+          <textarea
+            id="editDescription"
+            rows="4"
+            maxlength="2000"
+          ></textarea>
+
+          <label for="editPhone">Phone Number</label>
+          <input id="editPhone" type="tel">
+
+          <label for="editEmail">Business Email</label>
+          <input id="editEmail" type="email">
+
+          <label for="editWebsite">Website</label>
+          <input
+            id="editWebsite"
+            type="url"
+            placeholder="https://example.com"
+          >
+
+          <button type="submit" id="saveWorkspaceButton">
+            Save Business Changes
+          </button>
+
+          <button
+            type="button"
+            id="cancelWorkspace"
+            class="button secondary"
+          >
+            Cancel
+          </button>
+<hr style="margin:25px 0;border-color:#35516d;">
+
+<h3>Business Account Management</h3>
+
+<p class="muted">
+  Temporarily deactivate or reactivate this business.
+  Deactivation does not delete your business information.
+</p>
+
+<p id="businessAccountStatus"></p>
+
+<button
+  type="button"
+  id="toggleBusinessStatus"
+  class="button secondary"
+>
+  Deactivate Business
+</button>
+<button
+  type="button"
+  id="deleteBusiness"
+  class="button secondary"
+  style="background:#b91c1c;color:white;margin-top:12px;"
+>
+  Permanently Delete Business
+</button>
+        </form>
+
+        <p id="workspaceMessage" class="message" aria-live="polite"></p>
+
+        <!-- BUSINESS CHATBOT MANAGER -->
+
+        <div id="chatbotSection">
+
+          <hr style="border-color:#35516d;margin:25px 0;">
+
+          <h2>🤖 Your Business AI Chatbot</h2>
+
+          <p class="muted">
+            Create and customize the assistant for this business.
+            Each business has its own chatbot.
+          </p>
+
+          <p id="chatbotStatus" class="chatbot-status">
+            Chatbot settings not loaded
+          </p>
+
+          <form id="chatbotForm">
+
+            <label for="botName">Chatbot Name</label>
+            <input
+              id="botName"
+              type="text"
+              maxlength="100"
+              placeholder="Example: STREZLESS Travel Assistant"
+              required
+            >
+
+            <label for="botWelcome">Welcome Message</label>
+            <textarea
+              id="botWelcome"
+              rows="3"
+              maxlength="1000"
+              placeholder="Hello! How can I help you today?"
+            ></textarea>
+
+            <label for="botInformation">Business Knowledge</label>
+            <textarea
+              id="botInformation"
+              rows="7"
+              maxlength="10000"
+              placeholder="Describe your business, products, services, prices, opening hours and other important information."
+            ></textarea>
+
+<label for="botInstructions">Advanced AI Instructions</label>
+<textarea id="botInstructions" rows="7" maxlength="10000"
+  placeholder="Describe how your assistant should behave, its personality, responsibilities, rules and how it should communicate with customers."></textarea>
+
+            <label style="display:flex;align-items:center;gap:10px;">
+              <input
+                id="botActive"
+                type="checkbox"
+                checked
+              >
+              Activate this chatbot
+            </label>
+
+            <button type="submit" id="saveChatbotButton">
+              Save Chatbot
+            </button>
+
+          </form>
+
+          <p id="chatbotMessage" class="message" aria-live="polite"></p>
+
+
+<div id="aiChatPanel" style="margin-top:24px;padding:16px;border:1px solid #ccc;border-radius:12px;">
+  <h3>Test Your AI Chatbot</h3>
+
+<button type="button" id="newAIChatButton" style="background:#1d4ed8;color:white;padding:10px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:12px;">
+  + New Chat
+</button>
+
+  <p class="muted">Send a message to test your business AI assistant.</p>
+
+  <div id="aiChatMessages" aria-live="polite" style="min-height:120px;max-height:300px;overflow-y:auto;padding:10px;background:#f5f5f5;border-radius:8px;margin-bottom:12px;">
+    <p>Save and activate your chatbot to begin testing.</p>
+  </div>
+
+  <form id="aiChatForm">
+    <label for="aiChatInput">Your message</label>
+    <textarea id="aiChatInput" rows="3" maxlength="4000" placeholder="Type a message..." required></textarea>
+    <button type="submit" id="aiChatSendButton">Send Message</button>
+  </form>
+
+  <p id="aiChatStatus" class="message" aria-live="polite"></p>
+</div>
+
+        </div>
+<!-- UNIVERSAL BUSINESS CUSTOMER ENQUIRIES -->
+
+<div id="businessCustomerEnquiries" style="margin-top:30px;">
+
+  <hr style="border-color:#35516d;margin:25px 0;">
+
+  <h2>Customer Enquiries</h2>
+
+  <p class="muted">
+    View and manage enquiries submitted to this business.
+  </p>
+
+  <button type="button" id="loadBusinessEnquiries">
+    Load Customer Enquiries
+  </button>
+
+  <p id="businessEnquiriesMessage" class="message" aria-live="polite"></p>
+
+  <div id="businessEnquiriesList">
+    Select a business workspace to view its enquiries.
+  </div>
+
+</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="about">
+    <div class="section-heading">
+      <h2>Our Vision</h2>
+
+      <p>
+        We are building a connected digital ecosystem for businesses and individuals in Cameroon, across Africa and beyond — bringing business AI together with future marketplace, finance, travel and education services.
+      </p>
+    </div>
+  </section>
+<!-- PUBLIC CONTACT A BUSINESS SECTION -->
+
+<section id="contact-business">
+
+  <div class="section-heading">
+    <h2>Contact a Business</h2>
+
+    <p>
+      Discover businesses using STREZLESS AI and send them
+      your enquiry directly.
+    </p>
+  </div>
+
+  <form id="businessEnquiryForm">
+
+    <label for="publicBusinessSelect">Choose a Business *</label>
+
+    <select id="publicBusinessSelect" required>
+      <option value="">Loading businesses...</option>
+    </select>
+
+    <label for="publicCustomerName">Full Name *</label>
+
+    <input
+      type="text"
+      id="publicCustomerName"
+      maxlength="100"
+      required
+      placeholder="Enter your full name"
+    >
+
+    <label for="publicCustomerContact">WhatsApp Number or Email *</label>
+
+    <input
+      type="text"
+      id="publicCustomerContact"
+      maxlength="200"
+      required
+      placeholder="Enter your contact details"
+    >
+
+    <label for="publicServiceRequested">Service Needed *</label>
+
+    <input
+      type="text"
+      id="publicServiceRequested"
+      maxlength="150"
+      required
+      placeholder="What service do you need?"
+    >
+
+    <label for="publicProjectDescription">Describe Your Request *</label>
+
+    <textarea
+      id="publicProjectDescription"
+      rows="5"
+      maxlength="3000"
+      required
+      placeholder="Explain what you need..."
+    ></textarea>
+
+    <label for="publicProjectBudget">Your Budget (Optional)</label>
+
+    <input
+      type="text"
+      id="publicProjectBudget"
+      maxlength="100"
+      placeholder="Enter your estimated budget"
+    >
+
+    <label style="display:flex;align-items:center;gap:10px;">
+      <input
+        type="checkbox"
+        id="publicEnquiryConsent"
+        required
+      >
+      I agree to share my information with the selected business.
+    </label>
+
+    <div
+      class="cf-turnstile"
+      data-sitekey="0x4AAAAAAGM1M0164QW-fsbR"
+    ></div>
+
+    <button type="submit" id="publicEnquirySubmit">
+      Send Enquiry
+    </button>
+
+    <p
+      id="publicEnquiryMessage"
+      class="message"
+      aria-live="polite"
+    ></p>
+
+  </form>
+
+</section>
+<section id="customer-enquiry">
+  <div class="section-heading">
+    <h2>Tell Us About Your Project</h2>
+    <p>
+      Looking for AI solutions, website development or digital services?
+      Send us your enquiry and our team will get back to you.
+    </p>
+
+<form id="customerEnquiryForm">
+
+  <label for="customerName">Full Name *</label>
+  <input
+    type="text"
+    id="customerName"
+
+    name="customer_name"
+    maxlength="100"
+    required
+    placeholder="Enter your full name"
+  >
+
+  <label for="customerContact">WhatsApp Number or Email *</label>
+  <input
+    type="text"
+    id="customerContact"
+    name="customer_contact"
+    maxlength="200"
+    required
+    placeholder="Enter your WhatsApp number or email"
+  >
+
+  <label for="serviceRequested">Service Needed *</label>
+  <select id="serviceRequested" name="service_requested" required>
+    <option value="">Select a service</option>
+    <option value="AI Solutions">AI Solutions</option>
+    <option value="Website Development">Website Development</option>
+    <option value="App Development">App Development</option>
+    <option value="Digital Services">Digital Services</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <label for="projectDescription">Tell Us About Your Project *</label>
+  <textarea
+    id="projectDescription"
+    name="project_description"
+    maxlength="3000"
+    rows="5"
+    required
+    placeholder="Describe what you need..."
+  ></textarea>
+
+  <label for="projectBudget">Estimated Budget (Optional)</label>
+  <input
+    type="text"
+    id="projectBudget"
+    name="project_budget"
+    maxlength="100"
+    placeholder="Your estimated budget"
+  >
+
+  <label>
+    <input type="checkbox" id="enquiryConsent" required>
+    I agree that Petitibraheem may use my details to respond to this enquiry.
+  </label>
+
+  <div
+    class="cf-turnstile"
+    data-sitekey="0x4AAAAAAGM1M0164QW-fsbR">
+  </div>
+
+  <button type="submit">Submit Enquiry</button>
+
+  <p id="enquiryMessage" aria-live="polite"></p>
+
+</form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> STREZLESS AI. All rights reserved.</p>
+  <p>Building smarter business experiences.</p>
+</footer>
+
+<script type="module">
+
+  import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+  // SUPABASE PROJECT SETTINGS
+  const SUPABASE_URL =
+    "https://irmeakzndaszehoowecf.supabase.co";
+
+  // Add your Supabase public Publishable/anon key here when ready.
+  // Never place a service-role or secret key in this browser file.
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+
+
+  const supabase = SUPABASE_PUBLISHABLE_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
+
+  function requireSupabase(messageId = "loginMessage") {
+    if (supabase) return true;
+    showMessage(
+      messageId,
+      "Supabase is not configured yet. Add your public key in the settings section of this file.",
+      true
+    );
+    return false;
+  }
+  window.supabaseClient = supabase;
+  window.requireSupabase = requireSupabase;
+
+  const $ = (id) => document.getElementById(id);
+
+  let selectedBusinessId = null;
+  let currentUser = null;
+
+  $("year").textContent = new Date().getFullYear();
+
+  function showMessage(id, message, isError = false) {
+    const element = $(id);
+    if (!element) return;
+    element.textContent = message;
+    element.classList.toggle("error", isError);
+  }
+
+  function showDashboard(user) {
+    currentUser = user;
+
+    $("authForms").style.display = "none";
+    $("dashboard").style.display = "block";
+
+    $("welcomeMessage").textContent =
+      "Signed in as: " + user.email;
+
+    loadBusinesses();
+  }
+
+  function showAuthForms() {
+    currentUser = null;
+    selectedBusinessId = null;
+
+    $("authForms").style.display = "grid";
+    $("dashboard").style.display = "none";
+
+    $("businessList").textContent = "";
+    $("workspaceEditor").style.display = "none";
+    $("chatbotSection").style.display = "none";
+
+    $("workspaceForm").reset();
+    $("chatbotForm").reset();
+  }
+
+  // CREATE ACCOUNT
+
+  $("signupForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!requireSupabase("signupMessage")) return;
+
+    showMessage("signupMessage", "Creating your account...");
+
+    const fullName = $("fullName").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName },
+        emailRedirectTo: window.location.origin
+      }
+    });
+
+    if (error) {
+      showMessage("signupMessage", error.message, true);
+      return;
+    }
+
+    if (data.session) {
+      showMessage(
+        "signupMessage",
+        "Account created. You are signed in."
+      );
+
+      showDashboard(data.user);
+    } else {
+      showMessage(
+        "signupMessage",
+        "Registration received. Check your email and click the verification link before logging in."
+      );
+    }
+
+    $("signupForm").reset();
+  });
+
+  // LOGIN
+
+  $("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!requireSupabase("loginMessage")) return;
+
+    showMessage("loginMessage", "Signing in...");
+
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      showMessage("loginMessage", error.message, true);
+      return;
+    }
+
+    showMessage("loginMessage", "Login successful.");
+
+    showDashboard(data.user);
+    $("loginForm").reset();
+  });
+
+  // LOGOUT
+
+  $("logoutButton").addEventListener("click", async () => {
+    if (!requireSupabase("businessMessage")) return;
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      showMessage("businessMessage", error.message, true);
+      return;
+    }
+
+    showAuthForms();
+    showMessage("loginMessage", "You have logged out.");
+  });
+
+  // LOAD BUSINESSES
+
+  async function loadBusinesses() {
+    if (!requireSupabase("businessMessage")) return;
+    if (!currentUser) return;
+
+    $("businessList").textContent =
+      "Loading your businesses...";
+
+    const { data, error } = await supabase
+      .from("businesses")
+      .select("id, business_name, description, phone, email, website, is_active")
+      .eq("owner_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      $("businessList").textContent =
+        "Could not load businesses: " + error.message;
+      return;
+    }
+
+    $("businessList").replaceChildren();
+
+    if (!data || data.length === 0) {
+      $("businessList").textContent =
+        "You have not registered a business yet.";
+      return;
+    }
+
+    data.forEach((business) => {
+      const item = document.createElement("div");
+      item.className = "business-item";
+
+      const name = document.createElement("strong");
+      name.textContent = business.business_name;
+const businessStatus = document.createElement("p");
+
+businessStatus.textContent =
+  business.is_active ? "Status: Active" : "Status: Deactivated";
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.textContent = "Open Workspace";
+
+      openButton.addEventListener("click", async () => {
+        selectedBusinessId = business.id;
+
+        $("editBusinessName").value =
+          business.business_name || "";
+
+        $("editDescription").value =
+          business.description || "";
+
+        $("editPhone").value =
+          business.phone || "";
+
+        $("editEmail").value =
+          business.email || "";
+
+        $("editWebsite").value =
+          business.website || "";
+
+        $("workspaceEditor").style.display = "block";
+        $("chatbotSection").style.display = "block";
+
+        showMessage(
+          "workspaceMessage",
+          "Editing: " + business.business_name
+        );
+
+        $("workspaceEditor").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+$("businessAccountStatus").textContent =
+  business.is_active
+    ? "Business is currently active."
+    : "Business is currently deactivated.";
+
+$("toggleBusinessStatus").textContent =
+  business.is_active
+    ? "Deactivate Business"
+    : "Reactivate Business";
+        await loadChatbot(business);
+      });
+
+      item.appendChild(name);
+item.appendChild(businessStatus);
+item.appendChild(document.createElement("br"));
+item.appendChild(openButton);
+
+      $("businessList").appendChild(item);
+    });
+  }
+// DEACTIVATE OR REACTIVATE BUSINESS
+
+$("toggleBusinessStatus").addEventListener("click", async () => {
+  if (!requireSupabase("workspaceMessage")) return;
+
+  if (!selectedBusinessId || !currentUser) {
+    showMessage("workspaceMessage", "Please select a business.", true);
+    return;
+  }
+
+  const button = $("toggleBusinessStatus");
+  const newStatus = button.textContent.trim() === "Deactivate Business"
+    ? false
+    : true;
+
+  button.disabled = true;
+  button.textContent = "Updating...";
+
+  try {
+    const { data, error } = await supabase
+      .from("businesses")
+      .update({ is_active: newStatus })
+      .eq("id", selectedBusinessId)
+      .eq("owner_id", currentUser.id)
+      .select("id, is_active")
+      .maybeSingle();
+
+    if (error) {
+      showMessage("workspaceMessage", error.message, true);
+      return;
+    }
+
+    if (!data) {
+      showMessage("workspaceMessage", "Business status was not updated.", true);
+      return;
+    }
+
+    $("businessAccountStatus").textContent = data.is_active
+      ? "Business is currently active."
+      : "Business is currently deactivated.";
+
+    button.textContent = data.is_active
+      ? "Deactivate Business"
+      : "Reactivate Business";
+
+    showMessage(
+      "workspaceMessage",
+
+      data.is_active
+        ? "Business reactivated successfully!"
+        : "Business deactivated successfully!"
+    );
+
+    await loadBusinesses();
+
+  } catch (error) {
+    showMessage(
+      "workspaceMessage",
+      "Unexpected error: " + error.message,
+      true
+    );
+  } finally {
+    button.disabled = false;
+  }
+});
+// PERMANENTLY DELETE BUSINESS
+
+$("deleteBusiness").addEventListener("click", async () => {
+  if (!requireSupabase("workspaceMessage")) return;
+
+  if (!selectedBusinessId || !currentUser) {
+    showMessage("workspaceMessage", "Please select a business first.", true);
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "WARNING: You are about to permanently delete this business.\n\n" +
+    "Its chatbot will also be deleted.\n\n" +
+    "Existing customer enquiries will be preserved, but disconnected from this business.\n\n" +
+    "This action cannot be undone.\n\n" +
+    "Do you really want to continue?"
+  );
+
+  if (!confirmed) return;
+
+  const button = $("deleteBusiness");
+
+  button.disabled = true;
+  button.textContent = "Deleting Business...";
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+      throw new Error("Your login session has expired. Please log in again.");
+    }
+
+    const response = await fetch("/api/delete-business", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${sessionData.session.access_token}`
+      },
+      body: JSON.stringify({
+        business_id: selectedBusinessId
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Business deletion failed.");
+    }
+
+    selectedBusinessId = null;
+
+    $("workspaceEditor").style.display = "none";
+    $("chatbotSection").style.display = "none";
+
+    $("workspaceForm").reset();
+    $("chatbotForm").reset();
+
+    $("businessAccountStatus").textContent = "";
+
+    showMessage(
+      "businessMessage",
+      "Business permanently deleted successfully!"
+    );
+
+    await loadBusinesses();
+
+    showMessage(
+      "businessMessage",
+      "Business permanently deleted. Its historical customer enquiries were preserved."
+    );
+
+  } catch (error) {
+    showMessage(
+      "workspaceMessage",
+      error.message || "Something went wrong while deleting the business.",
+      true
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Permanently Delete Business";
+  }
+});
+
+// LOAD HISTORICAL CUSTOMER ENQUIRIES
+
+$("loadHistoricalEnquiries").addEventListener("click", async function () {
+  const button = $("loadHistoricalEnquiries");
+  const message = $("historicalEnquiriesMessage");
+  const list = $("historicalEnquiriesList");
+
+  if (!requireSupabase("historicalEnquiriesMessage")) return;
+
+  button.disabled = true;
+  button.textContent = "Loading Historical Enquiries...";
+  message.textContent = "";
+  list.textContent = "";
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+      throw new Error("Your login session has expired. Please log in again.");
+    }
+
+    const response = await fetch("/api/get-historical-enquiries", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${sessionData.session.access_token}`
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Could not load historical enquiries.");
+    }
+
+    const enquiries = result.enquiries || [];
+
+
+
+// UPDATE HISTORICAL ENQUIRY SUMMARY
+
+const total = enquiries.length;
+
+const newCount = enquiries.filter(
+  item => item.enquiry_status === "new"
+).length;
+
+const contactedCount = enquiries.filter(
+  item => item.enquiry_status === "contacted"
+).length;
+
+const inProgressCount = enquiries.filter(
+  item => item.enquiry_status === "in_progress"
+).length;
+
+const completedCount = enquiries.filter(
+  item => item.enquiry_status === "completed"
+).length;
+
+$("historicalTotal").textContent = total;
+$("historicalNew").textContent = newCount;
+$("historicalContacted").textContent = contactedCount;
+$("historicalInProgress").textContent = inProgressCount;
+$("historicalCompleted").textContent = completedCount;
+
+// PREPARE HISTORICAL ENQUIRY TREND DATA
+
+const dailyCounts = {};
+const weeklyCounts = {};
+const monthlyCounts = {};
+
+enquiries.forEach(function (item) {
+  if (!item.created_at) return;
+
+  const date = new Date(item.created_at);
+
+  if (isNaN(date.getTime())) return;
+
+  const dailyKey =
+  date.getFullYear() + "-" +
+  String(date.getMonth() + 1).padStart(2, "0") + "-" +
+  String(date.getDate()).padStart(2, "0");
+
+  const monthlyKey =
+    date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2, "0");
+
+  const weekDate = new Date(date);
+  weekDate.setHours(0, 0, 0, 0);
+
+  const day = weekDate.getDay();
+  weekDate.setDate(
+    weekDate.getDate() - ((day + 6) % 7)
+  );
+
+  const weeklyKey =
+  weekDate.getFullYear() + "-" +
+  String(weekDate.getMonth() + 1).padStart(2, "0") + "-" +
+  String(weekDate.getDate()).padStart(2, "0");
+
+  dailyCounts[dailyKey] = (dailyCounts[dailyKey] || 0) + 1;
+  weeklyCounts[weeklyKey] = (weeklyCounts[weeklyKey] || 0) + 1;
+  monthlyCounts[monthlyKey] = (monthlyCounts[monthlyKey] || 0) + 1;
+});
+
+// HISTORICAL STATUS CHART
+
+if (window.historicalStatusChart instanceof Chart) {
+  window.historicalStatusChart.destroy();
+}
+
+const statusCanvas = $("historicalStatusChart");
+
+window.historicalStatusChart = new Chart(statusCanvas, {
+  type: "doughnut",
+  data: {
+    labels: ["New", "Contacted", "In Progress", "Completed"],
+    datasets: [{
+
+      data: [
+        newCount,
+        contactedCount,
+        inProgressCount,
+        completedCount
+      ]
+    }]
+  },
+  options: {
+    responsive: true,
+maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "bottom"
+      }
+    }
+  }
+});
+
+// SUMMARY BY BUSINESS
+
+const businessSummary = $("historicalBusinessSummary");
+businessSummary.replaceChildren();
+
+const businessCounts = {};
+
+enquiries.forEach(function (item) {
+  const name = item.business_name || "Unknown Business";
+
+  businessCounts[name] = (businessCounts[name] || 0) + 1;
+});
+
+Object.entries(businessCounts).forEach(function ([name, count]) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = name + ": " + count + " enquiries";
+  businessSummary.appendChild(paragraph);
+});
+// HISTORICAL BUSINESS CHART
+
+if (window.historicalBusinessChart instanceof Chart) {
+  window.historicalBusinessChart.destroy();
+}
+
+const businessCanvas = $("historicalBusinessChart");
+
+window.historicalBusinessChart = new Chart(businessCanvas, {
+  type: "bar",
+  data: {
+    labels: Object.keys(businessCounts),
+    datasets: [{
+      label: "Historical Enquiries",
+      data: Object.values(businessCounts)
+    }]
+  },
+  options: {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+      legend: {
+        display: false
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          precision: 0
+        }
+      }
+    }
+  }
+});
+
+// HISTORICAL ENQUIRY TREND CHART
+
+const trendPeriod = $("historicalTrendPeriod");
+
+function renderTrendChart() {
+  if (window.historicalTrendChart instanceof Chart) {
+    window.historicalTrendChart.destroy();
+  }
+
+  let selectedCounts = dailyCounts;
+  let chartTitle = "Daily Enquiries";
+
+  if (trendPeriod.value === "weekly") {
+    selectedCounts = weeklyCounts;
+    chartTitle = "Weekly Enquiries";
+  }
+
+  if (trendPeriod.value === "monthly") {
+    selectedCounts = monthlyCounts;
+    chartTitle = "Monthly Enquiries";
+  }
+
+  const sortedDates = Object.keys(selectedCounts).sort();
+
+  window.historicalTrendChart = new Chart(
+    $("historicalTrendChart"),
+    {
+      type: "line",
+      data: {
+        labels: sortedDates,
+        datasets: [{
+          label: chartTitle,
+          data: sortedDates.map(
+            date => selectedCounts[date]
+          ),
+          tension: 0.3,
+          fill: false
+        }]
+      },
+      options: {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+          legend: {
+            position: "bottom"
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          }
+        }
+      }
+    }
+  );
+}
+
+renderTrendChart();
+
+trendPeriod.onchange = renderTrendChart;
+
+if (Object.keys(businessCounts).length === 0) {
+  businessSummary.textContent = "No historical enquiries available.";
+}
+list.replaceChildren();
+
+// SEARCH AND FILTER CONTROLS
+
+const controls = document.createElement("div");
+controls.style.marginBottom = "20px";
+
+const searchInput = document.createElement("input");
+searchInput.type = "search";
+searchInput.placeholder = "Search customer name or contact...";
+searchInput.style.width = "100%";
+searchInput.style.padding = "12px";
+searchInput.style.marginBottom = "10px";
+
+const businessFilter = document.createElement("select");
+businessFilter.style.width = "100%";
+businessFilter.style.padding = "12px";
+businessFilter.style.marginBottom = "10px";
+
+const allBusinessesOption = document.createElement("option");
+allBusinessesOption.value = "";
+allBusinessesOption.textContent = "All Businesses";
+businessFilter.appendChild(allBusinessesOption);
+
+const businessNames = [
+  ...new Set(
+    enquiries
+      .map(item => item.business_name)
+      .filter(Boolean)
+  )
+].sort();
+
+businessNames.forEach(function (name) {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  businessFilter.appendChild(option);
+});
+
+const statusFilter = document.createElement("select");
+statusFilter.style.width = "100%";
+statusFilter.style.padding = "12px";
+statusFilter.style.marginBottom = "10px";
+
+const statusFilters = [
+  { value: "", label: "All Statuses" },
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "in_progress", label: "In Progress" },
+  { value: "completed", label: "Completed" }
+];
+
+statusFilters.forEach(function (item) {
+  const option = document.createElement("option");
+  option.value = item.value;
+  option.textContent = item.label;
+  statusFilter.appendChild(option);
+});
+
+const countMessage = document.createElement("p");
+const filterFeedback = document.createElement("p");
+
+controls.appendChild(searchInput);
+controls.appendChild(businessFilter);
+controls.appendChild(statusFilter);
+controls.appendChild(countMessage);
+controls.appendChild(filterFeedback);
+
+list.appendChild(controls);
+
+const resultsContainer = document.createElement("div");
+list.appendChild(resultsContainer);
+
+// DISPLAY MATCHING ENQUIRIES
+
+function renderEnquiries() {
+  resultsContainer.replaceChildren();
+
+  const searchTerm = searchInput.value.trim().toLowerCase();
+  const selectedBusiness = businessFilter.value;
+
+  const selectedStatus = statusFilter.value;
+
+  const filteredEnquiries = enquiries.filter(function (enquiry) {
+    const customerName =
+      (enquiry.customer_name || "").toLowerCase();
+
+    const customerContact =
+      (enquiry.customer_contact || "").toLowerCase();
+
+    const matchesSearch =
+      customerName.includes(searchTerm) ||
+      customerContact.includes(searchTerm);
+
+    const matchesBusiness =
+      !selectedBusiness ||
+      enquiry.business_name === selectedBusiness;
+
+    const matchesStatus =
+      !selectedStatus ||
+      enquiry.enquiry_status === selectedStatus;
+
+    return matchesSearch && matchesBusiness && matchesStatus;
+  });
+
+  countMessage.textContent =
+    "Showing " + filteredEnquiries.length +
+    " of " + enquiries.length + " historical enquiries.";
+
+  if (filteredEnquiries.length === 0) {
+    resultsContainer.textContent =
+      "No matching historical enquiries found.";
+    return;
+  }
+
+  filteredEnquiries.forEach(function (enquiry) {
+    const card = document.createElement("div");
+    card.style.border = "1px solid #35516d";
+    card.style.padding = "15px";
+    card.style.marginBottom = "15px";
+    card.style.borderRadius = "8px";
+
+    function addDetail(label, value) {
+      const paragraph = document.createElement("p");
+      const strong = document.createElement("strong");
+
+      strong.textContent = label + ": ";
+      paragraph.appendChild(strong);
+      paragraph.appendChild(
+        document.createTextNode(value || "Not provided")
+      );
+
+      card.appendChild(paragraph);
+    }
+
+    addDetail("Business", enquiry.business_name);
+    addDetail("Customer", enquiry.customer_name);
+    addDetail("Contact", enquiry.customer_contact);
+    addDetail("Service", enquiry.service_requested);
+    addDetail("Description", enquiry.project_description);
+    addDetail("Budget", enquiry.project_budget);
+
+    // STATUS MANAGEMENT
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Update Status: ";
+
+    const statusSelect = document.createElement("select");
+    statusSelect.style.padding = "10px";
+    statusSelect.style.margin = "8px";
+    statusSelect.style.borderRadius = "6px";
+    statusSelect.style.maxWidth = "100%";
+
+    const statuses = [
+      { value: "new", label: "New" },
+      { value: "contacted", label: "Contacted" },
+      { value: "in_progress", label: "In Progress" },
+      { value: "completed", label: "Completed" }
+    ];
+
+    statuses.forEach(function (status) {
+      const option = document.createElement("option");
+      option.value = status.value;
+      option.textContent = status.label;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = enquiry.enquiry_status || "new";
+
+    statusLabel.appendChild(statusSelect);
+    card.appendChild(statusLabel);
+
+    const updateButton = document.createElement("button");
+    updateButton.type = "button";
+    updateButton.textContent = "Update Status";
+
+    const statusMessage = document.createElement("p");
+
+    updateButton.addEventListener("click", async function () {
+      updateButton.disabled = true;
+      updateButton.textContent = "Updating...";
+
+let updateSucceeded = false;
+      try {
+        const { data: sessionData, error: sessionError } =
+          await supabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+          throw new Error("Please log in again.");
+        }
+
+        const response = await fetch(
+          "/api/update-historical-enquiry",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization:
+                "Bearer " + sessionData.session.access_token
+            },
+            body: JSON.stringify({
+              id: enquiry.id,
+              enquiry_status: statusSelect.value
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Could not update status."
+          );
+        }
+
+    enquiry.enquiry_status = statusSelect.value;
+
+filterFeedback.textContent =
+  "Status updated successfully!";
+
+updateSucceeded = true;
+
+      } catch (error) {
+        statusMessage.textContent =
+          error.message || "Something went wrong.";
+
+
+} finally {
+  updateButton.disabled = false;
+  updateButton.textContent = "Update Status";
+
+  if (updateSucceeded) {
+    renderEnquiries();
+  }
+}
+    });
+
+    card.appendChild(document.createElement("br"));
+    card.appendChild(updateButton);
+    card.appendChild(statusMessage);
+
+    addDetail(
+      "Date",
+      enquiry.created_at
+        ? new Date(enquiry.created_at).toLocaleString()
+        : "Not available"
+    );
+
+    resultsContainer.appendChild(card);
+  });
+}
+
+// UPDATE RESULTS WHEN FILTERS CHANGE
+
+searchInput.addEventListener("input", renderEnquiries);
+businessFilter.addEventListener("change", renderEnquiries);
+statusFilter.addEventListener("change", renderEnquiries);
+
+renderEnquiries();
+
+message.textContent =
+  "Historical enquiries loaded successfully: " + enquiries.length;
+
+  } catch (error) {
+    list.textContent = "";
+    message.textContent =
+      error.message || "Something went wrong.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Load Historical Enquiries";
+  }
+});
+
+  // LOAD UNIVERSAL BUSINESS CUSTOMER ENQUIRIES
+
+  async function loadBusinessEnquiries() {
+    if (!requireSupabase("businessEnquiriesMessage")) return;
+
+    if (!currentUser || !selectedBusinessId) {
+      showMessage(
+        "businessEnquiriesMessage",
+        "Please open a business workspace first.",
+        true
+      );
+      return;
+    }
+
+    const button = $("loadBusinessEnquiries");
+    const list = $("businessEnquiriesList");
+
+    button.disabled = true;
+    button.textContent = "Loading...";
+
+    list.textContent = "Loading customer enquiries...";
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Please log in again.");
+
+      }
+
+      const response = await fetch(
+        "/api/get-customer-enquiries",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization":
+              "Bearer " + sessionData.session.access_token
+          },
+          body: JSON.stringify({
+            business_id: selectedBusinessId
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Could not load enquiries."
+        );
+      }
+
+      list.replaceChildren();
+
+      if (!result.enquiries || result.enquiries.length === 0) {
+        list.textContent =
+          "No customer enquiries have been received yet.";
+
+        showMessage(
+          "businessEnquiriesMessage",
+          "Enquiries loaded successfully: 0"
+        );
+
+        return;
+      }
+
+      result.enquiries.forEach((enquiry) => {
+  const card = document.createElement("div");
+
+  card.style.cssText =
+    "padding:15px;margin:12px 0;border:1px solid #35516d;border-radius:10px;";
+
+  const name = document.createElement("h3");
+  name.textContent = enquiry.customer_name || "Customer";
+
+  const contact = document.createElement("p");
+  contact.textContent =
+    "Contact: " + (enquiry.customer_contact || "Not provided");
+
+  const service = document.createElement("p");
+  service.textContent =
+    "Service: " + (enquiry.service_requested || "Not specified");
+
+  const description = document.createElement("p");
+  description.textContent =
+    "Project: " + (enquiry.project_description || "Not provided");
+
+  const budget = document.createElement("p");
+  budget.textContent =
+    "Budget: " + (enquiry.project_budget || "Not specified");
+
+  const statusLabel = document.createElement("label");
+  statusLabel.textContent = "Enquiry Status: ";
+
+  const statusSelect = document.createElement("select");
+
+  const statuses = [
+    { value: "new", label: "New" },
+    { value: "contacted", label: "Contacted" },
+    { value: "in_progress", label: "In Progress" },
+    { value: "completed", label: "Completed" }
+  ];
+
+  statuses.forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item.value;
+    option.textContent = item.label;
+    statusSelect.appendChild(option);
+  });
+
+  statusSelect.value = enquiry.enquiry_status || "new";
+
+  statusLabel.appendChild(statusSelect);
+
+  const updateButton = document.createElement("button");
+  updateButton.type = "button";
+  updateButton.textContent = "Update Status";
+
+  const statusMessage = document.createElement("p");
+
+  updateButton.addEventListener("click", async () => {
+    updateButton.disabled = true;
+    updateButton.textContent = "Updating...";
+    statusMessage.textContent = "";
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Please log in again.");
+      }
+
+      const updateResponse = await fetch(
+        "/api/update-customer-enquiry",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization":
+              "Bearer " + sessionData.session.access_token
+          },
+          body: JSON.stringify({
+            business_id: selectedBusinessId,
+            id: enquiry.id,
+            enquiry_status: statusSelect.value
+          })
+        }
+      );
+
+      const updateResult = await updateResponse.json();
+
+      if (!updateResponse.ok || !updateResult.success) {
+        throw new Error(
+          updateResult.error || "Could not update status."
+        );
+      }
+
+      statusMessage.textContent = "Status updated successfully.";
+
+    } catch (error) {
+      statusMessage.textContent =
+        error.message || "Something went wrong.";
+
+    } finally {
+      updateButton.disabled = false;
+      updateButton.textContent = "Update Status";
+    }
+  });
+
+  const date = document.createElement("p");
+  date.textContent =
+    "Received: " +
+    (enquiry.created_at
+      ? new Date(enquiry.created_at).toLocaleString()
+      : "Unknown");
+
+  card.append(
+    name,
+    contact,
+    service,
+    description,
+    budget,
+    statusLabel,
+    updateButton,
+    statusMessage,
+    date
+  );
+
+  list.appendChild(card);
+});
+
+      showMessage(
+        "businessEnquiriesMessage",
+        "Enquiries loaded successfully: " +
+          result.enquiries.length
+      );
+
+    } catch (error) {
+      list.textContent = "Unable to load enquiries.";
+
+      showMessage(
+        "businessEnquiriesMessage",
+        error.message,
+        true
+      );
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Load Customer Enquiries";
+    }
+  }
+
+  $("loadBusinessEnquiries").addEventListener(
+    "click",
+    loadBusinessEnquiries
+  );
+  // SAVE BUSINESS WORKSPACE CHANGES
+
+  $("workspaceForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!requireSupabase("workspaceMessage")) return;
+
+    if (!selectedBusinessId) {
+      showMessage(
+        "workspaceMessage",
+        "Please select a business.",
+        true
+      );
+      return;
+    }
+
+    const saveButton = $("saveWorkspaceButton");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    showMessage("workspaceMessage", "Saving changes...");
+
+    const updates = {
+      business_name: $("editBusinessName").value.trim(),
+      description: $("editDescription").value.trim(),
+      phone: $("editPhone").value.trim(),
+      email: $("editEmail").value.trim(),
+      website: $("editWebsite").value.trim(),
+      updated_at: new Date().toISOString()
+    };
+
+    try {
+      const { data, error } = await supabase
+        .from("businesses")
+        .update(updates)
+        .eq("id", selectedBusinessId)
+        .select("id")
+        .maybeSingle();
+
+      if (error) {
+        showMessage("workspaceMessage", error.message, true);
+        return;
+      }
+
+      if (!data) {
+        showMessage(
+          "workspaceMessage",
+          "No business was updated. Check your permissions.",
+          true
+        );
+        return;
+      }
+
+      showMessage(
+        "workspaceMessage",
+        "Business profile saved successfully!"
+      );
+
+      await loadBusinesses();
+
+    } catch (error) {
+      showMessage(
+        "workspaceMessage",
+        "An unexpected error occurred: " + error.message,
+        true
+      );
+
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Business Changes";
+    }
+  });
+
+  // CANCEL WORKSPACE EDITING
+
+  $("cancelWorkspace").addEventListener("click", () => {
+    selectedBusinessId = null;
+
+    $("workspaceEditor").style.display = "none";
+    $("chatbotSection").style.display = "none";
+
+    $("workspaceForm").reset();
+    $("chatbotForm").reset();
+
+    showMessage("workspaceMessage", "");
+    showMessage("chatbotMessage", "");
+  });
+
+  // LOAD CHATBOT FOR THE SELECTED BUSINESS
+
+  async function loadChatbot(business) {
+    if (!requireSupabase("chatbotMessage")) return;
+    if (!selectedBusinessId) return;
+
+    $("chatbotStatus").textContent =
+      "Loading chatbot settings...";
+
+    showMessage("chatbotMessage", "");
+
+    $("chatbotForm").reset();
+
+    const { data, error } = await supabase
+      .from("chatbots")
+
+.select(
+  "id, business_id, bot_name, welcome_message, business_information, custom_instructions, is_active"
+)
+      .eq("business_id", selectedBusinessId)
+      .maybeSingle();
+
+    if (error) {
+      $("chatbotStatus").textContent =
+        "Could not load chatbot settings.";
+
+      showMessage(
+        "chatbotMessage",
+        "Chatbot loading error: " + error.message,
+        true
+      );
+      return;
+    }
+
+    if (data) {
+      $("botName").value = data.bot_name || "";
+      $("botWelcome").value =
+        data.welcome_message || "";
+
+      $("botInformation").value =
+        data.business_information || "";
+
+$("botInstructions").value =
+  data.custom_instructions || "";
+
+      $("botActive").checked = data.is_active === true;
+
+      $("chatbotStatus").textContent =
+        data.is_active
+          ? "Chatbot settings loaded — Active"
+          : "Chatbot settings loaded — Inactive";
+
+    } else {
+      $("botName").value =
+        business.business_name + " Assistant";
+
+      $("botWelcome").value =
+        "Hello! Welcome to " + business.business_name +
+        ". How can I help you today?";
+
+      $("botInformation").value =
+        business.description || "";
+
+$("botInstructions").value = "";
+
+      $("botActive").checked = true;
+
+      $("chatbotStatus").textContent =
+        "New chatbot — Not saved yet";
+    }
+  }
+
+  // CREATE OR UPDATE CHATBOT
+
+  $("chatbotForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!requireSupabase("chatbotMessage")) return;
+
+    if (!selectedBusinessId) {
+      showMessage(
+        "chatbotMessage",
+        "Please open a business workspace first.",
+        true
+      );
+      return;
+    }
+
+    const saveButton = $("saveChatbotButton");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving chatbot...";
+
+    showMessage("chatbotMessage", "Saving chatbot settings...");
+
+    const chatbotData = {
+  business_id: selectedBusinessId,
+  bot_name: $("botName").value.trim(),
+  welcome_message: $("botWelcome").value.trim(),
+  business_information: $("botInformation").value.trim(),
+  custom_instructions: $("botInstructions").value.trim(),
+  is_active: $("botActive").checked,
+  updated_at: new Date().toISOString()
+};
+
+    if (!chatbotData.bot_name) {
+      showMessage(
+        "chatbotMessage",
+        "Please enter a chatbot name.",
+        true
+      );
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Chatbot";
+      return;
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from("chatbots")
+        .upsert(chatbotData, {
+          onConflict: "business_id"
+        })
+        .select()
+        .single();
+
+      if (error) {
+        showMessage(
+          "chatbotMessage",
+          "Could not save chatbot: " + error.message,
+          true
+        );
+        return;
+      }
+
+      $("chatbotStatus").textContent =
+        data.is_active
+          ? "Chatbot settings saved — Active"
+          : "Chatbot settings saved — Inactive";
+
+      showMessage(
+        "chatbotMessage",
+        "Your chatbot settings have been saved successfully!"
+      );
+
+    } catch (error) {
+      showMessage(
+        "chatbotMessage",
+        "Unexpected error: " + error.message,
+        true
+      );
+
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Chatbot";
+    }
+  });
+
+  // ==========================================
+  // STREZLESS AI CHAT TEST
+  // ==========================================
+
+  let aiChatHistory = [];
+
+  let aiChatHistoryBusinessId = null;
+
+  // START A NEW CONVERSATION
+
+  $("newAIChatButton").addEventListener("click", () => {
+    aiChatHistory = [];
+    aiChatHistoryBusinessId = selectedBusinessId;
+
+    $("aiChatMessages").innerHTML = `
+      <p style="color:#172033;">
+        New conversation started. How can I help you?
+      </p>
+    `;
+
+    $("aiChatInput").value = "";
+    $("aiChatStatus").textContent = "";
+
+    hideAITyping();
+  });
+
+  // SAFELY ESCAPE HTML
+
+  function escapeAIHTML(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // FORMAT AI RESPONSES
+
+  function formatAIMessage(message) {
+    const escaped = escapeAIHTML(message);
+    const lines = escaped.split("\n");
+    const output = [];
+
+    let inList = false;
+    let listType = "";
+
+    function closeList() {
+      if (inList) {
+        output.push(listType === "ol" ? "</ol>" : "</ul>");
+        inList = false;
+        listType = "";
+      }
+    }
+
+    for (const line of lines) {
+
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        closeList();
+        continue;
+      }
+
+      if (/^---+$/.test(trimmed)) {
+        closeList();
+        output.push("<hr>");
+        continue;
+      }
+
+      const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+
+      if (heading) {
+        closeList();
+
+        const level = heading[1].length;
+
+        output.push(
+          `<h${level}>${heading[2]}</h${level}>`
+        );
+
+        continue;
+      }
+
+      const bullet = trimmed.match(/^[-*]\s+(.+)$/);
+
+      if (bullet) {
+        if (!inList || listType !== "ul") {
+          closeList();
+          output.push("<ul>");
+          inList = true;
+          listType = "ul";
+        }
+
+        output.push(`<li>${bullet[1]}</li>`);
+        continue;
+      }
+
+      const numbered = trimmed.match(/^\d+\.\s+(.+)$/);
+
+      if (numbered) {
+        if (!inList || listType !== "ol") {
+          closeList();
+          output.push("<ol>");
+          inList = true;
+          listType = "ol";
+        }
+
+        output.push(`<li>${numbered[1]}</li>`);
+        continue;
+      }
+
+      closeList();
+
+      output.push(`<p>${trimmed}</p>`);
+    }
+
+    closeList();
+
+    return output.join("")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>");
+  }
+
+  // ADD A MESSAGE TO THE CHAT
+
+  function addAIChatMessage(role, message) {
+    const container = $("aiChatMessages");
+
+    const item = document.createElement("div");
+
+    item.style.padding = "14px";
+    item.style.margin = "10px 0";
+    item.style.borderRadius = "10px";
+    item.style.fontSize = "16px";
+    item.style.lineHeight = "1.7";
+    item.style.color = "#172033";
+    item.style.overflowWrap = "anywhere";
+    item.style.fontWeight = "400";
+
+    item.style.background =
+      role === "user" ? "#dceeff" : "#e8f5e9";
+
+    const label = document.createElement("strong");
+
+    label.textContent =
+      role === "user" ? "You:" : "STREZLESS AI:";
+
+    label.style.display = "block";
+    label.style.color = "#102a43";
+    label.style.fontWeight = "700";
+    label.style.marginBottom = "6px";
+
+    const content = document.createElement("div");
+
+    content.innerHTML = formatAIMessage(message);
+    content.style.color = "#172033";
+
+    item.appendChild(label);
+    item.appendChild(content);
+
+    // ADD COPY BUTTON TO AI RESPONSES
+
+    if (role === "assistant") {
+      const copyButton = document.createElement("button");
+
+      copyButton.type = "button";
+      copyButton.textContent = "📋 Copy";
+      copyButton.style.display = "inline-block";
+      copyButton.style.marginTop = "12px";
+      copyButton.style.padding = "8px 14px";
+      copyButton.style.border = "1px solid #2563eb";
+      copyButton.style.borderRadius = "7px";
+      copyButton.style.background = "#ffffff";
+      copyButton.style.color = "#1d4ed8";
+      copyButton.style.cursor = "pointer";
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(message);
+          } else {
+            const temp = document.createElement("textarea");
+
+            temp.value = message;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+
+            document.body.appendChild(temp);
+            temp.select();
+
+            const copied = document.execCommand("copy");
+
+            temp.remove();
+
+            if (!copied) {
+              throw new Error("Copy failed");
+            }
+          }
+
+          copyButton.textContent = "✓ Copied!";
+
+        } catch (error) {
+          copyButton.textContent = "Copy unavailable";
+        }
+      });
+
+      item.appendChild(copyButton);
+    }
+
+    container.appendChild(item);
+
+    container.style.background = "#f5f5f5";
+    container.style.color = "#172033";
+
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // SHOW AI TYPING INDICATOR
+
+  function showAITyping() {
+    const container = $("aiChatMessages");
+
+    hideAITyping();
+
+    const typing = document.createElement("p");
+
+
+    typing.id = "aiTypingIndicator";
+    typing.textContent = "STREZLESS AI is typing...";
+    typing.style.color = "#263b50";
+    typing.style.fontSize = "15px";
+    typing.style.fontStyle = "italic";
+    typing.style.padding = "10px";
+    typing.style.margin = "8px 0";
+
+    container.appendChild(typing);
+
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // REMOVE AI TYPING INDICATOR
+
+  function hideAITyping() {
+    const typing = $("aiTypingIndicator");
+
+    if (typing) {
+      typing.remove();
+    }
+  }
+
+  // SEND MESSAGE TO STREZLESS AI
+
+  $("aiChatForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!requireSupabase("aiChatStatus")) return;
+
+    const input = $("aiChatInput");
+    const sendButton = $("aiChatSendButton");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    if (!selectedBusinessId) {
+      showMessage(
+        "aiChatStatus",
+        "Please open a business workspace first.",
+        true
+      );
+
+      return;
+    }
+
+    // RESET HISTORY WHEN BUSINESS CHANGES
+
+    if (aiChatHistoryBusinessId !== selectedBusinessId) {
+      aiChatHistory = [];
+      aiChatHistoryBusinessId = selectedBusinessId;
+
+      $("aiChatMessages").innerHTML = "";
+    }
+
+    // CHECK LOGIN SESSION
+
+    const {
+      data: sessionData,
+      error: sessionError
+    } = await supabase.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+      showMessage(
+        "aiChatStatus",
+        "Please log in again.",
+        true
+      );
+
+      return;
+    }
+
+    // DISPLAY USER MESSAGE
+
+    addAIChatMessage("user", message);
+
+    aiChatHistory.push({
+      role: "user",
+      content: message
+    });
+
+    input.value = "";
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking...";
+
+    showAITyping();
+
+    showMessage(
+      "aiChatStatus",
+      "STREZLESS AI is thinking..."
+    );
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+
+          "Authorization":
+            "Bearer " + sessionData.session.access_token
+        },
+
+        body: JSON.stringify({
+          business_id: selectedBusinessId,
+          message: message,
+          history: aiChatHistory.slice(0, -1)
+        })
+      });
+
+      const responseText = await response.text();
+
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+
+      } catch {
+        throw new Error(
+          "Server returned HTML instead of JSON. HTTP status: " +
+          response.status +
+          ". Response: " +
+          responseText.slice(0, 250)
+        );
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "The AI request failed."
+        );
+      }
+
+      if (!result.reply) {
+        throw new Error("The AI returned an empty response.");
+      }
+
+      // DISPLAY AI RESPONSE
+
+      addAIChatMessage("assistant", result.reply);
+
+      aiChatHistory.push({
+        role: "assistant",
+        content: result.reply
+      });
+
+      showMessage(
+        "aiChatStatus",
+        "Reply received successfully."
+      );
+
+    } catch (error) {
+      showMessage(
+        "aiChatStatus",
+        error.message || "Something went wrong.",
+        true
+      );
+
+    } finally {
+      hideAITyping();
+
+      sendButton.disabled = false;
+      sendButton.textContent = "Send Message";
+
+      input.focus();
+    }
+  });
+
+  // ==========================================
+  // END STREZLESS AI CHAT TEST
+  // ==========================================
+
+
+  // REGISTER A BUSINESS
+
+  $("businessForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!requireSupabase("businessMessage")) return;
+
+    showMessage(
+      "businessMessage",
+      "Registering your business..."
+    );
+
+    const businessName = $("businessName").value.trim();
+
+    if (!businessName) {
+      showMessage(
+        "businessMessage",
+        "Enter a business name.",
+        true
+      );
+      return;
+    }
+
+    const { data: userData, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      showMessage(
+        "businessMessage",
+        "Please log in again.",
+        true
+      );
+
+      showAuthForms();
+      return;
+    }
+
+    const { error } = await supabase
+      .from("businesses")
+      .insert({
+        business_name: businessName,
+        owner_id: userData.user.id
+      });
+
+    if (error) {
+      showMessage("businessMessage", error.message, true);
+      return;
+    }
+
+    $("businessForm").reset();
+
+    showMessage(
+      "businessMessage",
+      "Business registered successfully."
+    );
+
+    await loadBusinesses();
+  });
+
+  // RESTORE EXISTING LOGIN SESSION
+
+  if (supabase) {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) {
+      showMessage("loginMessage", sessionError.message, true);
+    }
+
+    if (sessionData?.session) {
+      showDashboard(sessionData.session.user);
+    } else {
+      showAuthForms();
+    }
+  } else {
+    showAuthForms();
+    showMessage(
+      "loginMessage",
+      "Supabase setup is incomplete. Public website sections are available, but account features are disabled until you add the public key.",
+      true
+    );
+  }
+
+  // Login and logout handlers update the page directly; no duplicate auth watcher.
+
+  // Customer-enquiry loading and status management are handled by the single listener below.
+
+</script>
+
+<script>
+// PUBLIC CUSTOMER ENQUIRY FORM
+const customerEnquiryForm = document.getElementById("customerEnquiryForm");
+customerEnquiryForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const form = this;
+  const message = document.getElementById("enquiryMessage");
+  const submitButton = form.querySelector('button[type="submit"]');
+  const turnstileToken = form.querySelector('[name="cf-turnstile-response"]')?.value;
+
+  if (!turnstileToken) {
+    message.textContent = "Please complete the security verification.";
+    return;
+  }
+  if (!document.getElementById("enquiryConsent").checked) {
+    message.textContent = "Please confirm consent before submitting.";
+    return;
+  }
+
+  const data = {
+    customer_name: document.getElementById("customerName").value.trim(),
+    customer_contact: document.getElementById("customerContact").value.trim(),
+    service_requested: document.getElementById("serviceRequested").value,
+    project_description: document.getElementById("projectDescription").value.trim(),
+    project_budget: document.getElementById("projectBudget").value.trim(),
+    consent_given: document.getElementById("enquiryConsent").checked,
+    turnstile_token: turnstileToken
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+  message.textContent = "";
+
+  try {
+    const response = await fetch("/api/submit-petitibraheem-enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); }
+    catch { throw new Error("Server returned an unexpected response (HTTP " + response.status + "). Backend API may not be deployed."); }
+    if (!response.ok || !result.success) throw new Error(result.error || "Submission failed.");
+
+    message.textContent = "Thank you! Your enquiry has been submitted successfully.";
+    form.reset();
+  } catch (error) {
+    message.textContent = error.message || "Something went wrong. Please try again.";
+  } finally {
+    if (window.turnstile) {
+      try { window.turnstile.reset(); } catch (_) {}
+    }
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Enquiry";
+  }
+});
+
+// UNIVERSAL PUBLIC BUSINESS ENQUIRY SYSTEM
+
+const publicBusinessSelect =
+  document.getElementById("publicBusinessSelect");
+
+const businessEnquiryForm =
+  document.getElementById("businessEnquiryForm");
+
+const publicEnquiryMessage =
+  document.getElementById("publicEnquiryMessage");
+
+// LOAD BUSINESSES FOR CUSTOMERS
+
+async function loadPublicBusinesses() {
+  try {
+    publicBusinessSelect.innerHTML =
+      '<option value="">Loading businesses...</option>';
+
+    const response = await fetch("/api/get-public-businesses");
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Could not load businesses."
+      );
+    }
+
+    publicBusinessSelect.innerHTML =
+      '<option value="">Choose a business</option>';
+
+    if (!result.businesses || result.businesses.length === 0) {
+      publicBusinessSelect.innerHTML =
+        '<option value="">No businesses available yet</option>';
+      return;
+    }
+
+    result.businesses.forEach((business) => {
+      const option = document.createElement("option");
+
+      option.value = business.id;
+      option.textContent = business.business_name;
+
+      publicBusinessSelect.appendChild(option);
+    });
+
+  } catch (error) {
+    publicBusinessSelect.innerHTML =
+      '<option value="">Could not load businesses</option>';
+
+    publicEnquiryMessage.textContent = error.message;
+  }
+}
+
+// SUBMIT CUSTOMER ENQUIRY
+
+businessEnquiryForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const submitButton =
+    document.getElementById("publicEnquirySubmit");
+
+  const turnstileToken =
+    this.querySelector('[name="cf-turnstile-response"]')?.value;
+
+  if (!publicBusinessSelect.value) {
+    publicEnquiryMessage.textContent =
+      "Please choose a business.";
+    return;
+  }
+
+  if (!document.getElementById("publicEnquiryConsent").checked) {
+    publicEnquiryMessage.textContent =
+      "Please confirm your consent.";
+    return;
+  }
+
+  if (!turnstileToken) {
+    publicEnquiryMessage.textContent =
+      "Please complete the security verification.";
+    return;
+  }
+
+  const data = {
+    business_id: publicBusinessSelect.value,
+
+    customer_name:
+      document.getElementById("publicCustomerName").value.trim(),
+
+    customer_contact:
+      document.getElementById("publicCustomerContact").value.trim(),
+
+    service_requested:
+      document.getElementById("publicServiceRequested").value.trim(),
+
+    project_description:
+      document.getElementById("publicProjectDescription").value.trim(),
+
+    project_budget:
+      document.getElementById("publicProjectBudget").value.trim(),
+
+    consent_given:
+      document.getElementById("publicEnquiryConsent").checked,
+
+    turnstile_token: turnstileToken
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+  publicEnquiryMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/submit-enquiry", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Your enquiry could not be submitted."
+      );
+    }
+
+    publicEnquiryMessage.textContent =
+      "Thank you! Your enquiry has been submitted successfully.";
+
+    businessEnquiryForm.reset();
+
+  } catch (error) {
+    publicEnquiryMessage.textContent =
+      error.message || "Something went wrong. Please try again.";
+
+  } finally {
+    if (window.turnstile) {
+      try { window.turnstile.reset(); } catch (_) {}
+    }
+    submitButton.disabled = false;
+    submitButton.textContent = "Send Enquiry";
+  }
+});
+
+// LOAD BUSINESS LIST WHEN PAGE OPENS
+
+loadPublicBusinesses();
+
+// STREZLESS AI BUSINESS INTELLIGENCE DASHBOARD
+
+const businessIntelligenceButton =
+  document.getElementById("loadBusinessIntelligence");
+
+if (businessIntelligenceButton) {
+  businessIntelligenceButton.addEventListener("click", async () => {
+
+    if (!window.requireSupabase("businessIntelligenceMessage")) return;
+
+    const client = window.supabaseClient;
+
+    if (!client) {
+      document.getElementById("businessIntelligenceMessage").textContent =
+        "Supabase is not available. Please refresh the page.";
+      return;
+    }
+
+    businessIntelligenceButton.disabled = true;
+    businessIntelligenceButton.textContent = "Loading Report...";
+
+    document.getElementById("businessIntelligenceMessage").textContent =
+      "Collecting your business enquiry data...";
+
+    document.getElementById("businessIntelligenceContent").textContent =
+      "Please wait while your report is prepared.";
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await client.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Your session has expired. Please log in again.");
+      }
+
+      const response = await fetch(
+        "/api/get-business-intelligence",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization:
+              `Bearer ${sessionData.session.access_token}`
+          },
+          body: JSON.stringify({})
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Could not load business intelligence."
+        );
+      }
+
+      const content =
+        document.getElementById("businessIntelligenceContent");
+
+      content.replaceChildren();
+
+      const enquiries = result.enquiries || [];
+
+      // BUSINESS INTELLIGENCE DATE FILTER
+
+      const dateRange = document.getElementById("businessDateRange");
+
+      const selectedRange = dateRange
+        ? dateRange.value
+        : "all";
+
+      const now = new Date();
+
+      let filteredEnquiries = enquiries;
+
+      if (selectedRange === "today") {
+        filteredEnquiries = enquiries.filter(item => {
+          const date = new Date(item.created_at);
+
+          return (
+            !isNaN(date.getTime()) &&
+            date.getFullYear() === now.getFullYear() &&
+            date.getMonth() === now.getMonth() &&
+            date.getDate() === now.getDate()
+          );
+        });
+      }
+
+      if (selectedRange === "7" || selectedRange === "30") {
+        const days = Number(selectedRange);
+
+        const startDate = new Date(now);
+        startDate.setDate(startDate.getDate() - (days - 1));
+        startDate.setHours(0, 0, 0, 0);
+
+        filteredEnquiries = enquiries.filter(item => {
+          const date = new Date(item.created_at);
+
+          return (
+            !isNaN(date.getTime()) &&
+            date >= startDate &&
+            date <= now
+          );
+        });
+      }
+
+      // PREPARE BUSINESS INTELLIGENCE CHART DATA
+
+      const statusLabels = [
+        "New",
+        "Contacted",
+        "In Progress",
+        "Completed"
+      ];
+
+      const statusValues = [
+        filteredEnquiries.filter(item => item.enquiry_status === "new").length,
+        filteredEnquiries.filter(item => item.enquiry_status === "contacted").length,
+        filteredEnquiries.filter(item => item.enquiry_status === "in_progress").length,
+        filteredEnquiries.filter(item => item.enquiry_status === "completed").length
+      ];
+
+      const businessChartCounts = {};
+
+      filteredEnquiries.forEach(item => {
+        const name = item.business_name || "Unknown Business";
+        businessChartCounts[name] =
+          (businessChartCounts[name] || 0) + 1;
+      });
+
+      // PREPARE ENQUIRY TREND DATA
+
+      const dailyTrend = {};
+      const weeklyTrend = {};
+      const monthlyTrend = {};
+
+      filteredEnquiries.forEach(item => {
+        if (!item.created_at) return;
+
+        const date = new Date(item.created_at);
+
+        if (isNaN(date.getTime())) return;
+
+        const dailyKey =
+          date.getFullYear() + "-" +
+          String(date.getMonth() + 1).padStart(2, "0") + "-" +
+          String(date.getDate()).padStart(2, "0");
+
+        const monthlyKey =
+          date.getFullYear() + "-" +
+          String(date.getMonth() + 1).padStart(2, "0");
+
+        const weekDate = new Date(date);
+        weekDate.setHours(0, 0, 0, 0);
+
+        const day = weekDate.getDay();
+
+        weekDate.setDate(
+          weekDate.getDate() - ((day + 6) % 7)
+        );
+
+        const weeklyKey =
+          weekDate.getFullYear() + "-" +
+          String(weekDate.getMonth() + 1).padStart(2, "0") + "-" +
+          String(weekDate.getDate()).padStart(2, "0");
+
+        dailyTrend[dailyKey] = (dailyTrend[dailyKey] || 0) + 1;
+        weeklyTrend[weeklyKey] = (weeklyTrend[weeklyKey] || 0) + 1;
+        monthlyTrend[monthlyKey] = (monthlyTrend[monthlyKey] || 0) + 1;
+      });
+
+      const sources = result.sources || {};
+
+      // CALCULATE DATE-FILTERED ENQUIRY SOURCES
+
+      const filteredSources = {
+        petitibraheem: filteredEnquiries.filter(
+          item => item.source === "petitibraheem"
+        ).length,
+
+        current_businesses: filteredEnquiries.filter(
+          item => item.source === "current_business"
+        ).length,
+
+        historical_businesses: filteredEnquiries.filter(
+          item => item.source === "historical_business"
+        ).length
+      };
+
+      const total = filteredEnquiries.length;
+
+      const countStatus = status =>
+        filteredEnquiries.filter(
+          item => item.enquiry_status === status
+        ).length;
+
+      const newCount = countStatus("new");
+      const contactedCount = countStatus("contacted");
+      const inProgressCount = countStatus("in_progress");
+      const completedCount = countStatus("completed");
+
+      const completionRate = total > 0
+        ? ((completedCount / total) * 100).toFixed(1)
+        : "0.0";
+
+      // SUMMARY CARDS
+
+      const summary = document.createElement("div");
+
+      summary.style.display = "grid";
+      summary.style.gridTemplateColumns =
+        "repeat(auto-fit,minmax(140px,1fr))";
+      summary.style.gap = "12px";
+      summary.style.marginTop = "20px";
+
+      const cards = [
+        ["Total Enquiries", total],
+        ["New", newCount],
+        ["Contacted", contactedCount],
+        ["In Progress", inProgressCount],
+        ["Completed", completedCount],
+        ["Completion Rate", completionRate + "%"]
+      ];
+
+      cards.forEach(([label, value]) => {
+        const card = document.createElement("div");
+
+        card.style.padding = "16px";
+        card.style.border = "1px solid #35516d";
+        card.style.borderRadius = "10px";
+
+        const heading = document.createElement("h4");
+        heading.textContent = label;
+
+        const number = document.createElement("p");
+        number.textContent = value;
+        number.style.fontSize = "24px";
+        number.style.fontWeight = "bold";
+
+        card.appendChild(heading);
+        card.appendChild(number);
+        summary.appendChild(card);
+      });
+
+      content.appendChild(summary);
+
+
+// BUSINESS INTELLIGENCE STATUS CHART
+
+// CHECK BUSINESS INTELLIGENCE CHART ELEMENTS
+
+if (window.businessStatusChart instanceof Chart) {
+  window.businessStatusChart.destroy();
+}
+
+window.businessStatusChart = new Chart(
+  document.getElementById("businessStatusChart"),
+  {
+    type: "doughnut",
+    data: {
+      labels: statusLabels,
+      datasets: [{
+        data: statusValues
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: "bottom"
+        }
+      }
+    }
+  }
+);
+
+// BUSINESS PERFORMANCE CHART
+
+if (window.businessPerformanceChart instanceof Chart) {
+  window.businessPerformanceChart.destroy();
+}
+
+window.businessPerformanceChart = new Chart(
+  document.getElementById("businessPerformanceChart"),
+  {
+    type: "bar",
+    data: {
+      labels: Object.keys(businessChartCounts),
+
+      datasets: [{
+        label: "Total Enquiries",
+        data: Object.values(businessChartCounts)
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            precision: 0
+          }
+        }
+      }
+    }
+  }
+);
+
+// BUSINESS ENQUIRY TREND CHART
+
+const trendSelector =
+  document.getElementById("businessTrendPeriod");
+
+function renderBusinessTrendChart() {
+  if (window.businessTrendChart instanceof Chart) {
+    window.businessTrendChart.destroy();
+  }
+
+  let selectedTrend = dailyTrend;
+  let trendTitle = "Daily Enquiries";
+
+  if (trendSelector.value === "weekly") {
+    selectedTrend = weeklyTrend;
+    trendTitle = "Weekly Enquiries";
+  }
+
+  if (trendSelector.value === "monthly") {
+    selectedTrend = monthlyTrend;
+    trendTitle = "Monthly Enquiries";
+  }
+
+  const sortedDates = Object.keys(selectedTrend).sort();
+
+  window.businessTrendChart = new Chart(
+    document.getElementById("businessTrendChart"),
+    {
+      type: "line",
+      data: {
+        labels: sortedDates,
+        datasets: [{
+          label: trendTitle,
+          data: sortedDates.map(
+            date => selectedTrend[date]
+          ),
+          tension: 0.3,
+          fill: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom"
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          }
+        }
+      }
+    }
+  );
+}
+
+renderBusinessTrendChart();
+
+if (trendSelector) {
+  trendSelector.onchange = renderBusinessTrendChart;
+}
+
+// ENQUIRY SOURCE SUMMARY
+
+const sourceHeading = document.createElement("h3");
+sourceHeading.textContent = "Enquiries by Source";
+sourceHeading.style.marginTop = "25px";
+
+content.appendChild(sourceHeading);
+
+const sourceList = document.createElement("ul");
+
+[
+  ["Petitibraheem Direct", filteredSources.petitibraheem],
+  ["Current Businesses", filteredSources.current_businesses],
+  ["Historical Businesses", filteredSources.historical_businesses]
+].forEach(([label, value]) => {
+  const item = document.createElement("li");
+  item.textContent = label + ": " + value;
+  sourceList.appendChild(item);
+});
+
+content.appendChild(sourceList);
+
+// BUSINESS PERFORMANCE
+
+const businessHeading = document.createElement("h3");
+businessHeading.textContent = "Business Performance";
+businessHeading.style.marginTop = "25px";
+
+content.appendChild(businessHeading);
+
+const businessCounts = {};
+
+filteredEnquiries.forEach(item => {
+  const name = item.business_name || "Unknown Business";
+
+  businessCounts[name] =
+    (businessCounts[name] || 0) + 1;
+});
+
+Object.entries(businessCounts).forEach(([name, count]) => {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = name + ": " + count + " enquiries";
+  content.appendChild(paragraph);
+});
+
+if (Object.keys(businessCounts).length === 0) {
+  const empty = document.createElement("p");
+  empty.textContent = "No business enquiries available yet.";
+  content.appendChild(empty);
+}
+
+document.getElementById("businessIntelligenceMessage").textContent =
+  "Business intelligence report loaded successfully.";
+
+} catch (error) {
+  document.getElementById("businessIntelligenceMessage").textContent =
+    error.message || "Could not load your report.";
+
+  document.getElementById("businessIntelligenceContent").textContent =
+    "Please try again.";
+
+} finally {
+  businessIntelligenceButton.disabled = false;
+  businessIntelligenceButton.textContent =
+    "Load Business Intelligence";
+}
+  });
+}
+
+// RELOAD BUSINESS INTELLIGENCE WHEN DATE FILTER CHANGES
+
+const businessDateRange =
+  document.getElementById("businessDateRange");
+
+if (businessDateRange && businessIntelligenceButton) {
+  businessDateRange.addEventListener("change", () => {
+    businessIntelligenceButton.click();
+  });
+}
+
+
+// STREZLESS AI - GENERATE BUSINESS INSIGHTS
+
+const generateBusinessInsightsButton =
+  document.getElementById("generateBusinessInsights");
+
+if (generateBusinessInsightsButton) {
+  generateBusinessInsightsButton.addEventListener("click", async () => {
+
+    if (!window.requireSupabase("businessInsightsMessage")) return;
+
+    const client = window.supabaseClient;
+
+    const message =
+      document.getElementById("businessInsightsMessage");
+
+    const content =
+      document.getElementById("businessInsightsContent");
+
+    const dateRange =
+      document.getElementById("businessDateRange");
+
+    const selectedRange = dateRange
+      ? dateRange.value
+      : "all";
+
+    generateBusinessInsightsButton.disabled = true;
+    generateBusinessInsightsButton.textContent =
+      "Generating Insights...";
+
+    message.textContent = "Analysing your business data...";
+    content.textContent = "Please wait...";
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await client.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Please log in again.");
+      }
+
+      const response = await fetch(
+        "/api/generate-business-insights",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization:
+              `Bearer ${sessionData.session.access_token}`
+          },
+          body: JSON.stringify({
+            date_range: selectedRange,
+            timezone_offset_minutes:
+              new Date().getTimezoneOffset()
+          })
+        }
+      );
+
+      const rawResponse = await response.text();
+      let result;
+      try {
+        result = JSON.parse(rawResponse);
+      } catch {
+        throw new Error("The server returned an unexpected response. Please check the AI insights API deployment.");
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Could not generate AI insights."
+        );
+      }
+
+      content.textContent = result.insights;
+      message.textContent =
+        "AI business insights generated successfully.";
+
+    } catch (error) {
+      message.textContent =
+        error.message || "Something went wrong.";
+
+      content.textContent =
+        "Please try again.";
+    } finally {
+      generateBusinessInsightsButton.disabled = false;
+      generateBusinessInsightsButton.textContent =
+        "Generate AI Insights";
+    }
+  });
+}
+
+</script>
+</body>
+</html>
