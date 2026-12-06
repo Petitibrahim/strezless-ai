@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="STREZLESS Advanced Translator and Scanner with Arabic root, grammar and gender analysis.">
+<meta name="description" content="STREZLESS Advanced Translator with AI sentence grammar, Arabic roots, harakat and document scanning.">
 <title>STREZLESS Smart Translator & Scanner</title>
 
 <style>
@@ -92,8 +92,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
  gap:9px;margin-top:10px
 }
 .analysis-item{
- background:#14263b;border-radius:9px;padding:10px;
- min-width:0
+ background:#14263b;border-radius:9px;padding:12px;
+ min-width:0;overflow-wrap:anywhere
 }
 .analysis-label{
  display:block;color:var(--muted);
@@ -112,13 +112,39 @@ button:disabled{opacity:.55;cursor:not-allowed}
  padding:4px 9px;font-size:12px;color:var(--muted);
  margin:2px
 }
+.grammar-card{
+ background:#091525;border:1px solid var(--border);
+ border-radius:13px;padding:16px;margin:14px 0;
+ min-width:0
+}
+.grammar-card h4{margin-bottom:12px}
+.grammar-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-top:12px
+}
+.grammar-description{
+ background:#14263b;border-radius:10px;
+ padding:12px;margin-top:10px;
+ overflow-wrap:anywhere
+}
+.grammar-word{
+ border-bottom:1px solid var(--border);
+ padding:12px 0
+}
+.grammar-word:last-child{border-bottom:0}
+.grammar-word strong{color:var(--accent)}
+.grammar-arabic{
+ direction:rtl;text-align:right;
+ font-size:21px;line-height:1.9;
+ font-family:Arial,"Noto Naskh Arabic",sans-serif
+}
 footer{
  border-top:1px solid var(--border);padding:24px 0;
  margin-top:35px;text-align:center;font-size:13px
 }
 [hidden]{display:none!important}
 @media(max-width:700px){
- .grid,.word-grid{grid-template-columns:1fr}
+ .grid,.word-grid,.grammar-grid{grid-template-columns:1fr}
  .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
  nav{gap:12px}
  .panel{padding:17px}
@@ -148,12 +174,13 @@ footer{
  <p>
   Translate words, sentences, paragraphs and documents between
   Arabic, English and French. Explore Arabic roots, masculine
-  and feminine forms, transliteration and grammar.
+  and feminine forms, transliteration and complete sentence grammar.
  </p>
  <span class="badge">Arabic ↔ English</span>
  <span class="badge">Arabic ↔ French</span>
  <span class="badge">English ↔ French</span>
  <span class="badge">Automatic language detection</span>
+ <span class="badge">AI sentence grammar</span>
 </section>
 
 <section class="panel" id="translator">
@@ -194,7 +221,7 @@ footer{
  </div>
 
  <div class="actions">
-  <button id="translateButton" type="button">Translate text</button>
+  <button id="translateButton" type="button">Translate & analyse grammar</button>
   <button class="secondary" id="clearText" type="button">Clear</button>
  </div>
 </section>
@@ -245,7 +272,7 @@ footer{
  </div>
 
  <div class="actions">
-  <button id="scanButton" type="button">Scan & translate</button>
+  <button id="scanButton" type="button">Scan, translate & analyse</button>
   <button class="secondary" id="clearFiles" type="button">
    Clear selected files
   </button>
@@ -276,6 +303,24 @@ footer{
   </div>
  </div>
 
+ <!-- NEW SHARED GRAMMAR ANALYSIS DISPLAY -->
+ <section class="field" id="grammarSection">
+  <h3>Sentence Structure & Grammar</h3>
+  <p class="hint">
+   Understand who performs the action, what happens,
+   who or what receives the action, and how every part
+   of the sentence works.
+  </p>
+
+  <div id="grammarOverview" class="result">
+   Grammar analysis will appear here after translation.
+  </div>
+
+  <div id="grammarSentences"></div>
+
+  <div id="grammarNotes"></div>
+ </section>
+
  <div class="field">
   <h3>Word-by-word explanation</h3>
   <p class="hint">
@@ -291,7 +336,7 @@ footer{
 
  <div class="actions">
   <button id="downloadResult" type="button">
-   Download results (.txt)
+   Download complete results (.txt)
   </button>
  </div>
 </section>
@@ -320,7 +365,7 @@ const supportedLanguages = ["en", "fr", "ar"];
 
 let lastResult = null;
 
-/* REMEMBER THE LAST SELECTED TARGET LANGUAGE */
+/* REMEMBER TARGET LANGUAGE */
 function getSavedLanguage() {
  try {
   const saved = localStorage.getItem(PREFERENCE_KEY);
@@ -335,9 +380,16 @@ function saveLanguage(language) {
 
  try {
   localStorage.setItem(PREFERENCE_KEY, language);
- } catch {
-  // Translation still works if browser storage is unavailable.
- }
+ } catch {}
+}
+
+function languageName(code) {
+ const names = {
+  ar: "Arabic",
+  en: "English",
+  fr: "French"
+ };
+ return names[code] || code || "Unknown";
 }
 
 function initialiseLanguagePreference() {
@@ -365,15 +417,6 @@ function initialiseLanguagePreference() {
  $("preferenceMessage").textContent =
   "Remembered preference: " + languageName(saved) +
   ". Change it anytime.";
-}
-
-function languageName(code) {
- const names = {
-  ar: "Arabic",
-  en: "English",
-  fr: "French"
- };
- return names[code] || code || "Unknown";
 }
 
 initialiseLanguagePreference();
@@ -404,7 +447,8 @@ function validateFiles(files) {
   if (file.size > 4 * 1024 * 1024) {
    throw new Error(file.name + " is larger than 4 MB.");
   }
- }
+}
+
 }
 
 async function readError(response) {
@@ -435,7 +479,7 @@ async function translateText() {
  const target = $("targetLanguage").value;
  saveLanguage(target);
 
- setBusy(true, "Detecting the source language and translating…");
+ setBusy(true, "Detecting the source language and analysing grammar…");
 
  try {
   const response = await fetch("/api/education-translate", {
@@ -450,7 +494,7 @@ async function translateText() {
   const data = await readError(response);
 
   showResults(data);
-  setStatus("Translation and language analysis completed.");
+  setStatus("Translation and grammar analysis completed.");
 
  } catch (error) {
   setStatus(
@@ -465,14 +509,8 @@ async function translateText() {
 /* IMAGE, CAMERA AND PDF SCANNING */
 async function scanAndTranslate() {
  try {
-  const images = Array.from(
-   $("imageFiles").files || []
-  );
-
-  const camera = Array.from(
-   $("cameraFiles").files || []
-  );
-
+  const images = Array.from($("imageFiles").files || []);
+  const camera = Array.from($("cameraFiles").files || []);
   const pdf = $("pdfFile").files[0];
 
   if (pdf && (images.length || camera.length)) {
@@ -481,9 +519,7 @@ async function scanAndTranslate() {
    );
   }
 
-  const files = pdf
-   ? [pdf]
-   : images.concat(camera);
+  const files = pdf ? [pdf] : images.concat(camera);
 
   validateFiles(files);
 
@@ -492,11 +528,10 @@ async function scanAndTranslate() {
 
   setBusy(
    true,
-   "Scanning your pages and translating the extracted text…"
+   "Scanning your pages and analysing the extracted text…"
   );
 
   const form = new FormData();
-
   form.append("target_language", target);
 
   files.forEach(file => {
@@ -511,9 +546,8 @@ async function scanAndTranslate() {
   const data = await readError(response);
 
   showResults(data);
-
   setStatus(
-   "Scan and translation completed. Check unclear words in the extracted text."
+   "Scan, translation and grammar analysis completed. Check unclear words in the extracted text."
   );
 
  } catch (error) {
@@ -526,9 +560,9 @@ async function scanAndTranslate() {
  }
 }
 
-/* CREATE A SAFE DISPLAY ITEM */
+/* SAFE DISPLAY HELPERS */
 function addAnalysisItem(container, label, value, arabic = false) {
- if (!value) return;
+ if (value === undefined || value === null || value === "") return;
 
  const item = document.createElement("div");
  item.className = "analysis-item";
@@ -539,7 +573,7 @@ function addAnalysisItem(container, label, value, arabic = false) {
 
  const content = document.createElement("div");
  content.className = "analysis-value";
- content.textContent = value;
+ content.textContent = String(value);
 
  if (arabic) content.classList.add("arabic");
 
@@ -547,7 +581,331 @@ function addAnalysisItem(container, label, value, arabic = false) {
  container.append(item);
 }
 
-/* DISPLAY TRANSLATION AND ARABIC ANALYSIS */
+function addGrammarField(container, label, value, arabic = false) {
+ if (value === undefined || value === null || value === "") return;
+
+ const item = document.createElement("div");
+ item.className = "analysis-item";
+
+ const heading = document.createElement("span");
+ heading.className = "analysis-label";
+ heading.textContent = label;
+
+ const content = document.createElement("div");
+ content.className = "analysis-value";
+ content.textContent = String(value);
+
+ if (arabic) content.classList.add("grammar-arabic");
+
+ item.append(heading, content);
+ container.append(item);
+}
+
+function addGrammarTextCard(container, title, text, arabic = false) {
+ if (!text) return;
+
+ const card = document.createElement("div");
+ card.className = "grammar-description";
+
+ const heading = document.createElement("strong");
+ heading.textContent = title;
+
+ const content = document.createElement("div");
+ content.textContent = text;
+
+ if (arabic) content.className = "grammar-arabic";
+
+ card.append(heading, content);
+ container.append(card);
+}
+
+/* DISPLAY OTHER SENTENCE ELEMENTS */
+function renderOtherElements(container, elements) {
+ if (!Array.isArray(elements) || !elements.length) return;
+
+ const heading = document.createElement("h4");
+ heading.textContent = "Other sentence elements";
+ container.append(heading);
+
+ elements.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "grammar-description";
+
+  if (typeof item === "string") {
+   card.textContent = item;
+  } else if (item && typeof item === "object") {
+   const element = document.createElement("strong");
+   element.textContent = item.element || "Element";
+
+   const text = document.createElement("div");
+   text.textContent = item.text || "";
+
+   const explanation = document.createElement("p");
+   explanation.textContent = item.explanation || "";
+
+   card.append(element, text, explanation);
+  }
+
+  container.append(card);
+ });
+}
+
+/* DISPLAY WORD ROLES */
+function renderWordRoles(container, roles) {
+ if (!Array.isArray(roles) || !roles.length) return;
+
+ const heading = document.createElement("h4");
+ heading.textContent = "Grammatical role of each word";
+ container.append(heading);
+
+ roles.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "grammar-word";
+
+  if (typeof item === "string") {
+   card.textContent = item;
+  } else if (item && typeof item === "object") {
+   const word = document.createElement("strong");
+   word.textContent = item.word || "Word";
+
+   if (/[\u0600-\u06FF]/.test(item.word || "")) {
+    word.className = "grammar-arabic";
+   }
+
+   const role = document.createElement("div");
+   role.textContent = "Role: " + (item.role || "Not specified");
+
+   const explanation = document.createElement("p");
+   explanation.textContent = item.explanation || "";
+
+   card.append(word, role, explanation);
+  }
+
+  container.append(card);
+ });
+}
+
+/* DISPLAY ARABIC I'RAB */
+function renderArabicIrab(container, entries) {
+ if (!Array.isArray(entries) || !entries.length) return;
+
+ const heading = document.createElement("h4");
+ heading.textContent = "Arabic grammatical analysis — الإعراب";
+ container.append(heading);
+
+ entries.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "grammar-word";
+
+  if (typeof item === "string") {
+   card.textContent = item;
+  } else if (item && typeof item === "object") {
+   const word = document.createElement("div");
+   word.className = "grammar-arabic";
+   word.textContent = item.word || "";
+
+   const role = document.createElement("div");
+   role.textContent =
+    "Grammatical role: " + (item.grammatical_role || "Not specified");
+
+   const position = document.createElement("div");
+   position.textContent =
+    "Case / position: " + (item.case_or_position || "Not specified");
+
+   const sign = document.createElement("div");
+   sign.textContent =
+    "Grammatical sign: " + (item.sign || "Not specified");
+
+   const explanation = document.createElement("p");
+   explanation.textContent = item.explanation || "";
+
+   card.append(word, role, position, sign, explanation);
+  }
+
+  container.append(card);
+ });
+}
+
+/* NEW: COMPLETE SENTENCE GRAMMAR DISPLAY */
+function renderGrammarAnalysis(grammar) {
+ const overview = $("grammarOverview");
+ const sentenceContainer = $("grammarSentences");
+ const notesContainer = $("grammarNotes");
+
+ overview.replaceChildren();
+ sentenceContainer.replaceChildren();
+ notesContainer.replaceChildren();
+
+ if (!grammar || typeof grammar !== "object") {
+  overview.textContent =
+   "Grammar analysis was not returned. Please try translating again.";
+  return;
+ }
+
+ addGrammarItemToOverview(
+  overview,
+  "Language analysed",
+  grammar.language
+ );
+
+ if (grammar.overall_explanation) {
+  addGrammarTextCard(
+   overview,
+   "How this sentence works",
+   grammar.overall_explanation
+  );
+ }
+
+ const sentences = Array.isArray(grammar.sentences)
+  ? grammar.sentences
+  : [];
+
+ if (!sentences.length) {
+  const message = document.createElement("p");
+  message.className = "hint";
+  message.textContent =
+   "The translation was returned, but detailed sentence grammar was not available for this result.";
+  sentenceContainer.append(message);
+ }
+
+ sentences.forEach((sentence, index) => {
+  const card = document.createElement("div");
+  card.className = "grammar-card";
+
+  const title = document.createElement("h4");
+  title.textContent = "Sentence " + (index + 1);
+  card.append(title);
+
+  if (sentence.sentence) {
+   const original = document.createElement("div");
+   original.className = "grammar-description";
+
+   const originalLabel = document.createElement("span");
+   originalLabel.className = "analysis-label";
+   originalLabel.textContent = "Original sentence";
+
+   const originalText = document.createElement("div");
+   originalText.textContent = sentence.sentence;
+
+   if (/[\u0600-\u06FF]/.test(sentence.sentence)) {
+    originalText.className = "grammar-arabic";
+   }
+
+   original.append(originalLabel, originalText);
+   card.append(original);
+  }
+
+  if (sentence.sentence_translation) {
+   addGrammarTextCard(
+    card,
+    "Sentence meaning",
+    sentence.sentence_translation
+   );
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "grammar-grid";
+
+  addGrammarField(grid, "Sentence type", sentence.sentence_type);
+  addGrammarField(grid, "Voice", sentence.voice);
+  addGrammarField(grid, "Tense / time", sentence.tense);
+
+  addGrammarField(
+   grid,
+   "Doer / subject",
+   sentence.subject,
+   /[\u0600-\u06FF]/.test(sentence.subject || "")
+  );
+
+  addGrammarField(
+   grid,
+   "Subject's grammatical role",
+   sentence.subject_role
+  );
+
+  addGrammarField(
+   grid,
+   "Action / verb",
+   sentence.action,
+   /[\u0600-\u06FF]/.test(sentence.action || "")
+  );
+
+  addGrammarField(
+   grid,
+   "Receiver / object",
+   sentence.object,
+   /[\u0600-\u06FF]/.test(sentence.object || "")
+  );
+
+  addGrammarField(
+   grid,
+   "Object's grammatical role",
+   sentence.object_role
+  );
+
+  if (grid.children.length) {
+   card.append(grid);
+  }
+
+  renderOtherElements(card, sentence.other_elements);
+  renderWordRoles(card, sentence.word_roles);
+  renderArabicIrab(card, sentence.arabic_irab);
+
+  if (sentence.explanation) {
+   addGrammarTextCard(
+    card,
+    "Detailed grammar explanation",
+    sentence.explanation
+   );
+  }
+
+  sentenceContainer.append(card);
+ });
+
+ const notes = Array.isArray(grammar.overall_notes)
+  ? grammar.overall_notes
+  : [];
+
+ if (notes.length) {
+  const heading = document.createElement("h4");
+  heading.textContent = "Important grammar rules";
+  notesContainer.append(heading);
+
+  notes.forEach(note => {
+   const item = document.createElement("div");
+   item.className = "grammar-description";
+
+   if (typeof note === "string") {
+    item.textContent = note;
+   } else if (note && typeof note === "object") {
+    item.textContent = Object.entries(note)
+     .map(([key, value]) => key + ": " + value)
+     .join("\n");
+   }
+
+   notesContainer.append(item);
+  });
+ }
+}
+
+function addGrammarItemToOverview(container, label, value) {
+ if (!value) return;
+
+ const item = document.createElement("div");
+ item.className = "analysis-item";
+
+ const heading = document.createElement("span");
+ heading.className = "analysis-label";
+ heading.textContent = label;
+
+ const content = document.createElement("div");
+ content.textContent = value;
+
+ item.append(heading, content);
+ container.append(item);
+}
+
+/* DISPLAY TRANSLATION AND ANALYSIS */
 function showResults(data) {
  lastResult = data;
  $("results").hidden = false;
@@ -559,11 +917,11 @@ function showResults(data) {
   " • Target: " +
   languageName(data.target_language);
 
- $("extracted").textContent =
-  data.extracted_text || "";
+ $("extracted").textContent = data.extracted_text || "";
+ $("translation").textContent = data.translation || "";
 
- $("translation").textContent =
-  data.translation || "";
+ /* Display the new shared grammar analysis */
+ renderGrammarAnalysis(data.grammar_analysis);
 
  const words = $("wordBreakdown");
  words.replaceChildren();
@@ -594,36 +952,11 @@ function showResults(data) {
    const grid = document.createElement("div");
    grid.className = "word-grid";
 
-   addAnalysisItem(
-    grid,
-    "Transliteration",
-    item.transliteration
-   );
-
-   addAnalysisItem(
-    grid,
-    "Word type",
-    item.word_type
-   );
-
-   addAnalysisItem(
-    grid,
-    "Arabic root",
-    item.root,
-    true
-   );
-
-   addAnalysisItem(
-    grid,
-    "Root meaning",
-    item.root_meaning
-   );
-
-   addAnalysisItem(
-    grid,
-    "Grammatical gender",
-    item.gender
-   );
+   addAnalysisItem(grid, "Transliteration", item.transliteration);
+   addAnalysisItem(grid, "Word type", item.word_type);
+   addAnalysisItem(grid, "Arabic root", item.root, true);
+   addAnalysisItem(grid, "Root meaning", item.root_meaning);
+   addAnalysisItem(grid, "Grammatical gender", item.gender);
 
    addAnalysisItem(
     grid,
@@ -698,16 +1031,103 @@ async function copyText(value, label) {
  }
 }
 
+/* CONVERT GRAMMAR TO DOWNLOADABLE TEXT */
+function grammarAsText(grammar) {
+ if (!grammar) return "Grammar analysis unavailable.";
+
+ const lines = [
+  "",
+  "SENTENCE STRUCTURE & GRAMMAR",
+  "Language: " + (grammar.language || ""),
+  "",
+  grammar.overall_explanation || ""
+ ];
+
+ (grammar.sentences || []).forEach((sentence, index) => {
+  lines.push(
+   "",
+   "SENTENCE " + (index + 1),
+   "Original: " + (sentence.sentence || ""),
+   "Meaning: " + (sentence.sentence_translation || ""),
+   "Sentence type: " + (sentence.sentence_type || ""),
+   "Voice: " + (sentence.voice || ""),
+   "Tense: " + (sentence.tense || ""),
+   "Doer / subject: " + (sentence.subject || ""),
+   "Subject role: " + (sentence.subject_role || ""),
+   "Action / verb: " + (sentence.action || ""),
+   "Receiver / object: " + (sentence.object || ""),
+   "Object role: " + (sentence.object_role || ""),
+   "Explanation: " + (sentence.explanation || "")
+  );
+
+  lines.push("", "OTHER SENTENCE ELEMENTS");
+
+  (sentence.other_elements || []).forEach(item => {
+   if (typeof item === "string") {
+    lines.push("- " + item);
+   } else {
+    lines.push(
+     "- " + (item.element || "") +
+     ": " + (item.text || "") +
+     " — " + (item.explanation || "")
+    );
+   }
+  });
+
+  lines.push("", "WORD GRAMMATICAL ROLES");
+
+  (sentence.word_roles || []).forEach(item => {
+   if (typeof item === "string") {
+    lines.push("- " + item);
+   } else {
+    lines.push(
+     "- " + (item.word || "") +
+     " | " + (item.role || "") +
+     " | " + (item.explanation || "")
+    );
+   }
+  });
+
+  lines.push("", "ARABIC I'RAB");
+
+  (sentence.arabic_irab || []).forEach(item => {
+   if (typeof item === "string") {
+    lines.push("- " + item);
+   } else {
+    lines.push(
+     "- " + (item.word || "") +
+     " | " + (item.grammatical_role || "") +
+     " | " + (item.case_or_position || "") +
+     " | " + (item.sign || "") +
+     " | " + (item.explanation || "")
+    );
+   }
+  });
+ });
+
+ lines.push("", "OVERALL GRAMMAR NOTES");
+
+ (grammar.overall_notes || []).forEach(note => {
+  lines.push(
+   "- " + (
+    typeof note === "string"
+     ? note
+     : JSON.stringify(note)
+   )
+  );
+ });
+
+ return lines.join("\n");
+}
+
 /* DOWNLOAD COMPLETE ANALYSIS */
 function resultAsText() {
  if (!lastResult) return "";
 
  const lines = [
   "STREZLESS SMART TRANSLATOR",
-  "Detected language: " +
-   (lastResult.detected_language || ""),
-  "Target language: " +
-   languageName(lastResult.target_language),
+  "Detected language: " + (lastResult.detected_language || ""),
+  "Target language: " + languageName(lastResult.target_language),
   "",
   "ORIGINAL / EXTRACTED TEXT",
   lastResult.extracted_text || "",
@@ -734,6 +1154,7 @@ function resultAsText() {
   );
  });
 
+ lines.push(grammarAsText(lastResult.grammar_analysis));
  lines.push("", "LEARNING NOTES");
 
  (lastResult.learning_notes || []).forEach(note => {
@@ -745,19 +1166,11 @@ function resultAsText() {
 
 /* EVENT LISTENERS */
 $("sourceText").addEventListener("input", () => {
- $("charCount").textContent =
-  $("sourceText").value.length;
+ $("charCount").textContent = $("sourceText").value.length;
 });
 
-$("translateButton").addEventListener(
- "click",
- translateText
-);
-
-$("scanButton").addEventListener(
- "click",
- scanAndTranslate
-);
+$("translateButton").addEventListener("click", translateText);
+$("scanButton").addEventListener("click", scanAndTranslate);
 
 $("clearText").addEventListener("click", () => {
  $("sourceText").value = "";
@@ -773,17 +1186,11 @@ $("clearFiles").addEventListener("click", () => {
 });
 
 $("copyOriginal").addEventListener("click", () => {
- copyText(
-  lastResult?.extracted_text,
-  "Original text"
- );
+ copyText(lastResult?.extracted_text, "Original text");
 });
 
 $("copyTranslation").addEventListener("click", () => {
- copyText(
-  lastResult?.translation,
-  "Translation"
- );
+ copyText(lastResult?.translation, "Translation");
 });
 
 $("downloadResult").addEventListener("click", () => {
@@ -810,8 +1217,9 @@ $("downloadResult").addEventListener("click", () => {
 
  URL.revokeObjectURL(url);
 
- setStatus("Your translation results have been prepared.");
+ setStatus("Your complete translation and grammar results have been prepared.");
 });
 </script>
 </body>
 </html>
+ 
