@@ -170,6 +170,34 @@ select{border-color:var(--accent)}
   padding:15px;border-radius:0 8px 8px 0;
   color:var(--muted);font-size:13px;margin-top:22px;
 }
+.membership-panel{
+  background:rgba(56,217,194,.07);
+  border:1px solid rgba(56,217,194,.3);
+  border-radius:12px;
+  padding:16px;
+  margin-top:16px;
+}
+.membership-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:7px;
+}
+.membership-label{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  border:1px solid rgba(56,217,194,.4);
+  color:var(--accent);
+  font-size:11px;
+  font-weight:700;
+}
+.membership-panel p{
+  color:var(--muted);
+  font-size:13px;
+}
 .learning-model{
   text-align:center;background:var(--surface);
   border:1px solid var(--border);border-radius:16px;padding:30px;
@@ -208,7 +236,7 @@ footer a{color:var(--accent)}
       <a href="#programmes">Programmes</a>
       <a href="#arabic">Arabic Academy</a>
       <a href="#learning-engine">Learning Engine</a>
-<a href="translator.html">Smart Translator & Scanner</a>
+      <a href="translator.html">Smart Translator & Scanner</a>
       <a href="#about">About</a>
     </nav>
   </div>
@@ -423,6 +451,15 @@ footer a{color:var(--accent)}
         <p id="studentStatus" class="muted">
           You are exploring as a guest. Sign in to save your progress.
         </p>
+
+        <div id="membershipPanel" class="membership-panel" hidden>
+          <div class="membership-heading">
+            <strong id="membershipTitle">Your membership</strong>
+            <span id="membershipBadge" class="membership-label">Free Student</span>
+          </div>
+          <p id="membershipDescription"></p>
+        </div>
+
         <div class="auth-fields">
           <div class="field">
             <label for="educationEmail">Email address</label>
@@ -466,8 +503,8 @@ footer a{color:var(--accent)}
           and practical abilities.
         </p>
         <p>
-          The launch model is free initially, with premium learning opportunities
-          considered for the future.
+          Essential learning opportunities are free. Premium membership
+          will provide additional advanced learning features.
         </p>
         <a href="index.html" class="button primary">Return to STREZLESS AI</a>
       </div>
@@ -494,18 +531,19 @@ const EDUCATION_SUPABASE_URL =
 
 /*
   IMPORTANT:
-  Replace the placeholder below with the SAME public publishable key
-  already stored in your current education.html file.
-  Do not use a service_role key.
+  Keep the actual public publishable key already used by your working
+  education.html file. Do not replace it with the word "Hidden".
+  Never use a Supabase service_role or secret key in browser code.
 */
 const EDUCATION_SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 
 const EDUCATION_PROGRESS_TABLE = "education_progress";
+const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
 
 /* CURRICULUM DATA */
 const msaWeeks = [
-  ["Arabic sounds and the alphabet","Recognise Arabic letters, their names and basic sounds.","Learn the Arabic alphabet. Practise identifying letters and distinguishing similar sounds.","Learn five to seven letters at a time. Write each letter and say its sound aloud.","الحُرُوفُ الْعَرَبِيَّةُ"],
+  ["Arabic sounds and the alphabet","Recognise Arabic letters, their names and basic sounds.","Learn the Arabic alphabet. Practise identifying letters and distinguishing similar sounds.","Learn five to seven letters at a time. Write each letter and say its sound aloud.","الْحُرُوفُ الْعَرَبِيَّةُ"],
   ["Letter shapes and joining","Identify initial, middle, final and isolated letter forms.","Understand that many Arabic letters change shape according to their position. Learn which letters do not connect to the following letter.","Copy connected letter patterns and read short combinations.","بَابٌ"],
   ["Short vowels and pronunciation","Read letters with Fatha, Kasra and Damma.","Study the three short vowel marks and how they change pronunciation. Practise reading simple syllables.","Read aloud groups of syllables and record your own practice.","بَ بِ بُ"],
   ["Sukoon, Shaddah and Tanween","Recognise common Arabic reading marks.","Study Sukoon, Shaddah and the three forms of Tanween. Practise reading marked words.","Read a short list of fully vowelled words carefully.","مُدَرِّسٌ"],
@@ -596,6 +634,7 @@ let activeWeek = 0;
 let currentUser = null;
 let supabaseClient = null;
 let completedLessons = new Set();
+let currentMembership = null;
 
 function getWeeks() {
   return activePathway === "msa" ? msaWeeks : quranWeeks;
@@ -610,6 +649,98 @@ function getLanguage() {
   return languageSelect.value === "fr" ? "fr" : "en";
 }
 
+/* MEMBERSHIP DISPLAY */
+function showGuestMembership() {
+  currentMembership = null;
+
+  const panel = document.getElementById("membershipPanel");
+  panel.hidden = true;
+}
+
+function displayMembership(membership) {
+  currentMembership = membership || null;
+
+  const panel = document.getElementById("membershipPanel");
+  const title = document.getElementById("membershipTitle");
+  const badge = document.getElementById("membershipBadge");
+  const description = document.getElementById("membershipDescription");
+
+  if (!membership) {
+    panel.hidden = true;
+    return;
+  }
+
+  const role = membership.account_role || "student";
+  const plan = membership.membership_plan || "free";
+  const status = membership.subscription_status || "active";
+
+  const expiry = membership.expires_at
+    ? new Date(membership.expires_at)
+    : null;
+
+  const expired = expiry && expiry.getTime() <= Date.now();
+
+  if (role === "founder") {
+    title.textContent = "STREZLESS Founder";
+    badge.textContent = "FOUNDER · PREMIUM";
+    description.textContent =
+      "Your Founder membership is active. You have Founder-level access to available Premium learning features. Platform resource safeguards still apply.";
+  } else if (plan === "premium" && status === "active" && !expired) {
+    title.textContent = "Premium Student";
+    badge.textContent = "PREMIUM";
+    description.textContent = expiry
+      ? "Your Premium membership is active until " + expiry.toLocaleDateString() + "."
+      : "Your Premium membership is active.";
+  } else {
+    title.textContent = "Free Student";
+    badge.textContent = "FREE";
+    description.textContent =
+      "Your free student membership is active. You can use the available free learning features and save your learning progress.";
+  }
+
+  panel.hidden = false;
+}
+
+async function loadMembership() {
+  if (!supabaseClient || !currentUser) {
+    showGuestMembership();
+    return;
+  }
+
+  const message = document.getElementById("authMessage");
+
+  try {
+    const { data, error } = await supabaseClient
+      .from(EDUCATION_MEMBERSHIP_TABLE)
+      .select("account_role,membership_plan,subscription_status,started_at,expires_at")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Membership lookup failed:", error.message);
+      message.textContent =
+        "You are signed in, but membership information could not be loaded.";
+      showGuestMembership();
+      return;
+    }
+
+    if (!data) {
+      message.textContent =
+        "Your account is active, but no membership record was found. Please contact support.";
+      showGuestMembership();
+      return;
+    }
+
+    displayMembership(data);
+  } catch (error) {
+    console.error("Membership lookup failed:", error);
+    message.textContent =
+      "Could not load your membership. Please refresh the page.";
+    showGuestMembership();
+  }
+}
+
+/* CURRICULUM DISPLAY */
 function renderWeekSelectors() {
   const weeks = getWeeks();
   weekSelect.innerHTML = "";
@@ -625,9 +756,15 @@ function renderWeekSelectors() {
     button.type = "button";
     button.className = "week-button";
     button.dataset.index = String(index);
-    button.innerHTML =
-      "<strong>Week " + (index + 1) + ": " + week[0] + "</strong>" +
-      "<small>" + week[1] + "</small>";
+
+    const strong = document.createElement("strong");
+    strong.textContent = "Week " + (index + 1) + ": " + week[0];
+
+    const small = document.createElement("small");
+    small.textContent = week[1];
+
+    button.appendChild(strong);
+    button.appendChild(small);
 
     button.addEventListener("click", () => {
       activeWeek = index;
@@ -659,20 +796,34 @@ function renderLesson() {
 
   document.getElementById("lessonMeta").textContent = pathwayName;
 
-  document.getElementById("lessonContent").innerHTML = `
-    <h4>${lang === "fr" ? "Objectif de la semaine" : "Weekly objective"}</h4>
-    <p>${week[1]}</p>
-    <h4>${lang === "fr" ? "Explication" : "Lesson explanation"}</h4>
-    <p>${content.explanation}</p>
-    <h4>${lang === "fr" ? "Contenu à étudier" : "Study content"}</h4>
-    <p>${week[2]}</p>
-    <h4>${lang === "fr" ? "Exemple arabe" : "Arabic example"}</h4>
-    <p class="arabic-example" lang="ar">${week[4]}</p>
-    <h4>${content.instruction}</h4>
-    <p>${week[3]}</p>
-    <h4>${lang === "fr" ? "Pratique supplémentaire" : "Additional practice"}</h4>
-    <p>${content.practice}</p>
-  `;
+  const lessonContent = document.getElementById("lessonContent");
+  lessonContent.replaceChildren();
+
+  const lessonSections = [
+    [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
+    [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
+    [lang === "fr" ? "Contenu à étudier" : "Study content", week[2]],
+    [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4]],
+    [content.instruction, week[3]],
+    [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", content.practice]
+  ];
+
+  lessonSections.forEach((item, index) => {
+    const heading = document.createElement("h4");
+    heading.textContent = item[0];
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item[1];
+
+    if (index === 3) {
+      paragraph.className = "arabic-example";
+      paragraph.lang = "ar";
+      paragraph.dir = "rtl";
+    }
+
+    lessonContent.appendChild(heading);
+    lessonContent.appendChild(paragraph);
+  });
 
   document.getElementById("quizHeading").textContent =
     lang === "fr" ? "Vérification des connaissances" : "Weekly knowledge check";
@@ -682,17 +833,38 @@ function renderLesson() {
       ? "Quel est l'objectif principal de cette semaine ?"
       : "What is the main learning objective this week?";
 
-  document.getElementById("quizOptions").innerHTML = `
-    <label><input type="radio" name="weekQuiz" value="wrong"> 
-      ${lang === "fr" ? "Étudier un sujet sans rapport" : "Study an unrelated topic"}
-    </label>
-    <label><input type="radio" name="weekQuiz" value="correct">
-      ${week[1]}
-    </label>
-    <label><input type="radio" name="weekQuiz" value="wrong">
-      ${lang === "fr" ? "Ignorer les exercices" : "Skip all practice"}
-    </label>
-  `;
+  const quizOptions = document.getElementById("quizOptions");
+  quizOptions.replaceChildren();
+
+  const options = [
+    {
+      value: "wrong",
+      text: lang === "fr" ? "Étudier un sujet sans rapport" : "Study an unrelated topic"
+    },
+    {
+      value: "correct",
+      text: week[1]
+    },
+    {
+      value: "wrong",
+      text: lang === "fr" ? "Ignorer les exercices" : "Skip all practice"
+    }
+  ];
+
+  options.forEach((item, index) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+
+    input.type = "radio";
+    input.name = "weekQuiz";
+    input.value = item.value;
+    input.id = "weekQuizOption" + index;
+
+    label.htmlFor = input.id;
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(" " + item.text));
+    quizOptions.appendChild(label);
+  });
 
   document.getElementById("quizMessage").textContent = "";
   document.getElementById("lessonMessage").textContent = "";
@@ -717,6 +889,7 @@ function updateProgressDisplay() {
     count + " of 24 weeks completed (" + percent + "%)";
 }
 
+/* SAVE STUDENT PROGRESS */
 async function saveWeekProgress() {
   const id = getProgressId(activePathway, activeWeek);
   const message = document.getElementById("lessonMessage");
@@ -811,6 +984,10 @@ function setAuthView(user) {
   document.getElementById("educationSignOut").hidden = !currentUser;
   document.getElementById("educationSignIn").hidden = !!currentUser;
   document.getElementById("educationSignUp").hidden = !!currentUser;
+
+  if (!currentUser) {
+    showGuestMembership();
+  }
 }
 
 async function handleAuth(mode) {
@@ -857,11 +1034,12 @@ async function handleAuth(mode) {
     }
 
     setAuthView(result.data.user);
+    await loadMembership();
     await loadProgress();
 
     message.textContent = mode === "signup"
       ? "Your student account has been created."
-      : "You are signed in. Your progress is ready.";
+      : "You are signed in. Your membership and progress are ready.";
   } catch (error) {
     message.textContent = "Account request failed. Check your connection and try again.";
   } finally {
@@ -879,7 +1057,7 @@ async function initialiseAuth() {
 
   if (
     !EDUCATION_SUPABASE_PUBLISHABLE_KEY ||
-    EDUCATION_SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")
+    EDUCATION_SUPABASE_PUBLISHABLE_KEY.includes("REPLACE_WITH_YOUR")
   ) {
     document.getElementById("authMessage").textContent =
       "Add your existing Supabase public publishable key to activate student accounts.";
@@ -901,6 +1079,7 @@ async function initialiseAuth() {
 
     if (data.session) {
       setAuthView(data.session.user);
+      await loadMembership();
       await loadProgress();
     } else {
       setAuthView(null);
@@ -909,7 +1088,11 @@ async function initialiseAuth() {
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (session) {
         setAuthView(session.user);
-        Promise.resolve().then(loadProgress);
+
+        Promise.resolve().then(async () => {
+          await loadMembership();
+          await loadProgress();
+        });
       } else {
         completedLessons = new Set();
         setAuthView(null);
