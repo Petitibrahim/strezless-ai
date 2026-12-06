@@ -22,14 +22,31 @@ function reply(data, status = 200) {
   });
 }
 
+
 function outputText(result) {
   if (typeof result === "string") return result;
 
-  return result?.response ||
-    result?.result ||
-    result?.choices?.[0]?.message?.content ||
-    "";
+  if (Array.isArray(result)) {
+    return result.map(outputText).filter(Boolean).join("\n");
+  }
+
+  if (!result || typeof result !== "object") return "";
+
+  const candidate =
+    result.response ??
+    result.result ??
+    result.output_text ??
+    result.choices?.[0]?.message?.content ??
+    result.content ??
+    result.text;
+
+  if (candidate !== undefined && candidate !== result) {
+    return outputText(candidate);
+  }
+
+  return "";
 }
+
 
 function clean(value, max = 8000) {
   return String(value || "")
