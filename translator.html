@@ -5,8 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="STREZLESS Smart Translator and Scanner — translate Arabic, English and French text, images and documents.">
+<meta name="description" content="STREZLESS Advanced Translator and Scanner with Arabic root, grammar and gender analysis.">
 <title>STREZLESS Smart Translator & Scanner</title>
+
 <style>
 :root {
  --bg:#07111f;
@@ -47,6 +48,7 @@ p{color:var(--muted)}
 }
 h2{font-size:22px;margin:0 0 8px}
 h3{font-size:17px;margin:0 0 8px}
+h4{font-size:15px;margin:0 0 7px;color:var(--accent)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
 label{font-weight:700;font-size:14px}
@@ -79,13 +81,36 @@ button:disabled{opacity:.55;cursor:not-allowed}
  white-space:pre-wrap;overflow-wrap:anywhere;
  background:#091525;padding:14px;border-radius:10px;min-height:70px
 }
-.word{padding:12px 0;border-bottom:1px solid var(--border)}
+.word{
+ padding:14px 0;border-bottom:1px solid var(--border);
+ overflow-wrap:anywhere
+}
 .word:last-child{border-bottom:0}
 .word strong{color:var(--accent)}
+.word-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:9px;margin-top:10px
+}
+.analysis-item{
+ background:#14263b;border-radius:9px;padding:10px;
+ min-width:0
+}
+.analysis-label{
+ display:block;color:var(--muted);
+ font-size:11px;text-transform:uppercase;
+ letter-spacing:.5px;margin-bottom:3px
+}
+.analysis-value{overflow-wrap:anywhere}
+.arabic{
+ direction:rtl;text-align:right;
+ font-family:Arial,"Noto Naskh Arabic",sans-serif;
+ font-size:22px;line-height:1.9
+}
 .badge{
  display:inline-block;background:var(--surface2);
  border:1px solid var(--border);border-radius:20px;
- padding:4px 9px;font-size:12px;color:var(--muted)
+ padding:4px 9px;font-size:12px;color:var(--muted);
+ margin:2px
 }
 footer{
  border-top:1px solid var(--border);padding:24px 0;
@@ -93,7 +118,7 @@ footer{
 }
 [hidden]{display:none!important}
 @media(max-width:700px){
- .grid{grid-template-columns:1fr}
+ .grid,.word-grid{grid-template-columns:1fr}
  .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
  nav{gap:12px}
  .panel{padding:17px}
@@ -101,8 +126,8 @@ footer{
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="container navbar">
   <a class="logo" href="index.html">STREZLESS <span>EDUCATION</span></a>
@@ -117,153 +142,163 @@ footer{
 
 <main class="container">
 
- <section class="hero">
-  <div class="eyebrow">Understand more • Learn faster • Cross language barriers</div>
-  <h1>Smart Translator <span>& Scanner</span></h1>
-  <p>
-   Translate words, sentences and longer texts between Arabic,
-   English and French. Scan printed text from images, phone
-   camera captures and PDF documents.
-  </p>
-  <span class="badge">Arabic ↔ English</span>
-  <span class="badge">Arabic ↔ French</span>
-  <span class="badge">English ↔ French</span>
- </section>
+<section class="hero">
+ <div class="eyebrow">Understand more • Learn faster • Cross language barriers</div>
+ <h1>Smart Translator <span>& Scanner</span></h1>
+ <p>
+  Translate words, sentences, paragraphs and documents between
+  Arabic, English and French. Explore Arabic roots, masculine
+  and feminine forms, transliteration and grammar.
+ </p>
+ <span class="badge">Arabic ↔ English</span>
+ <span class="badge">Arabic ↔ French</span>
+ <span class="badge">English ↔ French</span>
+ <span class="badge">Automatic language detection</span>
+</section>
 
- <section class="panel" id="translator">
-  <h2>Text translator</h2>
-  <p>
-   Paste a word, sentence, paragraph or longer passage.
-   The source language is detected automatically.
-  </p>
+<section class="panel" id="translator">
+ <h2>Advanced text translator</h2>
+ <p>
+  Paste text in any supported language. STREZLESS identifies
+  the source language automatically.
+ </p>
 
+ <div class="field">
+  <label for="sourceText">Text to translate</label>
+  <textarea id="sourceText" maxlength="8000"
+   placeholder="Paste or type Arabic, English or French text here…"></textarea>
+  <div class="hint">
+   <span id="charCount">0</span>/8,000 characters
+  </div>
+ </div>
+
+ <div class="grid">
   <div class="field">
-   <label for="sourceText">Text to translate</label>
-   <textarea id="sourceText" maxlength="8000"
-    placeholder="Paste or type Arabic, English or French text here…"></textarea>
-   <div class="hint">
-    <span id="charCount">0</span>/8,000 characters
-   </div>
-  </div>
-
-  <div class="grid">
-   <div class="field">
-    <label for="targetLanguage">Translate into</label>
-    <select id="targetLanguage">
-     <option value="en">English</option>
-     <option value="fr">Français</option>
-     <option value="ar">العربية</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>Source language</label>
-    <div class="status">Automatic detection</div>
-   </div>
-  </div>
-
-  <div class="actions">
-   <button id="translateButton" type="button">Translate text</button>
-   <button class="secondary" id="clearText" type="button">Clear</button>
-  </div>
- </section>
-
- <section class="panel" id="scanner">
-  <h2>Image, camera & PDF scanner</h2>
-  <p>
-   Upload a clear photo, screenshot, textbook page or PDF.
-   You can select up to five page images together, or use your
-   phone camera to capture pages.
-  </p>
-
-  <div class="field">
-   <label for="imageFiles">Choose image pages (JPG, PNG or WebP)</label>
-   <input id="imageFiles" type="file"
-    accept="image/jpeg,image/png,image/webp" multiple>
-   <div class="hint">
-    Maximum five images per scan; each image must be 4 MB or smaller.
-   </div>
-  </div>
-
-  <div class="field">
-   <label for="cameraFiles">Capture pages with your phone camera</label>
-   <input id="cameraFiles" type="file"
-    accept="image/*" capture="environment" multiple>
-   <div class="hint">
-    On some phones, the browser opens the camera for one capture
-    at a time. Repeat to add more pages, if supported.
-   </div>
-  </div>
-
-  <div class="field">
-   <label for="pdfFile">Or upload one PDF document</label>
-   <input id="pdfFile" type="file" accept="application/pdf,.pdf">
-   <div class="hint">
-    Maximum PDF size: 4 MB. PDF extraction depends on the
-    document being readable by the scanning service.
-   </div>
-  </div>
-
-  <div class="field">
-   <label for="scanTarget">Translate scanned text into</label>
-   <select id="scanTarget">
+   <label for="targetLanguage">Translate into</label>
+   <select id="targetLanguage">
     <option value="en">English</option>
     <option value="fr">Français</option>
     <option value="ar">العربية</option>
    </select>
-  </div>
-
-  <div class="actions">
-   <button id="scanButton" type="button">Scan & translate</button>
-   <button class="secondary" id="clearFiles" type="button">
-    Clear selected files
-   </button>
-  </div>
- </section>
-
- <section class="panel" id="results" hidden>
-  <h2>Translation results</h2>
-  <div id="detected" class="hint"></div>
-
-  <div class="field">
-   <h3>Extracted / original text</h3>
-   <div class="result" id="extracted"></div>
-   <div class="actions">
-    <button class="secondary" id="copyOriginal" type="button">
-     Copy original text
-    </button>
+   <div class="hint" id="preferenceMessage">
+    Your preferred translation language will be remembered.
    </div>
   </div>
 
   <div class="field">
-   <h3>Full translation</h3>
-   <div class="result" id="translation"></div>
-   <div class="actions">
-    <button class="secondary" id="copyTranslation" type="button">
-     Copy translation
-    </button>
+   <label>Source language</label>
+   <div class="status">
+    Automatic detection — no source selection required.
    </div>
   </div>
-
-  <div class="field">
-   <h3>Word-by-word explanation</h3>
-   <div id="wordBreakdown" class="result"></div>
-  </div>
-
-  <div class="field">
-   <h3>Learning notes</h3>
-   <ul id="learningNotes"></ul>
-  </div>
-
-  <div class="actions">
-   <button id="downloadResult" type="button">
-    Download results (.txt)
-   </button>
-  </div>
- </section>
-
- <div id="status" class="status" role="status" aria-live="polite">
-  Ready. Enter text or select an image/PDF to begin.
  </div>
+
+ <div class="actions">
+  <button id="translateButton" type="button">Translate text</button>
+  <button class="secondary" id="clearText" type="button">Clear</button>
+ </div>
+</section>
+
+<section class="panel" id="scanner">
+ <h2>Image, camera & PDF scanner</h2>
+ <p>
+  Upload a clear photo, screenshot, textbook page or PDF.
+  The extracted text will be translated and analysed.
+ </p>
+
+ <div class="field">
+  <label for="imageFiles">Choose image pages (JPG, PNG or WebP)</label>
+  <input id="imageFiles" type="file"
+   accept="image/jpeg,image/png,image/webp" multiple>
+  <div class="hint">
+   Maximum five images per scan; each image must be 4 MB or smaller.
+  </div>
+ </div>
+
+ <div class="field">
+  <label for="cameraFiles">Capture pages with your phone camera</label>
+  <input id="cameraFiles" type="file"
+   accept="image/*" capture="environment" multiple>
+  <div class="hint">
+   Camera capture availability depends on your phone and browser.
+  </div>
+ </div>
+
+ <div class="field">
+  <label for="pdfFile">Or upload one PDF document</label>
+  <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+  <div class="hint">
+   Maximum PDF size: 4 MB. Scanning depends on document readability.
+  </div>
+ </div>
+
+ <div class="field">
+  <label for="scanTarget">Translate scanned text into</label>
+  <select id="scanTarget">
+   <option value="en">English</option>
+   <option value="fr">Français</option>
+   <option value="ar">العربية</option>
+  </select>
+  <div class="hint">
+   This preference is remembered alongside your text translation language.
+  </div>
+ </div>
+
+ <div class="actions">
+  <button id="scanButton" type="button">Scan & translate</button>
+  <button class="secondary" id="clearFiles" type="button">
+   Clear selected files
+  </button>
+ </div>
+</section>
+
+<section class="panel" id="results" hidden>
+ <h2>Translation results</h2>
+ <div id="detected" class="hint"></div>
+
+ <div class="field">
+  <h3>Extracted / original text</h3>
+  <div class="result" id="extracted"></div>
+  <div class="actions">
+   <button class="secondary" id="copyOriginal" type="button">
+    Copy original text
+   </button>
+  </div>
+ </div>
+
+ <div class="field">
+  <h3>Full translation</h3>
+  <div class="result" id="translation"></div>
+  <div class="actions">
+   <button class="secondary" id="copyTranslation" type="button">
+    Copy translation
+   </button>
+  </div>
+ </div>
+
+ <div class="field">
+  <h3>Word-by-word explanation</h3>
+  <p class="hint">
+   Meanings, transliteration, Arabic roots and grammatical details.
+  </p>
+  <div id="wordBreakdown" class="result"></div>
+ </div>
+
+ <div class="field">
+  <h3>Learning notes</h3>
+  <ul id="learningNotes"></ul>
+ </div>
+
+ <div class="actions">
+  <button id="downloadResult" type="button">
+   Download results (.txt)
+  </button>
+ </div>
+</section>
+
+<div id="status" class="status" role="status" aria-live="polite">
+ Ready. Enter text or select an image/PDF to begin.
+</div>
 
 </main>
 
@@ -277,11 +312,73 @@ footer{
 "use strict";
 
 const $ = id => document.getElementById(id);
+
 $("year").textContent = new Date().getFullYear();
+
+const PREFERENCE_KEY = "strezless_translator_target_language";
+const supportedLanguages = ["en", "fr", "ar"];
 
 let lastResult = null;
 
-function setStatus(message, error=false) {
+/* REMEMBER THE LAST SELECTED TARGET LANGUAGE */
+function getSavedLanguage() {
+ try {
+  const saved = localStorage.getItem(PREFERENCE_KEY);
+  return supportedLanguages.includes(saved) ? saved : "en";
+ } catch {
+  return "en";
+ }
+}
+
+function saveLanguage(language) {
+ if (!supportedLanguages.includes(language)) return;
+
+ try {
+  localStorage.setItem(PREFERENCE_KEY, language);
+ } catch {
+  // Translation still works if browser storage is unavailable.
+ }
+}
+
+function initialiseLanguagePreference() {
+ const saved = getSavedLanguage();
+
+ $("targetLanguage").value = saved;
+ $("scanTarget").value = saved;
+
+ $("targetLanguage").addEventListener("change", () => {
+  const language = $("targetLanguage").value;
+  $("scanTarget").value = language;
+  saveLanguage(language);
+  $("preferenceMessage").textContent =
+   "Saved preference: " + languageName(language);
+ });
+
+ $("scanTarget").addEventListener("change", () => {
+  const language = $("scanTarget").value;
+  $("targetLanguage").value = language;
+  saveLanguage(language);
+  $("preferenceMessage").textContent =
+   "Saved preference: " + languageName(language);
+ });
+
+ $("preferenceMessage").textContent =
+  "Remembered preference: " + languageName(saved) +
+  ". Change it anytime.";
+}
+
+function languageName(code) {
+ const names = {
+  ar: "Arabic",
+  en: "English",
+  fr: "French"
+ };
+ return names[code] || code || "Unknown";
+}
+
+initialiseLanguagePreference();
+
+function setStatus(message, error = false) {
  const el = $("status");
  el.textContent = message;
  el.classList.toggle("error", error);
@@ -290,6 +387,7 @@ function setStatus(message, error=false) {
 function setBusy(busy, message) {
  $("translateButton").disabled = busy;
  $("scanButton").disabled = busy;
+
  if (message) setStatus(message);
 }
 
@@ -317,12 +415,15 @@ async function readError(response) {
  } catch {}
 
  if (!response.ok || data.success === false) {
-  throw new Error(data.error || "The request could not be completed.");
+  throw new Error(
+   data.error || "The request could not be completed."
+  );
  }
 
  return data;
 }
 
+/* TEXT TRANSLATION */
 async function translateText() {
  const text = $("sourceText").value.trim();
 
@@ -331,7 +432,10 @@ async function translateText() {
   return;
  }
 
- setBusy(true, "Translating your text. Please wait…");
+ const target = $("targetLanguage").value;
+ saveLanguage(target);
+
+ setBusy(true, "Detecting the source language and translating…");
 
  try {
   const response = await fetch("/api/education-translate", {
@@ -339,39 +443,61 @@ async function translateText() {
    headers: {"Content-Type": "application/json"},
    body: JSON.stringify({
     text: text,
-    target_language: $("targetLanguage").value
+    target_language: target
    })
   });
 
   const data = await readError(response);
+
   showResults(data);
-  setStatus("Translation completed.");
+  setStatus("Translation and language analysis completed.");
 
  } catch (error) {
-  setStatus(error.message || "Translation failed. Please try again.", true);
+  setStatus(
+   error.message || "Translation failed. Please try again.",
+   true
+  );
  } finally {
   setBusy(false);
  }
 }
 
+/* IMAGE, CAMERA AND PDF SCANNING */
 async function scanAndTranslate() {
  try {
-  const images = Array.from($("imageFiles").files || []);
-  const camera = Array.from($("cameraFiles").files || []);
+  const images = Array.from(
+   $("imageFiles").files || []
+  );
+
+  const camera = Array.from(
+   $("cameraFiles").files || []
+  );
+
   const pdf = $("pdfFile").files[0];
 
   if (pdf && (images.length || camera.length)) {
-   throw new Error("Please upload either one PDF or image pages, not both together.");
+   throw new Error(
+    "Please upload either one PDF or image pages, not both together."
+   );
   }
 
-  const files = pdf ? [pdf] : images.concat(camera);
+  const files = pdf
+   ? [pdf]
+   : images.concat(camera);
 
   validateFiles(files);
 
-  setBusy(true, "Scanning your pages and translating the extracted text. Please wait…");
+  const target = $("scanTarget").value;
+  saveLanguage(target);
+
+  setBusy(
+   true,
+   "Scanning your pages and translating the extracted text…"
+  );
 
   const form = new FormData();
-  form.append("target_language", $("scanTarget").value);
+
+  form.append("target_language", target);
 
   files.forEach(file => {
    form.append("files", file, file.name);
@@ -383,67 +509,154 @@ async function scanAndTranslate() {
   });
 
   const data = await readError(response);
+
   showResults(data);
-  setStatus("Scan and translation completed. Check the extracted text for unclear words.");
+
+  setStatus(
+   "Scan and translation completed. Check unclear words in the extracted text."
+  );
 
  } catch (error) {
-  setStatus(error.message || "Scanning failed. Please try again.", true);
+  setStatus(
+   error.message || "Scanning failed. Please try again.",
+   true
+  );
  } finally {
   setBusy(false);
  }
 }
 
+/* CREATE A SAFE DISPLAY ITEM */
+function addAnalysisItem(container, label, value, arabic = false) {
+ if (!value) return;
+
+ const item = document.createElement("div");
+ item.className = "analysis-item";
+
+ const heading = document.createElement("span");
+ heading.className = "analysis-label";
+ heading.textContent = label;
+
+ const content = document.createElement("div");
+ content.className = "analysis-value";
+ content.textContent = value;
+
+ if (arabic) content.classList.add("arabic");
+
+ item.append(heading, content);
+ container.append(item);
+}
+
+/* DISPLAY TRANSLATION AND ARABIC ANALYSIS */
 function showResults(data) {
  lastResult = data;
  $("results").hidden = false;
 
- const languages = {
-  ar: "Arabic",
-  en: "English",
-  fr: "French"
- };
-
  $("detected").textContent =
   "Detected source language: " +
-  (languages[data.detected_language] || data.detected_language || "Not identified") +
+  (data.detected_language || "Not identified") +
+  " (" + (data.detected_language_code || "unknown") + ")" +
   " • Target: " +
-  (languages[data.target_language] || data.target_language || "");
+  languageName(data.target_language);
 
- $("extracted").textContent = data.extracted_text || "";
- $("translation").textContent = data.translation || "";
+ $("extracted").textContent =
+  data.extracted_text || "";
+
+ $("translation").textContent =
+  data.translation || "";
 
  const words = $("wordBreakdown");
  words.replaceChildren();
 
- if (Array.isArray(data.word_by_word) && data.word_by_word.length) {
+ if (
+  Array.isArray(data.word_by_word) &&
+  data.word_by_word.length
+ ) {
   data.word_by_word.forEach(item => {
    const div = document.createElement("div");
    div.className = "word";
 
    const original = document.createElement("strong");
-   original.textContent = item.original || "";
+   original.textContent = item.original || "Word";
 
-   const meaning = document.createElement("div");
-   meaning.textContent = "Meaning: " + (item.meaning || "");
+   if (/[\u0600-\u06FF]/.test(item.original || "")) {
+    original.classList.add("arabic");
+   }
 
-   div.append(original, meaning);
+   div.append(original);
 
-   if (item.transliteration) {
-    const tr = document.createElement("div");
-    tr.textContent = "Transliteration: " + item.transliteration;
-    div.append(tr);
+   if (item.meaning) {
+    const meaning = document.createElement("div");
+    meaning.textContent = "Meaning: " + item.meaning;
+    div.append(meaning);
+   }
+
+   const grid = document.createElement("div");
+   grid.className = "word-grid";
+
+   addAnalysisItem(
+    grid,
+    "Transliteration",
+    item.transliteration
+   );
+
+   addAnalysisItem(
+    grid,
+    "Word type",
+    item.word_type
+   );
+
+   addAnalysisItem(
+    grid,
+    "Arabic root",
+    item.root,
+    true
+   );
+
+   addAnalysisItem(
+    grid,
+    "Root meaning",
+    item.root_meaning
+   );
+
+   addAnalysisItem(
+    grid,
+    "Grammatical gender",
+    item.gender
+   );
+
+   addAnalysisItem(
+    grid,
+    "Masculine form",
+    item.masculine_form,
+    /[\u0600-\u06FF]/.test(item.masculine_form || "")
+   );
+
+   addAnalysisItem(
+    grid,
+    "Feminine form",
+    item.feminine_form,
+    /[\u0600-\u06FF]/.test(item.feminine_form || "")
+   );
+
+   if (grid.children.length) {
+    div.append(grid);
    }
 
    if (item.grammar_note) {
     const note = document.createElement("div");
+    note.className = "analysis-item";
+    note.style.marginTop = "9px";
     note.textContent = "Grammar: " + item.grammar_note;
     div.append(note);
    }
 
    words.append(div);
   });
+
  } else {
-  words.textContent = "Word-by-word details were not returned for this text.";
+  words.textContent =
+   "Word-by-word details were not returned for this text.";
  }
 
  const notes = $("learningNotes");
@@ -467,6 +680,7 @@ function showResults(data) {
  });
 }
 
+/* COPY RESULTS */
 async function copyText(value, label) {
  if (!value) {
   setStatus("There is nothing to copy.", true);
@@ -477,16 +691,23 @@ async function copyText(value, label) {
   await navigator.clipboard.writeText(value);
   setStatus(label + " copied.");
  } catch {
-  setStatus("Copy was blocked by the browser. Please select the text and copy it manually.", true);
+  setStatus(
+   "Copy was blocked by the browser. Please select the text and copy it manually.",
+   true
+  );
  }
 }
 
+/* DOWNLOAD COMPLETE ANALYSIS */
 function resultAsText() {
  if (!lastResult) return "";
 
  const lines = [
   "STREZLESS SMART TRANSLATOR",
-  "Detected language: " + (lastResult.detected_language || ""),
+  "Detected language: " +
+   (lastResult.detected_language || ""),
+  "Target language: " +
+   languageName(lastResult.target_language),
   "",
   "ORIGINAL / EXTRACTED TEXT",
   lastResult.extracted_text || "",
@@ -494,14 +715,22 @@ function resultAsText() {
   "FULL TRANSLATION",
   lastResult.translation || "",
   "",
-  "WORD-BY-WORD"
+  "WORD-BY-WORD AND ARABIC ANALYSIS"
  ];
 
  (lastResult.word_by_word || []).forEach(word => {
   lines.push(
-   (word.original || "") + " — " + (word.meaning || "") +
-   (word.transliteration ? " | " + word.transliteration : "") +
-   (word.grammar_note ? " | " + word.grammar_note : "")
+   "",
+   "Word: " + (word.original || ""),
+   "Meaning: " + (word.meaning || ""),
+   "Transliteration: " + (word.transliteration || ""),
+   "Word type: " + (word.word_type || ""),
+   "Arabic root: " + (word.root || ""),
+   "Root meaning: " + (word.root_meaning || ""),
+   "Gender: " + (word.gender || ""),
+   "Masculine form: " + (word.masculine_form || ""),
+   "Feminine form: " + (word.feminine_form || ""),
+   "Grammar: " + (word.grammar_note || "")
   );
  });
 
@@ -514,12 +743,21 @@ function resultAsText() {
  return lines.join("\n");
 }
 
+/* EVENT LISTENERS */
 $("sourceText").addEventListener("input", () => {
- $("charCount").textContent = $("sourceText").value.length;
+ $("charCount").textContent =
+  $("sourceText").value.length;
 });
 
-$("translateButton").addEventListener("click", translateText);
-$("scanButton").addEventListener("click", scanAndTranslate);
+$("translateButton").addEventListener(
+ "click",
+ translateText
+);
+
+$("scanButton").addEventListener(
+ "click",
+ scanAndTranslate
+);
 
 $("clearText").addEventListener("click", () => {
  $("sourceText").value = "";
@@ -535,17 +773,26 @@ $("clearFiles").addEventListener("click", () => {
 });
 
 $("copyOriginal").addEventListener("click", () => {
- copyText(lastResult?.extracted_text, "Original text");
+ copyText(
+  lastResult?.extracted_text,
+  "Original text"
+ );
 });
 
 $("copyTranslation").addEventListener("click", () => {
- copyText(lastResult?.translation, "Translation");
+ copyText(
+  lastResult?.translation,
+  "Translation"
+ );
 });
 
 $("downloadResult").addEventListener("click", () => {
  const content = resultAsText();
 
- if (!content) return;
+ if (!content) {
+  setStatus("There are no results to download.", true);
+  return;
+ }
 
  const blob = new Blob([content], {
   type: "text/plain;charset=utf-8"
@@ -563,9 +810,8 @@ $("downloadResult").addEventListener("click", () => {
 
  URL.revokeObjectURL(url);
 
- setStatus("Your translation results have been prepared as a text file.");
+ setStatus("Your translation results have been prepared.");
 });
 </script>
-
 </body>
 </html>
