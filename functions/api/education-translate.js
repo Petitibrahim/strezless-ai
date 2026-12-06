@@ -279,11 +279,21 @@ ${text}
     temperature: 0.2
   });
 
-  const raw = outputText(result).trim();
 
-  if (!raw) {
-    throw new Error("The translation service returned no result.");
-  }
+
+const raw = outputText(result).trim();
+
+if (!raw) {
+  const responseFields =
+    result && typeof result === "object"
+      ? Object.keys(result).join(", ")
+      : typeof result;
+
+  throw new Error(
+    "AI returned no readable text. Response fields: " +
+    (responseFields || "none")
+  );
+}
 
   let data;
 
