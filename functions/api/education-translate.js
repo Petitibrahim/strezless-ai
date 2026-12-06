@@ -314,6 +314,58 @@ async function applyArabicHarakat(text, env) {
   return vocalised;
 }
 
+/* APPLY HARAKAT TO GENERATED ARABIC LEARNING CONTENT */
+async function applyLearningHarakat(data, env) {
+  if (!data || typeof data !== "object") {
+    return data;
+  }
+
+  const result = await env.AI.run(TEXT_MODEL, {
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are an expert Modern Standard Arabic vocalisation specialist. " +
+          "Add full appropriate Arabic harakat (التشكيل الكامل) to all " +
+          "generated Arabic content in the supplied JSON. This includes " +
+          "Arabic vocabulary, roots, meanings, masculine and feminine forms, " +
+          "examples, translations, grammar explanations and Arabic i'rab. " +
+          "Preserve the JSON structure, every key, and all non-Arabic text. " +
+          "CRITICAL: Do not change any original source text. Preserve exactly " +
+          "the values of fields named original, sentence, word, or text when " +
+          "they represent words copied from the user's original input. " +
+          "Do not translate, paraphrase, add or remove information. " +
+          "Return valid JSON only."
+      },
+      {
+        role: "user",
+        content:
+          "Add appropriate Arabic harakat to generated Arabic content in " +
+          "this JSON. Preserve original source fields exactly:\n\n" +
+          JSON.stringify(data)
+      }
+    ],
+    max_tokens: 5000,
+    temperature: 0.1
+  });
+
+  const raw = outputText(result).trim();
+
+  if (!raw) return data;
+
+  try {
+    const updated = parseAIJson(raw);
+
+    if (!updated || typeof updated !== "object") {
+      return data;
+    }
+
+    return updated;
+  } catch {
+    return data;
+  }
+}
+
 /* PARSE AI JSON */
 function parseAIJson(raw) {
   let text = String(raw || "").trim();
@@ -608,6 +660,42 @@ ${text}
       }))
     : [];
 
+    let learningNotes = cleanList(data.learning_notes, 12, 500);
+  let grammarAnalysis = normalizeGrammar(data.grammar_analysis);
+
+  /* SECOND PASS: VOCALISE GENERATED LEARNING CONTENT */
+  if (targetLanguage === "ar") {
+    const vocalised = await applyLearningHarakat({
+      word_by_word: words,
+      learning_notes: learningNotes,
+      grammar_analysis: grammarAnalysis
+    }, env);
+
+    if (Array.isArray(vocalised.word_by_word)) {
+      const updatedWords = vocalised.word_by_word;
+
+      for (let i = 0; i < words.length; i++) {
+        if (updatedWords[i]) {
+          words[i] = {
+            ...words[i],
+            ...updatedWords[i],
+            original: words[i].original
+          };
+        }
+      }
+    }
+
+    learningNotes = cleanList(
+      vocalised.learning_notes,
+      12,
+      500
+    );
+
+    grammarAnalysis = normalizeGrammar(
+      vocalised.grammar_analysis
+    );
+  }
+
   return {
     detected_language: clean(
       data.detected_language || "Not identified",
@@ -619,10 +707,9 @@ ${text}
     ),
     translation: clean(data.translation, 24000),
     word_by_word: words,
-    learning_notes: cleanList(data.learning_notes, 12, 500),
-    grammar_analysis: normalizeGrammar(data.grammar_analysis)
+    learning_notes: learningNotes,
+    grammar_analysis: grammarAnalysis
   };
-}
 
 /* MAIN API HANDLER */
 export async function onRequestPost({ request, env }) {
