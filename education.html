@@ -2,1077 +2,1028 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="STREZLESS Education — Learn languages and digital skills through practical, accessible learning experiences.">
-  <title>STREZLESS Education | Learn Without Borders</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="STREZLESS Education — structured language learning for everyone.">
+<title>STREZLESS Education | Learn Without Borders</title>
 
-  <style>
-    :root {
-      --bg: #07111f;
-      --surface: #101e30;
-      --surface2: #14263b;
-      --accent: #38d9c2;
-      --text: #f4f8fc;
-      --muted: #a9b8c9;
-      --border: rgba(255,255,255,.1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select { font: inherit; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-    .container { width: min(1120px, 90%); margin: auto; }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(7,17,31,.96);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .logo { font-size: 21px; font-weight: 800; letter-spacing: 1px; }
-    .logo span { color: var(--accent); }
-    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-    nav a { color: var(--muted); font-size: 14px; }
-    nav a:hover { color: var(--accent); }
-
-    .hero {
-      padding: 95px 0 85px;
-      text-align: center;
-      background: radial-gradient(ellipse at top, rgba(56,217,194,.14), transparent 65%);
-    }
-    .eyebrow {
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(38px, 7vw, 66px);
-      line-height: 1.12;
-      max-width: 850px;
-      margin: 0 auto 22px;
-    }
-    h1 span { color: var(--accent); }
-    .hero p {
-      color: var(--muted);
-      max-width: 720px;
-      margin: 0 auto 30px;
-      font-size: 17px;
-    }
-    .actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .button {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: .2s;
-    }
-    .primary { background: var(--accent); color: #07111f; }
-    .secondary { border: 1px solid var(--accent); color: var(--accent); }
-    .button:hover { transform: translateY(-2px); }
-
-    section { padding: 72px 0; }
-    .section-heading { text-align: center; margin-bottom: 38px; }
-    .section-heading h2 { font-size: clamp(27px, 4vw, 38px); margin-bottom: 12px; }
-    .section-heading p { color: var(--muted); max-width: 700px; margin: auto; }
-
-    .language-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .language-panel p { color: var(--muted); font-size: 14px; }
-    select {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 12px;
-      min-width: 190px;
-      font-size: 14px;
-    }
-
-    .programmes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-    .programme-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      transition: .25s;
-    }
-    .programme-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .programme-icon { font-size: 36px; margin-bottom: 17px; }
-    .programme-card h3 { font-size: 22px; margin-bottom: 10px; }
-    .programme-card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .status {
-      display: inline-block;
-      color: var(--accent);
-      border: 1px solid rgba(56,217,194,.35);
-      background: rgba(56,217,194,.08);
-      border-radius: 20px;
-      padding: 5px 11px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-    .programme-card a { color: var(--accent); font-size: 14px; font-weight: 700; }
-
-    .arabic-pathways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .pathway {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 25px;
-    }
-    .pathway h3 { margin-bottom: 10px; font-size: 20px; }
-    .pathway p { color: var(--muted); font-size: 14px; }
-    .arabic {
-      font-size: 30px;
-      color: var(--accent);
-      margin-bottom: 12px;
-      direction: rtl;
-      text-align: right;
-    }
-
-    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .feature {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 23px;
-      border-radius: 13px;
-    }
-    .feature .icon { font-size: 28px; margin-bottom: 12px; }
-    .feature h3 { font-size: 17px; margin-bottom: 8px; }
-    .feature p { color: var(--muted); font-size: 13px; }
-
-    .learning-model {
-      background: linear-gradient(135deg, #10263a, #0c1b2c);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 35px;
-      text-align: center;
-    }
-    .learning-model h2 { margin-bottom: 12px; font-size: 29px; }
-    .learning-model p { color: var(--muted); max-width: 720px; margin: 0 auto 22px; }
-    .notice {
-      border-left: 3px solid var(--accent);
-      background: rgba(56,217,194,.07);
-      padding: 17px 20px;
-      color: var(--muted);
-      font-size: 13px;
-      border-radius: 0 9px 9px 0;
-      margin-top: 28px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    footer a { color: var(--accent); }
-
-    /* STREZLESS Education Learning Engine */
-    .learning-engine { background: linear-gradient(180deg, rgba(56,217,194,.045), transparent); }
-    .engine-intro {
-      max-width: 760px;
-      margin: 0 auto 30px;
-      text-align: center;
-      color: var(--muted);
-    }
-    .engine-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
-      gap: 22px;
-      align-items: start;
-    }
-    .engine-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      min-width: 0;
-    }
-    .engine-panel h3 { margin-bottom: 12px; }
-    .course-list { display: grid; gap: 12px; }
-    .course-option {
-      width: 100%;
-      text-align: left;
-      background: var(--surface2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-    }
-    .course-option.active, .course-option:hover { border-color: var(--accent); }
-    .course-option small { display: block; color: var(--muted); margin-top: 5px; }
-    .lesson-content { color: var(--muted); overflow-wrap: anywhere; }
-    .lesson-content h4 { color: var(--text); margin: 18px 0 7px; }
-    .lesson-content p { margin: 8px 0; }
-    .lesson-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .engine-button {
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 10px 15px;
-      cursor: pointer;
-      font-weight: 700;
-      background: transparent;
-      color: var(--accent);
-    }
-    .engine-button.primary { background: var(--accent); color: #07111f; }
-    .engine-button:disabled { opacity: .55; cursor: not-allowed; }
-    .quiz-question {
-      background: var(--surface2);
-      padding: 16px;
-      border-radius: 12px;
-      margin: 14px 0;
-    }
-    .quiz-question label {
-      display: block;
-      margin: 9px 0;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .quiz-question input { margin-right: 7px; }
-    .engine-message { min-height: 24px; color: var(--accent); font-size: 14px; margin-top: 12px; }
-    .progress-track {
-      height: 9px;
-      background: var(--surface2);
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
-    .auth-fields { display: grid; gap: 10px; margin-top: 12px; }
-    .auth-fields input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .preview-note {
-      border-left: 3px solid var(--accent);
-      padding: 12px 15px;
-      background: rgba(56,217,194,.07);
-      color: var(--muted);
-      border-radius: 0 8px 8px 0;
-      font-size: 13px;
-      margin-top: 16px;
-    }
-    .muted-copy { color: var(--muted); font-size: 13px; }
-    [hidden] { display: none !important; }
-
-    @media (max-width: 800px) {
-      .programmes { grid-template-columns: 1fr 1fr; }
-      .features { grid-template-columns: 1fr 1fr; }
-      nav { gap: 12px; }
-      .engine-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .navbar { padding: 16px 0; align-items: flex-start; flex-direction: column; }
-      nav { width: 100%; gap: 15px; }
-      nav a { font-size: 12px; }
-      .hero { padding: 65px 0; }
-      .programmes, .arabic-pathways, .features { grid-template-columns: 1fr; }
-      .language-panel { align-items: flex-start; flex-direction: column; }
-      select { width: 100%; }
-      section { padding: 55px 0; }
-      .engine-panel { padding: 19px; }
-      .lesson-actions .engine-button { flex: 1 1 auto; }
-    }
-  </style>
+<style>
+:root {
+  --bg:#07111f;
+  --surface:#101e30;
+  --surface2:#14263b;
+  --accent:#38d9c2;
+  --text:#f4f8fc;
+  --muted:#a9b8c9;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.container{width:min(1120px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,17,31,.97);
+  border-bottom:1px solid var(--border);
+}
+.navbar{
+  min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+.logo{font-size:20px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.hero{
+  padding:85px 0;text-align:center;
+  background:radial-gradient(ellipse at top,rgba(56,217,194,.14),transparent 65%);
+}
+.eyebrow{
+  color:var(--accent);font-size:12px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:15px;
+}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.12;margin-bottom:20px}
+h1 span{color:var(--accent)}
+.hero p,.section-heading p{
+  color:var(--muted);max-width:720px;margin:0 auto 25px;
+}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.button{
+  display:inline-block;padding:12px 20px;border-radius:8px;
+  font-size:14px;font-weight:700;
+}
+.primary{background:var(--accent);color:#07111f}
+.secondary{border:1px solid var(--accent);color:var(--accent)}
+section{padding:65px 0}
+.section-heading{text-align:center;margin-bottom:32px}
+.section-heading h2{font-size:clamp(26px,4vw,37px);margin-bottom:10px}
+.panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:15px;padding:24px;min-width:0;
+}
+.language-panel{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:18px;flex-wrap:wrap;
+}
+.language-panel p,.muted{color:var(--muted);font-size:14px}
+select,input{
+  background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:8px;padding:12px;
+  max-width:100%;
+}
+select{border-color:var(--accent)}
+.programmes,.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.features{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:23px;
+}
+.card h3{margin:8px 0}
+.card p{font-size:14px;color:var(--muted)}
+.card-icon{font-size:30px}
+.status{
+  display:inline-block;color:var(--accent);
+  border:1px solid rgba(56,217,194,.35);
+  border-radius:20px;padding:4px 10px;font-size:11px;
+}
+.pathways{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pathway{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:24px;
+}
+.pathway p{color:var(--muted);font-size:14px}
+.arabic{
+  direction:rtl;text-align:right;font-size:29px;
+  color:var(--accent);margin-bottom:10px;
+}
+.engine-grid{
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:20px;align-items:start;
+}
+.engine-panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:15px;padding:22px;min-width:0;
+}
+.engine-panel h3{margin-bottom:12px}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:13px;color:var(--muted)}
+.field select,.field input{width:100%}
+.week-list{display:grid;gap:9px;max-height:570px;overflow:auto}
+.week-button{
+  text-align:left;width:100%;padding:13px;
+  color:var(--text);background:var(--surface2);
+  border:1px solid var(--border);border-radius:9px;cursor:pointer;
+}
+.week-button.active{border-color:var(--accent)}
+.week-button small{display:block;color:var(--muted);font-size:11px}
+.week-button.done::after{content:" ✓";color:var(--accent);font-weight:bold}
+.lesson-content{color:var(--muted);overflow-wrap:anywhere}
+.lesson-content h4{color:var(--text);margin:17px 0 6px}
+.lesson-content p{margin:8px 0}
+.lesson-content ul{padding-left:22px;margin:8px 0}
+.lesson-content li{margin:5px 0}
+.lesson-content .arabic-example{
+  direction:rtl;text-align:right;color:var(--accent);
+  font-size:25px;padding:10px;background:var(--surface2);
+  border-radius:8px;
+}
+.lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.engine-button{
+  padding:10px 14px;border:1px solid var(--accent);
+  border-radius:8px;background:transparent;color:var(--accent);
+  font-weight:700;cursor:pointer;
+}
+.engine-button.primary{background:var(--accent);color:#07111f}
+.engine-button:disabled{opacity:.5;cursor:not-allowed}
+.progress-track{
+  height:9px;background:var(--surface2);
+  border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+.quiz{
+  background:var(--surface2);padding:15px;
+  border-radius:10px;margin:14px 0;
+}
+.quiz label{display:block;margin:9px 0;color:var(--muted)}
+.quiz input{margin-right:7px}
+.message{color:var(--accent);font-size:13px;margin-top:12px;min-height:22px}
+.auth-fields{display:grid;gap:10px;margin-top:14px}
+.auth-fields input{width:100%}
+.notice{
+  background:rgba(56,217,194,.07);
+  border-left:3px solid var(--accent);
+  padding:15px;border-radius:0 8px 8px 0;
+  color:var(--muted);font-size:13px;margin-top:22px;
+}
+.learning-model{
+  text-align:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;padding:30px;
+}
+.learning-model p{color:var(--muted);margin:12px auto;max-width:750px}
+footer{
+  border-top:1px solid var(--border);padding:25px 0;
+  text-align:center;color:var(--muted);font-size:13px;
+}
+footer a{color:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+  .programmes{grid-template-columns:1fr 1fr}
+  .features{grid-template-columns:1fr 1fr}
+  .engine-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
+  nav{gap:12px}
+  nav a{font-size:12px}
+  .hero{padding:60px 0}
+  section{padding:48px 0}
+  .programmes,.features,.pathways{grid-template-columns:1fr}
+  .panel,.engine-panel{padding:17px}
+  .lesson-actions .engine-button{flex:1}
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="container navbar">
-      <a class="logo" href="index.html">STREZLESS <span>EDUCATION</span></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html">STREZLESS AI</a>
-        <a href="#programmes">Programmes</a>
-        <a href="#learning">Learning Method</a>
-        <a href="#learning-engine">Learning Engine</a>
-        <a href="#about">About</a>
-      </nav>
-    </div>
-  </header>
+<header>
+  <div class="container navbar">
+    <a class="logo" href="index.html">STREZLESS <span>EDUCATION</span></a>
+    <nav>
+      <a href="index.html">STREZLESS AI</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#arabic">Arabic Academy</a>
+      <a href="#learning-engine">Learning Engine</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">Learn • Practise • Grow</div>
-        <h1>Learn Without Borders.<br><span>Grow Without Limits.</span></h1>
-        <p>
-          Welcome to STREZLESS Education — a learning space designed
-          to help people develop language abilities, practical knowledge
-          and valuable skills for life and work.
-        </p>
-        <div class="actions">
-          <a href="#programmes" class="button primary">Explore Programmes</a>
-          <a href="#learning" class="button secondary">Discover Our Method</a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="language-panel">
-          <div>
-            <h2>Learning Without Language Barriers</h2>
-            <p>Choose your preferred language for explanations and learning guidance.</p>
-          </div>
-          <select id="explanationLanguage" aria-label="Choose explanation language">
-            <option value="en">English explanations</option>
-            <option value="fr">Explications en français</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <section id="programmes">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Our Learning Programmes</div>
-          <h2>Choose What You Want to Learn</h2>
-          <p>Start with foundational learning and progressively develop practical knowledge through structured programmes.</p>
-        </div>
-
-        <div class="programmes">
-          <article class="programme-card">
-            <div class="programme-icon">🌍</div>
-            <span class="status">Programme planned</span>
-            <h3>Arabic Academy</h3>
-            <p>Study Modern Standard Arabic through reading, writing, listening, speaking, grammar and structured practice. A separate pathway will introduce Qur'anic Arabic.</p>
-            <a href="#arabic">Explore Arabic pathways →</a>
-          </article>
-
-          <article class="programme-card">
-            <div class="programme-icon">🇬🇧</div>
-            <span class="status">Programme planned</span>
-            <h3>English Learning</h3>
-            <p>Develop English communication, vocabulary, grammar, pronunciation, listening, reading and writing skills.</p>
-            <a href="#learning">Discover the learning method →</a>
-          </article>
-
-          <article class="programme-card">
-            <div class="programme-icon">🇫🇷</div>
-            <span class="status">Programme planned</span>
-            <h3>French Learning</h3>
-            <p>Build French language skills through practical communication, vocabulary, grammar, pronunciation, reading and writing.</p>
-            <a href="#learning">Discover the learning method →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="arabic">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">STREZLESS Arabic Academy</div>
-          <h2>Two Arabic Learning Pathways</h2>
-          <p>A structured approach to understanding Arabic, from foundational knowledge to more advanced study.</p>
-        </div>
-
-        <div class="arabic-pathways">
-          <article class="pathway">
-            <div class="arabic" lang="ar">اللغة العربية الفصحى</div>
-            <h3>1. Arabic for Communication</h3>
-            <p>Focus on Modern Standard Arabic (MSA): alphabet, pronunciation, vocabulary, grammar, reading, writing, listening and speaking. The planned intensive programme will follow a six-month learning structure.</p>
-          </article>
-
-          <article class="pathway">
-            <div class="arabic" lang="ar">اللغة العربية القرآنية</div>
-            <h3>2. Qur'anic Arabic</h3>
-            <p>Study essential Qur'anic vocabulary, Nahw (Arabic syntax), Sarf (Arabic morphology), sentence analysis and an introduction to Balaghah (Arabic eloquence).</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="learning">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">The STREZLESS Approach</div>
-          <h2>Learn Through Understanding and Practice</h2>
-          <p>Our planned learning experience combines structured lessons with practical activities and technology-assisted learning.</p>
-        </div>
-
-        <div class="features">
-          <article class="feature">
-            <div class="icon">📚</div>
-            <h3>Structured Lessons</h3>
-            <p>Progressive lessons, clear explanations and guided exercises.</p>
-          </article>
-          <article class="feature">
-            <div class="icon">🤖</div>
-            <h3>AI Learning Assistant</h3>
-            <p>Planned personalised explanations, corrections and practice.</p>
-          </article>
-          <article class="feature">
-            <div class="icon">🎧</div>
-            <h3>Audio Learning</h3>
-            <p>Planned listening activities, pronunciation practice and audio exercises.</p>
-          </article>
-          <article class="feature">
-            <div class="icon">👁️</div>
-            <h3>Visual Learning</h3>
-            <p>Planned illustrations, writing demonstrations and visual explanations.</p>
-          </article>
-        </div>
-
-        <div class="notice">
-          <strong>Development transparency:</strong>
-          These learning programmes and advanced learning tools are under development.
-          The sample lessons and quizzes in the Learning Engine are available as previews.
-          Full courses, AI tutoring, audio services and additional learning tools will be
-          implemented and tested before being presented as available services.
-        </div>
-      </div>
-    </section>
-
-    <section id="learning-engine" class="learning-engine">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">STREZLESS Education</div>
-          <h2>The Learning Engine</h2>
-          <p>Explore a free lesson preview, practise what you learn, and create an account when you are ready to save your progress.</p>
-        </div>
-
-        <p class="engine-intro">
-          The first learning release includes sample lessons and short quizzes.
-          More courses, lesson units, audio activities and AI tutoring will be added in stages.
-        </p>
-
-        <div class="engine-grid">
-          <div class="engine-panel">
-            <h3>Choose a course</h3>
-            <div class="course-list" id="educationCourseList">
-              <button class="course-option active" type="button" data-course="arabic" aria-pressed="true">
-                <strong>Arabic Foundations</strong>
-                <small>Alphabet, greetings and basic expressions · Preview lesson</small>
-              </button>
-              <button class="course-option" type="button" data-course="english" aria-pressed="false">
-                <strong>English Foundations</strong>
-                <small>Everyday greetings and introductions · Preview lesson</small>
-              </button>
-              <button class="course-option" type="button" data-course="french" aria-pressed="false">
-                <strong>French Foundations</strong>
-                <small>Greetings and simple introductions · Preview lesson</small>
-              </button>
-            </div>
-
-            <div class="preview-note">
-              Free preview: you can read lessons and attempt the sample quiz without registering.
-              Sign in or create an account to save completed lessons and quiz results.
-            </div>
-          </div>
-
-          <div class="engine-panel">
-            <h3 id="lessonTitle">Lesson 1: Arabic greetings</h3>
-            <p class="muted-copy" id="lessonMeta">Arabic Foundations · Beginner</p>
-            <div class="lesson-content" id="lessonContent" aria-live="polite"></div>
-
-            <div class="lesson-actions">
-              <button class="engine-button primary" type="button" id="markLessonComplete">Mark lesson complete</button>
-              <button class="engine-button" type="button" id="nextLesson">Next course</button>
-            </div>
-            <p class="engine-message" id="lessonMessage" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <div class="engine-grid" style="margin-top:22px">
-          <div class="engine-panel">
-            <h3>Quick knowledge check</h3>
-            <div id="educationQuiz"></div>
-            <button class="engine-button primary" type="button" id="submitEducationQuiz">Check my answer</button>
-            <p class="engine-message" id="quizMessage" role="status" aria-live="polite"></p>
-          </div>
-
-          <div class="engine-panel">
-            <h3>Student dashboard</h3>
-            <p id="studentStatus" class="muted-copy">You are exploring as a guest. Sign in to save your learning progress.</p>
-
-            <div><strong id="progressLabel">0 of 3 sample lessons completed</strong></div>
-            <div class="progress-track" role="progressbar" aria-label="Sample course completion" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progressBar">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-
-            <p class="muted-copy" id="progressDetails">Your guest preview progress is kept only in this browser session.</p>
-
-            <div class="auth-fields">
-              <input type="email" id="educationEmail" autocomplete="email" placeholder="Email address" aria-label="Email address">
-              <input type="password" id="educationPassword" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password">
-              <div class="lesson-actions">
-                <button class="engine-button primary" type="button" id="educationSignUp">Create student account</button>
-                <button class="engine-button" type="button" id="educationSignIn">Sign in</button>
-                <button class="engine-button" type="button" id="educationSignOut" hidden>Sign out</button>
-              </div>
-            </div>
-
-            <p class="engine-message" id="authMessage" role="status" aria-live="polite"></p>
-            <p class="muted-copy">
-              Student accounts use the STREZLESS Supabase project. A Supabase publishable key
-              and the education progress table with suitable security policies must be configured
-              before cloud progress saving can work. Never put a service-role key in this page.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="learning-model">
-          <div class="eyebrow">Accessible Education</div>
-          <h2>Learning Opportunities for Everyone</h2>
-          <p>STREZLESS Education is being designed for children, teenagers, students, adults, professionals, entrepreneurs and anyone interested in developing their knowledge and abilities.</p>
-          <p>Our launch model is free initially, with carefully designed premium learning opportunities considered for the future.</p>
-          <a href="index.html" class="button primary">Return to STREZLESS AI</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
+<main>
+  <section class="hero">
     <div class="container">
-      <p>© <span id="year"></span> STREZLESS Education. All rights reserved.</p>
-      <p><a href="index.html">Back to STREZLESS AI</a></p>
+      <div class="eyebrow">Learn • Practise • Grow</div>
+      <h1>Learn Without Borders.<br><span>Grow Without Limits.</span></h1>
+      <p>
+        A structured learning environment for languages, practical knowledge
+        and personal development. Learn step by step, practise consistently
+        and measure your progress.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#learning-engine">Start Learning</a>
+        <a class="button secondary" href="#programmes">Explore Programmes</a>
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <section>
+    <div class="container panel language-panel">
+      <div>
+        <h2>Choose your explanation language</h2>
+        <p>Les explications sont disponibles en anglais et en français.</p>
+      </div>
+      <select id="explanationLanguage" aria-label="Explanation language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+  </section>
 
-  <script>
-    "use strict";
+  <section id="programmes">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Our Programmes</div>
+        <h2>Choose What You Want to Learn</h2>
+        <p>Our first language programmes are Arabic, English and French.</p>
+      </div>
+      <div class="programmes">
+        <article class="card">
+          <div class="card-icon">🌍</div>
+          <span class="status">Arabic curriculum available</span>
+          <h3>Arabic Academy</h3>
+          <p>Modern Standard Arabic and a separate Qur'anic Arabic pathway.</p>
+          <a href="#arabic" style="color:var(--accent)">Explore pathways →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">🇬🇧</div>
+          <span class="status">Preview</span>
+          <h3>English Learning</h3>
+          <p>Communication, vocabulary, grammar, reading, writing and listening.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🇫🇷</div>
+          <span class="status">Preview</span>
+          <h3>French Learning</h3>
+          <p>Practical French communication, vocabulary, grammar and pronunciation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+  <section id="arabic">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">STREZLESS Arabic Academy</div>
+        <h2>Two Separate Learning Pathways</h2>
+        <p>Choose the Arabic programme that matches your learning objective.</p>
+      </div>
+      <div class="pathways">
+        <article class="pathway">
+          <div class="arabic" lang="ar">اللُّغَةُ الْعَرَبِيَّةُ الْفُصْحَى</div>
+          <h3>1. Arabic for Communication</h3>
+          <p>
+            Modern Standard Arabic (MSA), with reading, writing, listening,
+            speaking, vocabulary, grammar and practical communication.
+            The intensive roadmap is designed for 24 weeks.
+          </p>
+        </article>
+        <article class="pathway">
+          <div class="arabic" lang="ar">اللُّغَةُ الْعَرَبِيَّةُ الْقُرْآنِيَّةُ</div>
+          <h3>2. Qur'anic Arabic</h3>
+          <p>
+            Qur'anic vocabulary, Nahw, Sarf, sentence analysis and an
+            introduction to Balaghah. This is a separate study pathway,
+            not a spoken dialect course.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    // Use the existing STREZLESS Supabase project.
-    // Paste the project's PUBLIC publishable/anon key below.
-    // NEVER use the Supabase service_role key in browser code.
-    const EDUCATION_SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
-    const EDUCATION_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
-    const EDUCATION_PROGRESS_TABLE = "education_progress";
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">How We Teach</div>
+        <h2>Learn Through Understanding and Practice</h2>
+      </div>
+      <div class="features">
+        <article class="card">
+          <div class="card-icon">📚</div>
+          <h3>Structured Lessons</h3>
+          <p>Progressive objectives and guided practice.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🤖</div>
+          <h3>AI Learning Assistant</h3>
+          <p>Planned explanations, corrections and personalised practice.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎧</div>
+          <h3>Audio Learning</h3>
+          <p>Planned listening and pronunciation activities.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">👁️</div>
+          <h3>Visual Learning</h3>
+          <p>Planned writing demonstrations and grammar diagrams.</p>
+        </article>
+      </div>
+      <div class="notice">
+        <strong>Development transparency:</strong>
+        The 24-week roadmaps and interactive weekly study activities are provided
+        here. Advanced AI tutoring, generated audio, speech assessment and a full
+        multimedia lesson library are future development stages. They are not
+        represented as active services yet.
+      </div>
+    </div>
+  </section>
 
-    const languageSelector = document.getElementById("explanationLanguage");
-    const savedLanguage = localStorage.getItem("strezlessEducationLanguage");
+  <section id="learning-engine">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">STREZLESS Learning Engine</div>
+        <h2>Your Arabic Learning Dashboard</h2>
+        <p>Choose a pathway, select a week, study the lesson and complete the weekly check.</p>
+      </div>
 
-    if (savedLanguage === "en" || savedLanguage === "fr") {
-      languageSelector.value = savedLanguage;
+      <div class="engine-grid">
+        <div class="engine-panel">
+          <h3>Choose your pathway</h3>
+          <div class="field">
+            <label for="pathwaySelect">Learning programme</label>
+            <select id="pathwaySelect">
+              <option value="msa">Arabic for Communication — MSA</option>
+              <option value="quran">Qur'anic Arabic</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="weekSelect">Choose a week</label>
+            <select id="weekSelect"></select>
+          </div>
+
+          <h3 style="margin-top:20px">24-week curriculum</h3>
+          <div class="week-list" id="weekList"></div>
+          <div class="notice">
+            Recommended study rhythm: approximately two hours per day,
+            six days per week. Your results depend on consistency,
+            revision and actual speaking or reading practice.
+          </div>
+        </div>
+
+        <div class="engine-panel">
+          <span class="status" id="pathwayStatus">MSA · Beginner</span>
+          <h2 id="lessonTitle" style="margin:12px 0">Week 1</h2>
+          <p class="muted" id="lessonMeta">Arabic for Communication</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="weekProgressFill"></div>
+          </div>
+          <p class="muted" id="weekProgressLabel">0 of 24 weeks completed</p>
+
+          <div class="lesson-content" id="lessonContent" style="margin-top:18px"></div>
+
+          <div class="quiz" style="margin-top:20px">
+            <h3 id="quizHeading">Weekly knowledge check</h3>
+            <p id="quizQuestion"></p>
+            <div id="quizOptions"></div>
+            <button class="engine-button primary" type="button" id="checkQuiz">
+              Check my answer
+            </button>
+            <p class="message" id="quizMessage" role="status"></p>
+          </div>
+
+          <div class="lesson-actions">
+            <button class="engine-button primary" type="button" id="completeWeek">
+              Mark week complete
+            </button>
+            <button class="engine-button" type="button" id="nextWeek">
+              Next week →
+            </button>
+          </div>
+          <p class="message" id="lessonMessage" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="student">
+    <div class="container">
+      <div class="engine-panel">
+        <div class="section-heading">
+          <div class="eyebrow">Student Account</div>
+          <h2>Your Learning Progress</h2>
+          <p>Create an account or sign in to save your weekly progress across devices.</p>
+        </div>
+
+        <p id="studentStatus" class="muted">
+          You are exploring as a guest. Sign in to save your progress.
+        </p>
+        <div class="auth-fields">
+          <div class="field">
+            <label for="educationEmail">Email address</label>
+            <input id="educationEmail" type="email" autocomplete="email"
+              placeholder="Your email address">
+          </div>
+          <div class="field">
+            <label for="educationPassword">Password</label>
+            <input id="educationPassword" type="password"
+              autocomplete="current-password" placeholder="At least 6 characters">
+          </div>
+          <div class="lesson-actions">
+            <button class="engine-button primary" id="educationSignUp" type="button">
+              Create student account
+            </button>
+            <button class="engine-button" id="educationSignIn" type="button">
+              Sign in
+            </button>
+            <button class="engine-button" id="educationSignOut" type="button" hidden>
+              Sign out
+            </button>
+          </div>
+        </div>
+        <p class="message" id="authMessage" role="status"></p>
+        <div class="notice">
+          Your account uses the STREZLESS Supabase project. Never share your
+          password or publish a Supabase service-role key in website code.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="learning-model">
+        <div class="eyebrow">Accessible Education</div>
+        <h2>Learning Opportunities for Everyone</h2>
+        <p>
+          STREZLESS Education is designed for children, teenagers, students,
+          adults, professionals and anyone interested in developing knowledge
+          and practical abilities.
+        </p>
+        <p>
+          The launch model is free initially, with premium learning opportunities
+          considered for the future.
+        </p>
+        <a href="index.html" class="button primary">Return to STREZLESS AI</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> STREZLESS Education. All rights reserved.</p>
+    <p><a href="index.html">Back to STREZLESS AI</a></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* SUPABASE CONFIGURATION */
+const EDUCATION_SUPABASE_URL =
+  "https://irmeakzndaszehoowecf.supabase.co";
+
+/*
+  IMPORTANT:
+  Replace the placeholder below with the SAME public publishable key
+  already stored in your current education.html file.
+  Do not use a service_role key.
+*/
+const EDUCATION_SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+
+const EDUCATION_PROGRESS_TABLE = "education_progress";
+
+/* CURRICULUM DATA */
+const msaWeeks = [
+  ["Arabic sounds and the alphabet","Recognise Arabic letters, their names and basic sounds.","Learn the Arabic alphabet. Practise identifying letters and distinguishing similar sounds.","Learn five to seven letters at a time. Write each letter and say its sound aloud.","الحُرُوفُ الْعَرَبِيَّةُ"],
+  ["Letter shapes and joining","Identify initial, middle, final and isolated letter forms.","Understand that many Arabic letters change shape according to their position. Learn which letters do not connect to the following letter.","Copy connected letter patterns and read short combinations.","بَابٌ"],
+  ["Short vowels and pronunciation","Read letters with Fatha, Kasra and Damma.","Study the three short vowel marks and how they change pronunciation. Practise reading simple syllables.","Read aloud groups of syllables and record your own practice.","بَ بِ بُ"],
+  ["Sukoon, Shaddah and Tanween","Recognise common Arabic reading marks.","Study Sukoon, Shaddah and the three forms of Tanween. Practise reading marked words.","Read a short list of fully vowelled words carefully.","مُدَرِّسٌ"],
+  ["Long vowels","Distinguish short and long vowel sounds.","Study Alif, Waw and Ya as long vowels. Compare short and long sounds.","Read pairs of words and practise vowel length.","بَابٌ، نُورٌ"],
+  ["Reading simple words","Read familiar words with vowel marks.","Combine letters and vowel patterns to read common words. Build a small vocabulary notebook.","Read ten simple words and write their meanings.","كِتَابٌ"],
+  ["Greetings and introductions","Introduce yourself using basic MSA expressions.","Learn greetings, names and polite expressions. Practise asking and answering simple questions.","Prepare a short self-introduction in Arabic.","مَا اسْمُكَ؟"],
+  ["Pronouns","Use independent personal pronouns.","Study أنا، أنتَ، أنتِ، هو، هي، نحن and how they relate to people.","Write short sentences using different pronouns.","أَنَا طَالِبٌ"],
+  ["Nouns and gender","Recognise masculine and feminine nouns.","Study common masculine and feminine patterns and basic agreement.","Classify vocabulary and create simple descriptions.","هَذَا كِتَابٌ"],
+  ["Demonstratives","Use this and that in simple sentences.","Study هذا، هذه، ذلك، تلك and practise identifying objects.","Describe objects around you using demonstratives.","هَذِهِ مَدْرَسَةٌ"],
+  ["Definite and indefinite nouns","Understand the role of ال.","Compare indefinite nouns and definite nouns. Practise reading the definite article.","Change simple nouns from indefinite to definite.","الْبَيْتُ"],
+  ["Adjectives and agreement","Describe people and objects.","Study basic adjective agreement in gender and definiteness.","Describe five people or objects in complete sentences.","الْبَيْتُ الْكَبِيرُ"],
+  ["Nominal sentences","Build basic sentences without a present-tense verb.","Study Mubtada and Khabar at an introductory level. Practise simple statements.","Write ten nominal sentences about yourself and your surroundings.","الطَّالِبُ مُجْتَهِدٌ"],
+  ["Present-tense verbs","Recognise and use common present-tense verbs.","Study common daily verbs and introductory present-tense patterns.","Describe your daily routine using simple verbs.","أَدْرُسُ الْعَرَبِيَّةَ"],
+  ["Past-tense verbs","Talk about completed actions.","Study common past-tense forms and basic subject changes.","Write a short paragraph about yesterday.","ذَهَبْتُ إِلَى الْمَدْرَسَةِ"],
+  ["Questions and answers","Ask and answer common questions.","Study من، ما، أين، متى، كيف، لماذا and هل.","Prepare and answer ten simple questions.","أَيْنَ تَسْكُنُ؟"],
+  ["Prepositions","Describe locations and relationships.","Study في، إلى، من، على، مع، عن and common expressions.","Describe where objects and people are located.","الْكِتَابُ عَلَى الْمَكْتَبِ"],
+  ["Numbers, time and dates","Use basic numbers and time expressions.","Practise numbers, days, months, telling time and asking about dates.","Write your weekly timetable in Arabic.","السَّاعَةُ الثَّامِنَةُ"],
+  ["Family and everyday vocabulary","Talk about family, home and daily life.","Build vocabulary for family members, rooms, food and common activities.","Write a short description of your family or home.","هَذِهِ أُسْرَتِي"],
+  ["Food, shopping and requests","Communicate in simple shopping situations.","Practise food vocabulary, prices, polite requests and basic transactions.","Write a short dialogue between a customer and a shopkeeper.","بِكَمْ هَذَا؟"],
+  ["Listening and conversation","Understand short, carefully spoken MSA exchanges.","Practise listening for names, places, numbers and key information. Use spoken reading practice.","Listen to a short MSA passage and summarise its meaning.","أَفْهَمُ الْعَرَبِيَّةَ"],
+  ["Reading comprehension","Understand short paragraphs in MSA.","Read graded passages and identify the main idea, details and unfamiliar vocabulary.","Read a short passage and answer comprehension questions.","الْقِرَاءَةُ وَالْفَهْمُ"],
+  ["Writing and connected communication","Write organised paragraphs and longer conversations.","Connect sentences using common conjunctions. Review grammar and vocabulary from earlier weeks.","Write a paragraph about your daily life and prepare a spoken presentation.","أُحِبُّ تَعَلُّمَ الْعَرَبِيَّةِ"],
+  ["Review and final assessment","Demonstrate your progress across the six-month foundation.","Review reading, writing, listening, speaking, vocabulary and essential grammar. Complete a final assessment.","Prepare a self-introduction, read a passage, write a paragraph and complete a review quiz.","مُبَارَكٌ!"]
+];
+
+const quranWeeks = [
+  ["Introduction to Qur'anic Arabic","Understand the aims and structure of Qur'anic Arabic study.","Learn the difference between translation, vocabulary study and grammatical analysis. Understand the role of context.","Create a vocabulary notebook and choose a short passage for guided study.","الْقُرْآنُ الْكَرِيمُ"],
+  ["Arabic word categories","Distinguish nouns, verbs and particles.","Study Ism, Fi'l and Harf as the three broad word categories in Arabic grammar.","Classify selected examples with guidance.","اسْمٌ، فِعْلٌ، حَرْفٌ"],
+  ["Essential Qur'anic vocabulary I","Build a foundation of frequently encountered words.","Study selected words connected with Allah, people, creation and worship.","Review vocabulary using flashcards and example contexts.","اللَّهُ، رَبٌّ، نَاسٌ"],
+  ["Essential Qur'anic vocabulary II","Recognise common particles and expressions.","Study selected particles, prepositions and recurring expressions in Qur'anic passages.","Identify familiar words in a short passage.","مِنْ، فِي، إِلَى"],
+  ["Pronouns in Qur'anic Arabic","Recognise attached and independent pronouns.","Study common pronouns and how they attach to nouns and verbs.","Identify pronouns in selected examples.","هُوَ، هُمْ، كَ"],
+  ["Demonstratives and relative words","Recognise words that point to or connect meanings.","Study selected demonstratives and relative expressions.","Find these structures in guided examples.","هَذَا، الَّذِي"],
+  ["Root letters and word families","Understand the importance of Arabic roots.","Introduce three-letter roots and how related words can share a root.","Build a small word-family chart.","ع ل م"],
+  ["Introduction to Sarf","Understand basic morphology.","Study how Arabic word forms convey different patterns and meanings.","Compare a small set of related forms.","عَلِمَ، يَعْلَمُ"],
+  ["Past and present verb forms","Recognise common verb forms.","Study selected past and present forms and how context affects meaning.","Identify verbs in short guided examples.","خَلَقَ"],
+  ["Verb subjects and attached pronouns","Recognise who performs an action.","Study common subject endings and attached pronouns in verb forms.","Analyse selected examples with a teacher or reference.","قُلْنَا"],
+  ["Derived verb patterns","Recognise introductory verb patterns.","Explore common derived forms and the idea of changes in meaning.","Compare carefully selected examples.","عَلَّمَ"],
+  ["Introduction to Nahw","Understand the basic structure of Arabic sentences.","Introduce grammatical roles and the difference between nominal and verbal sentences.","Identify the main parts of short sentences.","جُمْلَةٌ اسْمِيَّةٌ"],
+  ["Nominal sentences","Analyse Mubtada and Khabar.","Study subject and predicate in simple nominal structures.","Mark the basic parts of guided examples.","اللَّهُ غَفُورٌ"],
+  ["Verbal sentences","Analyse basic verbal sentence structure.","Study the verb, subject and object at an introductory level.","Identify the verb and its participants in examples.","خَلَقَ اللَّهُ"],
+  ["Nominative, accusative and genitive","Recognise the basic grammatical cases.","Introduce Raf', Nasb and Jarr and their common signs.","Identify case relationships in fully explained examples.","مَرْفُوعٌ، مَنْصُوبٌ، مَجْرُورٌ"],
+  ["Prepositions and genitive structures","Understand common prepositional phrases.","Study how prepositions affect following nouns and how phrases are formed.","Analyse selected phrases.","فِي الْأَرْضِ"],
+  ["Idafah constructions","Recognise possessive and descriptive noun structures.","Study Mudaf and Mudaf Ilayh in simple constructions.","Identify the two parts of guided examples.","كِتَابُ اللَّهِ"],
+  ["Adjectives and agreement","Understand basic adjective relationships.","Study how adjectives relate to nouns in gender, number and definiteness.","Analyse selected noun-adjective pairs.","آيَاتٌ بَيِّنَاتٌ"],
+  ["Particles and their effects","Recognise selected grammatical particles.","Study selected particles and how they influence sentence structure.","Sort examples by grammatical function.","إِنَّ، أَنْ، لَمْ"],
+  ["Sentence analysis practice","Apply vocabulary, Sarf and Nahw together.","Work through short, carefully selected passages with guided word-by-word analysis.","Create a table of word, category, root and grammatical role.","تَحْلِيلُ الْجُمْلَةِ"],
+  ["Context and meaning","Understand why context matters in interpretation.","Compare word meanings in context and avoid relying on isolated dictionary meanings.","Explain a short passage using vocabulary and grammar references.","السِّيَاقُ"],
+  ["Introduction to Balaghah","Understand the purpose of Arabic eloquence.","Introduce selected ideas such as emphasis, comparison and rhetorical expression.","Identify a taught rhetorical feature in an example.","الْبَلَاغَةُ"],
+  ["Guided passage analysis","Combine the main skills learned so far.","Analyse a short passage through vocabulary, roots, morphology and syntax.","Prepare a guided analysis with references.","تَفْسِيرٌ لُغَوِيٌّ"],
+  ["Review and final assessment","Demonstrate foundational Qur'anic Arabic analysis skills.","Review vocabulary, word categories, roots, Sarf, Nahw and introductory Balaghah.","Complete a guided passage analysis and explain your grammatical reasoning.","مُرَاجَعَةٌ شَامِلَةٌ"]
+];
+
+/* COURSE CONTENT AND QUIZZES */
+const examples = {
+  msa: {
+    en: {
+      explanation:"Modern Standard Arabic is used in formal writing, education, news and many formal communication settings.",
+      practice:"Read the Arabic example aloud, write it in your notebook and explain its meaning in your own words.",
+      instruction:"Your weekly task"
+    },
+    fr: {
+      explanation:"L'arabe standard moderne est utilisé dans l'écriture formelle, l'éducation, les médias et de nombreuses situations de communication formelle.",
+      practice:"Lisez l'exemple arabe à voix haute, écrivez-le dans votre cahier et expliquez son sens avec vos propres mots.",
+      instruction:"Votre exercice hebdomadaire"
     }
+  },
+  quran: {
+    en: {
+      explanation:"Qur'anic Arabic study combines vocabulary, morphology, syntax and careful attention to context. Grammar study supports understanding but does not replace qualified tafsir.",
+      practice:"Study the example, identify the words you recognise and consult a reliable Arabic reference for unfamiliar forms.",
+      instruction:"Your weekly task"
+    },
+    fr: {
+      explanation:"L'étude de l'arabe coranique associe le vocabulaire, la morphologie, la syntaxe et l'attention au contexte. La grammaire aide à comprendre, mais ne remplace pas un tafsir qualifié.",
+      practice:"Étudiez l'exemple, identifiez les mots que vous connaissez et consultez une référence arabe fiable pour les formes inconnues.",
+      instruction:"Votre exercice hebdomadaire"
+    }
+  }
+};
 
-    languageSelector.addEventListener("change", function () {
-      localStorage.setItem("strezlessEducationLanguage", this.value);
+const pathwaySelect = document.getElementById("pathwaySelect");
+const weekSelect = document.getElementById("weekSelect");
+const weekList = document.getElementById("weekList");
+const languageSelect = document.getElementById("explanationLanguage");
+
+let activePathway = "msa";
+let activeWeek = 0;
+let currentUser = null;
+let supabaseClient = null;
+let completedLessons = new Set();
+
+function getWeeks() {
+  return activePathway === "msa" ? msaWeeks : quranWeeks;
+}
+
+function getProgressId(pathway, index) {
+  const number = String(index + 1).padStart(2, "0");
+  return pathway + "-week-" + number;
+}
+
+function getLanguage() {
+  return languageSelect.value === "fr" ? "fr" : "en";
+}
+
+function renderWeekSelectors() {
+  const weeks = getWeeks();
+  weekSelect.innerHTML = "";
+  weekList.innerHTML = "";
+
+  weeks.forEach((week, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = "Week " + (index + 1) + " — " + week[0];
+    weekSelect.appendChild(option);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "week-button";
+    button.dataset.index = String(index);
+    button.innerHTML =
+      "<strong>Week " + (index + 1) + ": " + week[0] + "</strong>" +
+      "<small>" + week[1] + "</small>";
+
+    button.addEventListener("click", () => {
+      activeWeek = index;
       renderLesson();
     });
 
-    const courses = {
-      arabic: {
-        name: "Arabic Foundations",
-        title: {
-          en: "Lesson 1: Arabic greetings",
-          fr: "Leçon 1 : Les salutations en arabe"
-        },
-        body: {
-          en: `
-            <p>In this lesson, learn two common Arabic greetings.</p>
-            <h4>1. السَّلَامُ عَلَيْكُمْ</h4>
-            <p><strong>Pronunciation:</strong> As-salāmu ʿalaykum</p>
-            <p><strong>Meaning:</strong> Peace be upon you.</p>
-            <h4>2. وَعَلَيْكُمُ السَّلَامُ</h4>
-            <p><strong>Pronunciation:</strong> Wa ʿalaykumu s-salām</p>
-            <p><strong>Meaning:</strong> And peace be upon you too.</p>
-            <h4>Practice</h4>
-            <p>Read each expression aloud slowly. Notice that Arabic is written from right to left.</p>
-          `,
-          fr: `
-            <p>Dans cette leçon, apprenez deux salutations courantes en arabe.</p>
-            <h4>1. السَّلَامُ عَلَيْكُمْ</h4>
-            <p><strong>Prononciation :</strong> As-salāmu ʿalaykum</p>
-            <p><strong>Sens :</strong> Que la paix soit sur vous.</p>
-            <h4>2. وَعَلَيْكُمُ السَّلَامُ</h4>
-            <p><strong>Prononciation :</strong> Wa ʿalaykumu s-salām</p>
-            <p><strong>Sens :</strong> Et que la paix soit également sur vous.</p>
-            <h4>Exercice</h4>
-            <p>Lisez chaque expression lentement. Notez que l'arabe s'écrit de droite à gauche.</p>
-          `
-        },
-        question: {
-          en: "What does السَّلَامُ عَلَيْكُمْ mean?",
-          fr: "Que signifie السَّلَامُ عَلَيْكُمْ ?"
-        },
-        options: {
-          en: ["Good morning", "Peace be upon you", "Thank you"],
-          fr: ["Bonjour", "Que la paix soit sur vous", "Merci"]
-        },
-        answer: 1,
-        explanation: {
-          en: "Correct! It means “Peace be upon you.”",
-          fr: "Correct ! Cette expression signifie « Que la paix soit sur vous »."
-        }
-      },
+    weekList.appendChild(button);
+  });
 
-      english: {
-        name: "English Foundations",
-        title: {
-          en: "Lesson 1: Everyday greetings",
-          fr: "Leçon 1 : Les salutations courantes"
-        },
-        body: {
-          en: `
-            <p>Greetings help you begin a polite conversation.</p>
-            <h4>Useful expressions</h4>
-            <p><strong>Hello</strong> — a general greeting.</p>
-            <p><strong>Good morning</strong> — used in the morning.</p>
-            <p><strong>How are you?</strong> — a friendly way to ask about someone.</p>
-            <h4>Example</h4>
-            <p>A: Hello! How are you?<br>B: I am fine, thank you.</p>
-          `,
-          fr: `
-            <p>Les salutations permettent de commencer une conversation polie.</p>
-            <h4>Expressions utiles</h4>
-            <p><strong>Hello</strong> — une salutation générale (« Bonjour »).</p>
-            <p><strong>Good morning</strong> — utilisé le matin (« Bonjour »).</p>
-            <p><strong>How are you?</strong> — une façon amicale de demander comment va quelqu'un.</p>
-            <h4>Exemple</h4>
-            <p>A : Hello! How are you?<br>B : I am fine, thank you.</p>
-          `
-        },
-        question: {
-          en: "Which expression is commonly used in the morning?",
-          fr: "Quelle expression utilise-t-on généralement le matin ?"
-        },
-        options: {
-          en: ["Good morning", "Good night", "Goodbye"],
-          fr: ["Good morning", "Good night", "Goodbye"]
-        },
-        answer: 0,
-        explanation: {
-          en: "Correct! “Good morning” is used in the morning.",
-          fr: "Correct ! « Good morning » s'utilise le matin."
-        }
-      },
+  weekSelect.value = String(activeWeek);
+}
 
-      french: {
-        name: "French Foundations",
-        title: {
-          en: "Lesson 1: French greetings",
-          fr: "Leçon 1 : Les salutations en français"
-        },
-        body: {
-          en: `
-            <p>French greetings change depending on the situation.</p>
-            <h4>Useful expressions</h4>
-            <p><strong>Bonjour</strong> — hello / good day.</p>
-            <p><strong>Bonsoir</strong> — good evening.</p>
-            <p><strong>Au revoir</strong> — goodbye.</p>
-            <h4>Example</h4>
-            <p>A: Bonjour ! Comment allez-vous ?<br>B: Je vais bien, merci.</p>
-          `,
-          fr: `
-            <p>Les salutations françaises varient selon le moment et la situation.</p>
-            <h4>Expressions utiles</h4>
-            <p><strong>Bonjour</strong> — salutation utilisée pendant la journée.</p>
-            <p><strong>Bonsoir</strong> — salutation utilisée le soir.</p>
-            <p><strong>Au revoir</strong> — formule utilisée pour prendre congé.</p>
-            <h4>Exemple</h4>
-            <p>A : Bonjour ! Comment allez-vous ?<br>B : Je vais bien, merci.</p>
-          `
-        },
-        question: {
-          en: "Which French expression means “good evening”?",
-          fr: "Quelle expression française signifie « good evening » ?"
-        },
-        options: {
-          en: ["Bonjour", "Bonsoir", "Au revoir"],
-          fr: ["Bonjour", "Bonsoir", "Au revoir"]
-        },
-        answer: 1,
-        explanation: {
-          en: "Correct! “Bonsoir” means “good evening.”",
-          fr: "Correct ! « Bonsoir » signifie « good evening »."
-        }
-      }
-    };
+function renderLesson() {
+  const weeks = getWeeks();
+  const week = weeks[activeWeek];
+  if (!week) return;
 
-    let activeCourse = "arabic";
-    let completedCourses = new Set();
-    let supabaseClient = null;
-    let currentUser = null;
+  const lang = getLanguage();
+  const content = examples[activePathway][lang];
+  const pathwayName = activePathway === "msa"
+    ? "Arabic for Communication — MSA"
+    : "Qur'anic Arabic";
 
-    if (
-      window.supabase &&
-      typeof window.supabase.createClient === "function" &&
-      EDUCATION_SUPABASE_PUBLISHABLE_KEY.trim()
-    ) {
-      supabaseClient = window.supabase.createClient(
-        EDUCATION_SUPABASE_URL,
-        EDUCATION_SUPABASE_PUBLISHABLE_KEY.trim()
-      );
-    }
+  document.getElementById("pathwayStatus").textContent =
+    activePathway === "msa" ? "MSA · 24 weeks" : "Qur'anic Arabic · 24 weeks";
 
-    function currentLanguage() {
-      return languageSelector.value === "fr" ? "fr" : "en";
-    }
+  document.getElementById("lessonTitle").textContent =
+    (lang === "fr" ? "Semaine " : "Week ") + (activeWeek + 1) + ": " + week[0];
 
-    function updateProgressDisplay() {
-      const count = completedCourses.size;
-      const percentage = Math.round((count / Object.keys(courses).length) * 100);
+  document.getElementById("lessonMeta").textContent = pathwayName;
 
-      document.getElementById("progressLabel").textContent =
-        `${count} of 3 sample lessons completed`;
+  document.getElementById("lessonContent").innerHTML = `
+    <h4>${lang === "fr" ? "Objectif de la semaine" : "Weekly objective"}</h4>
+    <p>${week[1]}</p>
+    <h4>${lang === "fr" ? "Explication" : "Lesson explanation"}</h4>
+    <p>${content.explanation}</p>
+    <h4>${lang === "fr" ? "Contenu à étudier" : "Study content"}</h4>
+    <p>${week[2]}</p>
+    <h4>${lang === "fr" ? "Exemple arabe" : "Arabic example"}</h4>
+    <p class="arabic-example" lang="ar">${week[4]}</p>
+    <h4>${content.instruction}</h4>
+    <p>${week[3]}</p>
+    <h4>${lang === "fr" ? "Pratique supplémentaire" : "Additional practice"}</h4>
+    <p>${content.practice}</p>
+  `;
 
-      document.getElementById("progressFill").style.width = `${percentage}%`;
+  document.getElementById("quizHeading").textContent =
+    lang === "fr" ? "Vérification des connaissances" : "Weekly knowledge check";
 
-      const progressBar = document.getElementById("progressBar");
-      progressBar.setAttribute("aria-valuenow", String(count));
+  document.getElementById("quizQuestion").textContent =
+    lang === "fr"
+      ? "Quel est l'objectif principal de cette semaine ?"
+      : "What is the main learning objective this week?";
 
-      document.getElementById("progressDetails").textContent = currentUser
-        ? "Your completed sample lessons are associated with your student account when cloud saving is configured."
-        : "Guest progress is temporary and is not synced between devices. Sign in to save progress.";
-    }
+  document.getElementById("quizOptions").innerHTML = `
+    <label><input type="radio" name="weekQuiz" value="wrong"> 
+      ${lang === "fr" ? "Étudier un sujet sans rapport" : "Study an unrelated topic"}
+    </label>
+    <label><input type="radio" name="weekQuiz" value="correct">
+      ${week[1]}
+    </label>
+    <label><input type="radio" name="weekQuiz" value="wrong">
+      ${lang === "fr" ? "Ignorer les exercices" : "Skip all practice"}
+    </label>
+  `;
 
-    function renderLesson() {
-      const course = courses[activeCourse];
-      const lang = currentLanguage();
+  document.getElementById("quizMessage").textContent = "";
+  document.getElementById("lessonMessage").textContent = "";
 
-      document.getElementById("lessonTitle").textContent = course.title[lang];
-      document.getElementById("lessonMeta").textContent =
-        course.name + (lang === "fr" ? " · Débutant" : " · Beginner");
+  updateProgressDisplay();
 
-      document.getElementById("lessonContent").innerHTML = course.body[lang];
+  document.querySelectorAll(".week-button").forEach(button => {
+    const index = Number(button.dataset.index);
+    const id = getProgressId(activePathway, index);
+    button.classList.toggle("active", index === activeWeek);
+    button.classList.toggle("done", completedLessons.has(id));
+  });
+}
 
-      const quizContainer = document.getElementById("educationQuiz");
-      quizContainer.innerHTML =
-        `<div class="quiz-question"><strong>${course.question[lang]}</strong>` +
-        course.options[lang].map((option, index) =>
-          `<label><input type="radio" name="educationAnswer" value="${index}"> ${option}</label>`
-        ).join("") +
-        `</div>`;
+function updateProgressDisplay() {
+  const prefix = activePathway + "-week-";
+  const count = [...completedLessons].filter(id => id.startsWith(prefix)).length;
+  const percent = Math.round((count / 24) * 100);
 
-      document.getElementById("quizMessage").textContent = "";
-      document.getElementById("lessonMessage").textContent = "";
+  document.getElementById("weekProgressFill").style.width = percent + "%";
+  document.getElementById("weekProgressLabel").textContent =
+    count + " of 24 weeks completed (" + percent + "%)";
+}
 
-      document.querySelectorAll(".course-option").forEach(button => {
-        const isActive = button.dataset.course === activeCourse;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
+async function saveWeekProgress() {
+  const id = getProgressId(activePathway, activeWeek);
+  const message = document.getElementById("lessonMessage");
+
+  if (!currentUser) {
+    message.textContent = getLanguage() === "fr"
+      ? "Connectez-vous pour sauvegarder votre progression."
+      : "Sign in to save your progress to your student account.";
+    return;
+  }
+
+  if (!supabaseClient) {
+    message.textContent = "The student account service is not configured.";
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient
+      .from(EDUCATION_PROGRESS_TABLE)
+      .upsert({
+        user_id: currentUser.id,
+        course_id: id,
+        progress_percent: 100,
+        completed: true,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "user_id,course_id"
       });
 
-      updateProgressDisplay();
+    if (error) {
+      message.textContent = "Could not save progress: " + error.message;
+      return;
     }
 
-    async function saveProgress(courseId, percent) {
-      const message = document.getElementById("lessonMessage");
-
-      // Reflect completion immediately in the visible dashboard.
-      if (percent >= 100) {
-        completedCourses.add(courseId);
-        updateProgressDisplay();
-      }
-
-      if (!currentUser) {
-        message.textContent = currentLanguage() === "fr"
-          ? "Progression mise à jour dans cet aperçu. Connectez-vous pour la sauvegarder."
-          : "Progress updated in this preview. Sign in to save it to your account.";
-        return false;
-      }
-
-      if (!supabaseClient) {
-        message.textContent =
-          "Your progress is shown for this session, but cloud saving is not configured. Add the Supabase publishable key first.";
-        return false;
-      }
-
-      try {
-        const { error } = await supabaseClient
-          .from(EDUCATION_PROGRESS_TABLE)
-          .upsert({
-            user_id: currentUser.id,
-            course_id: courseId,
-            progress_percent: percent,
-            completed: percent >= 100,
-            updated_at: new Date().toISOString()
-          }, {
-            onConflict: "user_id,course_id"
-          });
-
-        if (error) {
-          message.textContent =
-            "Progress could not be saved: " + error.message +
-            ". Check the education_progress table and its Row Level Security policies.";
-          return false;
-        }
-
-        message.textContent = currentLanguage() === "fr"
-          ? "Votre progression a été enregistrée."
-          : "Your learning progress has been saved.";
-        return true;
-      } catch (error) {
-        message.textContent =
-          "A connection error prevented progress from being saved. Please check your internet connection and try again.";
-        return false;
-      }
-    }
-
-    async function loadProgress() {
-      if (!supabaseClient || !currentUser) return;
-
-      try {
-        const { data, error } = await supabaseClient
-          .from(EDUCATION_PROGRESS_TABLE)
-          .select("course_id,progress_percent,completed")
-          .eq("user_id", currentUser.id);
-
-        if (error) {
-          document.getElementById("authMessage").textContent =
-            "You are signed in, but progress could not be loaded. Check the education_progress table and its security policies.";
-          return;
-        }
-
-        completedCourses = new Set(
-          (data || [])
-            .filter(row =>
-              (row.completed || Number(row.progress_percent) >= 100) &&
-              Object.prototype.hasOwnProperty.call(courses, row.course_id)
-            )
-            .map(row => row.course_id)
-        );
-
-        updateProgressDisplay();
-      } catch (error) {
-        document.getElementById("authMessage").textContent =
-          "You are signed in, but a connection error prevented progress from loading.";
-      }
-    }
-
-    function setAuthView(user) {
-      currentUser = user || null;
-
-      document.getElementById("studentStatus").textContent = currentUser
-        ? "Signed in: " + (currentUser.email || "student account")
-        : "You are exploring as a guest. Sign in to save your learning progress.";
-
-      document.getElementById("educationSignOut").hidden = !currentUser;
-      document.getElementById("educationSignIn").hidden = !!currentUser;
-      document.getElementById("educationSignUp").hidden = !!currentUser;
-
-      updateProgressDisplay();
-    }
-
-    async function handleAuth(mode) {
-      const message = document.getElementById("authMessage");
-      const email = document.getElementById("educationEmail").value.trim();
-      const password = document.getElementById("educationPassword").value;
-
-      if (!supabaseClient) {
-        message.textContent =
-          "Student accounts are not configured yet. Add your Supabase publishable key to EDUCATION_SUPABASE_PUBLISHABLE_KEY first.";
-        return;
-      }
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        message.textContent = "Please enter a valid email address.";
-        return;
-      }
-
-      if (password.length < 6) {
-        message.textContent = "Your password must contain at least 6 characters.";
-        return;
-      }
-
-      const signUpButton = document.getElementById("educationSignUp");
-      const signInButton = document.getElementById("educationSignIn");
-      signUpButton.disabled = true;
-      signInButton.disabled = true;
-
-      message.textContent = mode === "signup"
-        ? "Creating your student account..."
-        : "Signing in...";
-
-      try {
-        const result = mode === "signup"
-          ? await supabaseClient.auth.signUp({ email, password })
-          : await supabaseClient.auth.signInWithPassword({ email, password });
-
-        if (result.error) {
-          message.textContent = result.error.message;
-          return;
-        }
-
-        if (result.data.user && !result.data.session && mode === "signup") {
-          message.textContent =
-            "Account created. Check your email to confirm your address, then return here and sign in.";
-          return;
-        }
-
-        setAuthView(result.data.user);
-        await loadProgress();
-
-        message.textContent = mode === "signup"
-          ? "Student account created successfully."
-          : "You are signed in. Your learning dashboard is ready.";
-      } catch (error) {
-        message.textContent =
-          "We could not complete the account request. Check your connection and try again.";
-      } finally {
-        signUpButton.disabled = false;
-        signInButton.disabled = false;
-      }
-    }
-
-    document.querySelectorAll(".course-option").forEach(button => {
-      button.addEventListener("click", () => {
-        activeCourse = button.dataset.course;
-        renderLesson();
-      });
-    });
-
-    document.getElementById("markLessonComplete").addEventListener("click", async () => {
-      await saveProgress(activeCourse, 100);
-    });
-
-    document.getElementById("nextLesson").addEventListener("click", () => {
-      const order = ["arabic", "english", "french"];
-      activeCourse = order[(order.indexOf(activeCourse) + 1) % order.length];
-      renderLesson();
-    });
-
-    document.getElementById("submitEducationQuiz").addEventListener("click", async () => {
-      const selected = document.querySelector('input[name="educationAnswer"]:checked');
-      const message = document.getElementById("quizMessage");
-
-      if (!selected) {
-        message.textContent = currentLanguage() === "fr"
-          ? "Choisissez une réponse."
-          : "Please select an answer.";
-        return;
-      }
-
-      const course = courses[activeCourse];
-
-      if (Number(selected.value) === course.answer) {
-        message.textContent = course.explanation[currentLanguage()];
-        await saveProgress(activeCourse, 100);
-      } else {
-        message.textContent = currentLanguage() === "fr"
-          ? "Pas tout à fait. Relisez la leçon et réessayez."
-          : "Not quite. Review the lesson and try again.";
-      }
-    });
-
-    document.getElementById("educationSignUp")
-      .addEventListener("click", () => handleAuth("signup"));
-
-    document.getElementById("educationSignIn")
-      .addEventListener("click", () => handleAuth("signin"));
-
-    document.getElementById("educationSignOut").addEventListener("click", async () => {
-      const message = document.getElementById("authMessage");
-
-      if (!supabaseClient || !currentUser) {
-        setAuthView(null);
-        return;
-      }
-
-      try {
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) {
-          message.textContent = "Sign out failed: " + error.message;
-          return;
-        }
-
-        completedCourses = new Set();
-        setAuthView(null);
-        message.textContent = "You have signed out.";
-      } catch (error) {
-        message.textContent = "A connection error prevented sign out. Please try again.";
-      }
-    });
-
-    async function initialiseEducationAuth() {
-      if (!supabaseClient) {
-        setAuthView(null);
-        document.getElementById("authMessage").textContent =
-          "Preview mode is ready. Student accounts will activate after the Supabase publishable key is added.";
-        return;
-      }
-
-      document.getElementById("studentStatus").textContent = "Checking your student session...";
-
-      try {
-        const { data, error } = await supabaseClient.auth.getSession();
-
-        if (error) {
-          setAuthView(null);
-          document.getElementById("authMessage").textContent =
-            "Could not check your saved session. You can still use the guest lesson previews.";
-          return;
-        }
-
-        if (data.session) {
-          setAuthView(data.session.user);
-          await loadProgress();
-        } else {
-          setAuthView(null);
-        }
-      } catch (error) {
-        setAuthView(null);
-        document.getElementById("authMessage").textContent =
-          "Could not connect to the student account service. Guest previews remain available.";
-      }
-
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
-        if (session) {
-          setAuthView(session.user);
-          // Load asynchronously after the authentication callback completes.
-          Promise.resolve().then(() => loadProgress());
-        } else {
-          completedCourses = new Set();
-          setAuthView(null);
-        }
-      });
-    }
-
+    completedLessons.add(id);
+    updateProgressDisplay();
+    renderWeekSelectors();
     renderLesson();
-    initialiseEducationAuth();
-  </script>
+
+    message.textContent = getLanguage() === "fr"
+      ? "Semaine terminée et progression sauvegardée."
+      : "Week completed and progress saved successfully.";
+  } catch (error) {
+    message.textContent =
+      "A connection error prevented your progress from being saved.";
+  }
+}
+
+async function loadProgress() {
+  if (!supabaseClient || !currentUser) return;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from(EDUCATION_PROGRESS_TABLE)
+      .select("course_id,progress_percent,completed")
+      .eq("user_id", currentUser.id);
+
+    if (error) {
+      document.getElementById("authMessage").textContent =
+        "Signed in, but progress could not be loaded: " + error.message;
+      return;
+    }
+
+    completedLessons = new Set(
+      (data || [])
+        .filter(row =>
+          row.completed === true ||
+          Number(row.progress_percent) >= 100
+        )
+        .map(row => row.course_id)
+        .filter(id =>
+          /^(msa|quran)-week-(0[1-9]|1[0-9]|2[0-4])$/.test(id)
+        )
+    );
+
+    renderWeekSelectors();
+    renderLesson();
+  } catch (error) {
+    document.getElementById("authMessage").textContent =
+      "Could not load progress. Please check your connection.";
+  }
+}
+
+/* STUDENT ACCOUNT */
+function setAuthView(user) {
+  currentUser = user || null;
+
+  document.getElementById("studentStatus").textContent = currentUser
+    ? "Signed in: " + (currentUser.email || "Student account")
+    : "You are exploring as a guest. Sign in to save your progress.";
+
+  document.getElementById("educationSignOut").hidden = !currentUser;
+  document.getElementById("educationSignIn").hidden = !!currentUser;
+  document.getElementById("educationSignUp").hidden = !!currentUser;
+}
+
+async function handleAuth(mode) {
+  const message = document.getElementById("authMessage");
+  const email = document.getElementById("educationEmail").value.trim();
+  const password = document.getElementById("educationPassword").value;
+
+  if (!supabaseClient) {
+    message.textContent =
+      "Student accounts are not configured. Check the Supabase publishable key.";
+    return;
+  }
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.textContent = "Please enter a valid email address.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Your password must contain at least 6 characters.";
+    return;
+  }
+
+  const signup = document.getElementById("educationSignUp");
+  const signin = document.getElementById("educationSignIn");
+  signup.disabled = true;
+  signin.disabled = true;
+  message.textContent = mode === "signup" ? "Creating account..." : "Signing in...";
+
+  try {
+    const result = mode === "signup"
+      ? await supabaseClient.auth.signUp({ email, password })
+      : await supabaseClient.auth.signInWithPassword({ email, password });
+
+    if (result.error) {
+      message.textContent = result.error.message;
+      return;
+    }
+
+    if (mode === "signup" && result.data.user && !result.data.session) {
+      message.textContent =
+        "Account created. Check your email for confirmation, then sign in.";
+      return;
+    }
+
+    setAuthView(result.data.user);
+    await loadProgress();
+
+    message.textContent = mode === "signup"
+      ? "Your student account has been created."
+      : "You are signed in. Your progress is ready.";
+  } catch (error) {
+    message.textContent = "Account request failed. Check your connection and try again.";
+  } finally {
+    signup.disabled = false;
+    signin.disabled = false;
+  }
+}
+
+async function initialiseAuth() {
+  if (!window.supabase || !window.supabase.createClient) {
+    document.getElementById("authMessage").textContent =
+      "The Supabase library could not load. Check your internet connection.";
+    return;
+  }
+
+  if (
+    !EDUCATION_SUPABASE_PUBLISHABLE_KEY ||
+    EDUCATION_SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR")
+  ) {
+    document.getElementById("authMessage").textContent =
+      "Add your existing Supabase public publishable key to activate student accounts.";
+    return;
+  }
+
+  supabaseClient = window.supabase.createClient(
+    EDUCATION_SUPABASE_URL,
+    EDUCATION_SUPABASE_PUBLISHABLE_KEY
+  );
+
+  document.getElementById("studentStatus").textContent =
+    "Checking your student session...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      setAuthView(data.session.user);
+      await loadProgress();
+    } else {
+      setAuthView(null);
+    }
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        setAuthView(session.user);
+        Promise.resolve().then(loadProgress);
+      } else {
+        completedLessons = new Set();
+        setAuthView(null);
+        renderWeekSelectors();
+        renderLesson();
+      }
+    });
+  } catch (error) {
+    setAuthView(null);
+    document.getElementById("authMessage").textContent =
+      "Could not check your student session. Please refresh the page.";
+  }
+}
+
+/* PAGE CONTROLS */
+pathwaySelect.addEventListener("change", () => {
+  activePathway = pathwaySelect.value;
+  activeWeek = 0;
+  renderWeekSelectors();
+  renderLesson();
+});
+
+weekSelect.addEventListener("change", () => {
+  activeWeek = Number(weekSelect.value);
+  renderLesson();
+});
+
+languageSelect.addEventListener("change", () => {
+  localStorage.setItem("strezlessEducationLanguage", languageSelect.value);
+  renderLesson();
+});
+
+document.getElementById("checkQuiz").addEventListener("click", () => {
+  const selected = document.querySelector('input[name="weekQuiz"]:checked');
+  const message = document.getElementById("quizMessage");
+
+  if (!selected) {
+    message.textContent = getLanguage() === "fr"
+      ? "Veuillez choisir une réponse."
+      : "Please select an answer.";
+    return;
+  }
+
+  if (selected.value === "correct") {
+    message.textContent = getLanguage() === "fr"
+      ? "Bonne réponse ! Vous pouvez maintenant terminer la semaine."
+      : "Correct! You can now mark this week complete.";
+  } else {
+    message.textContent = getLanguage() === "fr"
+      ? "Réessayez après avoir relu l'objectif."
+      : "Try again after reviewing the weekly objective.";
+  }
+});
+
+document.getElementById("completeWeek").addEventListener("click", async () => {
+  const selected = document.querySelector('input[name="weekQuiz"]:checked');
+
+  if (!selected || selected.value !== "correct") {
+    document.getElementById("lessonMessage").textContent =
+      getLanguage() === "fr"
+        ? "Répondez correctement à la vérification avant de terminer la semaine."
+        : "Answer the weekly check correctly before completing this week.";
+    return;
+  }
+
+  await saveWeekProgress();
+});
+
+document.getElementById("nextWeek").addEventListener("click", () => {
+  if (activeWeek < 23) {
+    activeWeek++;
+    weekSelect.value = String(activeWeek);
+    renderLesson();
+  } else {
+    document.getElementById("lessonMessage").textContent =
+      getLanguage() === "fr"
+        ? "Vous êtes à la dernière semaine de ce parcours."
+        : "You are at the final week of this pathway.";
+  }
+});
+
+document.getElementById("educationSignUp")
+  .addEventListener("click", () => handleAuth("signup"));
+
+document.getElementById("educationSignIn")
+  .addEventListener("click", () => handleAuth("signin"));
+
+document.getElementById("educationSignOut")
+  .addEventListener("click", async () => {
+    if (!supabaseClient) return;
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      document.getElementById("authMessage").textContent =
+        "Sign out failed: " + error.message;
+      return;
+    }
+
+    completedLessons = new Set();
+    setAuthView(null);
+    renderWeekSelectors();
+    renderLesson();
+    document.getElementById("authMessage").textContent = "You have signed out.";
+  });
+
+/* START */
+const savedLanguage = localStorage.getItem("strezlessEducationLanguage");
+if (savedLanguage === "en" || savedLanguage === "fr") {
+  languageSelect.value = savedLanguage;
+}
+
+renderWeekSelectors();
+renderLesson();
+initialiseAuth();
+</script>
 </body>
 </html>
