@@ -182,7 +182,7 @@ async function checkLimit(request, env) {
     };
   }
 
-  if (record.count >= 15) {
+  if (record.count >= 50) {
     return reply({
       success: false,
       error: "The daily usage limit has been reached. Please try again tomorrow."
