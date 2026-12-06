@@ -220,10 +220,34 @@ footer{
   </div>
  </div>
 
- <div class="actions">
-  <button id="translateButton" type="button">Translate & analyse grammar</button>
-  <button class="secondary" id="clearText" type="button">Clear</button>
+  <div class="field">
+  <label for="customInstructions">
+   How would you like your translation to appear?
+  </label>
+
+  <textarea
+   id="customInstructions"
+   maxlength="2000"
+   style="min-height:120px"
+   placeholder="Example: Translate every word separately first, then provide the complete translation. Use simple explanations, preserve paragraphs and headings, include transliteration, and explain grammar. For Arabic, include full harakat."
+  ></textarea>
+
+  <div class="hint">
+   Optional. Your instructions will apply to pasted text, images,
+   camera scans and PDF documents. Leave blank to use the standard
+   STREZLESS translation settings.
+  </div>
  </div>
+
+ <div class="actions">
+  <button id="translateButton" type="button">
+   Translate & analyse grammar
+  </button>
+  <button class="secondary" id="clearText" type="button">
+   Clear
+  </button>
+ </div>
+
 </section>
 
 <section class="panel" id="scanner">
@@ -485,10 +509,13 @@ async function translateText() {
   const response = await fetch("/api/education-translate", {
    method: "POST",
    headers: {"Content-Type": "application/json"},
-   body: JSON.stringify({
+   
+body: JSON.stringify({
     text: text,
-    target_language: target
-   })
+    target_language: target,
+    custom_instructions: $("customInstructions").value.trim()
+})
+
   });
 
   const data = await readError(response);
@@ -533,6 +560,10 @@ async function scanAndTranslate() {
 
   const form = new FormData();
   form.append("target_language", target);
+form.append(
+  "custom_instructions",
+  $("customInstructions").value.trim()
+);
 
   files.forEach(file => {
    form.append("files", file, file.name);
