@@ -2,7 +2,7 @@
 /**
  * STREZLESS EDUCATION — ADVANCED TRANSLATOR
  * Text translation, image OCR, PDF scanning,
- * Arabic roots, gender and grammar analysis.
+ * Arabic roots, gender, grammar and full Arabic harakat.
  * API: /api/education-translate
  */
 
@@ -178,6 +178,8 @@ async function scanImage(file, env, pageNumber) {
           "Do not translate, summarize, correct or invent text. " +
           "Preserve spelling, punctuation, paragraph order, " +
           "Arabic script and visible vowel marks. " +
+          "Do not add Arabic vowel marks that are not visible " +
+          "in the original image. " +
           "Write [unclear] when a word cannot be read."
       },
       {
@@ -329,11 +331,28 @@ TRANSLATION:
 - Do not invent missing words.
 - If the source is already in the target language, say so clearly.
 
+MANDATORY ARABIC HARAKAT — VERY IMPORTANT:
+- Whenever you generate Arabic text, write it with full Arabic vowel marks (التشكيل الكامل).
+- This is a permanent default requirement for STREZLESS Education.
+- Apply it especially to the Arabic translation whenever the target language is Arabic.
+- Include appropriate fatha, kasra, damma, sukun, shadda and tanwin wherever linguistically required.
+- Include grammatical case endings (الإعراب) when the sentence context allows them to be determined.
+- Apply vowel marks to Arabic words in generated examples, vocabulary explanations, masculine forms, feminine forms and learning notes.
+- Do not return ordinary unvowelled Arabic when you are generating Arabic content.
+- Use correct Modern Standard Arabic spelling and grammar.
+- Place the vowel marks on the correct letters.
+- Do not add random or guessed vowel marks when the correct reading cannot be established.
+- If a word has multiple possible readings, use the reading appropriate to the sentence context.
+- If the original source is Arabic, preserve it exactly in the extracted text and original-word fields. Do not pretend that OCR has found vowel marks that were not visible.
+- If the target is Arabic and the source is already Arabic, the translation field should still present a properly vocalized version where the intended reading is clear.
+- Keep Arabic root letters in their conventional root notation, such as ك-ت-ب, so the root remains easy to identify. Generated Arabic words and examples around the root should have appropriate vowel marks.
+
 WORD ANALYSIS:
 - Explain important words and phrases in their original reading order.
 - Give natural meanings, not misleading literal translations.
 - Provide transliteration where useful.
 - Keep explanations concise and educational.
+- If the target language is Arabic, ensure Arabic meanings and generated Arabic forms contain full appropriate vowel marks.
 
 ARABIC ROOT ANALYSIS:
 - For Arabic words, identify the root letters when they can be established reliably.
@@ -348,6 +367,7 @@ ARABIC ROOT ANALYSIS:
 MASCULINE AND FEMININE:
 - Identify grammatical gender for Arabic nouns and adjectives where applicable.
 - Return masculine_form and feminine_form when a meaningful pair exists.
+- Write generated Arabic masculine and feminine forms with appropriate harakat.
 - Explain relevant adjective agreement when useful.
 - Do not assume that every feminine word is formed by simply adding ة.
 - Distinguish grammatical gender from biological sex.
@@ -359,6 +379,8 @@ OUTPUT:
 - Use empty strings for unavailable individual fields.
 - Use concise explanations to reduce unnecessary processing.
 - Do not include Markdown fences or text outside the JSON.
+- Before returning the JSON, check every generated Arabic passage and add the appropriate harakat.
+- Never remove vowel marks from Arabic output.
 
 TEXT TO ANALYSE:
 
@@ -370,7 +392,10 @@ ${text}
       {
         role: "system",
         content:
-          "You are an accurate multilingual translator and expert Arabic language teacher. Follow the requested JSON structure exactly."
+          "You are an accurate multilingual translator and expert Arabic language teacher. " +
+          "Whenever you generate Arabic text, you MUST use full appropriate Arabic harakat. " +
+          "This requirement applies to translations, examples, vocabulary, masculine and feminine forms, and learning notes. " +
+          "Follow the requested JSON structure exactly."
       },
       {
         role: "user",
