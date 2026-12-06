@@ -7,359 +7,161 @@
 
   const TABLE = "education_assessment_attempts";
   const passedWeeks = new Set();
+  let submitted = false;
 
-  const questions = {
-    1: [
-      {
-        en: "Which letter begins the traditional Arabic alphabet order?",
-        fr: "Quelle lettre commence l'ordre traditionnel de l'alphabet arabe ?",
-        options: ["ا", "ب", "ت", "ث"],
-        correct: 0
-      },
-      {
-        en: "Which letter comes immediately after ب?",
-        fr: "Quelle lettre vient immédiatement après ب ?",
-        options: ["ث", "ت", "ج", "ا"],
-        correct: 1
-      },
-      {
-        en: "Which letter has three dots above it?",
-        fr: "Quelle lettre porte trois points au-dessus ?",
-        options: ["ب", "ت", "ث", "ن"],
-        correct: 2
-      },
-      {
-        en: "Which letter has one dot above it?",
-        fr: "Quelle lettre porte un point au-dessus ?",
-        options: ["ب", "خ", "ت", "ج"],
-        correct: 1
-      },
-      {
-        en: "Which letter has one dot below it?",
-        fr: "Quelle lettre porte un point en dessous ?",
-        options: ["ب", "ت", "ث", "ن"],
-        correct: 0
-      },
-      {
-        en: "Which letter has two dots above it?",
-        fr: "Quelle lettre porte deux points au-dessus ?",
-        options: ["ن", "ت", "ب", "خ"],
-        correct: 1
-      },
-      {
-        en: "Which letter has no dots?",
-        fr: "Quelle lettre ne porte aucun point ?",
-        options: ["ب", "ج", "د", "ن"],
-        correct: 2
-      },
-      {
-        en: "Which letter comes after ج?",
-        fr: "Quelle lettre vient après ج ?",
-        options: ["ح", "خ", "د", "ث"],
-        correct: 0
-      },
-      {
-        en: "Which letter is at the end of the traditional Arabic alphabet order?",
-        fr: "Quelle lettre termine l'ordre traditionnel de l'alphabet arabe ?",
-        options: ["و", "ه", "ي", "ن"],
-        correct: 2
-      },
-      {
-        en: "How many letters are traditionally counted in the Arabic alphabet?",
-        fr: "Combien de lettres compte traditionnellement l'alphabet arabe ?",
-        options: ["26", "27", "28", "29"],
-        correct: 2
-      }
-    ],
-
-    2: [
-      {
-        en: "Which is the isolated form of ب?",
-        fr: "Quelle est la forme isolée de ب ?",
-        options: ["ب", "بـ", "ـبـ", "ـب"],
-        correct: 0
-      },
-      {
-        en: "Which is the initial form of ب?",
-        fr: "Quelle est la forme initiale de ب ?",
-        options: ["ـب", "بـ", "ـبـ", "ب"],
-        correct: 1
-      },
-      {
-        en: "Which is the medial form of ب?",
-        fr: "Quelle est la forme médiane de ب ?",
-        options: ["ب", "بـ", "ـبـ", "ـب"],
-        correct: 2
-      },
-      {
-        en: "Which is the final connected form of ب?",
-        fr: "Quelle est la forme finale attachée de ب ?",
-        options: ["ـب", "بـ", "ـبـ", "ب"],
-        correct: 0
-      },
-      {
-        en: "Which group contains letters that do not connect to the following letter?",
-        fr: "Quel groupe contient des lettres qui ne se lient pas à la lettre suivante ?",
-        options: [
-          "ب ت ث ج",
-          "ا د ذ ر ز و",
-          "س ش ص ض",
-          "ف ق ك ل"
-        ],
-        correct: 1
-      },
-      {
-        en: "Does د connect to the following letter?",
-        fr: "La lettre د se lie-t-elle à la lettre suivante ?",
-        options: [
-          "Yes, always",
-          "No",
-          "Only at the beginning",
-          "Only in the middle"
-        ],
-        correct: 1
-      },
-      {
-        en: "What is the connected combination of ب followed by ا?",
-        fr: "Quelle est la combinaison attachée de ب suivie de ا ?",
-        options: ["با", "اب", "بب", "تا"],
-        correct: 0
-      },
-      {
-        en: "In which direction is Arabic normally written?",
-        fr: "Dans quelle direction l'arabe s'écrit-il normalement ?",
-        options: [
-          "Left to right",
-          "Right to left",
-          "Top to bottom",
-          "Bottom to top"
-        ],
-        correct: 1
-      },
-      {
-        en: "Why can an Arabic letter have different shapes?",
-        fr: "Pourquoi une lettre arabe peut-elle avoir différentes formes ?",
-        options: [
-          "Because of its position in a word",
-          "Because the language changes direction",
-          "Because every word has a different alphabet",
-          "Because letters have no fixed forms"
-        ],
-        correct: 0
-      },
-      {
-        en: "Which letter does not connect to the following letter?",
-        fr: "Quelle lettre ne se lie pas à la lettre suivante ?",
-        options: ["ب", "م", "ر", "س"],
-        correct: 2
-      }
-    ],
-
-    3: [
-      {
-        en: "What short vowel sound does Fatha represent?",
-        fr: "Quel son de voyelle brève représente la Fatha ?",
-        options: ["/a/", "/i/", "/u/", "/n/"],
-        correct: 0
-      },
-      {
-        en: "What short vowel sound does Kasra represent?",
-        fr: "Quel son de voyelle brève représente la Kasra ?",
-        options: ["/u/", "/a/", "/i/", "/n/"],
-        correct: 2
-      },
-      {
-        en: "What short vowel sound does Damma represent?",
-        fr: "Quel son de voyelle brève représente la Damma ?",
-        options: ["/i/", "/u/", "/a/", "/s/"],
-        correct: 1
-      },
-      {
-        en: "Where is Fatha normally written?",
-        fr: "Où écrit-on normalement la Fatha ?",
-        options: [
-          "Below the letter",
-          "Above the letter",
-          "Before the word",
-          "After the word"
-        ],
-        correct: 1
-      },
-      {
-        en: "Where is Kasra normally written?",
-        fr: "Où écrit-on normalement la Kasra ?",
-        options: [
-          "Below the letter",
-          "Above the letter",
-          "Above the next word",
-          "At the end of a sentence"
-        ],
-        correct: 0
-      },
-      {
-        en: "Where is Damma normally written?",
-        fr: "Où écrit-on normalement la Damma ?",
-        options: [
-          "Below the letter",
-          "Above the letter",
-          "Inside the letter",
-          "Before the letter"
-        ],
-        correct: 1
-      },
-      {
-        en: "How is بَ pronounced?",
-        fr: "Comment prononce-t-on بَ ?",
-        options: ["bi", "bu", "ba", "ban"],
-        correct: 2
-      },
-      {
-        en: "How is بِ pronounced?",
-        fr: "Comment prononce-t-on بِ ?",
-        options: ["ba", "bi", "bu", "ban"],
-        correct: 1
-      },
-      {
-        en: "How is بُ pronounced?",
-        fr: "Comment prononce-t-on بُ ?",
-        options: ["bu", "ba", "bi", "bin"],
-        correct: 0
-      },
-      {
-        en: "What is the main purpose of short vowel marks?",
-        fr: "Quel est le rôle principal des voyelles brèves ?",
-        options: [
-          "To show short vowel sounds",
-          "To change Arabic into English",
-          "To separate every letter",
-          "To indicate a question"
-        ],
-        correct: 0
-      }
-    ],
-
-    4: [
-      {
-        en: "What does Sukoon indicate?",
-        fr: "Qu'indique le Sukoon ?",
-        options: [
-          "A long vowel",
-          "No vowel after the consonant",
-          "A doubled consonant",
-          "A question"
-        ],
-        correct: 1
-      },
-      {
-        en: "What does Shaddah indicate?",
-        fr: "Qu'indique la Shaddah ?",
-        options: [
-          "A doubled consonant",
-          "A silent letter only",
-          "A long vowel",
-          "A pause between words"
-        ],
-        correct: 0
-      },
-      {
-        en: "What sound does Tanween Fath (ً) generally add?",
-        fr: "Quel son le Tanween Fath (ً) ajoute-t-il généralement ?",
-        options: ["an", "in", "un", "aa"],
-        correct: 0
-      },
-      {
-        en: "What sound does Tanween Kasr (ٍ) generally add?",
-        fr: "Quel son le Tanween Kasr (ٍ) ajoute-t-il généralement ?",
-        options: ["un", "an", "in", "uu"],
-        correct: 2
-      },
-      {
-        en: "What sound does Tanween Damm (ٌ) generally add?",
-        fr: "Quel son le Tanween Damm (ٌ) ajoute-t-il généralement ?",
-        options: ["in", "un", "an", "ii"],
-        correct: 1
-      },
-      {
-        en: "Which symbol represents Sukoon?",
-        fr: "Quel signe représente le Sukoon ?",
-        options: ["َ", "ِ", "ْ", "ّ"],
-        correct: 2
-      },
-      {
-        en: "Which symbol represents Shaddah?",
-        fr: "Quel signe représente la Shaddah ?",
-        options: ["ّ", "ْ", "ً", "ِ"],
-        correct: 0
-      },
-      {
-        en: "What does Tanween add to the end of a word?",
-        fr: "Qu'ajoute le Tanween à la fin d'un mot ?",
-        options: [
-          "A nasal n sound",
-          "A long aa sound",
-          "A question sound",
-          "A silent pause"
-        ],
-        correct: 0
-      },
-      {
-        en: "In مُدَرِّسٌ, which letter carries Shaddah?",
-        fr: "Dans مُدَرِّسٌ, quelle lettre porte la Shaddah ?",
-        options: ["م", "د", "ر", "س"],
-        correct: 2
-      },
-      {
-        en: "What is the best way to learn these reading marks?",
-        fr: "Quelle est la meilleure façon d'apprendre ces signes de lecture ?",
-        options: [
-          "Memorise their names only",
-          "Practise reading fully marked words",
-          "Ignore the marks",
-          "Read without looking at the letters"
-        ],
-        correct: 1
-      }
-    ]
-  };
+  const $ = id => document.getElementById(id);
 
   function language() {
     return typeof getLanguage === "function" ? getLanguage() : "en";
   }
 
-  function isAssessmentWeek() {
-    return activePathway === "msa" && activeWeek >= 0 && activeWeek < 4;
+  function french() {
+    return language() === "fr";
+  }
+
+  function courseWeeks() {
+    return activePathway === "msa" ? msaWeeks : quranWeeks;
+  }
+
+  function courseId(index) {
+    return getProgressId(activePathway, index);
   }
 
   function isUnlocked(index) {
-    if (activePathway !== "msa" || index === 0) return true;
+    if (index === 0) return true;
 
-    const required = Math.min(index, 4);
-
-    for (let i = 1; i <= required; i++) {
-      if (!passedWeeks.has(i)) return false;
+    for (let i = 0; i < index; i++) {
+      if (!passedWeeks.has(getProgressId(activePathway, i))) {
+        return false;
+      }
     }
 
     return true;
   }
 
-  function refreshLocks() {
-    if (activePathway !== "msa") return;
+  function isExamWeek() {
+    return activeWeek >= 0 && activeWeek < 24;
+  }
 
+  /*
+   * Build curriculum-linked questions from the actual
+   * weekly objectives, study content, practice and examples.
+   * Each week receives ten questions.
+   */
+  function buildQuestions() {
+    const weeks = courseWeeks();
+    const current = weeks[activeWeek];
+    const otherWeeks = weeks.filter((_, i) => i !== activeWeek);
+
+    const fields = [
+      {
+        correct: current[1],
+        distractor: row => row[1],
+        en: "What is the main learning objective for this week?",
+        fr: "Quel est l'objectif principal de cette semaine ?",
+        explanation: "This is the stated learning objective for this week."
+      },
+      {
+        correct: current[0],
+        distractor: row => row[0],
+        en: "Which topic is being studied this week?",
+        fr: "Quel sujet est étudié cette semaine ?",
+        explanation: "This is the title and central topic of the current week."
+      },
+      {
+        correct: current[2],
+        distractor: row => row[2],
+        en: "Which study content belongs to this week's lesson?",
+        fr: "Quel contenu appartient à la leçon de cette semaine ?",
+        explanation: "This is the study content specified for this week."
+      },
+      {
+        correct: current[3],
+        distractor: row => row[3],
+        en: "Which practice activity is assigned for this week?",
+        fr: "Quel exercice est prévu pour cette semaine ?",
+        explanation: "This is the practice activity assigned in the curriculum."
+      },
+      {
+        correct: current[4],
+        distractor: row => row[4],
+        en: "Which Arabic example appears in this week's lesson?",
+        fr: "Quel exemple arabe apparaît dans cette leçon ?",
+        explanation: "This Arabic example is included in the current week's lesson."
+      }
+    ];
+
+    const questionStyles = [
+      [0, "Choose the correct weekly objective:", "Choisissez le bon objectif hebdomadaire :"],
+      [1, "Identify this week's main topic:", "Identifiez le sujet principal de cette semaine :"],
+      [2, "Select the material taught in this lesson:", "Sélectionnez le contenu enseigné dans cette leçon :"],
+      [3, "Choose the correct weekly practice:", "Choisissez le bon exercice hebdomadaire :"],
+      [4, "Recognise the Arabic example from this lesson:", "Reconnaissez l'exemple arabe de cette leçon :"],
+      [0, "What should a student understand by the end of this week?", "Que doit comprendre l'étudiant à la fin de cette semaine ?"],
+      [1, "Which subject should the student focus on now?", "Sur quel sujet l'étudiant doit-il se concentrer maintenant ?"],
+      [2, "Which explanation matches the current week's study material?", "Quelle explication correspond au contenu de cette semaine ?"],
+      [3, "Which activity helps practise this week's learning?", "Quelle activité permet de pratiquer l'apprentissage de cette semaine ?"],
+      [4, "Which example should the student review?", "Quel exemple l'étudiant doit-il réviser ?"]
+    ];
+
+    return questionStyles.map((style, questionIndex) => {
+      const field = fields[style[0]];
+      const correct = field.correct;
+
+      const distractors = otherWeeks
+        .map(row => field.distractor(row))
+        .filter(value => value && value !== correct);
+
+      const unique = [...new Set(distractors)];
+      const start = (activeWeek * 3 + questionIndex) % unique.length;
+
+      const choices = [correct];
+
+      for (let i = 0; i < unique.length && choices.length < 4; i++) {
+        const candidate = unique[(start + i) % unique.length];
+        if (!choices.includes(candidate)) choices.push(candidate);
+      }
+
+      while (choices.length < 4) {
+        choices.push(
+          french()
+            ? "Aucune de ces réponses"
+            : "None of these answers"
+        );
+      }
+
+      const correctPosition = (activeWeek + questionIndex) % 4;
+      const answerOptions = choices.slice();
+      const correctValue = answerOptions.shift();
+
+      answerOptions.splice(correctPosition, 0, correctValue);
+
+      return {
+        prompt: french() ? style[2] : style[1],
+        options: answerOptions,
+        correct: correctPosition,
+        explanation: field.explanation
+      };
+    });
+  }
+
+  function refreshLocks() {
     document.querySelectorAll(".week-button").forEach(button => {
       const index = Number(button.dataset.index);
       const locked = !isUnlocked(index);
 
       button.disabled = locked;
       button.classList.toggle("locked", locked);
+
       button.classList.toggle(
         "done",
-        index < 4
-          ? passedWeeks.has(index + 1)
-          : completedLessons.has(getProgressId("msa", index))
+        passedWeeks.has(getProgressId(activePathway, index))
       );
 
       button.title = locked
-        ? "Pass the previous weekly exam with 100% to unlock this week."
+        ? (french()
+          ? "Réussissez l'examen précédent avec 100 %."
+          : "Pass the previous weekly examination with 100%.")
         : "";
     });
 
@@ -367,44 +169,38 @@
       option.disabled = !isUnlocked(Number(option.value));
     });
 
-    const completeButton = document.getElementById("completeWeek");
+    $("completeWeek").hidden = true;
 
-    if (isAssessmentWeek()) {
-      completeButton.hidden = true;
-    } else {
-      completeButton.hidden = false;
-    }
+    $("nextWeek").disabled =
+      activeWeek >= 23 || !isUnlocked(activeWeek + 1);
   }
 
   function renderAssessment() {
-    if (!isAssessmentWeek()) return;
+    if (!isExamWeek()) return;
 
-    const lang = language();
-    const bank = questions[activeWeek + 1];
+    submitted = false;
 
-    document.getElementById("quizHeading").textContent =
-      lang === "fr"
-        ? "Examen de maîtrise — 10 questions"
-        : "Mastery examination — 10 questions";
+    const questions = buildQuestions();
+    const container = $("quizOptions");
 
-    document.getElementById("quizQuestion").textContent =
-      lang === "fr"
-        ? "Répondez correctement aux 10 questions pour obtenir 100 % et débloquer la semaine suivante."
-        : "Answer all 10 questions correctly to earn 100% and unlock the next week.";
-
-    const container = document.getElementById("quizOptions");
     container.replaceChildren();
 
-    bank.forEach((question, index) => {
-      const group = document.createElement("div");
-      group.style.margin = "18px 0";
-      group.style.padding = "12px";
-      group.style.border = "1px solid rgba(255,255,255,.12)";
-      group.style.borderRadius = "8px";
+    $("quizHeading").textContent = french()
+      ? "Examen général — 10 questions"
+      : "Weekly general examination — 10 questions";
 
-      const heading = document.createElement("strong");
-      heading.textContent =
-        (index + 1) + ". " + (lang === "fr" ? question.fr : question.en);
+    $("quizQuestion").textContent = french()
+      ? "Répondez aux dix questions. Vous devez obtenir 10/10 pour débloquer la semaine suivante."
+      : "Answer all ten questions. You must score 10/10 to unlock the next week.";
+
+    questions.forEach((question, index) => {
+      const group = document.createElement("div");
+      group.style.cssText =
+        "margin:18px 0;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:9px";
+
+      const heading = document.createElement("p");
+      heading.style.cssText = "font-weight:bold;margin-bottom:10px";
+      heading.textContent = (index + 1) + ". " + question.prompt;
 
       group.appendChild(heading);
 
@@ -413,8 +209,11 @@
         const input = document.createElement("input");
 
         input.type = "radio";
-        input.name = "msaExamQuestion" + index;
+        input.name = "strezlessExam" + index;
         input.value = String(optionIndex);
+
+        label.style.cssText =
+          "display:block;margin:10px 0;overflow-wrap:anywhere";
 
         label.appendChild(input);
         label.appendChild(document.createTextNode(" " + option));
@@ -424,16 +223,118 @@
       container.appendChild(group);
     });
 
-    const checkButton = document.getElementById("checkQuiz");
-    checkButton.textContent =
-      lang === "fr" ? "Soumettre l'examen" : "Submit examination";
+    $("quizMessage").textContent = "";
 
-    document.getElementById("quizMessage").textContent = "";
+    $("checkQuiz").disabled = false;
+    $("checkQuiz").textContent = french()
+      ? "Soumettre l'examen"
+      : "Submit examination";
+
+    $("strezlessTryAgain")?.remove();
+    $("strezlessExamReview")?.remove();
+  }
+
+  function showReview(questions, answers) {
+    const oldReview = $("strezlessExamReview");
+    if (oldReview) oldReview.remove();
+
+    const review = document.createElement("div");
+    review.id = "strezlessExamReview";
+    review.style.cssText = "margin-top:20px";
+
+    const heading = document.createElement("h3");
+    heading.textContent = french()
+      ? "Correction de votre examen"
+      : "Your examination corrections";
+
+    review.appendChild(heading);
+
+    questions.forEach((question, index) => {
+      const selected = answers[index];
+      const correct = selected === question.correct;
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "padding:13px;margin:12px 0;border-radius:9px;border:1px solid " +
+        (correct ? "#38d9c2" : "#e58b8b");
+
+      const status = document.createElement("strong");
+      status.style.color = correct ? "#38d9c2" : "#ff9b9b";
+      status.textContent = correct
+        ? (french() ? "✓ Bonne réponse" : "✓ Correct answer")
+        : (french() ? "✗ Mauvaise réponse" : "✗ Incorrect answer");
+
+      const questionText = document.createElement("p");
+      questionText.style.margin = "8px 0";
+      questionText.textContent =
+        (index + 1) + ". " + question.prompt;
+
+      const studentAnswer = document.createElement("p");
+      studentAnswer.textContent =
+        (french() ? "Votre réponse : " : "Your answer: ") +
+        question.options[selected];
+
+      const correctAnswer = document.createElement("p");
+      correctAnswer.style.color = "#38d9c2";
+      correctAnswer.textContent =
+        (french() ? "Bonne réponse : " : "Correct answer: ") +
+        question.options[question.correct];
+
+      const explanation = document.createElement("p");
+      explanation.style.cssText =
+        "color:var(--muted);margin-top:8px";
+      explanation.textContent =
+        (french() ? "Explication : " : "Explanation: ") +
+        question.explanation;
+
+      card.append(
+        status,
+        questionText,
+        studentAnswer,
+        correctAnswer,
+        explanation
+      );
+
+      review.appendChild(card);
+    });
+
+    $("quizOptions").after(review);
+  }
+
+  async function savePassedWeek() {
+    const id = courseId(activeWeek);
+
+    if (typeof currentUser === "undefined" || !currentUser || !supabaseClient) {
+      return false;
+    }
+
+    const { error } = await supabaseClient
+      .from("education_progress")
+      .upsert({
+        user_id: currentUser.id,
+        course_id: id,
+        progress_percent: 100,
+        completed: true,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "user_id,course_id"
+      });
+
+    if (error) {
+      console.error("Weekly progress save failed:", error.message);
+      return false;
+    }
+
+    completedLessons.add(id);
+    updateProgressDisplay();
+    return true;
   }
 
   async function loadAssessmentPasses() {
     if (!supabaseClient || !currentUser) {
       passedWeeks.clear();
+      renderWeekSelectors();
+      renderLesson();
       return;
     }
 
@@ -444,111 +345,138 @@
       .eq("passed", true);
 
     if (error) {
-      console.error("Assessment history could not be loaded:", error.message);
+      console.error("Could not load examination history:", error.message);
+      $("authMessage").textContent = french()
+        ? "Impossible de charger l'historique des examens."
+        : "Could not load examination history.";
       return;
     }
 
     passedWeeks.clear();
 
     (data || []).forEach(row => {
-      const match = /^msa-week-0([1-4])$/.exec(row.course_id || "");
-
-      if (match && row.passed === true) {
-        passedWeeks.add(Number(match[1]));
-      }
+      if (row.passed === true) passedWeeks.add(row.course_id);
     });
 
-    if (activePathway === "msa" && !isUnlocked(activeWeek)) {
-      activeWeek = 0;
-    }
+    if (!isUnlocked(activeWeek)) activeWeek = 0;
 
     renderWeekSelectors();
     renderLesson();
   }
 
   async function submitAssessment() {
-    const bank = questions[activeWeek + 1];
-    const message = document.getElementById("quizMessage");
-    const button = document.getElementById("checkQuiz");
+    if (submitted) return;
 
-    let score = 0;
-    let unanswered = false;
+    const questions = buildQuestions();
+    const answers = [];
+    const message = $("quizMessage");
 
-    bank.forEach((question, index) => {
+    for (let i = 0; i < questions.length; i++) {
       const selected = document.querySelector(
-        'input[name="msaExamQuestion' + index + '"]:checked'
+        'input[name="strezlessExam' + i + '"]:checked'
       );
 
       if (!selected) {
-        unanswered = true;
+        message.textContent = french()
+          ? "Veuillez répondre aux dix questions avant de soumettre."
+          : "Please answer all ten questions before submitting.";
         return;
       }
 
-      if (Number(selected.value) === question.correct) {
-        score++;
-      }
-    });
-
-    if (unanswered) {
-      message.textContent =
-        language() === "fr"
-          ? "Répondez à toutes les questions avant de soumettre."
-          : "Please answer all 10 questions before submitting.";
-      return;
+      answers.push(Number(selected.value));
     }
 
     if (!currentUser || !supabaseClient) {
-      message.textContent =
-        language() === "fr"
-          ? "Votre résultat est de " + score + "/10. Connectez-vous pour enregistrer votre résultat et débloquer la suite."
-          : "Your score is " + score + "/10. Sign in to save your result and unlock the next week.";
+      message.textContent = french()
+        ? "Connectez-vous pour enregistrer votre résultat et débloquer la semaine suivante."
+        : "Please sign in to save your result and unlock the next week.";
       return;
     }
 
+    const button = $("checkQuiz");
     button.disabled = true;
-    message.textContent =
-      language() === "fr" ? "Enregistrement du résultat..." : "Saving your result...";
+    button.textContent = french() ? "Enregistrement..." : "Saving...";
 
-    const passed = score === bank.length;
+    const score = questions.reduce(
+      (total, question, index) =>
+        total + (answers[index] === question.correct ? 1 : 0),
+      0
+    );
+
+    const passed = score === 10;
 
     try {
       const { error } = await supabaseClient
         .from(TABLE)
         .insert({
           user_id: currentUser.id,
-          course_id: getProgressId("msa", activeWeek),
-          score: score,
-          total_questions: bank.length,
-          passed: passed
+          course_id: courseId(activeWeek),
+          score,
+          total_questions: 10,
+          passed
         });
 
       if (error) throw error;
 
+      submitted = true;
+
+      showReview(questions, answers);
+
       if (passed) {
-        passedWeeks.add(activeWeek + 1);
+        passedWeeks.add(courseId(activeWeek));
+        await savePassedWeek();
 
-        await saveWeekProgress();
+        message.textContent = french()
+          ? "Félicitations ! Vous avez obtenu 100 %. La semaine suivante est débloquée."
+          : "Congratulations! You scored 100%. The next week is unlocked.";
 
-        message.textContent =
-          language() === "fr"
-            ? "Excellent ! 100 %. Examen réussi. La semaine suivante est débloquée."
-            : "Excellent! 100%. Exam passed. The next week is now unlocked.";
+        button.textContent = french() ? "Examen réussi" : "Exam passed";
+
+        $("strezlessTryAgain")?.remove();
+        renderWeekSelectors();
+        refreshLocks();
+
       } else {
-        message.textContent =
-          language() === "fr"
-            ? "Résultat : " + score + "/10. Il faut 10/10 pour réussir. Vous pouvez réessayer sans limite."
-            : "Score: " + score + "/10. You need 10/10 to pass. You may retake the exam without limit.";
+        message.textContent = french()
+          ? "Résultat : " + score + "/10. Il faut 10/10 pour réussir. Révisez les corrections et réessayez."
+          : "Score: " + score + "/10. You need 10/10 to pass. Review your corrections and try again.";
+
+        button.textContent = french()
+          ? "Examen terminé"
+          : "Examination submitted";
+
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.id = "strezlessTryAgain";
+        retry.className = "engine-button primary";
+        retry.style.marginTop = "14px";
+        retry.textContent = french() ? "Réessayer" : "Try Again";
+
+        retry.addEventListener("click", () => {
+          renderAssessment();
+          $("quizMessage").textContent = french()
+            ? "Nouvelle tentative. Bonne chance !"
+            : "New attempt. Good luck!";
+          $("quizHeading").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        });
+
+        $("quizMessage").after(retry);
       }
 
-      refreshLocks();
     } catch (error) {
-      console.error("Assessment save failed:", error);
-      message.textContent =
-        language() === "fr"
-          ? "Impossible d'enregistrer votre examen. Vérifiez votre connexion et réessayez."
-          : "Your exam could not be saved. Check your connection and try again.";
-    } finally {
+      console.error("Examination submission failed:", error);
+
+      message.textContent = french()
+        ? "Impossible d'enregistrer l'examen. Vérifiez votre connexion et réessayez."
+        : "Could not save your examination. Check your connection and try again.";
+
       button.disabled = false;
+      button.textContent = french()
+        ? "Réessayer de soumettre"
+        : "Try submitting again";
     }
   }
 
@@ -567,45 +495,31 @@
     await loadAssessmentPasses();
   };
 
-  document.getElementById("checkQuiz").addEventListener("click", function (event) {
-    if (!isAssessmentWeek()) return;
-
+  $("checkQuiz").addEventListener("click", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
     submitAssessment();
   }, true);
 
-  document.getElementById("completeWeek").addEventListener("click", function (event) {
-    if (!isAssessmentWeek()) return;
-
+  $("completeWeek").addEventListener("click", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
-
-    document.getElementById("lessonMessage").textContent =
-      language() === "fr"
-        ? "Réussissez d'abord l'examen avec 100 %."
-        : "Pass the mastery examination with 100% first.";
   }, true);
 
-  document.getElementById("nextWeek").addEventListener("click", function (event) {
-    if (activePathway !== "msa") return;
+  $("nextWeek").addEventListener("click", event => {
+    const next = activeWeek + 1;
 
-    const nextIndex = activeWeek + 1;
-
-    if (nextIndex < 24 && !isUnlocked(nextIndex)) {
+    if (next < 24 && !isUnlocked(next)) {
       event.preventDefault();
       event.stopImmediatePropagation();
 
-      document.getElementById("lessonMessage").textContent =
-        language() === "fr"
-          ? "Réussissez l'examen de la semaine précédente avec 100 % pour continuer."
-          : "Pass the previous week's exam with 100% to continue.";
+      $("lessonMessage").textContent = french()
+        ? "Réussissez l'examen de cette semaine avec 100 % pour continuer."
+        : "Pass this week's examination with 100% to continue.";
     }
   }, true);
 
-  weekSelect.addEventListener("change", function (event) {
-    if (activePathway !== "msa") return;
-
+  weekSelect.addEventListener("change", event => {
     const requested = Number(weekSelect.value);
 
     if (!isUnlocked(requested)) {
@@ -613,16 +527,13 @@
       event.stopImmediatePropagation();
       weekSelect.value = String(activeWeek);
 
-      document.getElementById("lessonMessage").textContent =
-        language() === "fr"
-          ? "Cette semaine est verrouillée. Réussissez d'abord les examens précédents."
-          : "This week is locked. Pass the earlier examinations first.";
+      $("lessonMessage").textContent = french()
+        ? "Cette semaine est verrouillée. Réussissez les examens précédents."
+        : "This week is locked. Pass the previous examinations first.";
     }
   }, true);
 
-  weekList.addEventListener("click", function (event) {
-    if (activePathway !== "msa") return;
-
+  weekList.addEventListener("click", event => {
     const button = event.target.closest(".week-button");
     if (!button) return;
 
@@ -632,23 +543,32 @@
       event.preventDefault();
       event.stopImmediatePropagation();
 
-      document.getElementById("lessonMessage").textContent =
-        language() === "fr"
-          ? "Cette semaine est verrouillée. Obtenez 100 % à l'examen précédent."
-          : "This week is locked. Earn 100% on the previous exam first.";
+      $("lessonMessage").textContent = french()
+        ? "Cette semaine est verrouillée. Réussissez les examens précédents avec 100 %."
+        : "This week is locked. Pass the previous examinations with 100%.";
     }
   }, true);
+
+  pathwaySelect.addEventListener("change", () => {
+    submitted = false;
+    renderWeekSelectors();
+    renderLesson();
+  });
+
+  languageSelect.addEventListener("change", () => {
+    submitted = false;
+    renderLesson();
+  });
 
   if (supabaseClient) {
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (!session) {
         passedWeeks.clear();
-
-        if (activePathway === "msa" && activeWeek > 0) {
-          activeWeek = 0;
-          renderWeekSelectors();
-          renderLesson();
-        }
+        activeWeek = 0;
+        renderWeekSelectors();
+        renderLesson();
+      } else {
+        Promise.resolve().then(loadAssessmentPasses);
       }
     });
   }
