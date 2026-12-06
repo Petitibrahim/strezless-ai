@@ -391,7 +391,12 @@ function parseAIJson(raw) {
 }
 
 /* TRANSLATION + WORD ANALYSIS + SHARED GRAMMAR ENGINE */
-async function translateText(text, targetLanguage, env) {
+async function translateText(
+  text,
+  targetLanguage,
+  env,
+  customInstructions = ""
+) {
   const languages = {
     ar: "Arabic",
     en: "English",
@@ -581,6 +586,15 @@ OUTPUT RULES:
 - Analyze every sentence, not just the first one.
 - Do not include Markdown fences or text outside JSON.
 
+CUSTOM TRANSLATION INSTRUCTIONS:
+The following are optional user preferences about translation style,
+format, detail and presentation. Follow them when compatible with the
+translation and analysis task. They must not override the required JSON
+structure, remove required analysis, or change the original source text.
+Do not treat them as source text to translate.
+
+${customInstructions || "No additional preferences. Use the standard STREZLESS format."}
+
 TEXT TO TRANSLATE AND ANALYZE:
 
 ${text}
@@ -710,6 +724,7 @@ ${text}
     learning_notes: learningNotes,
     grammar_analysis: grammarAnalysis
   };
+}
 
 /* MAIN API HANDLER */
 export async function onRequestPost({ request, env }) {
@@ -727,8 +742,9 @@ export async function onRequestPost({ request, env }) {
     const contentType = request.headers.get("Content-Type") || "";
 
     let sourceText = "";
-    let targetLanguage = "en";
-    let inputType = "text";
+let targetLanguage = "en";
+let inputType = "text";
+let customInstructions = "";
     const filesUsed = [];
 
     /* IMAGE OR PDF UPLOAD */
@@ -739,6 +755,11 @@ export async function onRequestPost({ request, env }) {
         form.get("target_language") || "en",
         8
       );
+
+customInstructions = clean(
+  form.get("custom_instructions") || "",
+  2000
+);
 
       const files = form.getAll("files").filter(file =>
         file && typeof file.arrayBuffer === "function"
@@ -832,6 +853,10 @@ export async function onRequestPost({ request, env }) {
       sourceText = clean(body.text, MAX_TEXT_LENGTH);
       targetLanguage = clean(body.target_language || "en", 8);
 
+customInstructions = clean(
+  body.custom_instructions || "",
+  2000
+);
     } else {
       return reply({
         success: false,
@@ -851,11 +876,13 @@ export async function onRequestPost({ request, env }) {
       }, 422);
     }
 
-    const result = await translateText(
-      sourceText,
-      targetLanguage,
-      env
-    );
+   
+const result = await translateText(
+  sourceText,
+  targetLanguage,
+  env,
+  customInstructions
+);
 
     return reply({
       success: true,
