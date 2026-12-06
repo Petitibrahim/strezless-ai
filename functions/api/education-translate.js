@@ -677,38 +677,7 @@ ${text}
     let learningNotes = cleanList(data.learning_notes, 12, 500);
   let grammarAnalysis = normalizeGrammar(data.grammar_analysis);
 
-  /* SECOND PASS: VOCALISE GENERATED LEARNING CONTENT */
-  if (targetLanguage === "ar") {
-    const vocalised = await applyLearningHarakat({
-      word_by_word: words,
-      learning_notes: learningNotes,
-      grammar_analysis: grammarAnalysis
-    }, env);
-
-    if (Array.isArray(vocalised.word_by_word)) {
-      const updatedWords = vocalised.word_by_word;
-
-      for (let i = 0; i < words.length; i++) {
-        if (updatedWords[i]) {
-          words[i] = {
-            ...words[i],
-            ...updatedWords[i],
-            original: words[i].original
-          };
-        }
-      }
-    }
-
-    learningNotes = cleanList(
-      vocalised.learning_notes,
-      12,
-      500
-    );
-
-    grammarAnalysis = normalizeGrammar(
-      vocalised.grammar_analysis
-    );
-  }
+  
 
   return {
     detected_language: clean(
