@@ -1,7 +1,8 @@
 
 /**
- * STREZLESS Education
- * Text translation, image OCR and PDF scanning
+ * STREZLESS EDUCATION — ADVANCED TRANSLATOR
+ * Text translation, image OCR, PDF scanning,
+ * Arabic roots, gender and grammar analysis.
  * API: /api/education-translate
  */
 
@@ -12,6 +13,7 @@ const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const MAX_PAGES = 5;
 const MAX_TEXT_LENGTH = 8000;
 
+/* STANDARD API RESPONSE */
 function reply(data, status = 200) {
   return Response.json(data, {
     status,
@@ -22,8 +24,7 @@ function reply(data, status = 200) {
   });
 }
 
-
-
+/* EXTRACT GENERATED TEXT FROM AI RESPONSE */
 function outputText(result) {
   if (typeof result === "string") {
     return result.trim();
@@ -42,9 +43,11 @@ function outputText(result) {
 
   const candidates = [
     result.choices?.[0]?.message?.content,
+    result.choices?.[0]?.delta?.content,
     result.choices?.[0]?.text,
     result.response,
     result.output_text,
+    result.generated_text,
     result.result,
     result.content,
     result.text
@@ -58,25 +61,22 @@ function outputText(result) {
     ) {
       const extracted = outputText(candidate);
 
-      if (extracted) {
-        return extracted;
-      }
+      if (extracted) return extracted;
     }
   }
 
   return "";
 }
 
-
-  
-
+/* SAFE TEXT CLEANING */
 function clean(value, max = 8000) {
-  return String(value || "")
+  return String(value ?? "")
     .replace(/\u0000/g, "")
     .trim()
     .slice(0, max);
 }
 
+/* CONVERT FILE BYTES TO BASE64 */
 function toBase64(bytes) {
   let binary = "";
 
@@ -89,11 +89,12 @@ function toBase64(bytes) {
   return btoa(binary);
 }
 
-/* OPTIONAL DAILY RATE LIMIT */
+/* DAILY RATE LIMIT */
 async function checkLimit(request, env) {
   if (!env.CHAT_LIMITS) return null;
 
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ip =
+    request.headers.get("CF-Connecting-IP") || "unknown";
 
   const digest = await crypto.subtle.digest(
     "SHA-256",
@@ -118,14 +119,20 @@ async function checkLimit(request, env) {
     }
   }
 
-  if (record.lastRequest && now - record.lastRequest < 3000) {
+  if (
+    record.lastRequest &&
+    now - record.lastRequest < 3000
+  ) {
     return reply({
       success: false,
       error: "Please wait a few seconds before trying again."
     }, 429);
   }
 
-  if (!record.windowStart || now - record.windowStart >= 86400000) {
+  if (
+    !record.windowStart ||
+    now - record.windowStart >= 86400000
+  ) {
     record = {
       windowStart: now,
       count: 0,
@@ -152,9 +159,11 @@ async function checkLimit(request, env) {
   return null;
 }
 
-/* EXTRACT TEXT FROM AN IMAGE */
+/* IMAGE OCR */
 async function scanImage(file, env, pageNumber) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  const bytes = new Uint8Array(
+    await file.arrayBuffer()
+  );
 
   const imageData =
     "data:" + file.type + ";base64," + toBase64(bytes);
@@ -167,9 +176,9 @@ async function scanImage(file, env, pageNumber) {
           "You are a precise multilingual OCR engine. " +
           "Transcribe only text visible in the image. " +
           "Do not translate, summarize, correct or invent text. " +
-          "Preserve the original language, spelling, punctuation " +
-          "and paragraph order. Preserve Arabic script and visible " +
-          "vowel marks. Write [unclear] when a word cannot be read."
+          "Preserve spelling, punctuation, paragraph order, " +
+          "Arabic script and visible vowel marks. " +
+          "Write [unclear] when a word cannot be read."
       },
       {
         role: "user",
@@ -198,7 +207,7 @@ async function scanImage(file, env, pageNumber) {
   return clean(outputText(result), 12000);
 }
 
-/* EXTRACT TEXT FROM A PDF */
+/* PDF TEXT EXTRACTION */
 async function scanPdf(file, env) {
   if (typeof env.AI.toMarkdown !== "function") {
     throw new Error(
@@ -214,7 +223,9 @@ async function scanPdf(file, env) {
     )
   });
 
-  const document = Array.isArray(result) ? result[0] : result;
+  const document = Array.isArray(result)
+    ? result[0]
+    : result;
 
   if (
     !document ||
@@ -230,7 +241,31 @@ async function scanPdf(file, env) {
   return clean(document.data, 24000);
 }
 
-/* TRANSLATE AND EXPLAIN */
+/* PARSE AI JSON */
+function parseAIJson(raw) {
+  let text = String(raw || "").trim();
+
+  text = text
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "");
+
+  try {
+    return JSON.parse(text);
+  } catch {}
+
+  const first = text.indexOf("{");
+  const last = text.lastIndexOf("}");
+
+  if (first !== -1 && last > first) {
+    return JSON.parse(text.slice(first, last + 1));
+  }
+
+  throw new Error(
+    "The AI returned a response that could not be formatted."
+  );
+}
+
+/* ADVANCED TRANSLATION AND LANGUAGE ANALYSIS */
 async function translateText(text, targetLanguage, env) {
   const languages = {
     ar: "Arabic",
@@ -241,46 +276,91 @@ async function translateText(text, targetLanguage, env) {
   const target = languages[targetLanguage];
 
   if (!target) {
-    throw new Error("Choose Arabic, English or French.");
+    throw new Error(
+      "Choose Arabic, English or French."
+    );
   }
 
   const prompt = `
-Translate the supplied text into ${target}.
-Automatically identify the original language.
+You are STREZLESS Education's advanced multilingual translator and Arabic language teacher.
 
-Return ONLY valid JSON in this format:
+TASK:
+Translate the complete input into ${target}.
+Automatically detect the original language.
+Do not require the user to identify the source language.
+
+Return ONLY valid JSON using this exact structure:
 
 {
-  "detected_language": "language name",
+  "detected_language": "full language name",
   "detected_language_code": "ar, en, fr or other",
   "translation": "complete natural translation",
   "word_by_word": [
     {
       "original": "original word or phrase",
-      "transliteration": "Latin transliteration if useful",
-      "meaning": "meaning in ${target}",
-      "grammar_note": "short grammar explanation or empty string"
+      "transliteration": "Latin transliteration where useful",
+      "meaning": "meaning in the target language",
+      "grammar_note": "short grammar explanation",
+      "root": "Arabic root letters where applicable",
+      "root_meaning": "meaning of the Arabic root",
+      "gender": "masculine, feminine, not applicable or uncertain",
+      "masculine_form": "masculine form where applicable",
+      "feminine_form": "feminine form where applicable",
+      "word_type": "noun, verb, adjective, particle or other"
     }
   ],
   "learning_notes": [
-    "short useful learning notes"
+    "useful language-learning explanations"
   ]
 }
 
 IMPORTANT RULES:
 
-- Translate the complete text without omitting sentences.
-- Preserve the original meaning and context.
-- Do not invent missing words.
-- Keep names, numbers and dates accurate.
-- Give word-by-word meanings in original reading order.
-- Group words into phrases when a literal one-word translation would be misleading.
-- For Arabic, provide transliteration where useful.
-- Explain useful Arabic grammar where appropriate.
-- If the original text is already in the target language, identify that clearly.
-- Return valid JSON only. Do not use Markdown fences.
+LANGUAGE DETECTION:
+- Identify the actual language of the supplied text.
+- Support Arabic, English, French and other languages.
+- Return the detected language even if it is the same as the target.
+- Never confuse the source language with the target language.
 
-TEXT:
+TRANSLATION:
+- Translate the entire text.
+- Preserve meaning, names, numbers, dates and context.
+- Never omit sentences.
+- Do not invent missing words.
+- If the source is already in the target language, say so clearly.
+
+WORD ANALYSIS:
+- Explain important words and phrases in their original reading order.
+- Give natural meanings, not misleading literal translations.
+- Provide transliteration where useful.
+- Keep explanations concise and educational.
+
+ARABIC ROOT ANALYSIS:
+- For Arabic words, identify the root letters when they can be established reliably.
+- Give the root in Arabic script, for example ك-ت-ب.
+- Explain the basic meaning of the root.
+- Distinguish the root from the word's grammatical pattern.
+- Give a related word or form when useful.
+- Do not invent a three-letter root for a word that does not have one.
+- If the root is uncertain, return an empty root and explain the uncertainty in grammar_note.
+- Do not force Arabic root analysis onto English or French words.
+
+MASCULINE AND FEMININE:
+- Identify grammatical gender for Arabic nouns and adjectives where applicable.
+- Return masculine_form and feminine_form when a meaningful pair exists.
+- Explain relevant adjective agreement when useful.
+- Do not assume that every feminine word is formed by simply adding ة.
+- Distinguish grammatical gender from biological sex.
+- For verbs, explain gender agreement only where relevant.
+- Use "not applicable" for words without grammatical gender.
+
+OUTPUT:
+- Keep JSON valid.
+- Use empty strings for unavailable individual fields.
+- Use concise explanations to reduce unnecessary processing.
+- Do not include Markdown fences or text outside the JSON.
+
+TEXT TO ANALYSE:
 
 ${text}
 `;
@@ -290,7 +370,7 @@ ${text}
       {
         role: "system",
         content:
-          "You are STREZLESS Education's accurate multilingual translator and language teacher."
+          "You are an accurate multilingual translator and expert Arabic language teacher. Follow the requested JSON structure exactly."
       },
       {
         role: "user",
@@ -298,30 +378,27 @@ ${text}
       }
     ],
     max_tokens: 5000,
-    temperature: 0.2
+    temperature: 0.1
   });
 
+  const raw = outputText(result).trim();
 
+  if (!raw) {
+    const fields =
+      result && typeof result === "object"
+        ? Object.keys(result).join(", ")
+        : typeof result;
 
-const raw = outputText(result).trim();
-
-if (!raw) {
-  const responseFields =
-    result && typeof result === "object"
-      ? Object.keys(result).join(", ")
-      : typeof result;
-
-  throw new Error(
-    "AI returned no readable text. Response fields: " +
-    (responseFields || "none")
-  );
-}
+    throw new Error(
+      "AI returned no readable text. Response fields: " +
+      (fields || "none")
+    );
+  }
 
   let data;
 
   try {
-    const match = raw.match(/\{[\s\S]*\}/);
-    data = JSON.parse(match ? match[0] : raw);
+    data = parseAIJson(raw);
   } catch {
     return {
       detected_language: "Not identified",
@@ -329,32 +406,46 @@ if (!raw) {
       translation: raw,
       word_by_word: [],
       learning_notes: [
-        "Word-by-word formatting was unavailable for this response."
+        "The translation was returned, but structured word analysis was unavailable."
       ]
     };
   }
 
+  const words = Array.isArray(data.word_by_word)
+    ? data.word_by_word.slice(0, 200).map(item => ({
+        original: clean(item.original, 160),
+        transliteration: clean(item.transliteration, 160),
+        meaning: clean(item.meaning, 300),
+        grammar_note: clean(item.grammar_note, 500),
+        root: clean(item.root, 80),
+        root_meaning: clean(item.root_meaning, 200),
+        gender: clean(item.gender, 40),
+        masculine_form: clean(item.masculine_form, 120),
+        feminine_form: clean(item.feminine_form, 120),
+        word_type: clean(item.word_type, 60)
+      }))
+    : [];
+
   return {
-    detected_language: clean(data.detected_language, 80),
-    detected_language_code: clean(data.detected_language_code, 8),
-    translation: clean(data.translation, 16000),
-
-    word_by_word: Array.isArray(data.word_by_word)
-      ? data.word_by_word.slice(0, 250).map(item => ({
-          original: clean(item.original, 160),
-          transliteration: clean(item.transliteration, 160),
-          meaning: clean(item.meaning, 300),
-          grammar_note: clean(item.grammar_note, 400)
-        }))
-      : [],
-
+    detected_language: clean(
+      data.detected_language || "Not identified",
+      80
+    ),
+    detected_language_code: clean(
+      data.detected_language_code || "other",
+      8
+    ),
+    translation: clean(data.translation, 24000),
+    word_by_word: words,
     learning_notes: Array.isArray(data.learning_notes)
-      ? data.learning_notes.slice(0, 12).map(note => clean(note, 500))
+      ? data.learning_notes
+          .slice(0, 12)
+          .map(note => clean(note, 500))
       : []
   };
 }
 
-/* MAIN API */
+/* MAIN API HANDLER */
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.AI || typeof env.AI.run !== "function") {
@@ -365,14 +456,16 @@ export async function onRequestPost({ request, env }) {
     }
 
     const limited = await checkLimit(request, env);
+
     if (limited) return limited;
 
-    const contentType = request.headers.get("Content-Type") || "";
+    const contentType =
+      request.headers.get("Content-Type") || "";
 
     let sourceText = "";
     let targetLanguage = "en";
     let inputType = "text";
-    let filesUsed = [];
+    const filesUsed = [];
 
     /* IMAGE OR PDF UPLOAD */
     if (contentType.includes("multipart/form-data")) {
@@ -383,10 +476,9 @@ export async function onRequestPost({ request, env }) {
         8
       );
 
-      const files = form.getAll("files")
-        .filter(file =>
-          file && typeof file.arrayBuffer === "function"
-        );
+      const files = form.getAll("files").filter(file =>
+        file && typeof file.arrayBuffer === "function"
+      );
 
       if (!files.length) {
         return reply({
@@ -404,7 +496,9 @@ export async function onRequestPost({ request, env }) {
 
       const hasPdf = files.some(file =>
         file.type === "application/pdf" ||
-        String(file.name || "").toLowerCase().endsWith(".pdf")
+        String(file.name || "")
+          .toLowerCase()
+          .endsWith(".pdf")
       );
 
       if (hasPdf && files.length !== 1) {
@@ -425,7 +519,11 @@ export async function onRequestPost({ request, env }) {
         }
 
         inputType = "pdf";
-        filesUsed.push(clean(file.name || "document.pdf", 120));
+
+        filesUsed.push(
+          clean(file.name || "document.pdf", 120)
+        );
+
         sourceText = await scanPdf(file, env);
 
       } else {
@@ -456,9 +554,15 @@ export async function onRequestPost({ request, env }) {
             }, 413);
           }
 
-          filesUsed.push(clean(file.name || "Page " + (i + 1), 120));
+          filesUsed.push(
+            clean(file.name || "Page " + (i + 1), 120)
+          );
 
-          const extracted = await scanImage(file, env, i + 1);
+          const extracted = await scanImage(
+            file,
+            env,
+            i + 1
+          );
 
           if (extracted) {
             pages.push(
@@ -474,8 +578,15 @@ export async function onRequestPost({ request, env }) {
     } else if (contentType.includes("application/json")) {
       const body = await request.json();
 
-      sourceText = clean(body.text, MAX_TEXT_LENGTH);
-      targetLanguage = clean(body.target_language || "en", 8);
+      sourceText = clean(
+        body.text,
+        MAX_TEXT_LENGTH
+      );
+
+      targetLanguage = clean(
+        body.target_language || "en",
+        8
+      );
 
     } else {
       return reply({
