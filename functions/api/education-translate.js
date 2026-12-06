@@ -23,30 +23,52 @@ function reply(data, status = 200) {
 }
 
 
-function outputText(result) {
-  if (typeof result === "string") return result;
 
-  if (Array.isArray(result)) {
-    return result.map(outputText).filter(Boolean).join("\n");
+function outputText(result) {
+  if (typeof result === "string") {
+    return result.trim();
   }
 
-  if (!result || typeof result !== "object") return "";
+  if (Array.isArray(result)) {
+    return result
+      .map(item => outputText(item))
+      .filter(Boolean)
+      .join("\n");
+  }
 
-  const candidate =
-    result.response ??
-    result.result ??
-    result.output_text ??
-    result.choices?.[0]?.message?.content ??
-    result.content ??
-    result.text;
+  if (!result || typeof result !== "object") {
+    return "";
+  }
 
-  if (candidate !== undefined && candidate !== result) {
-    return outputText(candidate);
+  const candidates = [
+    result.choices?.[0]?.message?.content,
+    result.choices?.[0]?.text,
+    result.response,
+    result.output_text,
+    result.result,
+    result.content,
+    result.text
+  ];
+
+  for (const candidate of candidates) {
+    if (
+      candidate !== undefined &&
+      candidate !== null &&
+      candidate !== ""
+    ) {
+      const extracted = outputText(candidate);
+
+      if (extracted) {
+        return extracted;
+      }
+    }
   }
 
   return "";
 }
 
+
+  
 
 function clean(value, max = 8000) {
   return String(value || "")
