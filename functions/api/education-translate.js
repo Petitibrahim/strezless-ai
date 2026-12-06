@@ -274,6 +274,46 @@ async function scanPdf(file, env) {
   return clean(document.data, 24000);
 }
 
+
+/* APPLY FULL ARABIC HARAKAT TO GENERATED TRANSLATION */
+async function applyArabicHarakat(text, env) {
+  if (!text || !/[\u0600-\u06FF]/.test(text)) {
+    return text;
+  }
+
+  const result = await env.AI.run(TEXT_MODEL, {
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are an expert Arabic language vocalisation specialist. " +
+          "Your task is to add accurate Arabic harakat (التشكيل الكامل). " +
+          "Preserve every original word, its order, punctuation and meaning. " +
+          "Do not translate, paraphrase, rewrite or remove any words. " +
+          "Add fatha, damma, kasra, sukun, shadda, tanwin and appropriate " +
+          "case endings wherever the grammatical context allows. " +
+          "Return only the fully vocalised Arabic text."
+      },
+      {
+        role: "user",
+        content:
+          "Add full appropriate Arabic harakat to this translation. " +
+          "Preserve its wording and meaning exactly:\n\n" + text
+      }
+    ],
+    max_tokens: 3000,
+    temperature: 0.1
+  });
+
+  const vocalised = outputText(result).trim();
+
+  if (!vocalised) {
+    return text;
+  }
+
+  return vocalised;
+}
+
 /* PARSE AI JSON */
 function parseAIJson(raw) {
   let text = String(raw || "").trim();
@@ -543,6 +583,14 @@ ${text}
       ],
       grammar_analysis: normalizeGrammar({})
     };
+  }
+
+  /* SECOND PASS: ENFORCE ARABIC HARAKAT */
+  if (targetLanguage === "ar" && data.translation) {
+    data.translation = await applyArabicHarakat(
+      clean(data.translation, 24000),
+      env
+    );
   }
 
   const words = Array.isArray(data.word_by_word)
