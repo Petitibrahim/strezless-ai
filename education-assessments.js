@@ -11,12 +11,8 @@
 
   const $ = id => document.getElementById(id);
 
-  function language() {
-    return typeof getLanguage === "function" ? getLanguage() : "en";
-  }
-
   function french() {
-    return language() === "fr";
+    return typeof getLanguage === "function" && getLanguage() === "fr";
   }
 
   function courseWeeks() {
@@ -35,7 +31,6 @@
         return false;
       }
     }
-
     return true;
   }
 
@@ -44,103 +39,128 @@
   }
 
   /*
-   * Build curriculum-linked questions from the actual
-   * weekly objectives, study content, practice and examples.
-   * Each week receives ten questions.
+   * Carefully authored Arabic answer-choice questions
+   * for the first four MSA foundation weeks.
+   *
+   * Each question contains:
+   * [English prompt, French prompt, Arabic options,
+   *  correct option index, English explanation, French explanation]
    */
+  const msaFoundation = {
+    0: [
+      ["Which Arabic letter is called Alif?", "Quelle lettre arabe s'appelle Alif ?", ["بَاء", "أَلِف", "تَاء", "ثَاء"], 1, "أَلِف is the name of the Arabic letter ا.", "أَلِف est le nom de la lettre arabe ا."],
+      ["Which letter is called Baa?", "Quelle lettre s'appelle Baa ?", ["تَاء", "ثَاء", "بَاء", "جِيم"], 2, "بَاء is the name of the letter ب.", "بَاء est le nom de la lettre ب."],
+      ["Which letter is called Taa?", "Quelle lettre s'appelle Taa ?", ["تَاء", "بَاء", "نُون", "مِيم"], 0, "تَاء is the name of the letter ت.", "تَاء est le nom de la lettre ت."],
+      ["Which letter is called Thaa?", "Quelle lettre s'appelle Thaa ?", ["سِين", "ثَاء", "تَاء", "بَاء"], 1, "ثَاء is the name of the letter ث.", "ثَاء est le nom de la lettre ث."],
+      ["Which letter has one dot below it?", "Quelle lettre porte un point en dessous ?", ["بَاء", "تَاء", "ثَاء", "نُون"], 0, "بَاء has one dot below its basic shape.", "بَاء porte un point sous sa forme de base."],
+      ["Which letter has two dots above it?", "Quelle lettre porte deux points au-dessus ?", ["بَاء", "تَاء", "ثَاء", "جِيم"], 1, "تَاء has two dots above its basic shape.", "تَاء porte deux points au-dessus de sa forme de base."],
+      ["Which letter has three dots above it?", "Quelle lettre porte trois points au-dessus ?", ["ثَاء", "بَاء", "تَاء", "حَاء"], 0, "ثَاء has three dots above its basic shape.", "ثَاء porte trois points au-dessus de sa forme de base."],
+      ["Which option is the Arabic letter Meem?", "Quelle option représente la lettre arabe Miim ?", ["نُون", "مِيم", "لَام", "كَاف"], 1, "مِيم is the name of the letter م.", "مِيم est le nom de la lettre م."],
+      ["Which option is the Arabic letter Noon?", "Quelle option représente la lettre arabe Nuun ?", ["مِيم", "هَاء", "نُون", "وَاو"], 2, "نُون is the name of the letter ن.", "نُون est le nom de la lettre ن."],
+      ["Which option is the Arabic letter Laam?", "Quelle option représente la lettre arabe Laam ?", ["رَاء", "لَام", "كَاف", "فَاء"], 1, "لَام is the name of the letter ل.", "لَام est le nom de la lettre ل."]
+    ],
+
+    1: [
+      ["Which form shows Baa at the beginning of a connected word?", "Quelle forme montre Baa au début d'un mot lié ?", ["ـبـ", "بـ", "ـب", "ب"], 1, "بـ is the initial form of Baa when it connects to the following letter.", "بـ est la forme initiale de Baa lorsqu'elle se lie à la lettre suivante."],
+      ["Which form shows Baa in the middle of a connected word?", "Quelle forme montre Baa au milieu d'un mot lié ?", ["بـ", "ـبـ", "ـب", "ب"], 1, "ـبـ is the medial form of Baa.", "ـبـ est la forme médiane de Baa."],
+      ["Which form shows Baa at the end of a connected word?", "Quelle forme montre Baa à la fin d'un mot lié ?", ["ـب", "بـ", "ـبـ", "بـب"], 0, "ـب is the final connected form of Baa.", "ـب est la forme finale liée de Baa."],
+      ["Which letter does not connect to the following letter?", "Quelle lettre ne se lie pas à la lettre suivante ?", ["ب", "م", "د", "س"], 2, "د is one of the Arabic letters that does not connect to the following letter.", "د fait partie des lettres arabes qui ne se lient pas à la lettre suivante."],
+      ["Which letter does not connect to the following letter?", "Quelle lettre ne se lie pas à la lettre suivante ?", ["ر", "ب", "ن", "م"], 0, "ر does not connect to the letter that follows it.", "ر ne se lie pas à la lettre qui la suit."],
+      ["Which letter does not connect to the following letter?", "Quelle lettre ne se lie pas à la lettre suivante ?", ["س", "و", "ب", "ت"], 1, "و does not connect to the letter that follows it.", "و ne se lie pas à la lettre qui la suit."],
+      ["Which word means door?", "Quel mot signifie porte ?", ["كِتَابٌ", "بَابٌ", "قَلَمٌ", "بَيْتٌ"], 1, "بَابٌ means a door.", "بَابٌ signifie une porte."],
+      ["Which word begins with the letter Baa?", "Quel mot commence par la lettre Baa ?", ["كِتَابٌ", "بَيْتٌ", "قَلَمٌ", "مَدْرَسَةٌ"], 1, "بَيْتٌ begins with Baa.", "بَيْتٌ commence par Baa."],
+      ["Which option shows the isolated form of Baa?", "Quelle option montre la forme isolée de Baa ?", ["ب", "بـ", "ـبـ", "ـب"], 0, "ب is the isolated form of Baa.", "ب est la forme isolée de Baa."],
+      ["Which option shows the medial form of Meem?", "Quelle option montre la forme médiane de Miim ?", ["مـ", "ـمـ", "ـم", "م"], 1, "ـمـ is the medial connected form of Meem.", "ـمـ est la forme médiane liée de Miim."]
+    ],
+
+    2: [
+      ["Which mark represents Fatha?", "Quel signe représente la Fatha ?", ["بِ", "بُ", "بَ", "بْ"], 2, "Fatha is the short diagonal mark above a letter: بَ.", "La Fatha est le petit signe oblique au-dessus de la lettre : بَ."],
+      ["Which mark represents Kasra?", "Quel signe représente la Kasra ?", ["بَ", "بِ", "بُ", "بْ"], 1, "Kasra is the short diagonal mark below a letter: بِ.", "La Kasra est le petit signe oblique sous la lettre : بِ."],
+      ["Which mark represents Damma?", "Quel signe représente la Damma ?", ["بُ", "بَ", "بِ", "بْ"], 0, "Damma is the small curl above a letter: بُ.", "La Damma est le petit signe arrondi au-dessus de la lettre : بُ."],
+      ["Which syllable has the short a sound?", "Quelle syllabe possède le son a bref ?", ["بِ", "بَ", "بُ", "بْ"], 1, "بَ is pronounced with the short a sound.", "بَ se prononce avec le son a bref."],
+      ["Which syllable has the short i sound?", "Quelle syllabe possède le son i bref ?", ["بُ", "بْ", "بِ", "بَ"], 2, "بِ is pronounced with the short i sound.", "بِ se prononce avec le son i bref."],
+      ["Which syllable has the short u sound?", "Quelle syllabe possède le son ou bref ?", ["بَ", "بِ", "بُ", "بْ"], 2, "بُ is pronounced with the short u sound.", "بُ se prononce avec le son ou bref."],
+      ["Which option has no short vowel and carries Sukoon?", "Quelle option ne porte pas de voyelle brève et possède un Soukoun ?", ["بَ", "بِ", "بُ", "بْ"], 3, "بْ carries Sukoon, indicating that the consonant has no following short vowel.", "بْ porte le Soukoun, indiquant que la consonne n'a pas de voyelle brève après elle."],
+      ["Which sequence shows Fatha, Kasra, then Damma?", "Quelle séquence montre Fatha, Kasra, puis Damma ?", ["بَ بِ بُ", "بِ بُ بَ", "بُ بَ بِ", "بْ بَ بِ"], 0, "The correct order is بَ then بِ then بُ.", "L'ordre correct est بَ puis بِ puis بُ."],
+      ["Which option is pronounced Ba?", "Quelle option se prononce Ba ?", ["بُ", "بَ", "بِ", "بْ"], 1, "بَ is read Ba.", "بَ se lit Ba."],
+      ["Which option is pronounced Bi?", "Quelle option se prononce Bi ?", ["بِ", "بَ", "بُ", "بْ"], 0, "بِ is read Bi.", "بِ se lit Bi."]
+    ],
+
+    3: [
+      ["Which option shows Sukoon?", "Quelle option montre le Soukoun ?", ["بَّ", "بٌ", "بْ", "بَ"], 2, "بْ carries Sukoon, which marks the absence of a short vowel.", "بْ porte le Soukoun, qui indique l'absence de voyelle brève."],
+      ["Which option shows Shaddah?", "Quelle option montre la Chaddah ?", ["بْ", "بَّ", "بٌ", "بٍ"], 1, "The Shaddah is the small doubled mark above the letter: بّ.", "La Chaddah est le petit signe de gémination au-dessus de la lettre : بّ."],
+      ["Which option shows Tanween with Damma?", "Quelle option montre le Tanwiin avec Damma ?", ["بً", "بٍ", "بٌ", "بْ"], 2, "بٌ shows Tanween with Damma.", "بٌ montre le Tanwiin avec Damma."],
+      ["Which option shows Tanween with Kasra?", "Quelle option montre le Tanwiin avec Kasra ?", ["بٌ", "بٍ", "بً", "بَ"], 1, "بٍ shows Tanween with Kasra.", "بٍ montre le Tanwiin avec Kasra."],
+      ["Which option shows Tanween with Fatha?", "Quelle option montre le Tanwiin avec Fatha ?", ["بً", "بٌ", "بٍ", "بْ"], 0, "بً shows Tanween with Fatha.", "بً montre le Tanwiin avec Fatha."],
+      ["Which word is the example for this week's lesson?", "Quel mot est l'exemple de la leçon de cette semaine ?", ["مُدَرِّسٌ", "بَابٌ", "كِتَابٌ", "نُورٌ"], 0, "مُدَرِّسٌ is the fully vowelled example in this lesson.", "مُدَرِّسٌ est l'exemple entièrement vocalisé de cette leçon."],
+      ["Which word ends with Tanween Damma?", "Quel mot se termine par un Tanwiin Damma ?", ["مُدَرِّسٌ", "الْبَيْتُ", "كِتَابَ", "مَدْرَسَةِ"], 0, "مُدَرِّسٌ ends with the Damma Tanween mark ٌ.", "مُدَرِّسٌ se termine par le signe du Tanwiin Damma ٌ."],
+      ["Which mark indicates a doubled consonant?", "Quel signe indique une consonne doublée ?", ["ـْ", "ـّ", "ـَ", "ـِ"], 1, "Shaddah ّ indicates that the consonant is doubled.", "La Chaddah ّ indique que la consonne est doublée."],
+      ["Which mark indicates that a consonant has no short vowel?", "Quel signe indique qu'une consonne n'a pas de voyelle brève ?", ["ـٌ", "ـّ", "ـْ", "ـُ"], 2, "Sukoon ْ marks a consonant without a short vowel.", "Le Soukoun ْ marque une consonne sans voyelle brève."],
+      ["Which set contains the three Tanween forms?", "Quel ensemble contient les trois formes du Tanwiin ?", ["ـَ ـِ ـُ", "ـً ـٍ ـٌ", "ـْ ـّ ـَ", "ـا ـو ـي"], 1, "The three Tanween forms are ـً, ـٍ and ـٌ.", "Les trois formes du Tanwiin sont ـً, ـٍ et ـٌ."]
+    ]
+  };
+
   function buildQuestions() {
     const weeks = courseWeeks();
     const current = weeks[activeWeek];
-    const otherWeeks = weeks.filter((_, i) => i !== activeWeek);
 
-    const fields = [
-      {
-        correct: current[1],
-        distractor: row => row[1],
-        en: "What is the main learning objective for this week?",
-        fr: "Quel est l'objectif principal de cette semaine ?",
-        explanation: "This is the stated learning objective for this week."
-      },
-      {
-        correct: current[0],
-        distractor: row => row[0],
-        en: "Which topic is being studied this week?",
-        fr: "Quel sujet est étudié cette semaine ?",
-        explanation: "This is the title and central topic of the current week."
-      },
-      {
-        correct: current[2],
-        distractor: row => row[2],
-        en: "Which study content belongs to this week's lesson?",
-        fr: "Quel contenu appartient à la leçon de cette semaine ?",
-        explanation: "This is the study content specified for this week."
-      },
-      {
-        correct: current[3],
-        distractor: row => row[3],
-        en: "Which practice activity is assigned for this week?",
-        fr: "Quel exercice est prévu pour cette semaine ?",
-        explanation: "This is the practice activity assigned in the curriculum."
-      },
-      {
-        correct: current[4],
-        distractor: row => row[4],
-        en: "Which Arabic example appears in this week's lesson?",
-        fr: "Quel exemple arabe apparaît dans cette leçon ?",
-        explanation: "This Arabic example is included in the current week's lesson."
-      }
+    if (activePathway === "msa" && msaFoundation[activeWeek]) {
+      return msaFoundation[activeWeek].map(item => ({
+        prompt: french() ? item[1] : item[0],
+        options: item[2].slice(),
+        correct: item[3],
+        explanation: french() ? item[5] : item[4]
+      }));
+    }
+
+    /*
+     * Later weeks: Arabic answer choices are drawn from
+     * the Arabic examples in the course curriculum.
+     * These are preliminary recognition questions and
+     * will be replaced with authored weekly question banks.
+     */
+    const examples = [...new Set(
+      weeks.map(row => row[4]).filter(Boolean)
+    )];
+
+    const correct = current[4] || examples[0];
+    const distractors = examples.filter(value => value !== correct);
+
+    const prompts = [
+      ["Which fully vowelled Arabic example appears in this week's lesson?", "Quel exemple arabe entièrement vocalisé apparaît dans la leçon de cette semaine ?"],
+      ["Choose the Arabic example you studied this week.", "Choisissez l'exemple arabe étudié cette semaine."],
+      ["Which Arabic text should you review from this lesson?", "Quel texte arabe devez-vous réviser dans cette leçon ?"],
+      ["Identify the Arabic example associated with this week's topic.", "Identifiez l'exemple arabe associé au sujet de cette semaine."],
+      ["Which option matches the lesson's Arabic example?", "Quelle option correspond à l'exemple arabe de la leçon ?"],
+      ["Select the Arabic example from the current week.", "Sélectionnez l'exemple arabe de la semaine actuelle."],
+      ["Which Arabic expression belongs to this lesson?", "Quelle expression arabe appartient à cette leçon ?"],
+      ["Choose the example that you should practise reading.", "Choisissez l'exemple que vous devez vous entraîner à lire."],
+      ["Which Arabic example is shown in the lesson?", "Quel exemple arabe est présenté dans la leçon ?"],
+      ["Recognise the Arabic example for this week.", "Reconnaissez l'exemple arabe de cette semaine."]
     ];
 
-    const questionStyles = [
-      [0, "Choose the correct weekly objective:", "Choisissez le bon objectif hebdomadaire :"],
-      [1, "Identify this week's main topic:", "Identifiez le sujet principal de cette semaine :"],
-      [2, "Select the material taught in this lesson:", "Sélectionnez le contenu enseigné dans cette leçon :"],
-      [3, "Choose the correct weekly practice:", "Choisissez le bon exercice hebdomadaire :"],
-      [4, "Recognise the Arabic example from this lesson:", "Reconnaissez l'exemple arabe de cette leçon :"],
-      [0, "What should a student understand by the end of this week?", "Que doit comprendre l'étudiant à la fin de cette semaine ?"],
-      [1, "Which subject should the student focus on now?", "Sur quel sujet l'étudiant doit-il se concentrer maintenant ?"],
-      [2, "Which explanation matches the current week's study material?", "Quelle explication correspond au contenu de cette semaine ?"],
-      [3, "Which activity helps practise this week's learning?", "Quelle activité permet de pratiquer l'apprentissage de cette semaine ?"],
-      [4, "Which example should the student review?", "Quel exemple l'étudiant doit-il réviser ?"]
-    ];
-
-    return questionStyles.map((style, questionIndex) => {
-      const field = fields[style[0]];
-      const correct = field.correct;
-
-      const distractors = otherWeeks
-        .map(row => field.distractor(row))
-        .filter(value => value && value !== correct);
-
-      const unique = [...new Set(distractors)];
-      const start = (activeWeek * 3 + questionIndex) % unique.length;
-
+    return prompts.map((prompt, index) => {
       const choices = [correct];
 
-      for (let i = 0; i < unique.length && choices.length < 4; i++) {
-        const candidate = unique[(start + i) % unique.length];
+      for (let step = 0; step < distractors.length && choices.length < 4; step++) {
+        const candidate = distractors[(activeWeek * 3 + index + step) % distractors.length];
         if (!choices.includes(candidate)) choices.push(candidate);
       }
 
-      while (choices.length < 4) {
-        choices.push(
-          french()
-            ? "Aucune de ces réponses"
-            : "None of these answers"
-        );
-      }
+      while (choices.length < 4) choices.push("لَا أَعْرِفُ");
 
-      const correctPosition = (activeWeek + questionIndex) % 4;
+      const correctPosition = (activeWeek + index) % 4;
       const answerOptions = choices.slice();
-      const correctValue = answerOptions.shift();
-
-      answerOptions.splice(correctPosition, 0, correctValue);
+      const answer = answerOptions.shift();
+      answerOptions.splice(correctPosition, 0, answer);
 
       return {
-        prompt: french() ? style[2] : style[1],
+        prompt: french() ? prompt[1] : prompt[0],
         options: answerOptions,
         correct: correctPosition,
-        explanation: field.explanation
+        explanation: french()
+          ? "Cet exemple arabe figure dans le contenu de la leçon de cette semaine."
+          : "This Arabic example appears in this week's lesson content."
       };
     });
   }
@@ -152,11 +172,7 @@
 
       button.disabled = locked;
       button.classList.toggle("locked", locked);
-
-      button.classList.toggle(
-        "done",
-        passedWeeks.has(getProgressId(activePathway, index))
-      );
+      button.classList.toggle("done", passedWeeks.has(getProgressId(activePathway, index)));
 
       button.title = locked
         ? (french()
@@ -170,9 +186,7 @@
     });
 
     $("completeWeek").hidden = true;
-
-    $("nextWeek").disabled =
-      activeWeek >= 23 || !isUnlocked(activeWeek + 1);
+    $("nextWeek").disabled = activeWeek >= 23 || !isUnlocked(activeWeek + 1);
   }
 
   function renderAssessment() {
@@ -182,7 +196,6 @@
 
     const questions = buildQuestions();
     const container = $("quizOptions");
-
     container.replaceChildren();
 
     $("quizHeading").textContent = french()
@@ -195,13 +208,11 @@
 
     questions.forEach((question, index) => {
       const group = document.createElement("div");
-      group.style.cssText =
-        "margin:18px 0;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:9px";
+      group.style.cssText = "margin:18px 0;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:9px";
 
       const heading = document.createElement("p");
       heading.style.cssText = "font-weight:bold;margin-bottom:10px";
       heading.textContent = (index + 1) + ". " + question.prompt;
-
       group.appendChild(heading);
 
       question.options.forEach((option, optionIndex) => {
@@ -212,9 +223,7 @@
         input.name = "strezlessExam" + index;
         input.value = String(optionIndex);
 
-        label.style.cssText =
-          "display:block;margin:10px 0;overflow-wrap:anywhere";
-
+        label.style.cssText = "display:block;margin:10px 0;overflow-wrap:anywhere";
         label.appendChild(input);
         label.appendChild(document.createTextNode(" " + option));
         group.appendChild(label);
@@ -224,29 +233,22 @@
     });
 
     $("quizMessage").textContent = "";
-
     $("checkQuiz").disabled = false;
-    $("checkQuiz").textContent = french()
-      ? "Soumettre l'examen"
-      : "Submit examination";
+    $("checkQuiz").textContent = french() ? "Soumettre l'examen" : "Submit examination";
 
     $("strezlessTryAgain")?.remove();
     $("strezlessExamReview")?.remove();
   }
 
   function showReview(questions, answers) {
-    const oldReview = $("strezlessExamReview");
-    if (oldReview) oldReview.remove();
+    $("strezlessExamReview")?.remove();
 
     const review = document.createElement("div");
     review.id = "strezlessExamReview";
     review.style.cssText = "margin-top:20px";
 
     const heading = document.createElement("h3");
-    heading.textContent = french()
-      ? "Correction de votre examen"
-      : "Your examination corrections";
-
+    heading.textContent = french() ? "Correction de votre examen" : "Your examination corrections";
     review.appendChild(heading);
 
     questions.forEach((question, index) => {
@@ -266,8 +268,7 @@
 
       const questionText = document.createElement("p");
       questionText.style.margin = "8px 0";
-      questionText.textContent =
-        (index + 1) + ". " + question.prompt;
+      questionText.textContent = (index + 1) + ". " + question.prompt;
 
       const studentAnswer = document.createElement("p");
       studentAnswer.textContent =
@@ -281,20 +282,12 @@
         question.options[question.correct];
 
       const explanation = document.createElement("p");
-      explanation.style.cssText =
-        "color:var(--muted);margin-top:8px";
+      explanation.style.cssText = "color:var(--muted);margin-top:8px";
       explanation.textContent =
         (french() ? "Explication : " : "Explanation: ") +
         question.explanation;
 
-      card.append(
-        status,
-        questionText,
-        studentAnswer,
-        correctAnswer,
-        explanation
-      );
-
+      card.append(status, questionText, studentAnswer, correctAnswer, explanation);
       review.appendChild(card);
     });
 
@@ -353,7 +346,6 @@
     }
 
     passedWeeks.clear();
-
     (data || []).forEach(row => {
       if (row.passed === true) passedWeeks.add(row.course_id);
     });
@@ -419,7 +411,6 @@
       if (error) throw error;
 
       submitted = true;
-
       showReview(questions, answers);
 
       if (passed) {
@@ -441,9 +432,7 @@
           ? "Résultat : " + score + "/10. Il faut 10/10 pour réussir. Révisez les corrections et réessayez."
           : "Score: " + score + "/10. You need 10/10 to pass. Review your corrections and try again.";
 
-        button.textContent = french()
-          ? "Examen terminé"
-          : "Examination submitted";
+        button.textContent = french() ? "Examen terminé" : "Examination submitted";
 
         const retry = document.createElement("button");
         retry.type = "button";
@@ -457,6 +446,7 @@
           $("quizMessage").textContent = french()
             ? "Nouvelle tentative. Bonne chance !"
             : "New attempt. Good luck!";
+
           $("quizHeading").scrollIntoView({
             behavior: "smooth",
             block: "center"
