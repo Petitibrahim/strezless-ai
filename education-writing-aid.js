@@ -60,7 +60,8 @@
 
   let currentIndex = 0;
   let currentForm = 0;
-  let completed = new Set();
+// Track every letter form independently.
+let completedForms = new Set();
 
   let canvas = null;
   let ctx = null;
@@ -441,7 +442,7 @@
 
     section.querySelector("#wa-retry")
       .addEventListener("click", () => {
-        completed.delete(currentIndex);
+        completedForms.delete(currentFormKey());
         render(section);
       });
 
@@ -462,7 +463,7 @@
 
   // Writing-aid Next is locked until the current letter passes.
   function goNext(section) {
-    if (!completed.has(currentIndex)) return;
+    if (!letterIsComplete(currentIndex)) return;
 
     if (currentIndex === letters.length - 1) {
       section.querySelector("#wa-status").textContent =
@@ -488,8 +489,18 @@
   }
 
   function currentGlyph() {
-    return letters[currentIndex].slice(4, 8)[currentForm];
-  }
+  return letters[currentIndex].slice(4, 8)[currentForm];
+}
+
+function currentFormKey() {
+  return currentIndex + "-" + currentForm;
+}
+
+function letterIsComplete(letterIndex) {
+  return [0, 1, 2, 3].every(formIndex =>
+    completedForms.has(letterIndex + "-" + formIndex)
+  );
+}
 
   function render(section) {
     const item = letters[currentIndex];
@@ -850,18 +861,19 @@
       result.partsPassed === result.partsTotal;
 
     if (score >= PASS_SCORE && everyPartPassed) {
-      completed.add(currentIndex);
+      completedForms.add(currentFormKey());
 
       section.querySelector("#wa-status").textContent =
         tr(
-          "Excellent! The overall shape and every separate part, including the dots, passed the visual check. You can continue.",
-          "Excellent ! La forme générale et chaque partie séparée, y compris les points, ont réussi le contrôle visuel. Vous pouvez continuer."
+          "Excellent! This form passed. Complete the other forms of this letter before moving to the next letter."
+"Excellent ! Cette forme est réussie. Terminez les autres formes de cette lettre avant de passer à la lettre suivante."
         );
 
       updateNavigation(section);
 
     } else {
-      completed.delete(currentIndex);
+      
+completedForms.delete(currentFormKey());
 
       let reason = "";
 
@@ -888,22 +900,28 @@
   }
 
   function updateNavigation(section) {
-    const count = completed.size;
+    const formsPassed = completedForms.size;
+const totalForms = letters.length * 4;
+const wholeLettersPassed = letters.filter((_, index) =>
+  letterIsComplete(index)
+).length;
 
-    section.querySelector("#wa-progress-label").textContent =
-      tr("Letters passed: ","Lettres réussies : ") +
-      count + " / 28";
+section.querySelector("#wa-progress-label").textContent =
+  tr("Letters fully mastered: ","Lettres entièrement maîtrisées : ") +
+  wholeLettersPassed + " / 28 · " +
+  tr("Forms passed: ","Formes réussies : ") +
+  formsPassed + " / " + totalForms;
 
-    section.querySelector("#wa-progress-fill").style.width =
-      (count / 28 * 100) + "%";
+section.querySelector("#wa-progress-fill").style.width =
+  (formsPassed / totalForms * 100) + "%";
 
     // Writing Aid navigation: previous is available, next requires passing.
     section.querySelector("#wa-previous").disabled =
       currentIndex === 0;
 
     section.querySelector("#wa-next").disabled =
-      !completed.has(currentIndex);
-
+      
+!letterIsComplete(currentIndex)
     // Study navigation: students can browse without passing.
     section.querySelector("#wa-study-previous").disabled =
       currentIndex === 0;
@@ -917,9 +935,8 @@
 
     section.querySelector("#wa-help").textContent =
       tr(
-        "Pass rule: at least 80% visual similarity AND every separate visible part (including dots) must be traced. This is a local template comparison, not trained handwriting AI.",
-        "Règle de réussite : au moins 80 % de similarité visuelle ET chaque partie visible séparée (y compris les points) doit être tracée. Il s’agit d’une comparaison locale avec un modèle, pas d’une IA entraînée à reconnaître l’écriture."
-      );
+        "Pass rule: pass all four forms of this letter. Each form needs at least 80% visual similarity AND every separate visible part (including dots) must be traced. This is a local template comparison, not trained handwriting AI.",
+"Règle de réussite : réussissez les quatre formes de cette lettre. Chaque forme exige au moins 80 % de similarité visuelle ET le tracé de chaque partie séparée (y compris les points). Il s’agit d’une comparaison locale avec un modèle, pas d’une IA entraînée à reconnaître l’écriture.");
   }
 
   function speak() {
