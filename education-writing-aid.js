@@ -1,19 +1,19 @@
 
 /* =========================================================
    STREZLESS EDUCATION
-   ARABIC HANDWRITING RECOGNITION — VERSION 3
-   28 LETTERS | 4 FORMS | GUIDED TRACING
-   LOCAL IMAGE-BASED SHAPE COMPARISON
+   ARABIC LETTER STUDY & WRITING AID — VERSION 4
+   28 LETTERS | 4 FORMS | DOT/PART CHECKING
+   LOCAL VISUAL TEMPLATE COMPARISON
 ========================================================= */
 
 (function () {
   "use strict";
 
-  if (window.__strezlessWritingAidV3) return;
-  window.__strezlessWritingAidV3 = true;
+  if (window.__strezlessWritingAidV4) return;
+  window.__strezlessWritingAidV4 = true;
 
   const PANEL = "strezless-writing-aid";
-  const STYLE = "strezless-writing-aid-v3-style";
+  const STYLE = "strezless-writing-aid-v4-style";
 
   // Isolated, beginning, middle, ending forms.
   const letters = [
@@ -245,13 +245,17 @@
         margin:8px 0;
       }
 
-      #${PANEL} .wa-navigation {
+      #${PANEL} .wa-navigation,
+      #${PANEL} .wa-study-navigation {
         display:flex;
         gap:10px;
         margin-top:16px;
       }
 
-      #${PANEL} .wa-navigation button { flex:1; }
+      #${PANEL} .wa-navigation button,
+      #${PANEL} .wa-study-navigation button {
+        flex:1;
+      }
 
       @media(max-width:480px) {
         #${PANEL} { padding:12px; }
@@ -271,16 +275,20 @@
     section.id = PANEL;
 
     section.innerHTML = `
-      <h3>${tr("Arabic Handwriting Recognition","Reconnaissance de l’écriture arabe")}</h3>
+      <h3>${tr(
+        "Arabic Letter Study & Writing Aid",
+        "Étude des lettres arabes et aide à l’écriture"
+      )}</h3>
 
       <p class="wa-muted">
         ${tr(
-          "Study the letter, trace the faint model and check your handwriting. You must reach at least 80% similarity to unlock the next letter.",
-          "Étudiez la lettre, repassez sur le modèle et vérifiez votre écriture. Vous devez atteindre au moins 80 % de similarité pour débloquer la lettre suivante."
+          "Study each letter, trace the faint model and check the whole shape and every separate part, including dots. You need at least 80% similarity and all parts traced to unlock the next letter.",
+          "Étudiez chaque lettre, repassez sur le modèle et vérifiez la forme entière ainsi que chaque partie séparée, y compris les points. Vous devez obtenir au moins 80 % de similarité et tracer toutes les parties pour débloquer la lettre suivante."
         )}
       </p>
 
       <strong id="wa-progress-label"></strong>
+
       <div class="wa-progress">
         <div class="wa-progress-fill" id="wa-progress-fill"></div>
       </div>
@@ -293,8 +301,10 @@
       </div>
 
       <div class="wa-stage">
+
         <div class="wa-card">
           <h4>${tr("1. Study the letter","1. Étudiez la lettre")}</h4>
+
           <div class="wa-letter" id="wa-main-letter"></div>
           <p id="wa-letter-name"></p>
           <p class="wa-muted" id="wa-letter-sound"></p>
@@ -305,14 +315,27 @@
 
           <h4>${tr("Four letter forms","Les quatre formes")}</h4>
           <div class="wa-form-grid" id="wa-form-grid"></div>
+
+          <div class="wa-study-navigation">
+            <button type="button" id="wa-study-previous">
+              ← ${tr("Previous letter","Lettre précédente")}
+            </button>
+
+            <button type="button" id="wa-study-next" class="wa-primary">
+              ${tr("Next letter","Lettre suivante")} →
+            </button>
+          </div>
+
+          <p class="wa-muted" id="wa-study-position"></p>
         </div>
 
         <div class="wa-card">
           <h4>${tr("2. Trace the letter","2. Tracez la lettre")}</h4>
+
           <p class="wa-muted">
             ${tr(
-              "Trace the faint letter carefully with your finger.",
-              "Repassez soigneusement sur la lettre pâle avec votre doigt."
+              "Trace the faint letter carefully with your finger. Remember to trace every dot.",
+              "Repassez soigneusement sur la lettre pâle avec votre doigt. N'oubliez pas de tracer chaque point."
             )}
           </p>
 
@@ -324,14 +347,19 @@
             <button type="button" id="wa-check" class="wa-primary">
               ${tr("Check my handwriting","Vérifier mon écriture")}
             </button>
+
             <button type="button" id="wa-retry">
               ${tr("Try Again","Réessayer")}
             </button>
           </div>
 
           <div class="wa-score" id="wa-score"></div>
+
           <p class="wa-status" id="wa-status" aria-live="polite">
-            ${tr("Trace the letter, then check your handwriting.","Tracez la lettre, puis vérifiez votre écriture.")}
+            ${tr(
+              "Trace the letter, then check your handwriting.",
+              "Tracez la lettre, puis vérifiez votre écriture."
+            )}
           </p>
         </div>
       </div>
@@ -340,6 +368,7 @@
         <button type="button" id="wa-previous">
           ← ${tr("Previous","Précédent")}
         </button>
+
         <button type="button" id="wa-next" class="wa-primary" disabled>
           ${tr("Next","Suivant")} →
         </button>
@@ -368,12 +397,16 @@
     inkCanvas = document.createElement("canvas");
     inkCanvas.width = WIDTH;
     inkCanvas.height = HEIGHT;
-    inkCtx = inkCanvas.getContext("2d", { willReadFrequently:true });
+    inkCtx = inkCanvas.getContext("2d", {
+      willReadFrequently:true
+    });
 
     targetCanvas = document.createElement("canvas");
     targetCanvas.width = WIDTH;
     targetCanvas.height = HEIGHT;
-    targetCtx = targetCanvas.getContext("2d", { willReadFrequently:true });
+    targetCtx = targetCanvas.getContext("2d", {
+      willReadFrequently:true
+    });
 
     select.addEventListener("change", () => {
       currentIndex = Number(select.value);
@@ -381,40 +414,76 @@
       render(section);
     });
 
-    section.querySelector("#wa-previous").addEventListener("click", () => {
-      if (currentIndex <= 0) return;
-      currentIndex--;
-      currentForm = 0;
-      render(section);
-    });
+    section.querySelector("#wa-previous")
+      .addEventListener("click", () => {
+        goPrevious(section);
+      });
 
-    section.querySelector("#wa-next").addEventListener("click", () => {
-      if (!completed.has(currentIndex)) return;
+    section.querySelector("#wa-next")
+      .addEventListener("click", () => {
+        goNext(section);
+      });
 
-      if (currentIndex === letters.length - 1) {
-        section.querySelector("#wa-status").textContent =
-          tr("Congratulations! You completed all 28 letters.",
-             "Félicitations ! Vous avez terminé les 28 lettres.");
-        return;
-      }
+    section.querySelector("#wa-study-previous")
+      .addEventListener("click", () => {
+        goPrevious(section);
+      });
 
-      currentIndex++;
-      currentForm = 0;
-      render(section);
-    });
+    section.querySelector("#wa-study-next")
+      .addEventListener("click", () => {
+        goStudyNext(section);
+      });
 
-    section.querySelector("#wa-check").addEventListener("click", () => {
-      checkHandwriting(section);
-    });
+    section.querySelector("#wa-check")
+      .addEventListener("click", () => {
+        checkHandwriting(section);
+      });
 
-    section.querySelector("#wa-retry").addEventListener("click", () => {
-      completed.delete(currentIndex);
-      render(section);
-    });
+    section.querySelector("#wa-retry")
+      .addEventListener("click", () => {
+        completed.delete(currentIndex);
+        render(section);
+      });
 
-    section.querySelector("#wa-speak").addEventListener("click", speak);
+    section.querySelector("#wa-speak")
+      .addEventListener("click", speak);
 
     setupDrawing(section);
+    render(section);
+  }
+
+  function goPrevious(section) {
+    if (currentIndex <= 0) return;
+
+    currentIndex--;
+    currentForm = 0;
+    render(section);
+  }
+
+  // Writing-aid Next is locked until the current letter passes.
+  function goNext(section) {
+    if (!completed.has(currentIndex)) return;
+
+    if (currentIndex === letters.length - 1) {
+      section.querySelector("#wa-status").textContent =
+        tr(
+          "Congratulations! You completed all 28 letters.",
+          "Félicitations ! Vous avez terminé les 28 lettres."
+        );
+      return;
+    }
+
+    currentIndex++;
+    currentForm = 0;
+    render(section);
+  }
+
+  // Study navigation is free; students can preview the next letter.
+  function goStudyNext(section) {
+    if (currentIndex >= letters.length - 1) return;
+
+    currentIndex++;
+    currentForm = 0;
     render(section);
   }
 
@@ -429,7 +498,9 @@
     drawing = false;
 
     section.querySelector("#wa-letter-select").value = currentIndex;
+
     section.querySelector("#wa-main-letter").textContent = item[0];
+
     section.querySelector("#wa-letter-name").textContent =
       item[1] + " — " + item[2];
 
@@ -441,8 +512,10 @@
 
     item.slice(4, 8).forEach((form, index) => {
       const button = document.createElement("button");
+
       button.type = "button";
-      button.className = "wa-form" + (index === currentForm ? " active" : "");
+      button.className =
+        "wa-form" + (index === currentForm ? " active" : "");
 
       const name = formNames[index];
 
@@ -464,15 +537,19 @@
     drawDisplay();
 
     section.querySelector("#wa-score").textContent = "";
+
     section.querySelector("#wa-status").textContent =
-      tr("Trace the letter, then check your handwriting.",
-         "Tracez la lettre, puis vérifiez votre écriture.");
+      tr(
+        "Trace the letter, then check your handwriting.",
+        "Tracez la lettre, puis vérifiez votre écriture."
+      );
 
     updateNavigation(section);
   }
 
   function drawTarget() {
     targetCtx.clearRect(0, 0, WIDTH, HEIGHT);
+
     targetCtx.save();
     targetCtx.direction = "rtl";
     targetCtx.textAlign = "center";
@@ -489,10 +566,8 @@
 
   function drawDisplay() {
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
-
     ctx.drawImage(targetCanvas, 0, 0);
 
-    // Display the target faintly.
     const image = ctx.getImageData(0, 0, WIDTH, HEIGHT);
 
     for (let i = 0; i < image.data.length; i += 4) {
@@ -574,7 +649,7 @@
 
   /*
     Compare two pixel masks using a tolerance radius.
-    This is a local shape comparison, not a trained AI model.
+    This is a local visual comparison, not trained AI.
   */
 
   function dilate(mask, radius) {
@@ -599,13 +674,75 @@
         const nx = x + offset[0];
         const ny = y + offset[1];
 
-        if (nx >= 0 && nx < WIDTH && ny >= 0 && ny < HEIGHT) {
+        if (
+          nx >= 0 && nx < WIDTH &&
+          ny >= 0 && ny < HEIGHT
+        ) {
           result[ny * WIDTH + nx] = 1;
         }
       }
     }
 
     return result;
+  }
+
+  /*
+    Find disconnected pieces in the printed target glyph.
+    Separate dots are checked as independent components.
+  */
+
+  function getComponents(mask) {
+    const visited = new Uint8Array(mask.length);
+    const components = [];
+
+    const neighbours = [
+      -WIDTH - 1, -WIDTH, -WIDTH + 1,
+      -1, 1,
+      WIDTH - 1, WIDTH, WIDTH + 1
+    ];
+
+    for (let start = 0; start < mask.length; start++) {
+      if (!mask[start] || visited[start]) continue;
+
+      const stack = [start];
+      const pixels = [];
+
+      visited[start] = 1;
+
+      while (stack.length) {
+        const index = stack.pop();
+        pixels.push(index);
+
+        const x = index % WIDTH;
+        const y = Math.floor(index / WIDTH);
+
+        for (const offset of neighbours) {
+          const next = index + offset;
+
+          if (next < 0 || next >= mask.length) continue;
+
+          const nx = next % WIDTH;
+          const ny = Math.floor(next / WIDTH);
+
+          if (
+            Math.abs(nx - x) > 1 ||
+            Math.abs(ny - y) > 1
+          ) continue;
+
+          if (mask[next] && !visited[next]) {
+            visited[next] = 1;
+            stack.push(next);
+          }
+        }
+      }
+
+      // Ignore tiny rendering noise, but retain normal letter dots.
+      if (pixels.length >= 18) {
+        components.push(pixels);
+      }
+    }
+
+    return components;
   }
 
   function compareMasks(target, student) {
@@ -617,10 +754,17 @@
       studentCount += student[i];
     }
 
-    if (targetCount < 10 || studentCount < 10) return 0;
+    if (targetCount < 10 || studentCount < 10) {
+      return {
+        score:0,
+        partsPassed:0,
+        partsTotal:0,
+        missingParts:[]
+      };
+    }
 
     const targetNear = dilate(target, 15);
-    const studentNear = dilate(student, 15);
+    const studentNear = dilate(student, 12);
 
     let matchedStudent = 0;
     let matchedTarget = 0;
@@ -633,18 +777,48 @@
     const precision = matchedStudent / studentCount;
     const recall = matchedTarget / targetCount;
 
-    if (precision + recall === 0) return 0;
+    const score = precision + recall === 0
+      ? 0
+      : Math.round(
+          (2 * precision * recall / (precision + recall)) * 100
+        );
 
-    const score = 2 * precision * recall / (precision + recall);
+    const components = getComponents(target);
+    const missingParts = [];
 
-    return Math.round(score * 100);
+    let partsPassed = 0;
+
+    components.forEach((pixels, index) => {
+      let matched = 0;
+
+      for (const pixel of pixels) {
+        if (studentNear[pixel]) matched++;
+      }
+
+      const coverage = matched / pixels.length;
+
+      if (coverage >= 0.45) {
+        partsPassed++;
+      } else {
+        missingParts.push(index + 1);
+      }
+    });
+
+    return {
+      score,
+      partsPassed,
+      partsTotal:components.length,
+      missingParts
+    };
   }
 
   function checkHandwriting(section) {
     if (drawing) {
       section.querySelector("#wa-status").textContent =
-        tr("Finish drawing before checking.",
-           "Terminez le tracé avant de vérifier.");
+        tr(
+          "Finish drawing before checking.",
+          "Terminez le tracé avant de vérifier."
+        );
       return;
     }
 
@@ -653,38 +827,62 @@
 
     if (student.reduce((sum, value) => sum + value, 0) < 40) {
       section.querySelector("#wa-status").textContent =
-        tr("No sufficient handwriting detected. Please trace the letter.",
-           "Écriture insuffisante détectée. Veuillez tracer la lettre.");
+        tr(
+          "No sufficient handwriting detected. Please trace the letter.",
+          "Écriture insuffisante détectée. Veuillez tracer la lettre."
+        );
       return;
     }
 
-    const score = compareMasks(target, student);
+    const result = compareMasks(target, student);
+    const score = result.score;
 
     section.querySelector("#wa-score").textContent =
-      score + "% " + tr("similarity","de similarité");
+      score + "% " +
+      tr("similarity","de similarité") +
+      " · " + result.partsPassed + "/" + result.partsTotal +
+      " " + tr("parts traced","parties tracées");
 
     hasChecked = true;
 
-    if (score >= PASS_SCORE) {
+    const everyPartPassed =
+      result.partsTotal > 0 &&
+      result.partsPassed === result.partsTotal;
+
+    if (score >= PASS_SCORE && everyPartPassed) {
       completed.add(currentIndex);
 
       section.querySelector("#wa-status").textContent =
         tr(
-          "Excellent! Your tracing passed the similarity check. You can continue.",
-          "Excellent ! Votre tracé a réussi le contrôle de similarité. Vous pouvez continuer."
+          "Excellent! The overall shape and every separate part, including the dots, passed the visual check. You can continue.",
+          "Excellent ! La forme générale et chaque partie séparée, y compris les points, ont réussi le contrôle visuel. Vous pouvez continuer."
         );
 
       updateNavigation(section);
+
     } else {
       completed.delete(currentIndex);
 
+      let reason = "";
+
+      if (!everyPartPassed) {
+        reason = tr(
+          " One or more separate parts or dots are missing or not in the correct position. Check every dot and try again.",
+          " Une ou plusieurs parties séparées ou points sont absents ou mal positionnés. Vérifiez chaque point et réessayez."
+        );
+      } else if (score < PASS_SCORE) {
+        reason = tr(
+          " The overall shape needs more accurate tracing.",
+          " La forme générale doit être tracée plus précisément."
+        );
+      }
+
       section.querySelector("#wa-status").textContent =
         tr(
-          "Not quite yet. Study the faint model, then select Try Again and trace more carefully. You need at least 80%.",
-          "Pas encore. Observez le modèle pâle, puis choisissez Réessayer et tracez plus soigneusement. Vous devez obtenir au moins 80 %."
-        );
+          "Not passed yet. You need at least 80% similarity and every visible part must be traced.",
+          "Pas encore réussi. Vous devez obtenir au moins 80 % de similarité et tracer chaque partie visible."
+        ) + reason;
 
-      section.querySelector("#wa-next").disabled = true;
       updateNavigation(section);
     }
   }
@@ -693,21 +891,34 @@
     const count = completed.size;
 
     section.querySelector("#wa-progress-label").textContent =
-      tr("Letters passed: ","Lettres réussies : ") + count + " / 28";
+      tr("Letters passed: ","Lettres réussies : ") +
+      count + " / 28";
 
     section.querySelector("#wa-progress-fill").style.width =
       (count / 28 * 100) + "%";
 
+    // Writing Aid navigation: previous is available, next requires passing.
     section.querySelector("#wa-previous").disabled =
       currentIndex === 0;
 
     section.querySelector("#wa-next").disabled =
       !completed.has(currentIndex);
 
+    // Study navigation: students can browse without passing.
+    section.querySelector("#wa-study-previous").disabled =
+      currentIndex === 0;
+
+    section.querySelector("#wa-study-next").disabled =
+      currentIndex === letters.length - 1;
+
+    section.querySelector("#wa-study-position").textContent =
+      tr("Letter ","Lettre ") +
+      (currentIndex + 1) + " / 28";
+
     section.querySelector("#wa-help").textContent =
       tr(
-        "Required handwriting similarity: 80%. Next unlocks after passing.",
-        "Similarité d’écriture requise : 80 %. Suivant se débloque après réussite."
+        "Pass rule: at least 80% visual similarity AND every separate visible part (including dots) must be traced. This is a local template comparison, not trained handwriting AI.",
+        "Règle de réussite : au moins 80 % de similarité visuelle ET chaque partie visible séparée (y compris les points) doit être tracée. Il s’agit d’une comparaison locale avec un modèle, pas d’une IA entraînée à reconnaître l’écriture."
       );
   }
 
@@ -731,8 +942,10 @@
 
     if (week === 0 || week === 1) {
       if (!existing) makePanel();
+
     } else if (existing) {
       existing.remove();
+
       canvas = null;
       ctx = null;
       inkCanvas = null;
@@ -759,7 +972,10 @@
       "explanationLanguage"
     ].forEach(id => {
       const element = document.getElementById(id);
-      if (element) element.addEventListener("change", checkLesson);
+
+      if (element) {
+        element.addEventListener("change", checkLesson);
+      }
     });
   }
 
