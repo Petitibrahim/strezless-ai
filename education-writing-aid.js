@@ -865,7 +865,7 @@ function letterIsComplete(letterIndex) {
 
       section.querySelector("#wa-status").textContent =
         tr(
-          "Excellent! This form passed. Complete the other forms of this letter before moving to the next letter."
+          "Excellent! This form passed. Complete the other forms of this letter before moving to the next letter.",
 "Excellent ! Cette forme est réussie. Terminez les autres formes de cette lettre avant de passer à la lettre suivante."
         );
 
