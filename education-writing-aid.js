@@ -1,249 +1,85 @@
 
 /* =========================================================
    STREZLESS EDUCATION
-   ANIMATED ARABIC WRITING AID — WEEKS 1 AND 2
-   Touch tracing, animated strokes, replay, speed and audio.
+   COMPLETE 28-LETTER ARABIC WRITING AID
+   Previous / Next / Try Again / Touch Tracing
 ========================================================= */
 
 (function () {
   "use strict";
 
-  if (window.__strezlessWritingAidLoaded) return;
-  window.__strezlessWritingAidLoaded = true;
+  if (window.__strezlessWritingAidV2) return;
+  window.__strezlessWritingAidV2 = true;
 
-  const STYLE_ID = "strezless-writing-aid-styles";
   const PANEL_ID = "strezless-writing-aid";
+  const STYLE_ID = "strezless-writing-aid-v2-style";
+
+  /*
+    Forms are listed in this order:
+    isolated, beginning, middle, ending.
+
+    Letters that do not connect to the following letter
+    have forms that may look identical in some positions.
+  */
 
   const letters = [
-    {
-      letter: "ا",
-      name: "Alif",
-      sound: "aa",
-      description: "A vertical stroke from top to bottom.",
-      paths: ["M75 18 Q72 48 75 92"],
-      dots: []
-    },
-    {
-      letter: "ب",
-      name: "Baa",
-      sound: "ba",
-      description: "Draw the curved body, then add one dot below.",
-      paths: ["M25 48 Q35 83 70 83 Q103 83 115 48"],
-      dots: [[70, 105]]
-    },
-    {
-      letter: "ت",
-      name: "Taa",
-      sound: "ta",
-      description: "Draw the curved body, then add two dots above.",
-      paths: ["M25 65 Q35 91 70 91 Q103 91 115 65"],
-      dots: [[61, 35], [81, 35]]
-    },
-    {
-      letter: "ث",
-      name: "Thaa",
-      sound: "tha",
-      description: "Draw the curved body, then add three dots above.",
-      paths: ["M25 68 Q35 94 70 94 Q103 94 115 68"],
-      dots: [[53, 35], [70, 27], [87, 35]]
-    },
-    {
-      letter: "ج",
-      name: "Jeem",
-      sound: "ja",
-      description: "Draw the curved body and its lower curve, then add one dot.",
-      paths: ["M28 35 Q52 20 92 35 Q112 45 91 66 Q72 85 54 103"],
-      dots: [[56, 113]]
-    },
-    {
-      letter: "ح",
-      name: "Haa",
-      sound: "ha",
-      description: "Practise the curved body without a dot.",
-      paths: ["M28 35 Q52 20 92 35 Q112 45 91 66 Q72 85 54 103"],
-      dots: []
-    },
-    {
-      letter: "خ",
-      name: "Khaa",
-      sound: "kha",
-      description: "Draw the curved body, then add one dot above.",
-      paths: ["M28 35 Q52 20 92 35 Q112 45 91 66 Q72 85 54 103"],
-      dots: [[76, 12]]
-    },
-    {
-      letter: "د",
-      name: "Daal",
-      sound: "da",
-      description: "Draw the short curved stroke.",
-      paths: ["M30 35 Q58 24 82 45 Q99 62 112 68"],
-      dots: []
-    },
-    {
-      letter: "ر",
-      name: "Raa",
-      sound: "ra",
-      description: "Draw the curved stroke downwards.",
-      paths: ["M30 35 Q65 28 88 54 Q100 70 82 103"],
-      dots: []
-    },
-    {
-      letter: "س",
-      name: "Seen",
-      sound: "sa",
-      description: "Practise the three small upward teeth and the final curve.",
-      paths: ["M18 65 Q28 35 39 65 Q49 35 60 65 Q72 35 83 65 Q99 91 119 65"],
-      dots: []
-    }
+    ["ا","Alif","أَلِف","a","ا","ا","ـا","ـا"],
+    ["ب","Baa","بَاء","b","ب","بـ","ـبـ","ـب"],
+    ["ت","Taa","تَاء","t","ت","تـ","ـتـ","ـت"],
+    ["ث","Thaa","ثَاء","th","ث","ثـ","ـثـ","ـث"],
+    ["ج","Jeem","جِيم","j","ج","جـ","ـجـ","ـج"],
+    ["ح","Haa","حَاء","ḥ","ح","حـ","ـحـ","ـح"],
+    ["خ","Khaa","خَاء","kh","خ","خـ","ـخـ","ـخ"],
+    ["د","Daal","دَال","d","د","د","ـد","ـد"],
+    ["ذ","Dhaal","ذَال","dh","ذ","ذ","ـذ","ـذ"],
+    ["ر","Raa","رَاء","r","ر","ر","ـر","ـر"],
+    ["ز","Zaay","زَاي","z","ز","ز","ـز","ـز"],
+    ["س","Seen","سِين","s","س","سـ","ـسـ","ـس"],
+    ["ش","Sheen","شِين","sh","ش","شـ","ـشـ","ـش"],
+    ["ص","Saad","صَاد","ṣ","ص","صـ","ـصـ","ـص"],
+    ["ض","Daad","ضَاد","ḍ","ض","ضـ","ـضـ","ـض"],
+    ["ط","Taa","طَاء","ṭ","ط","طـ","ـطـ","ـط"],
+    ["ظ","Dhaa","ظَاء","ẓ","ظ","ظـ","ـظـ","ـظ"],
+    ["ع","Ayn","عَيْن","ʿ","ع","عـ","ـعـ","ـع"],
+    ["غ","Ghayn","غَيْن","gh","غ","غـ","ـغـ","ـغ"],
+    ["ف","Faa","فَاء","f","ف","فـ","ـفـ","ـف"],
+    ["ق","Qaaf","قَاف","q","ق","قـ","ـقـ","ـق"],
+    ["ك","Kaaf","كَاف","k","ك","كـ","ـكـ","ـك"],
+    ["ل","Laam","لَام","l","ل","لـ","ـلـ","ـل"],
+    ["م","Meem","مِيم","m","م","مـ","ـمـ","ـم"],
+    ["ن","Noon","نُون","n","ن","نـ","ـنـ","ـن"],
+    ["ه","Haa","هَاء","h","ه","هـ","ـهـ","ـه"],
+    ["و","Waaw","وَاو","w","و","و","ـو","ـو"],
+    ["ي","Yaa","يَاء","y","ي","يـ","ـيـ","ـي"]
   ];
 
-  let selectedLetter = 0;
-  let animationSpeed = 1;
-  let animationTimer = null;
+  const formNames = [
+    ["Isolated","مُنْفَصِلَة"],
+    ["Beginning","أَوَّل"],
+    ["Middle","وَسَط"],
+    ["Ending","آخِر"]
+  ];
+
+  let currentIndex = 0;
+  let currentForm = 0;
+  let completed = new Set();
   let drawing = false;
+  let drawingDistance = 0;
+  let lastPoint = null;
   let canvas = null;
   let ctx = null;
+  let observer = null;
 
-  function addStyles() {
-    if (document.getElementById(STYLE_ID)) return;
+  function language() {
+    try {
+      return typeof getLanguage === "function" ? getLanguage() : "en";
+    } catch (_) {
+      return "en";
+    }
+  }
 
-    const style = document.createElement("style");
-    style.id = STYLE_ID;
-    style.textContent = `
-      #${PANEL_ID} {
-        margin-top: 22px;
-        padding: 18px;
-        border: 1px solid rgba(56,217,194,.35);
-        border-radius: 16px;
-        background: #0b1929;
-        color: #f4f8fc;
-        font-family: inherit;
-      }
-
-      #${PANEL_ID} * { box-sizing: border-box; }
-
-      #${PANEL_ID} h3,
-      #${PANEL_ID} h4 { color: #38d9c2; }
-
-      #${PANEL_ID} .wa-muted {
-        color: #a9b8c9;
-        font-size: .92rem;
-      }
-
-      #${PANEL_ID} .wa-controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 12px 0;
-      }
-
-      #${PANEL_ID} button,
-      #${PANEL_ID} select {
-        border: 1px solid rgba(255,255,255,.16);
-        border-radius: 9px;
-        padding: 10px 13px;
-        background: #14263b;
-        color: #f4f8fc;
-        font: inherit;
-        cursor: pointer;
-      }
-
-      #${PANEL_ID} button.wa-primary {
-        background: #38d9c2;
-        color: #07111f;
-        font-weight: 700;
-      }
-
-      #${PANEL_ID} .wa-stage {
-        display: grid;
-        grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-        gap: 14px;
-        margin-top: 14px;
-      }
-
-      #${PANEL_ID} .wa-card {
-        padding: 14px;
-        border-radius: 12px;
-        background: #101e30;
-        border: 1px solid rgba(255,255,255,.09);
-        min-width: 0;
-      }
-
-      #${PANEL_ID} .wa-model {
-        width: 100%;
-        max-width: 260px;
-        display: block;
-        margin: 8px auto;
-        background: #f8fbff;
-        border-radius: 12px;
-        touch-action: manipulation;
-      }
-
-      #${PANEL_ID} .wa-model path {
-        fill: none;
-        stroke: #10243a;
-        stroke-width: 7;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      #${PANEL_ID} .wa-model path.wa-animated {
-        stroke: #087e78;
-        stroke-dasharray: 500;
-        stroke-dashoffset: 500;
-        animation: wa-draw 2.8s ease forwards;
-      }
-
-      #${PANEL_ID} .wa-model circle {
-        fill: #d33b42;
-      }
-
-      @keyframes wa-draw {
-        to { stroke-dashoffset: 0; }
-      }
-
-      #${PANEL_ID} .wa-big-letter {
-        font-size: 64px;
-        text-align: center;
-        color: #38d9c2;
-        direction: rtl;
-        padding: 8px;
-      }
-
-      #${PANEL_ID} .wa-canvas-wrap {
-        position: relative;
-        width: 100%;
-        overflow: hidden;
-        border-radius: 10px;
-        background: #fff;
-      }
-
-      #${PANEL_ID} canvas {
-        display: block;
-        width: 100%;
-        height: 220px;
-        touch-action: none;
-        background-color: #fff;
-        background-image:
-          linear-gradient(#dce5ee 1px, transparent 1px),
-          linear-gradient(90deg, #dce5ee 1px, transparent 1px);
-        background-size: 25px 25px;
-      }
-
-      #${PANEL_ID} .wa-status {
-        min-height: 24px;
-        color: #38d9c2;
-        font-size: .9rem;
-      }
-
-      @media(max-width:480px) {
-        #${PANEL_ID} { padding: 12px; }
-        #${PANEL_ID} .wa-controls button {
-          flex: 1 1 auto;
-        }
-      }
-    `;
-    document.head.appendChild(style);
+  function tr(en, fr) {
+    return language() === "fr" ? fr : en;
   }
 
   function currentWeek() {
@@ -254,206 +90,517 @@
     }
   }
 
-  function currentLanguage() {
-    try {
-      return typeof getLanguage === "function" ? getLanguage() : "en";
-    } catch (_) {
-      return "en";
-    }
+  function addStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+
+    style.textContent = `
+      #${PANEL_ID} {
+        margin: 24px 0;
+        padding: 17px;
+        border: 1px solid rgba(56,217,194,.4);
+        border-radius: 16px;
+        background: #0b1929;
+        color: #f4f8fc;
+        font-family: inherit;
+      }
+
+      #${PANEL_ID} * {
+        box-sizing: border-box;
+      }
+
+      #${PANEL_ID} h3,
+      #${PANEL_ID} h4 {
+        color: #38d9c2;
+      }
+
+      #${PANEL_ID} .wa-muted {
+        color: #a9b8c9;
+        font-size: .92rem;
+        line-height: 1.6;
+      }
+
+      #${PANEL_ID} .wa-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 13px 0;
+      }
+
+      #${PANEL_ID} button,
+      #${PANEL_ID} select {
+        padding: 10px 13px;
+        border-radius: 9px;
+        border: 1px solid rgba(255,255,255,.18);
+        background: #14263b;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+        max-width: 100%;
+      }
+
+      #${PANEL_ID} button.wa-primary {
+        background: #38d9c2;
+        color: #07111f;
+        font-weight: 700;
+      }
+
+      #${PANEL_ID} button:disabled {
+        opacity: .4;
+        cursor: not-allowed;
+      }
+
+      #${PANEL_ID} .wa-progress-track {
+        height: 9px;
+        background: #23374b;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 9px 0;
+      }
+
+      #${PANEL_ID} .wa-progress-fill {
+        height: 100%;
+        width: 0;
+        background: #38d9c2;
+        transition: width .25s ease;
+      }
+
+      #${PANEL_ID} .wa-stage {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      #${PANEL_ID} .wa-card {
+        min-width: 0;
+        padding: 14px;
+        background: #101e30;
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 13px;
+      }
+
+      #${PANEL_ID} .wa-letter {
+        min-height: 145px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fbff;
+        color: #14263b;
+        border-radius: 12px;
+        font-family: "Noto Naskh Arabic", "Amiri", serif;
+        font-size: 100px;
+        direction: rtl;
+        margin: 10px 0;
+        padding: 12px;
+      }
+
+      #${PANEL_ID} .wa-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      #${PANEL_ID} .wa-form {
+        background: #14263b;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 9px;
+        padding: 9px;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      #${PANEL_ID} .wa-form.active {
+        border: 2px solid #38d9c2;
+      }
+
+      #${PANEL_ID} .wa-form strong {
+        display: block;
+        font-size: 31px;
+        color: #fff;
+        direction: rtl;
+        font-family: "Noto Naskh Arabic", "Amiri", serif;
+      }
+
+      #${PANEL_ID} .wa-canvas-wrap {
+        width: 100%;
+        background: white;
+        border-radius: 11px;
+        overflow: hidden;
+      }
+
+      #${PANEL_ID} canvas {
+        width: 100%;
+        height: 220px;
+        display: block;
+        touch-action: none;
+        background-color: white;
+      }
+
+      #${PANEL_ID} .wa-status {
+        min-height: 27px;
+        color: #38d9c2;
+        font-size: .92rem;
+        margin-top: 10px;
+      }
+
+      #${PANEL_ID} .wa-navigation {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      #${PANEL_ID} .wa-navigation button {
+        flex: 1;
+      }
+
+      @media(max-width:480px) {
+        #${PANEL_ID} {
+          padding: 12px;
+        }
+        #${PANEL_ID} .wa-navigation {
+          flex-wrap: wrap;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
   }
 
-  function t(en, fr) {
-    return currentLanguage() === "fr" ? fr : en;
-  }
-
-  function makePanel() {
-    if (document.getElementById(PANEL_ID)) return;
-
+  function createPanel() {
     const host = document.getElementById("lessonContent");
-    if (!host || currentWeek() > 1 || currentWeek() < 0) return;
+    if (!host || document.getElementById(PANEL_ID)) return;
 
     addStyles();
 
     const panel = document.createElement("section");
     panel.id = PANEL_ID;
+
     panel.innerHTML = `
-      <h3>${t("Animated Arabic Writing Aid","Aide animée à l’écriture arabe")}</h3>
+      <h3>${tr("Animated Arabic Writing Aid","Aide animée à l’écriture arabe")}</h3>
+
       <p class="wa-muted">
-        ${t(
-          "Watch the letter being written, listen to its sound, then trace it with your finger.",
-          "Regardez la lettre s’écrire, écoutez son son, puis tracez-la avec votre doigt."
+        ${tr(
+          "Learn all 28 Arabic letters. Watch the model, study the letter forms and practise writing with your finger.",
+          "Apprenez les 28 lettres arabes. Observez le modèle, étudiez les formes et entraînez-vous avec votre doigt."
         )}
       </p>
 
+      <div>
+        <strong id="wa-progress-label"></strong>
+        <div class="wa-progress-track">
+          <div class="wa-progress-fill" id="wa-progress-fill"></div>
+        </div>
+      </div>
+
       <div class="wa-controls">
         <label>
-          ${t("Choose a letter","Choisir une lettre")}
-          <select id="wa-letter"></select>
-        </label>
-        <label>
-          ${t("Speed","Vitesse")}
-          <select id="wa-speed">
-            <option value="0.5">${t("Slow","Lente")}</option>
-            <option value="1" selected>${t("Normal","Normale")}</option>
-            <option value="1.5">${t("Fast","Rapide")}</option>
-          </select>
+          ${tr("Select letter","Choisir une lettre")}
+          <select id="wa-letter-select"></select>
         </label>
       </div>
 
       <div class="wa-stage">
         <div class="wa-card">
-          <h4>${t("1. Watch the model","1. Observez le modèle")}</h4>
-          <div id="wa-model-holder"></div>
-          <p id="wa-description" class="wa-muted"></p>
-          <div class="wa-controls">
-            <button type="button" class="wa-primary" id="wa-replay">
-              ${t("Replay animation","Rejouer")}
-            </button>
-            <button type="button" id="wa-speak">
-              ${t("Play sound","Écouter")}
-            </button>
-          </div>
+          <h4>${tr("1. Study the letter","1. Étudier la lettre")}</h4>
+
+          <div class="wa-letter" id="wa-main-letter"></div>
+
+          <p id="wa-letter-name"></p>
+          <p class="wa-muted" id="wa-letter-sound"></p>
+
+          <button type="button" class="wa-primary" id="wa-play-sound">
+            ${tr("Listen to letter","Écouter la lettre")}
+          </button>
+
+          <h4>${tr("Four writing positions","Les quatre positions")}</h4>
+          <div class="wa-form-grid" id="wa-form-grid"></div>
         </div>
 
         <div class="wa-card">
-          <h4>${t("2. Trace the letter","2. Tracez la lettre")}</h4>
-          <div class="wa-big-letter" id="wa-trace-model"></div>
+          <h4>${tr("2. Watch and practise","2. Observer et pratiquer")}</h4>
+
+          <p class="wa-muted">
+            ${tr(
+              "Trace the light letter model below with your finger.",
+              "Repassez avec votre doigt sur le modèle clair ci-dessous."
+            )}
+          </p>
+
           <div class="wa-canvas-wrap">
-            <canvas id="wa-canvas" width="600" height="330"></canvas>
+            <canvas id="wa-writing-canvas" width="600" height="330"></canvas>
           </div>
+
           <div class="wa-controls">
             <button type="button" id="wa-clear">
-              ${t("Clear and retry","Effacer et recommencer")}
+              ${tr("Try Again","Réessayer")}
+            </button>
+            <button type="button" id="wa-speak-again">
+              ${tr("Play sound","Écouter")}
             </button>
           </div>
-          <p class="wa-status" id="wa-status" aria-live="polite"></p>
+
+          <p class="wa-status" id="wa-status" aria-live="polite">
+            ${tr("Trace the letter to complete your practice.","Tracez la lettre pour terminer l’exercice.")}
+          </p>
         </div>
       </div>
-      <p class="wa-muted">
-        ${t(
-          "Tip: follow the model carefully. Practise each letter several times before moving on.",
-          "Conseil : suivez attentivement le modèle. Répétez chaque lettre plusieurs fois avant de continuer."
+
+      <div class="wa-navigation">
+        <button type="button" id="wa-previous">
+          ← ${tr("Previous","Précédent")}
+        </button>
+
+        <button type="button" class="wa-primary" id="wa-next" disabled>
+          ${tr("Next","Suivant")} →
+        </button>
+      </div>
+
+      <p class="wa-muted" id="wa-navigation-help">
+        ${tr(
+          "Complete the tracing practice to unlock the Next button.",
+          "Terminez l’exercice de traçage pour débloquer le bouton Suivant."
         )}
       </p>
     `;
 
     host.appendChild(panel);
-    setupPanel(panel);
+    setup(panel);
   }
 
-  function setupPanel(panel) {
-    const select = panel.querySelector("#wa-letter");
+  function setup(panel) {
+    const select = panel.querySelector("#wa-letter-select");
+
     letters.forEach((item, index) => {
       const option = document.createElement("option");
-      option.value = String(index);
-      option.textContent = item.letter + " — " + item.name;
+      option.value = index;
+      option.textContent = item[0] + " — " + item[1];
       select.appendChild(option);
     });
 
-    canvas = panel.querySelector("#wa-canvas");
+    canvas = panel.querySelector("#wa-writing-canvas");
     ctx = canvas.getContext("2d");
 
     select.addEventListener("change", () => {
-      selectedLetter = Number(select.value);
-      renderLetter(panel);
+      currentIndex = Number(select.value);
+      currentForm = 0;
+      render(panel);
     });
 
-    panel.querySelector("#wa-speed").addEventListener("change", event => {
-      animationSpeed = Number(event.target.value) || 1;
-      renderLetter(panel);
+    panel.querySelector("#wa-previous").addEventListener("click", () => {
+      if (currentIndex <= 0) return;
+      currentIndex--;
+      currentForm = 0;
+      render(panel);
     });
 
-    panel.querySelector("#wa-replay").addEventListener("click", () => {
-      renderLetter(panel);
-    });
+    panel.querySelector("#wa-next").addEventListener("click", () => {
+      if (!completed.has(currentIndex)) return;
 
-    panel.querySelector("#wa-speak").addEventListener("click", speakLetter);
+      if (currentIndex === letters.length - 1) {
+        panel.querySelector("#wa-status").textContent =
+          tr(
+            "Congratulations! You have practised all 28 Arabic letters.",
+            "Félicitations ! Vous avez pratiqué les 28 lettres arabes."
+          );
+        return;
+      }
+
+      currentIndex++;
+      currentForm = 0;
+      render(panel);
+    });
 
     panel.querySelector("#wa-clear").addEventListener("click", () => {
-      clearCanvas();
+      completed.delete(currentIndex);
+      resetCanvas();
+      updateNavigation(panel);
+
       panel.querySelector("#wa-status").textContent =
-        t("Canvas cleared. Try writing the letter again.",
-          "Zone effacée. Essayez d’écrire la lettre à nouveau.");
+        tr(
+          "Try again. Trace the letter model.",
+          "Réessayez. Repassez sur le modèle de la lettre."
+        );
     });
 
-    setupDrawing(panel);
-    renderLetter(panel);
+    panel.querySelector("#wa-play-sound").addEventListener("click", speak);
+    panel.querySelector("#wa-speak-again").addEventListener("click", speak);
+
+    setupCanvas(panel);
+    render(panel);
   }
 
-  function renderLetter(panel) {
-    const item = letters[selectedLetter];
+  function render(panel) {
+    const item = letters[currentIndex];
     if (!item) return;
 
-    const holder = panel.querySelector("#wa-model-holder");
-    const paths = item.paths.map(path =>
-      `<path class="wa-animated" style="animation-duration:${2.8 / animationSpeed}s" d="${path}"></path>`
-    ).join("");
+    panel.querySelector("#wa-letter-select").value = currentIndex;
+    panel.querySelector("#wa-main-letter").textContent = item[0];
+    panel.querySelector("#wa-letter-name").textContent =
+      item[1] + " — " + item[2];
 
-    const dots = item.dots.map(dot =>
-      `<circle cx="${dot[0]}" cy="${dot[1]}" r="5"></circle>`
-    ).join("");
+    panel.querySelector("#wa-letter-sound").textContent =
+      tr("Pronunciation guide: ","Guide de prononciation : ") + item[3];
 
-    holder.innerHTML = `
-      <svg class="wa-model" viewBox="0 0 140 135"
-           role="img" aria-label="${item.name} ${item.letter}">
-        ${paths}
-        ${dots}
-      </svg>
-    `;
+    const grid = panel.querySelector("#wa-form-grid");
+    grid.replaceChildren();
 
-    panel.querySelector("#wa-description").textContent =
-      item.name + " — " + item.description;
+    const forms = item.slice(4, 8);
 
-    panel.querySelector("#wa-trace-model").textContent = item.letter;
-    clearCanvas();
+    forms.forEach((form, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "wa-form" + (index === currentForm ? " active" : "");
+      button.innerHTML =
+        "<span>" + formNames[index][0] + "</span>" +
+        "<strong>" + form + "</strong>" +
+        "<small>" + formNames[index][1] + "</small>";
+
+      button.addEventListener("click", () => {
+        currentForm = index;
+        render(panel);
+      });
+
+      grid.appendChild(button);
+    });
+
+    resetCanvas();
+    updateNavigation(panel);
+
+    if (completed.has(currentIndex)) {
+      panel.querySelector("#wa-status").textContent =
+        tr("Practice completed. You may continue.","Exercice terminé. Vous pouvez continuer.");
+    } else {
+      panel.querySelector("#wa-status").textContent =
+        tr("Trace the letter model to unlock Next.","Repassez sur le modèle pour débloquer Suivant.");
+    }
   }
 
-  function speakLetter() {
-    const item = letters[selectedLetter];
-    if (!item || !("speechSynthesis" in window)) return;
+  function updateNavigation(panel) {
+    const previous = panel.querySelector("#wa-previous");
+    const next = panel.querySelector("#wa-next");
 
-    window.speechSynthesis.cancel();
+    previous.disabled = currentIndex === 0;
+    next.disabled = !completed.has(currentIndex);
 
-    const utterance = new SpeechSynthesisUtterance(item.letter);
-    utterance.lang = "ar";
-    utterance.rate = 0.75;
-    window.speechSynthesis.speak(utterance);
+    const count = completed.size;
+    panel.querySelector("#wa-progress-label").textContent =
+      tr("Letters practised: ","Lettres pratiquées : ") +
+      count + " / 28";
+
+    panel.querySelector("#wa-progress-fill").style.width =
+      (count / 28 * 100) + "%";
+
+    panel.querySelector("#wa-navigation-help").textContent =
+      currentIndex === letters.length - 1 && completed.has(currentIndex)
+        ? tr("You have completed all 28 letters!","Vous avez terminé les 28 lettres !")
+        : tr(
+            "Complete the tracing practice to unlock the Next button.",
+            "Terminez le traçage pour débloquer le bouton Suivant."
+          );
   }
 
-  function clearCanvas() {
+  function drawGuide() {
     if (!ctx || !canvas) return;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "190px 'Noto Naskh Arabic', 'Amiri', serif";
+    ctx.fillStyle = "#d8e1e8";
+
+    const item = letters[currentIndex];
+    const glyph = item.slice(4, 8)[currentForm];
+
+    ctx.fillText(glyph, canvas.width / 2, canvas.height / 2 + 5);
+    ctx.restore();
   }
 
-  function setupDrawing(panel) {
+  function resetCanvas() {
+    if (!ctx || !canvas) return;
+
+    drawing = false;
+    drawingDistance = 0;
+    lastPoint = null;
+
+    drawGuide();
+  }
+
+  function getPoint(event) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: (event.clientX - rect.left) * canvas.width / rect.width,
+      y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+  }
+
+  function setupCanvas(panel) {
     const status = panel.querySelector("#wa-status");
 
     canvas.addEventListener("pointerdown", event => {
       drawing = true;
-      canvas.setPointerCapture(event.pointerId);
-      const point = getPoint(event);
+      lastPoint = getPoint(event);
+
+      try {
+        canvas.setPointerCapture(event.pointerId);
+      } catch (_) {}
+
       ctx.beginPath();
-      ctx.moveTo(point.x, point.y);
-      ctx.lineWidth = 9;
+      ctx.moveTo(lastPoint.x, lastPoint.y);
+      ctx.strokeStyle = "#087e78";
+      ctx.lineWidth = 11;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.strokeStyle = "#087e78";
     });
 
     canvas.addEventListener("pointermove", event => {
-      if (!drawing) return;
+      if (!drawing || !lastPoint) return;
+
       const point = getPoint(event);
+
+      const dx = point.x - lastPoint.x;
+      const dy = point.y - lastPoint.y;
+
+      drawingDistance += Math.sqrt(dx * dx + dy * dy);
+
       ctx.lineTo(point.x, point.y);
       ctx.stroke();
+
+      lastPoint = point;
     });
 
     function stopDrawing() {
       if (!drawing) return;
+
       drawing = false;
-      status.textContent = t(
-        "Good practice! Compare your writing with the model above.",
-        "Bon travail ! Comparez votre écriture avec le modèle ci-dessus."
-      );
+      lastPoint = null;
+
+      /*
+        This is a minimum-practice-distance check.
+        It does not claim to recognise correct handwriting.
+      */
+      if (drawingDistance >= 120) {
+        completed.add(currentIndex);
+
+        status.textContent = tr(
+          "Practice completed! The Next button is now unlocked.",
+          "Exercice terminé ! Le bouton Suivant est maintenant débloqué."
+        );
+
+        updateNavigation(panel);
+      } else {
+        status.textContent = tr(
+          "Keep practising. Trace more of the letter before continuing.",
+          "Continuez à pratiquer. Tracez davantage la lettre avant de continuer."
+        );
+      }
     }
 
     canvas.addEventListener("pointerup", stopDrawing);
@@ -461,20 +608,36 @@
     canvas.addEventListener("lostpointercapture", stopDrawing);
   }
 
-  function getPoint(event) {
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: (event.clientX - rect.left) * (canvas.width / rect.width),
-      y: (event.clientY - rect.top) * (canvas.height / rect.height)
-    };
+  function speak() {
+    const item = letters[currentIndex];
+
+    if (!item || !("speechSynthesis" in window)) {
+      const panel = document.getElementById(PANEL_ID);
+      if (panel) {
+        panel.querySelector("#wa-status").textContent =
+          tr(
+            "Audio pronunciation is not supported by this browser.",
+            "La prononciation audio n’est pas prise en charge par ce navigateur."
+          );
+      }
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(item[0]);
+    utterance.lang = "ar";
+    utterance.rate = 0.7;
+
+    window.speechSynthesis.speak(utterance);
   }
 
-  function checkAndRender() {
+  function checkLesson() {
     const week = currentWeek();
     const existing = document.getElementById(PANEL_ID);
 
     if (week === 0 || week === 1) {
-      makePanel();
+      if (!existing) createPanel();
     } else if (existing) {
       existing.remove();
       canvas = null;
@@ -483,13 +646,15 @@
   }
 
   function start() {
-    checkAndRender();
+    checkLesson();
 
     const host = document.getElementById("lessonContent");
     if (!host) return;
 
-    const observer = new MutationObserver(() => {
-      checkAndRender();
+    if (observer) observer.disconnect();
+
+    observer = new MutationObserver(() => {
+      checkLesson();
     });
 
     observer.observe(host, {
@@ -497,13 +662,10 @@
       subtree: true
     });
 
-    const pathway = document.getElementById("pathwaySelect");
-    const week = document.getElementById("weekSelect");
-    const language = document.getElementById("explanationLanguage");
-
-    if (pathway) pathway.addEventListener("change", checkAndRender);
-    if (week) week.addEventListener("change", checkAndRender);
-    if (language) language.addEventListener("change", checkAndRender);
+    ["pathwaySelect", "weekSelect", "explanationLanguage"].forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.addEventListener("change", checkLesson);
+    });
   }
 
   if (document.readyState === "loading") {
