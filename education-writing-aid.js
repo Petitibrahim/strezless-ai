@@ -1,7 +1,6 @@
-
 /* =========================================================
    STREZLESS EDUCATION
-   ARABIC LETTER STUDY & WRITING AID — VERSION 4
+   ARABIC LETTER STUDY & WRITING AID — VERSION 5
    28 LETTERS | 4 FORMS | DOT/PART CHECKING
    LOCAL VISUAL TEMPLATE COMPARISON
 ========================================================= */
@@ -9,11 +8,11 @@
 (function () {
   "use strict";
 
-  if (window.__strezlessWritingAidV4) return;
-  window.__strezlessWritingAidV4 = true;
+  if (window.__strezlessWritingAidV5) return;
+  window.__strezlessWritingAidV5 = true;
 
   const PANEL = "strezless-writing-aid";
-  const STYLE = "strezless-writing-aid-v4-style";
+  const STYLE = "strezless-writing-aid-v5-style";
 
   // Isolated, beginning, middle, ending forms.
   const letters = [
@@ -60,8 +59,14 @@
 
   let currentIndex = 0;
   let currentForm = 0;
-// Track every letter form independently.
-let completedForms = new Set();
+  let studyIndex = 0;
+  let activeStudy = "alphabet";
+  let audioItems = [];
+  let audioPosition = 0;
+  let audioPaused = false;
+
+  // Track every letter form independently.
+  let completedForms = new Set();
 
   let canvas = null;
   let ctx = null;
@@ -276,106 +281,118 @@ let completedForms = new Set();
     section.id = PANEL;
 
     section.innerHTML = `
-      <h3>${tr(
-        "Arabic Letter Study & Writing Aid",
-        "Étude des lettres arabes et aide à l’écriture"
-      )}</h3>
+      <h3>${tr("Arabic Letter Study & Writing Aid","Étude des lettres arabes et aide à l’écriture")}</h3>
 
       <p class="wa-muted">
         ${tr(
-          "Study each letter, trace the faint model and check the whole shape and every separate part, including dots. You need at least 80% similarity and all parts traced to unlock the next letter.",
-          "Étudiez chaque lettre, repassez sur le modèle et vérifiez la forme entière ainsi que chaque partie séparée, y compris les points. Vous devez obtenir au moins 80 % de similarité et tracer toutes les parties pour débloquer la lettre suivante."
+          "Study the alphabet in three activities, then practise each letter in the separate Writing Aid. Each traced form requires at least 80% similarity and every visible part, including dots.",
+          "Étudiez l’alphabet en trois activités, puis entraînez-vous dans l’aide à l’écriture séparée. Chaque forme exige au moins 80 % de similarité et le tracé de chaque partie visible, y compris les points."
         )}
       </p>
 
-      <strong id="wa-progress-label"></strong>
+      <div class="wa-controls" id="wa-tabs">
+        <button type="button" data-study="alphabet" class="wa-primary">
+          ${tr("Study 1: Full alphabet","Étude 1 : Alphabet complet")}
+        </button>
 
-      <div class="wa-progress">
-        <div class="wa-progress-fill" id="wa-progress-fill"></div>
+        <button type="button" data-study="individual">
+          ${tr("Study 2: Individual letters","Étude 2 : Lettres individuelles")}
+        </button>
+
+        <button type="button" data-study="forms">
+          ${tr("Study 3: Letter forms","Étude 3 : Formes des lettres")}
+        </button>
+
+        <button type="button" data-study="trace">
+          ${tr("Writing Aid: Trace","Aide à l’écriture : Tracer")}
+        </button>
       </div>
 
-      <div class="wa-controls">
-        <label>
-          ${tr("Choose a letter","Choisir une lettre")}
-          <select id="wa-letter-select"></select>
-        </label>
-      </div>
+      <div id="wa-study-area" class="wa-card">
+        <div id="wa-study-content"></div>
 
-      <div class="wa-stage">
-
-        <div class="wa-card">
-          <h4>${tr("1. Study the letter","1. Étudiez la lettre")}</h4>
-
-          <div class="wa-letter" id="wa-main-letter"></div>
-          <p id="wa-letter-name"></p>
-          <p class="wa-muted" id="wa-letter-sound"></p>
-
-          <button type="button" class="wa-primary" id="wa-speak">
-            ${tr("Listen to pronunciation","Écouter la prononciation")}
+        <div class="wa-controls">
+          <button type="button" id="wa-play-all" class="wa-primary">
+            ▶ ${tr("Play All","Tout écouter")}
           </button>
 
-          <h4>${tr("Four letter forms","Les quatre formes")}</h4>
-          <div class="wa-form-grid" id="wa-form-grid"></div>
+          <button type="button" id="wa-pause-audio" disabled>
+            ${tr("Pause","Pause")}
+          </button>
 
-          <div class="wa-study-navigation">
-            <button type="button" id="wa-study-previous">
-              ← ${tr("Previous letter","Lettre précédente")}
-            </button>
-
-            <button type="button" id="wa-study-next" class="wa-primary">
-              ${tr("Next letter","Lettre suivante")} →
-            </button>
-          </div>
-
-          <p class="wa-muted" id="wa-study-position"></p>
+          <button type="button" id="wa-stop-audio" disabled>
+            ${tr("Stop","Arrêter")}
+          </button>
         </div>
 
-        <div class="wa-card">
-          <h4>${tr("2. Trace the letter","2. Tracez la lettre")}</h4>
+        <p class="wa-muted" id="wa-audio-status" aria-live="polite"></p>
+      </div>
 
-          <p class="wa-muted">
-            ${tr(
-              "Trace the faint letter carefully with your finger. Remember to trace every dot.",
-              "Repassez soigneusement sur la lettre pâle avec votre doigt. N'oubliez pas de tracer chaque point."
-            )}
-          </p>
+      <div id="wa-trace-area" class="wa-card" style="display:none;margin-top:14px">
 
-          <div class="wa-canvas-wrap">
-            <canvas id="wa-writing-canvas" width="600" height="330"></canvas>
-          </div>
+        <h4>
+          ${tr("Writing Aid — Trace the letter","Aide à l’écriture — Tracez la lettre")}
+        </h4>
 
-          <div class="wa-controls">
-            <button type="button" id="wa-check" class="wa-primary">
-              ${tr("Check my handwriting","Vérifier mon écriture")}
-            </button>
+        <p class="wa-muted">
+          ${tr(
+            "Trace the faint form with your finger. Check it to move automatically to the next form. The next letter unlocks only after all four forms pass.",
+            "Repassez sur la forme pâle avec votre doigt. Vérifiez-la pour passer automatiquement à la forme suivante. La lettre suivante se débloque après la réussite des quatre formes."
+          )}
+        </p>
 
-            <button type="button" id="wa-retry">
-              ${tr("Try Again","Réessayer")}
-            </button>
-          </div>
+        <strong id="wa-progress-label"></strong>
 
-          <div class="wa-score" id="wa-score"></div>
-
-          <p class="wa-status" id="wa-status" aria-live="polite">
-            ${tr(
-              "Trace the letter, then check your handwriting.",
-              "Tracez la lettre, puis vérifiez votre écriture."
-            )}
-          </p>
+        <div class="wa-progress">
+          <div class="wa-progress-fill" id="wa-progress-fill"></div>
         </div>
+
+        <div class="wa-controls">
+          <label>
+            ${tr("Letter","Lettre")}
+            <select id="wa-letter-select"></select>
+          </label>
+        </div>
+
+        <div class="wa-letter" id="wa-main-letter"></div>
+
+        <p id="wa-letter-name"></p>
+        <p class="wa-muted" id="wa-letter-sound"></p>
+
+        <h4 id="wa-form-heading"></h4>
+
+        <div class="wa-canvas-wrap">
+          <canvas id="wa-writing-canvas" width="600" height="330"></canvas>
+        </div>
+
+        <div class="wa-controls">
+          <button type="button" id="wa-check" class="wa-primary">
+            ${tr("Check my handwriting","Vérifier mon écriture")}
+          </button>
+
+          <button type="button" id="wa-retry">
+            ${tr("Try Again","Réessayer")}
+          </button>
+        </div>
+
+        <div class="wa-score" id="wa-score"></div>
+
+        <p class="wa-status" id="wa-status" aria-live="polite">
+          ${tr("Trace the letter, then check your handwriting.","Tracez la lettre, puis vérifiez votre écriture.")}
+        </p>
+
+        <div class="wa-navigation">
+          <button type="button" id="wa-previous">
+            ← ${tr("Previous letter","Lettre précédente")}
+          </button>
+
+          <button type="button" id="wa-next" class="wa-primary" disabled>
+            ${tr("Next letter","Lettre suivante")} →
+          </button>
+        </div>
+
+        <p class="wa-muted" id="wa-help"></p>
       </div>
-
-      <div class="wa-navigation">
-        <button type="button" id="wa-previous">
-          ← ${tr("Previous","Précédent")}
-        </button>
-
-        <button type="button" id="wa-next" class="wa-primary" disabled>
-          ${tr("Next","Suivant")} →
-        </button>
-      </div>
-
-      <p class="wa-muted" id="wa-help"></p>
     `;
 
     host.appendChild(section);
@@ -410,138 +427,433 @@ let completedForms = new Set();
     });
 
     select.addEventListener("change", () => {
-      currentIndex = Number(select.value);
-      currentForm = 0;
-      render(section);
+      const next = Number(select.value);
+
+      if (next === currentIndex) return;
+
+      if (
+        next < currentIndex ||
+        (next === currentIndex + 1 && letterIsComplete(currentIndex))
+      ) {
+        currentIndex = next;
+        currentForm = 0;
+        renderTrace(section);
+      } else {
+        select.value = currentIndex;
+      }
     });
 
-    section.querySelector("#wa-previous")
-      .addEventListener("click", () => {
-        goPrevious(section);
-      });
+    section.querySelectorAll("[data-study]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAudio(section);
 
-    section.querySelector("#wa-next")
-      .addEventListener("click", () => {
-        goNext(section);
-      });
+        activeStudy = btn.dataset.study;
 
-    section.querySelector("#wa-study-previous")
-      .addEventListener("click", () => {
-        goPrevious(section);
-      });
+        section.querySelectorAll("[data-study]").forEach(b => {
+          b.classList.toggle("wa-primary", b === btn);
+        });
 
-    section.querySelector("#wa-study-next")
-      .addEventListener("click", () => {
-        goStudyNext(section);
-      });
+        section.querySelector("#wa-study-area").style.display =
+          activeStudy === "trace" ? "none" : "block";
 
-    section.querySelector("#wa-check")
-      .addEventListener("click", () => {
-        checkHandwriting(section);
-      });
+        section.querySelector("#wa-trace-area").style.display =
+          activeStudy === "trace" ? "block" : "none";
 
-    section.querySelector("#wa-retry")
-      .addEventListener("click", () => {
+        if (activeStudy === "trace") {
+          renderTrace(section);
+        } else {
+          renderStudy(section);
+        }
+      });
+    });
+
+    section.querySelector("#wa-play-all").addEventListener(
+      "click",
+      () => playAll(section)
+    );
+
+    section.querySelector("#wa-pause-audio").addEventListener(
+      "click",
+      () => {
+        if (!("speechSynthesis" in window)) return;
+
+        if (audioPaused) {
+          speechSynthesis.resume();
+          audioPaused = false;
+
+          section.querySelector("#wa-pause-audio").textContent =
+            tr("Pause","Pause");
+        } else {
+          speechSynthesis.pause();
+          audioPaused = true;
+
+          section.querySelector("#wa-pause-audio").textContent =
+            tr("Resume","Reprendre");
+        }
+      }
+    );
+
+    section.querySelector("#wa-stop-audio").addEventListener(
+      "click",
+      () => stopAudio(section)
+    );
+
+    section.querySelector("#wa-previous").addEventListener(
+      "click",
+      () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          currentForm = 0;
+          renderTrace(section);
+        }
+      }
+    );
+
+    section.querySelector("#wa-next").addEventListener(
+      "click",
+      () => {
+        if (
+          letterIsComplete(currentIndex) &&
+          currentIndex < letters.length - 1
+        ) {
+          currentIndex++;
+          currentForm = 0;
+          renderTrace(section);
+        }
+      }
+    );
+
+    section.querySelector("#wa-check").addEventListener(
+      "click",
+      () => checkHandwriting(section)
+    );
+
+    section.querySelector("#wa-retry").addEventListener(
+      "click",
+      () => {
         completedForms.delete(currentFormKey());
-        render(section);
-      });
-
-    section.querySelector("#wa-speak")
-      .addEventListener("click", speak);
+        renderTrace(section);
+      }
+    );
 
     setupDrawing(section);
-    render(section);
-  }
-
-  function goPrevious(section) {
-    if (currentIndex <= 0) return;
-
-    currentIndex--;
-    currentForm = 0;
-    render(section);
-  }
-
-  // Writing-aid Next is locked until the current letter passes.
-  function goNext(section) {
-    if (!letterIsComplete(currentIndex)) return;
-
-    if (currentIndex === letters.length - 1) {
-      section.querySelector("#wa-status").textContent =
-        tr(
-          "Congratulations! You completed all 28 letters.",
-          "Félicitations ! Vous avez terminé les 28 lettres."
-        );
-      return;
-    }
-
-    currentIndex++;
-    currentForm = 0;
-    render(section);
-  }
-
-  // Study navigation is free; students can preview the next letter.
-  function goStudyNext(section) {
-    if (currentIndex >= letters.length - 1) return;
-
-    currentIndex++;
-    currentForm = 0;
-    render(section);
+    renderStudy(section);
+    renderTrace(section);
   }
 
   function currentGlyph() {
-  return letters[currentIndex].slice(4, 8)[currentForm];
-}
+    return letters[currentIndex].slice(4, 8)[currentForm];
+  }
 
-function currentFormKey() {
-  return currentIndex + "-" + currentForm;
-}
+  function currentFormKey() {
+    return currentIndex + "-" + currentForm;
+  }
 
-function letterIsComplete(letterIndex) {
-  return [0, 1, 2, 3].every(formIndex =>
-    completedForms.has(letterIndex + "-" + formIndex)
-  );
-}
+  function letterIsComplete(index) {
+    return [0,1,2,3].every(form =>
+      completedForms.has(index + "-" + form)
+    );
+  }
 
-  function render(section) {
+  /* =========================================================
+     STUDY ACTIVITIES
+  ========================================================= */
+
+  function renderStudy(section) {
+    const area = section.querySelector("#wa-study-content");
+
+    if (activeStudy === "alphabet") {
+      area.innerHTML = `
+        <h4>
+          ${tr("Study 1 — The complete Arabic alphabet","Étude 1 — L’alphabet arabe complet")}
+        </h4>
+
+        <p class="wa-muted">
+          ${tr(
+            "Select any letter to hear it. Play All reads the 28 letters in order.",
+            "Sélectionnez une lettre pour l’écouter. Tout écouter lit les 28 lettres dans l’ordre."
+          )}
+        </p>
+
+        <div class="wa-form-grid" id="wa-alphabet-grid"></div>
+      `;
+
+      const grid = area.querySelector("#wa-alphabet-grid");
+
+      letters.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+
+        b.innerHTML = `
+          <strong style="font-size:1.8em">${item[0]}</strong>
+          <br>
+          <small>${item[1]}</small>
+        `;
+
+        b.addEventListener("click", () => speakItem(section, i, 0));
+
+        grid.appendChild(b);
+      });
+
+    } else if (activeStudy === "individual") {
+
+      const item = letters[studyIndex];
+
+      area.innerHTML = `
+        <h4>
+          ${tr("Study 2 — Individual letters","Étude 2 — Lettres individuelles")}
+        </h4>
+
+        <div style="font-size:6rem;text-align:center;direction:rtl">
+          ${item[0]}
+        </div>
+
+        <h4 style="text-align:center">
+          ${item[1]} — ${item[2]}
+        </h4>
+
+        <p style="text-align:center">
+          ${tr("Sound","Son")}: ${item[3]}
+        </p>
+
+        <div class="wa-controls">
+          <button id="wa-study-prev">
+            ← ${tr("Previous","Précédent")}
+          </button>
+
+          <button id="wa-study-speak" class="wa-primary">
+            🔊 ${tr("Listen to this letter","Écouter cette lettre")}
+          </button>
+
+          <button id="wa-study-next">
+            ${tr("Next","Suivant")} →
+          </button>
+        </div>
+
+        <p class="wa-muted" style="text-align:center">
+          ${studyIndex + 1} / 28
+        </p>
+      `;
+
+      area.querySelector("#wa-study-prev").disabled =
+        studyIndex === 0;
+
+      area.querySelector("#wa-study-next").disabled =
+        studyIndex === 27;
+
+      area.querySelector("#wa-study-prev").onclick = () => {
+        stopAudio(section);
+        studyIndex--;
+        renderStudy(section);
+      };
+
+      area.querySelector("#wa-study-next").onclick = () => {
+        stopAudio(section);
+        studyIndex++;
+        renderStudy(section);
+      };
+
+      area.querySelector("#wa-study-speak").onclick = () => {
+        speakItem(section, studyIndex, 0);
+      };
+
+    } else if (activeStudy === "forms") {
+
+      const item = letters[studyIndex];
+
+      area.innerHTML = `
+        <h4>
+          ${tr("Study 3 — The four forms of each letter","Étude 3 — Les quatre formes de chaque lettre")}
+        </h4>
+
+        <p class="wa-muted">
+          ${item[1]} — ${item[2]}
+        </p>
+
+        <div class="wa-form-grid" id="wa-study-forms"></div>
+
+        <div class="wa-controls">
+          <button id="wa-study-prev">
+            ← ${tr("Previous letter","Lettre précédente")}
+          </button>
+
+          <button id="wa-study-next">
+            ${tr("Next letter","Lettre suivante")} →
+          </button>
+        </div>
+
+        <p class="wa-muted">
+          ${studyIndex + 1} / 28
+        </p>
+      `;
+
+      const grid = area.querySelector("#wa-study-forms");
+
+      item.slice(4, 8).forEach((form, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+
+        b.innerHTML = `
+          <small>${formNames[i][0]}</small>
+          <br>
+          <strong style="font-size:2.5rem">${form}</strong>
+          <br>
+          <small>${formNames[i][1]}</small>
+        `;
+
+        b.onclick = () => speakItem(section, studyIndex, i + 1);
+
+        grid.appendChild(b);
+      });
+
+      area.querySelector("#wa-study-prev").disabled =
+        studyIndex === 0;
+
+      area.querySelector("#wa-study-next").disabled =
+        studyIndex === 27;
+
+      area.querySelector("#wa-study-prev").onclick = () => {
+        stopAudio(section);
+        studyIndex--;
+        renderStudy(section);
+      };
+
+      area.querySelector("#wa-study-next").onclick = () => {
+        stopAudio(section);
+        studyIndex++;
+        renderStudy(section);
+      };
+    }
+  }
+
+  /* =========================================================
+     AUDIO
+  ========================================================= */
+
+  function speakItem(section, index, formIndex) {
+    stopAudio(section);
+
+    if (!("speechSynthesis" in window)) return;
+
+    const text = formIndex === 0
+      ? letters[index][0]
+      : letters[index][formIndex + 3];
+
+    const u = new SpeechSynthesisUtterance(text);
+
+    u.lang = "ar";
+    u.rate = 0.72;
+
+    speechSynthesis.speak(u);
+  }
+
+  function sequenceForStudy() {
+    if (activeStudy === "forms") {
+      return letters[studyIndex].slice(4, 8);
+    }
+
+    return letters.map(x => x[0]);
+  }
+
+  function playAll(section) {
+    stopAudio(section);
+
+    if (!("speechSynthesis" in window)) return;
+
+    audioItems = sequenceForStudy();
+    audioPosition = 0;
+    audioPaused = false;
+
+    section.querySelector("#wa-play-all").disabled = true;
+    section.querySelector("#wa-pause-audio").disabled = false;
+    section.querySelector("#wa-stop-audio").disabled = false;
+
+    section.querySelector("#wa-pause-audio").textContent =
+      tr("Pause","Pause");
+
+    const speakNext = () => {
+      if (audioPosition >= audioItems.length) {
+        section.querySelector("#wa-audio-status").textContent =
+          tr("Finished listening.","Écoute terminée.");
+
+        stopAudio(section, false);
+        return;
+      }
+
+      const u = new SpeechSynthesisUtterance(
+        audioItems[audioPosition++]
+      );
+
+      u.lang = "ar";
+      u.rate = 0.72;
+      u.onend = speakNext;
+      u.onerror = speakNext;
+
+      speechSynthesis.speak(u);
+    };
+
+    section.querySelector("#wa-audio-status").textContent =
+      tr("Playing in order…","Lecture dans l’ordre…");
+
+    speakNext();
+  }
+
+  function stopAudio(section, cancel = true) {
+    if ("speechSynthesis" in window && cancel) {
+      speechSynthesis.cancel();
+    }
+
+    audioItems = [];
+    audioPosition = 0;
+    audioPaused = false;
+
+    if (section) {
+      const play = section.querySelector("#wa-play-all");
+      const pause = section.querySelector("#wa-pause-audio");
+      const stop = section.querySelector("#wa-stop-audio");
+
+      if (play) play.disabled = false;
+
+      if (pause) {
+        pause.disabled = true;
+        pause.textContent = tr("Pause","Pause");
+      }
+
+      if (stop) stop.disabled = true;
+    }
+  }
+
+  /* =========================================================
+     WRITING AID
+  ========================================================= */
+
+  function renderTrace(section) {
     const item = letters[currentIndex];
 
     hasChecked = false;
     drawing = false;
 
-    section.querySelector("#wa-letter-select").value = currentIndex;
+    section.querySelector("#wa-letter-select").value =
+      currentIndex;
 
-    section.querySelector("#wa-main-letter").textContent = item[0];
+    section.querySelector("#wa-main-letter").textContent =
+      item[0];
 
     section.querySelector("#wa-letter-name").textContent =
       item[1] + " — " + item[2];
 
     section.querySelector("#wa-letter-sound").textContent =
-      tr("Pronunciation guide: ","Guide de prononciation : ") + item[3];
+      tr("Pronunciation guide: ","Guide de prononciation : ") +
+      item[3];
 
-    const grid = section.querySelector("#wa-form-grid");
-    grid.replaceChildren();
-
-    item.slice(4, 8).forEach((form, index) => {
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.className =
-        "wa-form" + (index === currentForm ? " active" : "");
-
-      const name = formNames[index];
-
-      button.innerHTML =
-        "<span>" + name[0] + "</span>" +
-        "<strong>" + form + "</strong>" +
-        "<small>" + name[1] + "</small>";
-
-      button.addEventListener("click", () => {
-        currentForm = index;
-        render(section);
-      });
-
-      grid.appendChild(button);
-    });
+    section.querySelector("#wa-form-heading").textContent =
+      tr("Form ","Forme ") +
+      (currentForm + 1) +
+      " / 4 — " +
+      formNames[currentForm][0] +
+      " (" +
+      formNames[currentForm][1] +
+      ")";
 
     drawTarget();
     clearInk();
@@ -565,9 +877,18 @@ function letterIsComplete(letterIndex) {
     targetCtx.direction = "rtl";
     targetCtx.textAlign = "center";
     targetCtx.textBaseline = "middle";
-    targetCtx.font = "190px 'Noto Naskh Arabic', 'Amiri', serif";
+
+    targetCtx.font =
+      "190px 'Noto Naskh Arabic', 'Amiri', serif";
+
     targetCtx.fillStyle = "#000";
-    targetCtx.fillText(currentGlyph(), WIDTH / 2, HEIGHT / 2);
+
+    targetCtx.fillText(
+      currentGlyph(),
+      WIDTH / 2,
+      HEIGHT / 2
+    );
+
     targetCtx.restore();
   }
 
@@ -577,9 +898,15 @@ function letterIsComplete(letterIndex) {
 
   function drawDisplay() {
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
     ctx.drawImage(targetCanvas, 0, 0);
 
-    const image = ctx.getImageData(0, 0, WIDTH, HEIGHT);
+    const image = ctx.getImageData(
+      0,
+      0,
+      WIDTH,
+      HEIGHT
+    );
 
     for (let i = 0; i < image.data.length; i += 4) {
       if (image.data[i + 3] > 0) {
@@ -598,8 +925,8 @@ function letterIsComplete(letterIndex) {
     const rect = canvas.getBoundingClientRect();
 
     return {
-      x:(event.clientX - rect.left) * WIDTH / rect.width,
-      y:(event.clientY - rect.top) * HEIGHT / rect.height
+      x: (event.clientX - rect.left) * WIDTH / rect.width,
+      y: (event.clientY - rect.top) * HEIGHT / rect.height
     };
   }
 
@@ -615,7 +942,12 @@ function letterIsComplete(letterIndex) {
       } catch (_) {}
 
       inkCtx.beginPath();
-      inkCtx.moveTo(lastPoint.x, lastPoint.y);
+
+      inkCtx.moveTo(
+        lastPoint.x,
+        lastPoint.y
+      );
+
       inkCtx.lineWidth = 15;
       inkCtx.lineCap = "round";
       inkCtx.lineJoin = "round";
@@ -631,6 +963,7 @@ function letterIsComplete(letterIndex) {
       inkCtx.stroke();
 
       lastPoint = point;
+
       drawDisplay();
     });
 
@@ -646,13 +979,18 @@ function letterIsComplete(letterIndex) {
 
   function getMask(sourceCanvas) {
     const data = sourceCanvas.getContext("2d").getImageData(
-      0, 0, WIDTH, HEIGHT
+      0,
+      0,
+      WIDTH,
+      HEIGHT
     ).data;
 
     const mask = new Uint8Array(WIDTH * HEIGHT);
 
     for (let i = 0; i < mask.length; i++) {
-      if (data[i * 4 + 3] > 35) mask[i] = 1;
+      if (data[i * 4 + 3] > 35) {
+        mask[i] = 1;
+      }
     }
 
     return mask;
@@ -669,8 +1007,8 @@ function letterIsComplete(letterIndex) {
 
     for (let y = -radius; y <= radius; y++) {
       for (let x = -radius; x <= radius; x++) {
-        if (x*x + y*y <= radius*radius) {
-          offsets.push([x,y]);
+        if (x * x + y * y <= radius * radius) {
+          offsets.push([x, y]);
         }
       }
     }
@@ -830,6 +1168,7 @@ function letterIsComplete(letterIndex) {
           "Finish drawing before checking.",
           "Terminez le tracé avant de vérifier."
         );
+
       return;
     }
 
@@ -842,6 +1181,7 @@ function letterIsComplete(letterIndex) {
           "No sufficient handwriting detected. Please trace the letter.",
           "Écriture insuffisante détectée. Veuillez tracer la lettre."
         );
+
       return;
     }
 
@@ -849,10 +1189,15 @@ function letterIsComplete(letterIndex) {
     const score = result.score;
 
     section.querySelector("#wa-score").textContent =
-      score + "% " +
+      score +
+      "% " +
       tr("similarity","de similarité") +
-      " · " + result.partsPassed + "/" + result.partsTotal +
-      " " + tr("parts traced","parties tracées");
+      " · " +
+      result.partsPassed +
+      "/" +
+      result.partsTotal +
+      " " +
+      tr("parts traced","parties tracées");
 
     hasChecked = true;
 
@@ -863,35 +1208,50 @@ function letterIsComplete(letterIndex) {
     if (score >= PASS_SCORE && everyPartPassed) {
       completedForms.add(currentFormKey());
 
-      section.querySelector("#wa-status").textContent =
-        tr(
-          "Excellent! This form passed. Complete the other forms of this letter before moving to the next letter.",
-"Excellent ! Cette forme est réussie. Terminez les autres formes de cette lettre avant de passer à la lettre suivante."
-        );
-
       updateNavigation(section);
 
+      if (currentForm < 3) {
+        section.querySelector("#wa-status").textContent =
+          tr(
+            "Excellent! Form passed. Moving to the next form…",
+            "Excellent ! Forme réussie. Passage à la forme suivante…"
+          );
+
+        currentForm++;
+
+        setTimeout(() => renderTrace(section), 700);
+
+      } else {
+        section.querySelector("#wa-status").textContent =
+          tr(
+            "Excellent! All four forms of this letter are complete. You may now move to the next letter.",
+            "Excellent ! Les quatre formes de cette lettre sont terminées. Vous pouvez maintenant passer à la lettre suivante."
+          );
+
+        updateNavigation(section);
+      }
+
     } else {
-      
-completedForms.delete(currentFormKey());
+      completedForms.delete(currentFormKey());
 
       let reason = "";
 
       if (!everyPartPassed) {
         reason = tr(
-          " One or more separate parts or dots are missing or not in the correct position. Check every dot and try again.",
-          " Une ou plusieurs parties séparées ou points sont absents ou mal positionnés. Vérifiez chaque point et réessayez."
+          " One or more separate parts or dots are missing or misplaced. Check every dot and try again.",
+          " Une ou plusieurs parties séparées ou points sont absents ou mal placés. Vérifiez chaque point et réessayez."
         );
+
       } else if (score < PASS_SCORE) {
         reason = tr(
           " The overall shape needs more accurate tracing.",
-          " La forme générale doit être tracée plus précisément."
+          "La forme générale doit être tracée plus précisément."
         );
       }
 
       section.querySelector("#wa-status").textContent =
         tr(
-          "Not passed yet. You need at least 80% similarity and every visible part must be traced.",
+          "Not passed. You need at least 80% similarity and every visible part must be traced.",
           "Pas encore réussi. Vous devez obtenir au moins 80 % de similarité et tracer chaque partie visible."
         ) + reason;
 
@@ -901,66 +1261,59 @@ completedForms.delete(currentFormKey());
 
   function updateNavigation(section) {
     const formsPassed = completedForms.size;
-const totalForms = letters.length * 4;
-const wholeLettersPassed = letters.filter((_, index) =>
-  letterIsComplete(index)
-).length;
+    const totalForms = letters.length * 4;
 
-section.querySelector("#wa-progress-label").textContent =
-  tr("Letters fully mastered: ","Lettres entièrement maîtrisées : ") +
-  wholeLettersPassed + " / 28 · " +
-  tr("Forms passed: ","Formes réussies : ") +
-  formsPassed + " / " + totalForms;
+    const whole = letters.filter((_, i) =>
+      letterIsComplete(i)
+    ).length;
 
-section.querySelector("#wa-progress-fill").style.width =
-  (formsPassed / totalForms * 100) + "%";
+    section.querySelector("#wa-progress-label").textContent =
+      tr("Letters fully mastered: ","Lettres entièrement maîtrisées : ") +
+      whole +
+      " / 28 · " +
+      tr("Forms passed: ","Formes réussies : ") +
+      formsPassed +
+      " / " +
+      totalForms;
 
-    // Writing Aid navigation: previous is available, next requires passing.
+    section.querySelector("#wa-progress-fill").style.width =
+      (formsPassed / totalForms * 100) + "%";
+
     section.querySelector("#wa-previous").disabled =
       currentIndex === 0;
 
     section.querySelector("#wa-next").disabled =
-      
-!letterIsComplete(currentIndex)
-    // Study navigation: students can browse without passing.
-    section.querySelector("#wa-study-previous").disabled =
-      currentIndex === 0;
+      !letterIsComplete(currentIndex) ||
+      currentIndex === 27;
 
-    section.querySelector("#wa-study-next").disabled =
-      currentIndex === letters.length - 1;
-
-    section.querySelector("#wa-study-position").textContent =
-      tr("Letter ","Lettre ") +
-      (currentIndex + 1) + " / 28";
+    section.querySelector("#wa-letter-select").value =
+      currentIndex;
 
     section.querySelector("#wa-help").textContent =
       tr(
-        "Pass rule: pass all four forms of this letter. Each form needs at least 80% visual similarity AND every separate visible part (including dots) must be traced. This is a local template comparison, not trained handwriting AI.",
-"Règle de réussite : réussissez les quatre formes de cette lettre. Chaque forme exige au moins 80 % de similarité visuelle ET le tracé de chaque partie séparée (y compris les points). Il s’agit d’une comparaison locale avec un modèle, pas d’une IA entraînée à reconnaître l’écriture.");
+        "Pass rule: all four forms must pass. Each form requires at least 80% visual similarity AND every separate visible part, including dots. This is a local visual template comparison, not trained handwriting AI. Progress is kept for this page session.",
+        "Règle : les quatre formes doivent être réussies. Chaque forme exige au moins 80 % de similarité visuelle ET le tracé de chaque partie visible, y compris les points. Il s’agit d’une comparaison visuelle locale, pas d’une IA entraînée. La progression est conservée pendant cette session."
+      );
   }
 
   function speak() {
-    const item = letters[currentIndex];
-
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(item[0]);
-    utterance.lang = "ar";
-    utterance.rate = 0.7;
-
-    window.speechSynthesis.speak(utterance);
+    speakItem(
+      document.getElementById(PANEL),
+      currentIndex,
+      0
+    );
   }
 
   function checkLesson() {
     const week = activeWeekNumber();
     const existing = document.getElementById(PANEL);
 
-    if (week === 0 || week === 1) {
+    // Show the Arabic Writing Aid during the first four foundation weeks.
+    if (week >= 0 && week <= 3) {
       if (!existing) makePanel();
 
     } else if (existing) {
+      stopAudio(existing);
       existing.remove();
 
       canvas = null;
