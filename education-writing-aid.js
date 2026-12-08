@@ -462,6 +462,13 @@
         </p>
         <strong id="wa-progress-label"></strong>
         <div class="wa-progress"><div class="wa-progress-fill" id="wa-progress-fill"></div></div>
+<div class="wa-card" id="wa-achievements" style="margin:14px 0">
+  <h4>🏆 Student Achievements</h4>
+  <p class="wa-muted">Complete your writing lessons to unlock achievements.</p>
+  <div id="wa-achievement-list"></div>
+</div>
+
+
         <p class="wa-muted" id="wa-cloud-status" aria-live="polite">
           ${tr("Checking saved progress…","Vérification de la progression…")}
         </p>
@@ -1109,6 +1116,74 @@
     }
   }
 
+
+  function renderAchievements(section) {
+    const list = section.querySelector("#wa-achievement-list");
+    if (!list) return;
+
+    const completedCount = completedForms.size;
+    const masteredLetters = letters.filter((_, i) =>
+      letterIsComplete(i)
+    ).length;
+
+    const achievements = [
+      {
+        name: "First Step",
+        icon: "🌱",
+        description: "Pass your first letter form.",
+        unlocked: completedCount >= 1
+      },
+      {
+        name: "First Letter",
+        icon: "⭐",
+        description: "Master all four forms of one letter.",
+        unlocked: masteredLetters >= 1
+      },
+      {
+        name: "Halfway Hero",
+        icon: "🥈",
+        description: "Master 14 Arabic letters.",
+        unlocked: masteredLetters >= 14
+      },
+      {
+        name: "Alphabet Master",
+        icon: "🥇",
+        description: "Master all 28 Arabic letters.",
+        unlocked: masteredLetters >= 28
+      },
+      {
+        name: "Writing Master",
+        icon: "🏆",
+        description: "Complete all 112 letter forms.",
+        unlocked: completedCount >= 112
+      }
+    ];
+
+    list.innerHTML = achievements.map(item => `
+      <div style="
+        display:flex;
+        align-items:center;
+        gap:12px;
+        padding:11px;
+        margin:8px 0;
+        border-radius:10px;
+        background:${item.unlocked ? "#123b38" : "#14263b"};
+        border:1px solid ${item.unlocked ? "#38d9c2" : "#34465a"};
+        opacity:${item.unlocked ? "1" : "0.65"};
+      ">
+        <span style="font-size:28px">${item.icon}</span>
+        <div style="flex:1">
+          <strong>${item.name}</strong>
+          <div class="wa-muted">${item.description}</div>
+        </div>
+        <strong style="color:${item.unlocked ? "#38d9c2" : "#a9b8c9"}">
+          ${item.unlocked ? "UNLOCKED ✓" : "LOCKED"}
+        </strong>
+      </div>
+    `).join("");
+  }
+
+
   function updateNavigation(section) {
     const formsPassed = completedForms.size;
     const totalForms = letters.length * 4;
@@ -1135,6 +1210,7 @@
       "Pass rule: all four forms must pass. Each form requires at least 80% visual similarity AND every separate visible part, including dots. This is a local visual template comparison, not trained handwriting AI.",
       "Règle : les quatre formes doivent être réussies. Chaque forme exige au moins 80 % de similarité visuelle ET le tracé de chaque partie visible, y compris les points. Il s’agit d’une comparaison visuelle locale, pas d’une IA entraînée."
     );
+    renderAchievements(section);
   }
 
   function checkLesson() {
