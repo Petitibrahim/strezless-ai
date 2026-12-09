@@ -1,27 +1,33 @@
 
 /* =====================================================
    STREZLESS EDUCATION — MULTILINGUAL CERTIFICATES
-   Version 4.0
+   Version 5.0
 
    English | French | Arabic | Hausa
    Optional private student photo
    Permanent certificate number
-   A4 landscape certificate
+   Exact A4 landscape: 297 x 210 mm
    112 UNIQUE writing forms required
 
-   FIX:
-   Counts distinct letter-form combinations across
-   all four foundation weeks. Duplicate forms no
-   longer increase certificate progress.
+   SIGNATURES:
+   Approved Founder / Director
+   Approved Instructor
+   Student's own signature, when available
+
+   SECURITY:
+   Official signatures loaded through restricted RPC.
+   Student signature loaded from own account only.
 ===================================================== */
 
 (function () {
   "use strict";
 
-  if (window.__strezCertificatesV4) return;
-  window.__strezCertificatesV4 = true;
+  if (window.__strezCertificatesV5) return;
+  window.__strezCertificatesV5 = true;
 
   const BUCKET = "education-certificates";
+  const SIGNATURE_BUCKET = "education-signatures";
+
   const REQUIRED = 112;
   const TOTAL_LETTERS = 28;
   const FORMS_PER_LETTER = 4;
@@ -49,7 +55,12 @@
       photoHint: "JPG, PNG or WebP. Maximum 5 MB.",
       tagline: "Learn • Practise • Achieve",
       powered: "Powered by STREZLESS AI",
-      completedForms: "unique forms completed"
+      completedForms: "unique forms completed",
+      founderSignature: "Founder / Director",
+      instructorSignature: "Instructor",
+      studentSignature: "Student",
+      signaturePending: "Signature not available",
+      signatureNote: "Official signatures are verified and approved by STREZLESS Education."
     },
 
     fr: {
@@ -74,7 +85,12 @@
       photoHint: "JPG, PNG ou WebP. Maximum 5 Mo.",
       tagline: "Apprendre • Pratiquer • Réussir",
       powered: "Propulsé par STREZLESS AI",
-      completedForms: "formes uniques terminées"
+      completedForms: "formes uniques terminées",
+      founderSignature: "Fondateur / Directeur",
+      instructorSignature: "Instructeur",
+      studentSignature: "Élève",
+      signaturePending: "Signature non disponible",
+      signatureNote: "Les signatures officielles sont vérifiées et approuvées par STREZLESS Education."
     },
 
     ar: {
@@ -99,7 +115,12 @@
       photoHint: "JPG أو PNG أو WebP. الحد الأقصى 5 ميغابايت.",
       tagline: "تعلّم • تدرّب • أنجز",
       powered: "بدعم من STREZLESS AI",
-      completedForms: "شكلًا فريدًا مكتملًا"
+      completedForms: "شكلًا فريدًا مكتملًا",
+      founderSignature: "المؤسس / المدير",
+      instructorSignature: "المعلّم",
+      studentSignature: "الطالب",
+      signaturePending: "التوقيع غير متوفر",
+      signatureNote: "التوقيعات الرسمية معتمدة وموثقة من STREZLESS Education."
     },
 
     ha: {
@@ -124,7 +145,12 @@
       photoHint: "JPG, PNG ko WebP. Matsakaicin 5 MB.",
       tagline: "Koyi • Yi Aiki • Cimma Nasara",
       powered: "STREZLESS AI ne ke tallafawa",
-      completedForms: "nau'ikan rubutu na musamman da aka kammala"
+      completedForms: "nau'ikan rubutu na musamman da aka kammala",
+      founderSignature: "Wanda ya kafa / Darakta",
+      instructorSignature: "Malami",
+      studentSignature: "Ɗalibi",
+      signaturePending: "Ba a samu sa hannu ba",
+      signatureNote: "STREZLESS Education ta tantance kuma ta amince da sa hannun hukuma."
     }
   };
 
@@ -132,6 +158,13 @@
   let certificate = null;
   let photoPath = "";
   let photoUrl = "";
+
+  let officialSignatures = {
+    founder: "",
+    instructor: "",
+    student: ""
+  };
+
   let busy = false;
   let lastContextKey = "";
 
@@ -198,7 +231,6 @@
     if (document.getElementById("strez-cert-styles")) return;
 
     const style = document.createElement("style");
-
     style.id = "strez-cert-styles";
 
     style.textContent = `
@@ -286,9 +318,9 @@
       #strez-certificate .paper {
         width:100%;
         min-width:540px;
-        aspect-ratio:1.414;
+        aspect-ratio:297 / 210;
         position:relative;
-        padding:5%;
+        padding:4%;
         border:8px double #b9954c;
         outline:2px solid #167d78;
         outline-offset:-15px;
@@ -321,20 +353,22 @@
       }
 
       #strez-certificate .logo {
-        width:70px;
-        height:70px;
+        width:62px;
+        height:62px;
+        flex-shrink:0;
       }
 
       #strez-certificate .award {
         color:#167d78;
         font:bold 12px Arial;
         letter-spacing:3px;
+        margin-top:3px;
       }
 
       #strez-certificate .cert-title {
         font-size:clamp(20px,4vw,32px);
         color:#17334b;
-        margin:10px;
+        margin:8px;
       }
 
       #strez-certificate .student-name {
@@ -344,59 +378,98 @@
         border-bottom:1px solid #b9954c;
         padding:8px;
         overflow-wrap:anywhere;
+        max-width:85%;
       }
 
       #strez-certificate .course {
-        line-height:1.6;
+        line-height:1.5;
+        margin:8px 0;
       }
 
       #strez-certificate .seal {
-        width:65px;
-        height:65px;
+        width:54px;
+        height:54px;
         border:3px double #b9954c;
         border-radius:50%;
         display:grid;
         place-items:center;
         color:#a17b35;
-        font-size:25px;
-        margin:8px;
+        font-size:23px;
+        margin:5px;
+        flex-shrink:0;
       }
 
       #strez-certificate .portrait {
         position:absolute;
-        right:30px;
-        top:30px;
-        width:75px;
-        height:90px;
+        right:28px;
+        top:28px;
+        width:72px;
+        height:86px;
         object-fit:cover;
         border:3px solid #b9954c;
       }
 
-      #strez-certificate .foot {
-        font:11px Arial;
+      #strez-certificate .signature-row {
+        width:82%;
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:18px;
+        margin:8px auto 5px;
+        align-items:end;
+      }
+
+      #strez-certificate .signature-cell {
+        min-width:0;
+        text-align:center;
+        color:#172c40;
+        font:11px Arial,sans-serif;
+      }
+
+      #strez-certificate .signature-image-box {
+        height:47px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border-bottom:1px solid #a88a4c;
+        margin-bottom:5px;
+      }
+
+      #strez-certificate .signature-image {
+        max-width:100%;
+        max-height:44px;
+        object-fit:contain;
+      }
+
+      #strez-certificate .signature-empty {
+        font-size:9px;
+        color:#8a8a8a;
+      }
+
+      #strez-certificate .signature-label {
+        font-weight:bold;
+        line-height:1.3;
+      }
+
+      #strez-certificate .signature-note {
+        font:9px Arial,sans-serif;
         color:#64748b;
-        line-height:1.6;
+        margin:4px 0;
+      }
+
+      #strez-certificate .foot {
+        font:10px Arial;
+        color:#64748b;
+        line-height:1.5;
+        margin-top:5px;
       }
 
       #strez-certificate [dir="rtl"] {
         font-family:Tahoma,Arial,sans-serif;
       }
 
-      @media print {
-        body.strez-printing * {
-          visibility:hidden!important;
-        }
-
-        body.strez-printing #strez-print,
-        body.strez-printing #strez-print * {
-          visibility:visible!important;
-        }
-
-        body.strez-printing #strez-print {
-          position:absolute;
-          left:0;
-          top:0;
-          width:100%;
+      @media(max-width:600px) {
+        #strez-certificate .paper {
+          min-width:540px;
         }
       }
     `;
@@ -404,69 +477,47 @@
     document.head.appendChild(style);
   }
 
-  function logo() {
-    return `
-      <svg class="logo" viewBox="0 0 150 150"
-        xmlns="http://www.w3.org/2000/svg">
-        <circle cx="75" cy="75" r="69" fill="#071a2c"
-          stroke="#d9ad55" stroke-width="3"/>
-        <circle cx="75" cy="75" r="61" fill="none"
-          stroke="#38d9c2" stroke-width="2"/>
-        <path d="M30 65Q52 53 73 70V108Q51 91 30 101Z"
-          fill="#f8f4e9" stroke="#38d9c2" stroke-width="3"/>
-        <path d="M120 65Q98 53 77 70V108Q99 91 120 101Z"
-          fill="#f8f4e9" stroke="#38d9c2" stroke-width="3"/>
-        <path d="M75 70V108" stroke="#d9ad55" stroke-width="3"/>
-        <path d="M75 16L81 33L99 34L85 46L90 64L75 53L60 64L65 46L51 34L69 33Z"
-          fill="#e8bd63"/>
-      </svg>
-    `;
+  function getPanel() {
+    const host = document.getElementById("lessonContent");
+    if (!host || !host.parentElement) return null;
+
+    let panel = document.getElementById("strez-certificate");
+
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "strez-certificate";
+    }
+
+    // Keep the certificate outside the writing-aid area.
+    if (
+      panel.parentElement !== host.parentElement ||
+      panel.previousElementSibling !== host
+    ) {
+      host.insertAdjacentElement("afterend", panel);
+    }
+
+    return panel;
   }
 
-function getPanel() {
-  const host = document.getElementById("lessonContent");
-  if (!host || !host.parentElement) return null;
-
-  let panel = document.getElementById("strez-certificate");
-
-  if (!panel) {
-    panel = document.createElement("section");
-    panel.id = "strez-certificate";
-  }
-
-  // Keep the certificate outside the writing-aid area.
-  if (
-    panel.parentElement !== host.parentElement ||
-    panel.previousElementSibling !== host
-  ) {
-    host.insertAdjacentElement("afterend", panel);
-  }
-
-  return panel;
-}
-
-  
-  function showMessage(message) {
+  function showMessage(text) {
     const box = document.querySelector(
       "#strez-certificate .message"
     );
 
     if (box) {
-      box.textContent = message || "";
-      box.hidden = !message;
+      box.textContent = text || "";
+      box.hidden = !text;
     }
   }
 
   /*
-    FIXED PROGRESS CALCULATION
+    COUNTS DISTINCT WRITING FORMS ONLY.
 
-    Valid form keys:
+    Valid keys:
     0-0 through 27-3
 
-    Each key represents one unique combination:
-    letter index + form index.
-
-    Duplicate keys in different weeks count once.
+    Repeated forms across different weeks
+    are counted only once.
   */
 
   function collectUniqueForms(rows) {
@@ -498,7 +549,7 @@ function getPanel() {
       });
     });
 
-    return uniqueForms;
+    return uniqueForms.size;
   }
 
   async function loadProgress(client, user, pathway) {
@@ -512,9 +563,7 @@ function getPanel() {
 
     if (result.error) throw result.error;
 
-    const uniqueForms = collectUniqueForms(result.data);
-
-    return uniqueForms.size;
+    return collectUniqueForms(result.data);
   }
 
   async function loadCertificate(client, user, pathway) {
@@ -540,6 +589,142 @@ function getPanel() {
     if (result.error) throw result.error;
 
     return result.data.signedUrl;
+  }
+
+  /*
+    LOAD APPROVED OFFICIAL SIGNATURES.
+
+    This RPC exposes only approved official paths.
+    Signed URLs are created against the private bucket.
+
+    The student signature is queried only for the
+    currently signed-in student's own user ID.
+  */
+
+  async function loadSignatures(client, user) {
+    const output = {
+      founder: "",
+      instructor: "",
+      student: ""
+    };
+
+    const official = await client.rpc(
+      "get_education_official_signatures"
+    );
+
+    if (official.error) {
+      console.error(
+        "Official signature lookup failed:",
+        official.error
+      );
+    } else {
+      for (const item of (official.data || [])) {
+        if (
+          !item.signature_path ||
+          !["founder", "instructor"].includes(item.signature_type)
+        ) {
+          continue;
+        }
+
+        const signed = await client.storage
+          .from(SIGNATURE_BUCKET)
+          .createSignedUrl(item.signature_path, 3600);
+
+        if (signed.error) {
+          console.error(
+            "Official signature URL failed:",
+            item.signature_type,
+            signed.error
+          );
+          continue;
+        }
+
+        output[item.signature_type] = signed.data.signedUrl;
+      }
+    }
+
+    // A student can retrieve only their own signature row.
+    const studentResult = await client
+      .from("education_signatures")
+      .select("signature_path,is_approved")
+      .eq("user_id", user.id)
+      .eq("signature_type", "student")
+      .maybeSingle();
+
+    if (studentResult.error) {
+      console.error(
+        "Student signature lookup failed:",
+        studentResult.error
+      );
+    } else if (
+      studentResult.data &&
+      studentResult.data.is_approved &&
+      studentResult.data.signature_path
+    ) {
+      const signed = await client.storage
+        .from(SIGNATURE_BUCKET)
+        .createSignedUrl(
+          studentResult.data.signature_path,
+          3600
+        );
+
+      if (signed.error) {
+        console.error(
+          "Student signature URL failed:",
+          signed.error
+        );
+      } else {
+        output.student = signed.data.signedUrl;
+      }
+    }
+
+    return output;
+  }
+
+  function logo() {
+    return `
+      <svg class="logo" viewBox="0 0 150 150"
+        xmlns="http://www.w3.org/2000/svg">
+        <circle cx="75" cy="75" r="69" fill="#071a2c"
+          stroke="#d9ad55" stroke-width="3"/>
+        <circle cx="75" cy="75" r="61" fill="none"
+          stroke="#38d9c2" stroke-width="2"/>
+        <path d="M30 65Q52 53 73 70V108Q51 91 30 101Z"
+          fill="#f8f4e9" stroke="#38d9c2" stroke-width="3"/>
+        <path d="M120 65Q98 53 77 70V108Q99 91 120 101Z"
+          fill="#f8f4e9" stroke="#38d9c2" stroke-width="3"/>
+        <path d="M75 70V108" stroke="#d9ad55" stroke-width="3"/>
+        <path d="M75 16L81 33L99 34L85 46L90 64L75 53L60 64L65 46L51 34L69 33Z"
+          fill="#e8bd63"/>
+      </svg>
+    `;
+  }
+
+  function signatureCell(label, url) {
+    const image = url
+      ? `
+        <img
+          class="signature-image"
+          src="${safe(url)}"
+          alt="${safe(label)}"
+        >
+      `
+      : `
+        <span class="signature-empty">
+          ${safe(t("signaturePending"))}
+        </span>
+      `;
+
+    return `
+      <div class="signature-cell">
+        <div class="signature-image-box">
+          ${image}
+        </div>
+        <div class="signature-label">
+          ${safe(label)}
+        </div>
+      </div>
+    `;
   }
 
   function renderForm(panel, eligible) {
@@ -628,27 +813,21 @@ function getPanel() {
     }
 
     const input = panel.querySelector("#cert-name");
-
     if (!input) return;
 
     const fullName = input.value.trim().replace(/\s+/g, " ");
 
     if (fullName.length < 3 || fullName.length > 120) {
-      showMessage("Please enter your full name (3–120 characters).");
+      showMessage(
+        "Please enter your full name (3–120 characters)."
+      );
       return;
     }
 
     const button = panel.querySelector("#cert-issue");
-
     button.disabled = true;
 
     try {
-      /*
-        Recheck progress immediately before issuing.
-        This avoids relying only on the previously
-        displayed progress value.
-      */
-
       const total = await loadProgress(
         ctx.client,
         ctx.user,
@@ -738,7 +917,6 @@ function getPanel() {
     }
 
     const button = panel.querySelector("#cert-upload");
-
     button.disabled = true;
 
     try {
@@ -835,6 +1013,29 @@ function getPanel() {
       `
       : "";
 
+    const signatures = `
+      <div class="signature-row">
+        ${signatureCell(
+          t("founderSignature"),
+          officialSignatures.founder
+        )}
+
+        ${signatureCell(
+          t("instructorSignature"),
+          officialSignatures.instructor
+        )}
+
+        ${signatureCell(
+          t("studentSignature"),
+          officialSignatures.student
+        )}
+      </div>
+
+      <div class="signature-note">
+        ${safe(t("signatureNote"))}
+      </div>
+    `;
+
     area.innerHTML = `
       <div class="preview">
         <article
@@ -872,6 +1073,8 @@ function getPanel() {
             ${t("date")}:
             ${safe(dateText(certificate.completed_at))}
           </p>
+
+          ${signatures}
 
           <div class="foot">
             ${t("number")}:
@@ -916,23 +1119,34 @@ function getPanel() {
       <html>
       <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>STREZLESS Education Certificate</title>
 
         <style>
-          @page {
-            size:A4 landscape;
-            margin:10mm;
+          * {
+            box-sizing:border-box;
           }
 
-          body {
+          @page {
+            size:297mm 210mm;
             margin:0;
+          }
+
+          html,
+          body {
+            width:297mm;
+            height:210mm;
+            margin:0;
+            padding:0;
+            overflow:hidden;
             background:#fbf8ef;
           }
 
           .paper {
-            width:100%;
-            height:185mm;
-            padding:15mm;
+            width:297mm;
+            height:210mm;
+            padding:12mm 15mm;
+            margin:0;
             border:8px double #b9954c;
             outline:2px solid #167d78;
             outline-offset:-15px;
@@ -945,62 +1159,7 @@ function getPanel() {
             justify-content:center;
             font-family:Georgia,serif;
             position:relative;
-          }
-
-          .logo {
-            width:70px;
-            height:70px;
-          }
-
-          .award {
-            color:#167d78;
-            font:bold 12px Arial;
-            letter-spacing:3px;
-          }
-
-          .cert-title {
-            font-size:34px;
-            color:#17334b;
-          }
-
-          .student-name {
-            font-size:29px;
-            font-weight:bold;
-            color:#96722f;
-          }
-
-          .course {
-            line-height:1.6;
-          }
-
-          .seal {
-            width:65px;
-            height:65px;
-            border:3px double #b9954c;
-            border-radius:50%;
-            display:grid;
-            place-items:center;
-            color:#a17b35;
-          }
-
-          .foot {
-            font:11px Arial;
-            color:#64748b;
-            line-height:1.6;
-          }
-
-          .portrait {
-            position:absolute;
-            right:30px;
-            top:30px;
-            width:75px;
-            height:90px;
-            object-fit:cover;
-            border:3px solid #b9954c;
-          }
-
-          [dir="rtl"] {
-            font-family:Tahoma,Arial,sans-serif;
+            overflow:hidden;
           }
 
           .paper:before,
@@ -1020,6 +1179,134 @@ function getPanel() {
           .paper:after {
             bottom:12px;
           }
+
+          .logo {
+            width:62px;
+            height:62px;
+            flex-shrink:0;
+          }
+
+          .award {
+            color:#167d78;
+            font:bold 12px Arial;
+            letter-spacing:3px;
+            margin-top:3px;
+          }
+
+          .cert-title {
+            font-size:32px;
+            color:#17334b;
+            margin:8px;
+          }
+
+          .student-name {
+            font-size:29px;
+            font-weight:bold;
+            color:#96722f;
+            border-bottom:1px solid #b9954c;
+            padding:8px;
+            max-width:85%;
+            overflow-wrap:anywhere;
+          }
+
+          .course {
+            line-height:1.5;
+            margin:8px 0;
+          }
+
+          .seal {
+            width:54px;
+            height:54px;
+            border:3px double #b9954c;
+            border-radius:50%;
+            display:grid;
+            place-items:center;
+            color:#a17b35;
+            font-size:23px;
+            margin:5px;
+            flex-shrink:0;
+          }
+
+          .portrait {
+            position:absolute;
+            right:28px;
+            top:28px;
+            width:72px;
+            height:86px;
+            object-fit:cover;
+            border:3px solid #b9954c;
+          }
+
+          .signature-row {
+            width:82%;
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:18px;
+            margin:8px auto 5px;
+            align-items:end;
+          }
+
+          .signature-cell {
+            min-width:0;
+            text-align:center;
+            color:#172c40;
+            font:11px Arial,sans-serif;
+          }
+
+          .signature-image-box {
+            height:47px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-bottom:1px solid #a88a4c;
+            margin-bottom:5px;
+          }
+
+          .signature-image {
+            max-width:100%;
+            max-height:44px;
+            object-fit:contain;
+          }
+
+          .signature-empty {
+            font-size:9px;
+            color:#8a8a8a;
+          }
+
+          .signature-label {
+            font-weight:bold;
+            line-height:1.3;
+          }
+
+          .signature-note {
+            font:9px Arial,sans-serif;
+            color:#64748b;
+            margin:4px 0;
+          }
+
+          .foot {
+            font:10px Arial;
+            color:#64748b;
+            line-height:1.5;
+            margin-top:5px;
+          }
+
+          [dir="rtl"] {
+            font-family:Tahoma,Arial,sans-serif;
+          }
+
+          @media print {
+            html,
+            body {
+              width:297mm;
+              height:210mm;
+            }
+
+            .paper {
+              page-break-after:avoid;
+              break-after:avoid;
+            }
+          }
         </style>
       </head>
 
@@ -1028,9 +1315,24 @@ function getPanel() {
 
         <script>
           window.onload = function () {
-            setTimeout(function () {
-              window.print();
-            }, 500);
+            const images = Array.from(
+              document.images
+            );
+
+            Promise.all(
+              images.map(function (img) {
+                if (img.complete) return Promise.resolve();
+
+                return new Promise(function (resolve) {
+                  img.onload = resolve;
+                  img.onerror = resolve;
+                });
+              })
+            ).then(function () {
+              setTimeout(function () {
+                window.print();
+              }, 400);
+            });
           };
         <\/script>
       </body>
@@ -1044,7 +1346,6 @@ function getPanel() {
     if (busy) return;
 
     const panel = getPanel();
-
     if (!panel) return;
 
     const ctx = getContext();
@@ -1087,6 +1388,12 @@ function getPanel() {
       photoPath = "";
       photoUrl = "";
 
+      officialSignatures = {
+        founder: "",
+        instructor: "",
+        student: ""
+      };
+
       panel.querySelector("#cert-controls").textContent =
         t("login");
 
@@ -1107,7 +1414,7 @@ function getPanel() {
         " — " + t("completedForms");
 
       panel.querySelector("#cert-fill").style.width =
-        (total / REQUIRED * 100) + "%";
+        Math.min(total / REQUIRED * 100, 100) + "%";
 
       certificate = await loadCertificate(
         ctx.client,
@@ -1122,6 +1429,11 @@ function getPanel() {
       photoUrl = photoPath
         ? await loadPhoto(ctx.client, photoPath)
         : "";
+
+      officialSignatures = await loadSignatures(
+        ctx.client,
+        ctx.user
+      );
 
       renderForm(panel, total >= REQUIRED);
 
@@ -1150,52 +1462,51 @@ function getPanel() {
     }
   }
 
-  
-function start() {
-  addStyles();
+  function start() {
+    addStyles();
+    refresh();
 
-  refresh();
+    const host = document.getElementById("lessonContent");
 
-  const host = document.getElementById("lessonContent");
+    if (host && host.parentElement) {
+      const stableParent = host.parentElement;
 
-  if (host && host.parentElement) {
-    const stableParent = host.parentElement;
+      const observer = new MutationObserver(() => {
+        const currentHost =
+          document.getElementById("lessonContent");
 
-    const observer = new MutationObserver(() => {
-      const currentHost = document.getElementById("lessonContent");
-      const panel = document.getElementById("strez-certificate");
+        const panel =
+          document.getElementById("strez-certificate");
 
-      if (
-        currentHost &&
-        currentHost.parentElement &&
-        (!panel || !panel.isConnected)
-      ) {
+        if (
+          currentHost &&
+          currentHost.parentElement &&
+          (!panel || !panel.isConnected)
+        ) {
+          refresh();
+        }
+      });
+
+      observer.observe(stableParent, {
+        childList:true,
+        subtree:true
+      });
+    }
+
+    window.setInterval(() => {
+      const ctx = getContext();
+
+      const key =
+        (ctx.user ? ctx.user.id : "guest") +
+        ":" + ctx.pathway;
+
+      if (key !== lastContextKey) {
+        lastContextKey = key;
         refresh();
       }
-    });
-
-    observer.observe(stableParent, {
-      childList: true,
-      subtree: true
-    });
+    }, 2000);
   }
 
-  window.setInterval(() => {
-    const ctx = getContext();
-
-    const key =
-      (ctx.user ? ctx.user.id : "guest") +
-      ":" + ctx.pathway;
-
-    if (key !== lastContextKey) {
-      lastContextKey = key;
-      refresh();
-    }
-  }, 2000);
-}
-
-
-      
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded",
