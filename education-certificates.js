@@ -1,24 +1,121 @@
 
-/* =========================================================
-   STREZLESS EDUCATION — GRADUATION & CERTIFICATES
-   Foundation completion: 112 writing forms across weeks 1–4
-   Pathways: Modern Standard Arabic (msa) and Quran (quran)
-   ========================================================= */
+/* =====================================================
+   STREZLESS EDUCATION — MULTILINGUAL CERTIFICATES
+   English | French | Arabic | Hausa
+   Optional private student photo
+   Permanent certificate number
+   ===================================================== */
 
 (function () {
   "use strict";
 
-  if (window.__strezlessCertificatesV1) return;
-  window.__strezlessCertificatesV1 = true;
+  if (window.__strezCertificatesV3) return;
+  window.__strezCertificatesV3 = true;
 
-  const TABLE_PROGRESS = "education_writing_progress";
-  const TABLE_CERTIFICATES = "education_writing_certificates";
-  const REQUIRED_FORMS = 112;
+  const BUCKET = "education-certificates";
+  const REQUIRED = 112;
 
-  let lastContextKey = "";
-  let refreshTimer = null;
-  let observer = null;
-  let isLoading = false;
+  const LANG = {
+    en: {
+      title: "Certificate of Achievement",
+      presented: "This certificate is proudly presented to",
+      completed: "for successfully completing the",
+      programme: "Foundation Writing Programme",
+      date: "Date of completion",
+      number: "Certificate Number",
+      choose: "Certificate language",
+      name: "Student's full name",
+      placeholder: "Enter your full name",
+      issue: "Issue / Update Certificate",
+      photo: "Student photograph (optional)",
+      upload: "Upload Photo",
+      save: "Print / Save as PDF",
+      progress: "Foundation progress",
+      ready: "Your certificate is ready!",
+      eligible: "Congratulations! You have completed all 112 writing forms.",
+      incomplete: "Complete all 112 writing forms across the four foundation weeks.",
+      login: "Please sign in to receive your certificate.",
+      photoHint: "JPG, PNG or WebP. Maximum 5 MB.",
+      tagline: "Learn • Practise • Achieve",
+      powered: "Powered by STREZLESS AI",
+      languages: "English"
+    },
+    fr: {
+      title: "Certificat de réussite",
+      presented: "Ce certificat est fièrement décerné à",
+      completed: "pour avoir terminé avec succès le",
+      programme: "Programme fondamental d'écriture",
+      date: "Date de réussite",
+      number: "Numéro du certificat",
+      choose: "Langue du certificat",
+      name: "Nom complet de l'élève",
+      placeholder: "Saisissez votre nom complet",
+      issue: "Émettre / Modifier le certificat",
+      photo: "Photo de l'élève (facultative)",
+      upload: "Ajouter une photo",
+      save: "Imprimer / Enregistrer en PDF",
+      progress: "Progression fondamentale",
+      ready: "Votre certificat est prêt !",
+      eligible: "Félicitations ! Vous avez terminé les 112 exercices.",
+      incomplete: "Terminez les 112 exercices des quatre semaines fondamentales.",
+      login: "Veuillez vous connecter pour recevoir votre certificat.",
+      photoHint: "JPG, PNG ou WebP. Maximum 5 Mo.",
+      tagline: "Apprendre • Pratiquer • Réussir",
+      powered: "Propulsé par STREZLESS AI"
+    },
+    ar: {
+      title: "شهادة إنجاز",
+      presented: "تُمنح هذه الشهادة بكل فخر إلى",
+      completed: "وذلك لإتمام",
+      programme: "برنامج التأسيس في الكتابة بنجاح",
+      date: "تاريخ الإنجاز",
+      number: "رقم الشهادة",
+      choose: "لغة الشهادة",
+      name: "الاسم الكامل للطالب",
+      placeholder: "أدخل اسمك الكامل",
+      issue: "إصدار / تحديث الشهادة",
+      photo: "صورة الطالب (اختيارية)",
+      upload: "رفع الصورة",
+      save: "طباعة / حفظ بصيغة PDF",
+      progress: "التقدم في التأسيس",
+      ready: "شهادتك جاهزة!",
+      eligible: "تهانينا! لقد أكملت تمارين الكتابة الـ112.",
+      incomplete: "أكمل تمارين الكتابة الـ112 خلال الأسابيع التأسيسية الأربعة.",
+      login: "يرجى تسجيل الدخول للحصول على شهادتك.",
+      photoHint: "JPG أو PNG أو WebP. الحد الأقصى 5 ميغابايت.",
+      tagline: "تعلّم • تدرّب • أنجز",
+      powered: "بدعم من STREZLESS AI"
+    },
+    ha: {
+      title: "Takardar Shaidar Nasara",
+      presented: "An bayar da wannan takarda cikin alfahari ga",
+      completed: "saboda kammala",
+      programme: "Shirin Horon Rubutu na Farko",
+      date: "Ranar kammalawa",
+      number: "Lambar takardar shaida",
+      choose: "Harshen takardar shaida",
+      name: "Cikakken sunan ɗalibi",
+      placeholder: "Shigar da cikakken sunanka",
+      issue: "Samar / Sabunta Takarda",
+      photo: "Hoton ɗalibi (ba dole ba)",
+      upload: "Ɗora hoto",
+      save: "Buga / Ajiye a PDF",
+      progress: "Ci gaban karatu",
+      ready: "Takardar shaidarka ta shirya!",
+      eligible: "Murna! Ka kammala darussan rubutu 112.",
+      incomplete: "Kammala darussan rubutu 112 a cikin makonni huɗu na farko.",
+      login: "Da fatan ka shiga domin samun takardar shaidarka.",
+      photoHint: "JPG, PNG ko WebP. Matsakaicin 5 MB.",
+      tagline: "Koyi • Yi Aiki • Cimma Nasara",
+      powered: "STREZLESS AI ne ke tallafawa"
+    }
+  };
+
+  let language = "en";
+  let certificate = null;
+  let photoPath = "";
+  let photoUrl = "";
+  let busy = false;
 
   function getContext() {
     let user = null;
@@ -34,42 +131,38 @@
     } catch (e) {}
 
     try {
-      if (typeof activePathway !== "undefined" && activePathway) {
-        pathway = activePathway;
-      }
+      if (typeof activePathway !== "undefined") pathway = activePathway;
     } catch (e) {}
 
-    if (pathway !== "msa" && pathway !== "quran") pathway = "msa";
-
+    if (pathway !== "quran") pathway = "msa";
     return { user, client, pathway };
   }
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      }[char];
-    });
+  function t(key) {
+    return LANG[language][key] || LANG.en[key] || key;
   }
 
-  function pathwayName(pathway) {
-    return pathway === "quran"
-      ? "Quran Reading Foundation"
-      : "Modern Standard Arabic Foundation";
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;",
+      '"': "&quot;", "'": "&#39;"
+    }[c]));
   }
 
-  function formatDate(value) {
-    const date = value ? new Date(value) : new Date();
+  function dateText(value) {
+    const date = new Date(value || Date.now());
+    const locale = {
+      en: "en",
+      fr: "fr-FR",
+      ar: "ar",
+      ha: "ha"
+    }[language];
 
-    return date.toLocaleDateString(undefined, {
-      year: "numeric",
+    return new Intl.DateTimeFormat(locale, {
+      day: "numeric",
       month: "long",
-      day: "numeric"
-    });
+      year: "numeric"
+    }).format(date);
   }
 
   function addStyles() {
@@ -77,618 +170,500 @@
 
     const style = document.createElement("style");
     style.id = "strez-cert-styles";
-
     style.textContent = `
-      #strez-certificate-panel {
-        margin: 24px 0;
-        padding: 20px;
-        border: 1px solid rgba(56,217,194,.35);
-        border-radius: 18px;
-        background: linear-gradient(145deg,#101f32,#07111f);
-        color: #eef6ff;
-        font-family: inherit;
-        box-sizing: border-box;
+      #strez-certificate {
+        margin:24px 0;padding:20px;border-radius:18px;
+        background:#0b1b2b;color:#f4f7fa;
+        border:1px solid #286b6b;
       }
-
-      #strez-certificate-panel * {
-        box-sizing: border-box;
+      #strez-certificate * {box-sizing:border-box}
+      #strez-certificate input,
+      #strez-certificate select {
+        display:block;width:100%;max-width:520px;
+        padding:13px;margin:9px 0;border-radius:9px;
+        border:1px solid #567080;background:#07111f;
+        color:white;font-size:16px;
       }
-
-      #strez-certificate-panel h2,
-      #strez-certificate-panel h3 {
-        color: #ffffff;
-        margin-top: 0;
+      #strez-certificate button {
+        padding:12px 17px;margin:7px 5px 7px 0;
+        border:0;border-radius:9px;background:#38d9c2;
+        color:#07111f;font-weight:bold;cursor:pointer;
       }
-
-      #strez-certificate-panel .strez-cert-subtitle {
-        color: #b9c9d9;
-        line-height: 1.6;
+      #strez-certificate .gold {background:#e8bd63}
+      #strez-certificate .muted {color:#b8c9d6;line-height:1.6}
+      #strez-certificate .message {
+        padding:12px;margin:12px 0;border-radius:9px;
+        background:#123b3b;color:#d6fff6;
       }
-
-      #strez-certificate-panel .strez-cert-progress {
-        height: 12px;
-        border-radius: 20px;
-        overflow: hidden;
-        background: #26394c;
-        margin: 12px 0;
+      #strez-certificate .bar {
+        height:12px;background:#293c4d;border-radius:20px;
+        overflow:hidden;margin:12px 0;
       }
-
-      #strez-certificate-panel .strez-cert-progress-fill {
-        height: 100%;
-        width: 0%;
-        border-radius: inherit;
-        background: linear-gradient(90deg,#38d9c2,#e8bd63);
-        transition: width .3s ease;
+      #strez-certificate .fill {
+        height:100%;background:linear-gradient(90deg,#38d9c2,#e8bd63);
       }
-
-      #strez-certificate-panel .strez-cert-count {
-        color: #38d9c2;
-        font-weight: 800;
+      #strez-certificate .preview {
+        overflow-x:auto;background:#f6f1e5;padding:12px;margin-top:20px;
       }
-
-      #strez-certificate-panel .strez-cert-input {
-        display: block;
-        width: 100%;
-        max-width: 520px;
-        padding: 13px 14px;
-        margin: 10px 0;
-        border-radius: 10px;
-        border: 1px solid #496176;
-        background: #081421;
-        color: white;
-        font-size: 16px;
+      #strez-certificate .paper {
+        width:100%;min-width:540px;aspect-ratio:1.414;
+        position:relative;padding:5%;border:8px double #b9954c;
+        outline:2px solid #167d78;outline-offset:-15px;
+        background:#fbf8ef;color:#172c40;text-align:center;
+        display:flex;flex-direction:column;align-items:center;
+        justify-content:center;font-family:Georgia,serif;
       }
-
-      #strez-certificate-panel .strez-cert-button {
-        border: 0;
-        border-radius: 10px;
-        padding: 12px 18px;
-        margin: 7px 7px 7px 0;
-        background: #38d9c2;
-        color: #07111f;
-        font-size: 14px;
-        font-weight: 800;
-        cursor: pointer;
+      #strez-certificate .paper:before,
+      #strez-certificate .paper:after {
+        content:"✦ ❖ ✦ ❖ ✦";position:absolute;left:15px;right:15px;
+        color:#b9954c;letter-spacing:8px;
       }
-
-      #strez-certificate-panel .strez-cert-button.secondary {
-        background: #e8bd63;
+      #strez-certificate .paper:before {top:12px}
+      #strez-certificate .paper:after {bottom:12px}
+      #strez-certificate .logo {width:70px;height:70px}
+      #strez-certificate .award {
+        color:#167d78;font:bold 12px Arial;letter-spacing:3px;
       }
-
-      #strez-certificate-panel .strez-cert-button:disabled {
-        opacity: .55;
-        cursor: not-allowed;
+      #strez-certificate .cert-title {
+        font-size:clamp(20px,4vw,32px);color:#17334b;margin:10px;
       }
-
-      #strez-certificate-panel .strez-cert-message {
-        padding: 11px 13px;
-        border-radius: 9px;
-        background: rgba(56,217,194,.09);
-        color: #c8fff5;
-        line-height: 1.5;
-        margin: 12px 0;
+      #strez-certificate .student-name {
+        font-size:clamp(19px,3vw,29px);font-weight:bold;
+        color:#96722f;border-bottom:1px solid #b9954c;
+        padding:8px;overflow-wrap:anywhere;
       }
-
-      #strez-certificate-panel .strez-cert-error {
-        background: rgba(255,90,90,.12);
-        color: #ffd0d0;
+      #strez-certificate .course {line-height:1.6}
+      #strez-certificate .seal {
+        width:65px;height:65px;border:3px double #b9954c;
+        border-radius:50%;display:grid;place-items:center;
+        color:#a17b35;font-size:25px;margin:8px;
       }
-
-      #strez-certificate-panel .strez-certificate-preview {
-        margin-top: 20px;
-        padding: 16px;
-        border: 1px solid rgba(232,189,99,.5);
-        border-radius: 14px;
-        background: #f8f5ec;
-        color: #13243a;
-        text-align: center;
+      #strez-certificate .portrait {
+        position:absolute;right:30px;top:30px;
+        width:75px;height:90px;object-fit:cover;
+        border:3px solid #b9954c;
       }
-
-      #strez-certificate-panel .strez-certificate-preview h3 {
-        color: #14243a;
+      #strez-certificate .foot {
+        font:11px Arial;color:#64748b;line-height:1.6;
       }
-
-      #strez-certificate-panel .strez-cert-small {
-        color: #64748b;
-        font-size: 12px;
-      }
-
-      @media(max-width:600px) {
-        #strez-certificate-panel {
-          padding: 15px;
-          margin: 18px 0;
+      #strez-certificate [dir="rtl"] {font-family:Tahoma,Arial,sans-serif}
+      @media print {
+        body.strez-printing * {visibility:hidden!important}
+        body.strez-printing #strez-print,
+        body.strez-printing #strez-print * {visibility:visible!important}
+        body.strez-printing #strez-print {
+          position:absolute;left:0;top:0;width:100%;
         }
       }
     `;
-
     document.head.appendChild(style);
   }
 
+  function logo() {
+    return `
+      <svg class="logo" viewBox="0 0 150 150"
+        xmlns="http://www.w3.org/2000/svg">
+        <circle cx="75" cy="75" r="69" fill="#071a2c"
+          stroke="#d9ad55" stroke-width="3"/>
+        <circle cx="75" cy="75" r="61" fill="none"
+          stroke="#38d9c2" stroke-width="2"/>
+        <path d="M30 65Q52 53 73 70V108Q51 91 30 101Z"
+          fill="#f8f4e9" stroke="#38d9c2" stroke-width="3"/>
+        <path d="M120 65Q98 53 77 70V108Q99 91 120 101Z"
+          fill="#f8f4e9" stroke="#38d9c2" stroke-width="3"/>
+        <path d="M75 70V108" stroke="#d9ad55" stroke-width="3"/>
+        <path d="M75 16L81 33L99 34L85 46L90 64L75 53L60 64L65 46L51 34L69 33Z"
+          fill="#e8bd63"/>
+      </svg>`;
+  }
+
   function getPanel() {
-    let panel = document.getElementById("strez-certificate-panel");
+    const host = document.getElementById("lessonContent");
+    if (!host) return null;
+
+    let panel = document.getElementById("strez-certificate");
 
     if (!panel) {
-      const host = document.getElementById("lessonContent");
-      if (!host) return null;
-
       panel = document.createElement("section");
-      panel.id = "strez-certificate-panel";
-      panel.setAttribute("aria-live", "polite");
+      panel.id = "strez-certificate";
       host.appendChild(panel);
     }
 
     return panel;
   }
 
-  function setMessage(panel, message, isError) {
-    const box = panel.querySelector("#strez-cert-message");
-    if (!box) return;
-
-    box.textContent = message;
-    box.className = "strez-cert-message" +
-      (isError ? " strez-cert-error" : "");
-    box.hidden = !message;
-  }
-
-  function renderBase(panel) {
-    panel.innerHTML = `
-      <div style="font-size:12px;letter-spacing:2px;color:#38d9c2;font-weight:800">
-        STREZLESS EDUCATION
-      </div>
-
-      <h2 style="margin:8px 0">🎓 Graduation & Certificate</h2>
-
-      <p class="strez-cert-subtitle">
-        Your learning journey deserves to be celebrated.
-        Complete all 112 writing forms across the four foundation
-        weeks to qualify for your certificate.
-      </p>
-
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <strong>Foundation progress</strong>
-        <span class="strez-cert-count" id="strez-cert-count">Loading...</span>
-      </div>
-
-      <div class="strez-cert-progress">
-        <div class="strez-cert-progress-fill" id="strez-cert-fill"></div>
-      </div>
-
-      <p class="strez-cert-subtitle" id="strez-cert-pathway"></p>
-
-      <div id="strez-cert-message" class="strez-cert-message" hidden></div>
-
-      <div id="strez-cert-form-area"></div>
-      <div id="strez-cert-issued-area"></div>
-
-      <p class="strez-cert-small" style="margin-top:18px">
-        Learn • Practise • Achieve<br>
-        Powered by STREZLESS AI
-      </p>
-    `;
+  function showMessage(message) {
+    const box = document.querySelector("#strez-certificate .message");
+    if (box) {
+      box.textContent = message || "";
+      box.hidden = !message;
+    }
   }
 
   async function loadProgress(client, user, pathway) {
-    const { data, error } = await client
-      .from(TABLE_PROGRESS)
-      .select("week_index,completed_forms")
+    const result = await client
+      .from("education_writing_progress")
+      .select("completed_forms")
       .eq("user_id", user.id)
       .eq("pathway", pathway)
       .gte("week_index", 0)
       .lte("week_index", 3);
 
-    if (error) throw error;
+    if (result.error) throw result.error;
 
-    let total = 0;
-
-    (data || []).forEach(function (row) {
-      if (Array.isArray(row.completed_forms)) {
-        total += row.completed_forms.length;
-      }
-    });
-
-    return Math.min(total, REQUIRED_FORMS);
+    return (result.data || []).reduce((sum, row) => {
+      return sum + (
+        Array.isArray(row.completed_forms)
+          ? row.completed_forms.length : 0
+      );
+    }, 0);
   }
 
   async function loadCertificate(client, user, pathway) {
-    const { data, error } = await client
-      .from(TABLE_CERTIFICATES)
+    const result = await client
+      .from("education_writing_certificates")
       .select("*")
       .eq("user_id", user.id)
       .eq("pathway", pathway)
       .maybeSingle();
 
-    if (error) throw error;
-    return data;
+    if (result.error) throw result.error;
+    return result.data;
   }
 
-  function logoMarkup() {
-    return `
-      <svg viewBox="0 0 120 120" width="100" height="100"
-        xmlns="http://www.w3.org/2000/svg" role="img"
-        aria-label="STREZLESS Education open book and star emblem">
-        <circle cx="60" cy="60" r="55" fill="#071a2c"
-          stroke="#d9ad55" stroke-width="3"/>
-        <circle cx="60" cy="60" r="47" fill="none"
-          stroke="#38d9c2" stroke-width="1.5"/>
-        <path d="M24 48 Q42 40 59 53 L59 82 Q42 69 24 77 Z"
-          fill="#f5f1e7" stroke="#38d9c2" stroke-width="2"/>
-        <path d="M96 48 Q78 40 61 53 L61 82 Q78 69 96 77 Z"
-          fill="#f5f1e7" stroke="#38d9c2" stroke-width="2"/>
-        <path d="M60 53 L60 83" stroke="#d9ad55" stroke-width="2"/>
-        <path d="M60 17 L64 28 L76 29 L67 37 L70 49 L60 42 L50 49 L53 37 L44 29 L56 28 Z"
-          fill="#e8bd63"/>
-        <circle cx="60" cy="60" r="3" fill="#38d9c2"/>
-      </svg>
-    `;
+  async function loadPhoto(client, path) {
+    if (!path) return "";
+
+    const result = await client.storage
+      .from(BUCKET)
+      .createSignedUrl(path, 3600);
+
+    if (result.error) throw result.error;
+    return result.data.signedUrl;
   }
 
-  function renderCertificate(panel, certificate, pathway) {
-    const area = panel.querySelector("#strez-cert-issued-area");
-    if (!area) return;
+  function renderForm(panel, eligible) {
+    panel.querySelector("#cert-controls").innerHTML = `
+      <label><strong>${t("choose")}</strong></label>
+      <select id="cert-language">
+        ${Object.keys(LANG).map(code => `
+          <option value="${code}" ${code === language ? "selected" : ""}>
+            ${({en:"English",fr:"Français",ar:"العربية",ha:"Hausa"})[code]}
+          </option>
+        `).join("")}
+      </select>
 
-    const fullName = escapeHTML(certificate.full_name);
-    const number = escapeHTML(certificate.certificate_number);
-    const date = escapeHTML(formatDate(certificate.completed_at));
-    const course = escapeHTML(pathwayName(pathway));
+      ${eligible || certificate ? `
+        <label><strong>${t("name")}</strong></label>
+        <input id="cert-name" maxlength="120"
+          placeholder="${t("placeholder")}"
+          value="${safe(certificate ? certificate.full_name : "")}">
 
-    area.innerHTML = `
-      <div class="strez-certificate-preview">
-        ${logoMarkup()}
-        <div style="font-size:11px;letter-spacing:3px;font-weight:800;color:#92702e">
-          STREZLESS EDUCATION
-        </div>
-        <h3 style="font-family:Georgia,serif;font-size:27px;margin:12px 0">
-          Certificate of Achievement
-        </h3>
-        <p style="color:#64748b">This certificate is proudly presented to</p>
-        <div style="font-family:Georgia,serif;font-size:25px;font-weight:800;
-          color:#102b46;margin:15px 0;overflow-wrap:anywhere">
-          ${fullName}
-        </div>
-        <p style="line-height:1.7;color:#334155">
-          for successfully completing the<br>
-          <strong>${course}</strong><br>
-          writing foundation programme.
-        </p>
-        <p style="margin-top:18px">Awarded on ${date}</p>
-        <div style="border-top:1px solid #d7c79e;margin:18px auto 10px;max-width:360px"></div>
-        <p style="font-weight:800;color:#92702e">Learn • Practise • Achieve</p>
-        <p class="strez-cert-small">Certificate No: ${number}</p>
-        <p class="strez-cert-small">Powered by STREZLESS AI</p>
-      </div>
+        <label><strong>${t("photo")}</strong></label>
+        <p class="muted">${t("photoHint")}</p>
+        <input id="cert-photo" type="file"
+          accept="image/jpeg,image/png,image/webp">
 
-      <button type="button" class="strez-cert-button secondary"
-        id="strez-cert-print">
-        🖨️ Print / Save as PDF
-      </button>
-
-      <button type="button" class="strez-cert-button"
-        id="strez-cert-correct-name">
-        Correct Student Name
-      </button>
+        <button id="cert-upload" class="gold">${t("upload")}</button>
+        <button id="cert-issue">${t("issue")}</button>
+      ` : `<p class="muted">${t("incomplete")}</p>`}
     `;
 
-    const printButton = area.querySelector("#strez-cert-print");
-    if (printButton) {
-      printButton.addEventListener("click", function () {
-        printCertificate(certificate, pathway);
-      });
-    }
+    panel.querySelector("#cert-language").onchange = function () {
+      language = this.value;
+      refresh();
+    };
 
-    const correctButton = area.querySelector("#strez-cert-correct-name");
-    if (correctButton) {
-      correctButton.addEventListener("click", function () {
-        const input = panel.querySelector("#strez-cert-full-name");
-        const formArea = panel.querySelector("#strez-cert-form-area");
+    const upload = panel.querySelector("#cert-upload");
+    if (upload) upload.onclick = uploadPhoto;
 
-        if (input) {
-          input.value = certificate.full_name;
-          input.focus();
-        } else if (formArea) {
-          formArea.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-      });
-    }
+    const issue = panel.querySelector("#cert-issue");
+    if (issue) issue.onclick = issueCertificate;
   }
 
-  function printCertificate(certificate, pathway) {
-    const printWindow = window.open("", "_blank");
-
-    if (!printWindow) {
-      alert("Please allow pop-ups to print or save your certificate.");
-      return;
-    }
-
-    const name = escapeHTML(certificate.full_name);
-    const number = escapeHTML(certificate.certificate_number);
-    const date = escapeHTML(formatDate(certificate.completed_at));
-    const course = escapeHTML(pathwayName(pathway));
-
-    const html = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="UTF-8">
-        <title>STREZLESS Certificate - ${name}</title>
-        <style>
-          * { box-sizing:border-box; }
-          body {
-            margin:0;
-            padding:30px;
-            background:#fff;
-            color:#14243a;
-            font-family:Georgia,serif;
-          }
-          .certificate {
-            min-height:90vh;
-            border:9px double #c49a45;
-            padding:45px 25px;
-            text-align:center;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            justify-content:center;
-          }
-          .brand {
-            font-family:Arial,sans-serif;
-            letter-spacing:5px;
-            color:#92702e;
-            font-weight:bold;
-          }
-          h1 { font-size:38px; margin:24px 0; }
-          .name {
-            font-size:34px;
-            font-weight:bold;
-            color:#102b46;
-            border-bottom:2px solid #c49a45;
-            padding:12px 20px;
-            overflow-wrap:anywhere;
-          }
-          .course { font-size:21px; line-height:1.7; }
-          .tagline { color:#92702e; font-weight:bold; }
-          .number { font:12px Arial,sans-serif; color:#64748b; }
-          svg { width:110px; height:110px; }
-          @media print {
-            body { padding:0; }
-            .certificate { min-height:95vh; }
-          }
-        </style>
-      </head>
-      <body>
-        <main class="certificate">
-          ${logoMarkup()}
-          <div class="brand">STREZLESS EDUCATION</div>
-          <h1>Certificate of Achievement</h1>
-          <p>This certificate is proudly presented to</p>
-          <div class="name">${name}</div>
-          <p class="course">
-            for successfully completing the<br>
-            <strong>${course}</strong><br>
-            writing foundation programme.
-          </p>
-          <p>Awarded on ${date}</p>
-          <p class="tagline">Learn • Practise • Achieve</p>
-          <p class="number">Certificate No: ${number}</p>
-          <p class="number">Powered by STREZLESS AI</p>
-        </main>
-        <script>
-          window.onload = function () {
-            setTimeout(function () { window.print(); }, 400);
-          };
-        <\/script>
-      </body>
-      </html>
-    `;
-
-    printWindow.document.open();
-    printWindow.document.write(html);
-    printWindow.document.close();
-  }
-
-  function renderForm(panel, eligible, existingCertificate, pathway) {
-    const area = panel.querySelector("#strez-cert-form-area");
-    if (!area) return;
-
-    if (existingCertificate) {
-      area.innerHTML = `
-        <div class="strez-cert-message">
-          🎉 Your certificate has been issued. You can print it or correct
-          the student name below.
-        </div>
-        <label for="strez-cert-full-name"><strong>Student's full name</strong></label>
-        <input class="strez-cert-input" id="strez-cert-full-name"
-          type="text" maxlength="120"
-          value="${escapeHTML(existingCertificate.full_name)}"
-          autocomplete="name">
-        <button type="button" class="strez-cert-button"
-          id="strez-cert-issue">
-          Update Certificate Name
-        </button>
-      `;
-      return;
-    }
-
-    if (!eligible) {
-      area.innerHTML = `
-        <div class="strez-cert-message">
-          Keep practising! Your certificate form will become available
-          when all 112 writing forms are completed across the four
-          foundation weeks.
-        </div>
-      `;
-      return;
-    }
-
-    area.innerHTML = `
-      <h3>🎓 You have reached the graduation requirement!</h3>
-      <p class="strez-cert-subtitle">
-        Enter your full name exactly as you want it to appear on your
-        certificate.
-      </p>
-      <label for="strez-cert-full-name"><strong>Student's full name</strong></label>
-      <input class="strez-cert-input" id="strez-cert-full-name"
-        type="text" maxlength="120" minlength="3"
-        placeholder="Enter your first and last names"
-        autocomplete="name">
-      <button type="button" class="strez-cert-button"
-        id="strez-cert-issue">
-        🏆 Issue My Certificate
-      </button>
-    `;
-  }
-
-  async function issueCertificate(panel) {
-    const context = getContext();
-    const user = context.user;
-    const client = context.client;
-    const pathway = context.pathway;
-
-    if (!user || !user.id || !client) {
-      setMessage(panel, "Please sign in to your student account before issuing a certificate.", true);
-      return;
-    }
-
-    const input = panel.querySelector("#strez-cert-full-name");
-    const fullName = input ? input.value.trim().replace(/\s+/g, " ") : "";
+  async function issueCertificate() {
+    const ctx = getContext();
+    const panel = getPanel();
+    const input = panel.querySelector("#cert-name");
+    const fullName = input.value.trim().replace(/\s+/g, " ");
 
     if (fullName.length < 3 || fullName.length > 120) {
-      setMessage(panel, "Please enter your full name (between 3 and 120 characters).", true);
-      if (input) input.focus();
+      showMessage("Please enter your full name (3–120 characters).");
       return;
     }
 
-    const button = panel.querySelector("#strez-cert-issue");
-    if (button) {
-      button.disabled = true;
-      button.textContent = "Issuing certificate...";
-    }
-
-    setMessage(panel, "Checking your saved progress and preparing your certificate...", false);
+    const button = panel.querySelector("#cert-issue");
+    button.disabled = true;
 
     try {
-      const { data, error } = await client.rpc(
+      const result = await ctx.client.rpc(
         "issue_education_writing_certificate",
         {
-          p_pathway: pathway,
+          p_pathway: ctx.pathway,
           p_full_name: fullName
         }
       );
 
-      if (error) throw error;
+      if (result.error) throw result.error;
 
-      const certificate = Array.isArray(data) ? data[0] : data;
+      certificate = Array.isArray(result.data)
+        ? result.data[0] : result.data;
 
       if (!certificate || !certificate.certificate_number) {
-        throw new Error("The certificate was not returned. Please try again.");
+        throw new Error("Certificate information was not returned.");
       }
 
-      setMessage(panel, "Congratulations! Your certificate is ready.", false);
-      renderCertificate(panel, certificate, pathway);
-      renderForm(panel, true, certificate, pathway);
+      photoPath = certificate.student_photo_path || "";
+      photoUrl = await loadPhoto(ctx.client, photoPath);
 
-      const updatedButton = panel.querySelector("#strez-cert-issue");
-      if (updatedButton) updatedButton.textContent = "Update Certificate Name";
+      await refresh();
+      showMessage(t("ready"));
 
     } catch (error) {
-      console.error("STREZLESS certificate error:", error);
-      setMessage(
-        panel,
-        error.message || "We could not issue the certificate. Please try again.",
-        true
-      );
-
-      if (button) {
-        button.disabled = false;
-        button.textContent = "Try Again";
-      }
+      console.error(error);
+      showMessage(error.message || "Unable to issue certificate.");
+      button.disabled = false;
     }
   }
 
+  async function uploadPhoto() {
+    const ctx = getContext();
+    const panel = getPanel();
+    const input = panel.querySelector("#cert-photo");
+    const file = input.files[0];
+
+    if (!certificate) {
+      showMessage("Please issue your certificate before uploading a photo.");
+      return;
+    }
+
+    if (!file) {
+      showMessage(t("photoHint"));
+      return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)
+      || file.size > 5 * 1024 * 1024) {
+      showMessage(t("photoHint"));
+      return;
+    }
+
+    const button = panel.querySelector("#cert-upload");
+    button.disabled = true;
+
+    try {
+      const extension = file.type === "image/png" ? "png"
+        : file.type === "image/webp" ? "webp" : "jpg";
+
+      const path = ctx.user.id + "/" + ctx.pathway +
+        "/student-photo." + extension;
+
+      const uploaded = await ctx.client.storage
+        .from(BUCKET)
+        .upload(path, file, {
+          upsert: true,
+          contentType: file.type
+        });
+
+      if (uploaded.error) throw uploaded.error;
+
+      const saved = await ctx.client.rpc(
+        "update_education_certificate_photo",
+        {
+          p_pathway: ctx.pathway,
+          p_photo_path: path
+        }
+      );
+
+      if (saved.error) throw saved.error;
+
+      photoPath = path;
+      photoUrl = await loadPhoto(ctx.client, path);
+      certificate.student_photo_path = path;
+
+      await refresh();
+      showMessage("Your photograph has been updated.");
+
+    } catch (error) {
+      console.error(error);
+      showMessage(error.message || "Photo upload failed.");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function renderCertificate(panel, pathway) {
+    const area = panel.querySelector("#cert-preview");
+    if (!certificate) {
+      area.innerHTML = "";
+      return;
+    }
+
+    const course = pathway === "quran"
+      ? ({
+          en:"Quran Reading Foundation",
+          fr:"Formation fondamentale à la lecture du Coran",
+          ar:"تأسيس قراءة القرآن الكريم",
+          ha:"Horon Farko na Karatun Alƙur'ani"
+        })[language]
+      : ({
+          en:"Modern Standard Arabic Foundation",
+          fr:"Formation fondamentale en arabe moderne standard",
+          ar:"تأسيس اللغة العربية الفصحى الحديثة",
+          ha:"Horon Farko na Larabci na Zamani"
+        })[language];
+
+    const photo = photoUrl
+      ? `<img class="portrait" src="${safe(photoUrl)}" alt="Student photo">`
+      : "";
+
+    area.innerHTML = `
+      <div class="preview">
+        <article class="paper" id="strez-print"
+          dir="${language === "ar" ? "rtl" : "ltr"}">
+          ${photo}
+          ${logo()}
+          <div class="award">STREZLESS EDUCATION</div>
+          <h2 class="cert-title">${t("title")}</h2>
+          <p>${t("presented")}</p>
+          <div class="student-name">${safe(certificate.full_name)}</div>
+          <p class="course">
+            ${t("completed")}<br>
+            <strong>${safe(course)}</strong><br>
+            ${t("programme")}
+          </p>
+          <div class="seal">✦</div>
+          <p>${t("date")}: ${safe(dateText(certificate.completed_at))}</p>
+          <div class="foot">
+            ${t("number")}: ${safe(certificate.certificate_number)}<br>
+            ${t("tagline")}<br>
+            ${t("powered")}
+          </div>
+        </article>
+      </div>
+      <button class="gold" id="cert-print">${t("save")}</button>
+    `;
+
+    panel.querySelector("#cert-print").onclick = printCertificate;
+  }
+
+  function printCertificate() {
+    const paper = document.querySelector("#strez-print");
+    if (!paper) return;
+
+    const win = window.open("", "_blank");
+    if (!win) {
+      alert("Please allow pop-ups to print your certificate.");
+      return;
+    }
+
+    const copy = paper.cloneNode(true);
+
+    win.document.open();
+    win.document.write(`
+      <!DOCTYPE html>
+      <html><head><meta charset="UTF-8">
+      <title>STREZLESS Education Certificate</title>
+      <style>
+        @page {size:A4 landscape;margin:10mm}
+        body {margin:0;background:#fbf8ef}
+        .paper {
+          width:100%;height:185mm;padding:15mm;
+          border:8px double #b9954c;outline:2px solid #167d78;
+          outline-offset:-15px;background:#fbf8ef;color:#172c40;
+          text-align:center;display:flex;flex-direction:column;
+          align-items:center;justify-content:center;
+          font-family:Georgia,serif;position:relative;
+        }
+        .logo {width:70px;height:70px}
+        .award {color:#167d78;font:bold 12px Arial;letter-spacing:3px}
+        .cert-title {font-size:34px;color:#17334b}
+        .student-name {font-size:29px;font-weight:bold;color:#96722f}
+        .course {line-height:1.6}
+        .seal {
+          width:65px;height:65px;border:3px double #b9954c;
+          border-radius:50%;display:grid;place-items:center;color:#a17b35;
+        }
+        .foot {font:11px Arial;color:#64748b;line-height:1.6}
+        .portrait {
+          position:absolute;right:30px;top:30px;width:75px;
+          height:90px;object-fit:cover;border:3px solid #b9954c;
+        }
+        [dir="rtl"] {font-family:Tahoma,Arial,sans-serif}
+      </style></head>
+      <body>${copy.outerHTML}
+      <script>
+        window.onload=function(){
+          setTimeout(function(){window.print()},500);
+        };
+      <\/script>
+      </body></html>
+    `);
+    win.document.close();
+  }
+
   async function refresh() {
-    if (isLoading) return;
+    if (busy) return;
 
     const panel = getPanel();
     if (!panel) return;
 
-    const context = getContext();
-    const user = context.user;
-    const client = context.client;
-    const pathway = context.pathway;
+    const ctx = getContext();
 
-    const key = (user && user.id ? user.id : "guest") + ":" + pathway;
+    panel.innerHTML = `
+      <div style="color:#38d9c2;font-weight:bold">STREZLESS EDUCATION</div>
+      <h2>🎓 Graduation & Certificate</h2>
+      <p class="muted">Complete the four foundation weeks to earn your certificate.</p>
+      <strong>${t("progress")}</strong>
+      <div class="bar"><div class="fill" id="cert-fill"></div></div>
+      <div id="cert-count" class="muted">${t("progress")}</div>
+      <div class="message" id="cert-message" hidden></div>
+      <div id="cert-controls"></div>
+      <div id="cert-preview"></div>
+      <p class="muted">${t("tagline")}<br>${t("powered")}</p>
+    `;
 
-    if (!panel.dataset.initialized || panel.dataset.context !== key) {
-      renderBase(panel);
-      panel.dataset.initialized = "yes";
-      panel.dataset.context = key;
-    }
-
-    panel.querySelector("#strez-cert-pathway").textContent =
-      "Selected pathway: " + pathwayName(pathway) +
-      ". Progress is combined across foundation weeks 1–4.";
-
-    if (!user || !user.id || !client) {
-      panel.querySelector("#strez-cert-count").textContent = "Sign in required";
-      panel.querySelector("#strez-cert-fill").style.width = "0%";
-      panel.querySelector("#strez-cert-form-area").innerHTML = `
-        <div class="strez-cert-message">
-          Sign in to your STREZLESS student account to save your progress
-          and qualify for your certificate. You can continue practising
-          the lessons as a guest.
-        </div>
-      `;
-      panel.querySelector("#strez-cert-issued-area").innerHTML = "";
+    if (!ctx.user || !ctx.client) {
+      panel.querySelector("#cert-controls").textContent = t("login");
       return;
     }
 
-    isLoading = true;
+    busy = true;
 
     try {
-      const total = await loadProgress(client, user, pathway);
-      const percent = Math.round((total / REQUIRED_FORMS) * 100);
-
-      panel.querySelector("#strez-cert-count").textContent =
-        total + " / " + REQUIRED_FORMS + " forms";
-
-      panel.querySelector("#strez-cert-fill").style.width =
-        Math.min(percent, 100) + "%";
-
-      const existingCertificate = await loadCertificate(client, user, pathway);
-      const eligible = total >= REQUIRED_FORMS;
-
-      renderForm(panel, eligible, existingCertificate, pathway);
-
-      if (existingCertificate) {
-        renderCertificate(panel, existingCertificate, pathway);
-      } else {
-        panel.querySelector("#strez-cert-issued-area").innerHTML = "";
-      }
-
-      const issueButton = panel.querySelector("#strez-cert-issue");
-
-      if (issueButton) {
-        issueButton.addEventListener("click", function () {
-          issueCertificate(panel);
-        });
-      }
-
-      setMessage(
-        panel,
-        eligible
-          ? "All 112 forms are complete. You can now request your certificate."
-          : "Your saved progress has been loaded successfully.",
-        false
+      const total = Math.min(
+        await loadProgress(ctx.client, ctx.user, ctx.pathway),
+        REQUIRED
       );
+
+      panel.querySelector("#cert-count").textContent =
+        total + " / " + REQUIRED;
+
+      panel.querySelector("#cert-fill").style.width =
+        (total / REQUIRED * 100) + "%";
+
+      certificate = await loadCertificate(
+        ctx.client, ctx.user, ctx.pathway
+      );
+
+      photoPath = certificate
+        ? certificate.student_photo_path || "" : "";
+
+      photoUrl = photoPath
+        ? await loadPhoto(ctx.client, photoPath) : "";
+
+      renderForm(panel, total >= REQUIRED);
+      renderCertificate(panel, ctx.pathway);
+
+      if (certificate) showMessage(t("ready"));
+      else if (total >= REQUIRED) showMessage(t("eligible"));
+      else showMessage(t("incomplete"));
 
     } catch (error) {
-      console.error("STREZLESS certificate progress error:", error);
-      setMessage(
-        panel,
-        "We could not load your certificate progress. Please refresh the page and try again.",
-        true
-      );
+      console.error("Certificate loading error:", error);
+      showMessage("Unable to load certificate information. Please refresh.");
     } finally {
-      isLoading = false;
+      busy = false;
     }
   }
 
@@ -698,37 +673,28 @@
 
     const host = document.getElementById("lessonContent");
 
-    if (host && !observer) {
-      observer = new MutationObserver(function () {
-        if (!document.getElementById("strez-certificate-panel")) {
+    if (host) {
+      const observer = new MutationObserver(() => {
+        if (!document.getElementById("strez-certificate")) {
           refresh();
         }
       });
 
-      observer.observe(host, {
-        childList: true,
-        subtree: false
-      });
+      observer.observe(host, { childList: true });
     }
 
-    if (!refreshTimer) {
-      refreshTimer = window.setInterval(function () {
-        const context = getContext();
-        const key =
-          (context.user && context.user.id ? context.user.id : "guest") +
-          ":" + context.pathway;
+    let lastContext = "";
 
-        if (key !== lastContextKey) {
-          lastContextKey = key;
-          refresh();
-        }
-      }, 2000);
-    }
+    window.setInterval(() => {
+      const ctx = getContext();
+      const key = (ctx.user ? ctx.user.id : "guest") +
+        ":" + ctx.pathway;
 
-    const context = getContext();
-    lastContextKey =
-      (context.user && context.user.id ? context.user.id : "guest") +
-      ":" + context.pathway;
+      if (key !== lastContext) {
+        lastContext = key;
+        refresh();
+      }
+    }, 2000);
   }
 
   if (document.readyState === "loading") {
