@@ -464,6 +464,13 @@
         <div class="wa-progress"><div class="wa-progress-fill" id="wa-progress-fill"></div></div>
 <div class="wa-card" id="wa-achievements" style="margin:14px 0">
   <h4>🏆 Student Achievements</h4>
+<div id="wa-achievement-summary" style="
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0;
+">
+</div>
   <p class="wa-muted">Complete your writing lessons to unlock achievements.</p>
   <div id="wa-achievement-list"></div>
 </div>
@@ -1117,7 +1124,130 @@
   }
 
 
-  function renderAchievements(section) {
+  
+function renderAchievements(section) {
+  const list = section.querySelector("#wa-achievement-list");
+  const summary = section.querySelector("#wa-achievement-summary");
+
+  if (!list) return;
+
+  const completedCount = completedForms.size;
+
+  const masteredLetters = letters.filter((_, i) =>
+    letterIsComplete(i)
+  ).length;
+
+  const achievements = [
+    {
+      name: "First Step",
+      icon: "🌱",
+      description: "Pass your first letter form.",
+      unlocked: completedCount >= 1
+    },
+    {
+      name: "First Letter",
+      icon: "⭐",
+      description: "Master all four forms of one letter.",
+      unlocked: masteredLetters >= 1
+    },
+    {
+      name: "Halfway Hero",
+      icon: "🥈",
+      description: "Master 14 Arabic letters.",
+      unlocked: masteredLetters >= 14
+    },
+    {
+      name: "Alphabet Master",
+      icon: "🥇",
+      description: "Master all 28 Arabic letters.",
+      unlocked: masteredLetters >= 28
+    },
+    {
+      name: "Writing Master",
+      icon: "🏆",
+      description: "Complete all 112 letter forms.",
+      unlocked: completedCount >= 112
+    }
+  ];
+
+  const unlockedCount = achievements.filter(
+    item => item.unlocked
+  ).length;
+
+  const completionPercentage = Math.round(
+    (completedCount / 112) * 100
+  );
+
+  if (summary) {
+    const stats = [
+      {
+        label: "Achievements",
+        value: `${unlockedCount} / 5`,
+        icon: "🏆"
+      },
+      {
+        label: "Letters Mastered",
+        value: `${masteredLetters} / 28`,
+        icon: "🔤"
+      },
+      {
+        label: "Forms Completed",
+        value: `${completedCount} / 112`,
+        icon: "✍️"
+      },
+      {
+        label: "Overall Progress",
+        value: `${completionPercentage}%`,
+        icon: "📊"
+      }
+    ];
+
+    summary.innerHTML = stats.map(stat => `
+      <div style="
+        padding:12px;
+        border-radius:10px;
+        background:#14263b;
+        border:1px solid #34465a;
+        min-width:0;
+      ">
+        <div style="font-size:21px">${stat.icon}</div>
+        <strong style="
+          display:block;
+          font-size:20px;
+          color:#38d9c2;
+          margin:5px 0;
+        ">${stat.value}</strong>
+        <div class="wa-muted" style="font-size:12px">
+          ${stat.label}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  list.innerHTML = achievements.map(item => `
+    <div style="
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:11px;
+      margin:8px 0;
+      border-radius:10px;
+      background:${item.unlocked ? "#123b38" : "#14263b"};
+      border:1px solid ${item.unlocked ? "#38d9c2" : "#34465a"};
+      opacity:${item.unlocked ? "1" : "0.65"};
+    ">
+      <span style="font-size:28px">${item.icon}</span>
+      <div style="flex:1">
+        <strong>${item.name}</strong>
+        <div class="wa-muted">${item.description}</div>
+      </div>
+      <strong style="color:${item.unlocked ? "#38d9c2" : "#a9b8c9"}">
+        ${item.unlocked ? "UNLOCKED ✓" : "LOCKED"}
+      </strong>
+    </div>
+  `).join("");
+}
+
     const list = section.querySelector("#wa-achievement-list");
     if (!list) return;
 
