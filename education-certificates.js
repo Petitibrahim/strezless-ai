@@ -423,21 +423,29 @@
     `;
   }
 
-  function getPanel() {
-    const host = document.getElementById("lessonContent");
-    if (!host) return null;
+function getPanel() {
+  const host = document.getElementById("lessonContent");
+  if (!host || !host.parentElement) return null;
 
-    let panel = document.getElementById("strez-certificate");
+  let panel = document.getElementById("strez-certificate");
 
-    if (!panel) {
-      panel = document.createElement("section");
-      panel.id = "strez-certificate";
-      host.appendChild(panel);
-    }
-
-    return panel;
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "strez-certificate";
   }
 
+  // Keep the certificate outside the writing-aid area.
+  if (
+    panel.parentElement !== host.parentElement ||
+    panel.previousElementSibling !== host
+  ) {
+    host.insertAdjacentElement("afterend", panel);
+  }
+
+  return panel;
+}
+
+  
   function showMessage(message) {
     const box = document.querySelector(
       "#strez-certificate .message"
@@ -1142,41 +1150,52 @@
     }
   }
 
-  function start() {
-    addStyles();
+  
+function start() {
+  addStyles();
 
-    refresh();
+  refresh();
 
-    const host = document.getElementById("lessonContent");
+  const host = document.getElementById("lessonContent");
 
-    if (host) {
-      const observer = new MutationObserver(() => {
-        if (
-          !document.getElementById("strez-certificate")
-        ) {
-          refresh();
-        }
-      });
+  if (host && host.parentElement) {
+    const stableParent = host.parentElement;
 
-      observer.observe(host, {
-        childList: true
-      });
-    }
+    const observer = new MutationObserver(() => {
+      const currentHost = document.getElementById("lessonContent");
+      const panel = document.getElementById("strez-certificate");
 
-    window.setInterval(() => {
-      const ctx = getContext();
-
-      const key =
-        (ctx.user ? ctx.user.id : "guest") +
-        ":" + ctx.pathway;
-
-      if (key !== lastContextKey) {
-        lastContextKey = key;
+      if (
+        currentHost &&
+        currentHost.parentElement &&
+        (!panel || !panel.isConnected)
+      ) {
         refresh();
       }
-    }, 2000);
+    });
+
+    observer.observe(stableParent, {
+      childList: true,
+      subtree: true
+    });
   }
 
+  window.setInterval(() => {
+    const ctx = getContext();
+
+    const key =
+      (ctx.user ? ctx.user.id : "guest") +
+      ":" + ctx.pathway;
+
+    if (key !== lastContextKey) {
+      lastContextKey = key;
+      refresh();
+    }
+  }, 2000);
+}
+
+
+      
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded",
