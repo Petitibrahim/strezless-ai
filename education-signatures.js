@@ -2,24 +2,30 @@
 /* =====================================================
    STREZLESS EDUCATION — DIGITAL SIGNATURE CENTRE
    Founder | Instructor | Student
-   Finger and stylus drawing support
-   Private Supabase signature storage
+   Founder can sign in both official capacities.
+   Finger and stylus drawing support.
+   Private Supabase signature storage.
+   Version 2.0
    ===================================================== */
 
 (function () {
   "use strict";
 
-  if (window.__strezEducationSignaturesV1) return;
-  window.__strezEducationSignaturesV1 = true;
+  if (window.__strezEducationSignaturesV2) return;
+  window.__strezEducationSignaturesV2 = true;
 
   const BUCKET = "education-signatures";
   const HOST_ID = "lessonContent";
-  let canvas;
+
+  let canvas = null;
   let drawing = false;
   let hasDrawing = false;
   let history = [];
+
   let userRole = "student";
   let signatureType = "student";
+  let canSignAsFounderAndInstructor = false;
+
   let client = null;
   let user = null;
 
@@ -62,6 +68,7 @@
 
     const style = document.createElement("style");
     style.id = "strez-sign-styles";
+
     style.textContent = `
       #strez-signatures {
         margin:24px 0;
@@ -152,7 +159,28 @@
         color:#baffed;
         font-size:13px;
       }
+
+      #strez-signatures .sign-select {
+        display:block;
+        width:100%;
+        max-width:420px;
+        margin:10px 0;
+        padding:12px;
+        border:1px solid #38d9c2;
+        border-radius:9px;
+        background:#07111f;
+        color:#fff;
+        font-size:16px;
+      }
+
+      #strez-signatures .sign-label {
+        display:block;
+        margin-top:14px;
+        color:#b8c9d6;
+        font-weight:bold;
+      }
     `;
+
     document.head.appendChild(style);
   }
 
@@ -172,21 +200,53 @@
   }
 
   async function identifyRole() {
-    const result = await client
+    canSignAsFounderAndInstructor = false;
+
+    const adminResult = await client
       .from("education_admins")
       .select("admin_role")
       .eq("user_id", user.id)
       .maybeSingle();
 
-    if (result.error) throw result.error;
+    if (adminResult.error) throw adminResult.error;
 
-    if (result.data && result.data.admin_role === "founder") {
+    const adminRole = adminResult.data
+      ? String(adminResult.data.admin_role || "")
+          .trim()
+          .toLowerCase()
+      : "";
+
+    let isFounder = false;
+
+    // Check the official Founder membership permission.
+    try {
+      const founderResult = await client.rpc(
+        "is_education_founder"
+      );
+
+      if (!founderResult.error) {
+        isFounder = founderResult.data === true;
+      }
+    } catch (error) {
+      console.warn(
+        "Founder permission check unavailable:",
+        error
+      );
+    }
+
+    // Also recognise the Founder role in education_admins.
+    if (adminRole === "founder") {
+      isFounder = true;
+    }
+
+    if (isFounder) {
       userRole = "founder";
       signatureType = "founder";
+      canSignAsFounderAndInstructor = true;
       return;
     }
 
-    if (result.data && result.data.admin_role === "instructor") {
+    if (adminRole === "instructor") {
       userRole = "instructor";
       signatureType = "instructor";
       return;
@@ -194,6 +254,18 @@
 
     userRole = "student";
     signatureType = "student";
+  }
+
+  function selectedRoleLabel() {
+    if (signatureType === "founder") {
+      return "Founder & Director";
+    }
+
+    if (signatureType === "instructor") {
+      return "Authorised Instructor";
+    }
+
+    return "Student";
   }
 
   function render() {
@@ -210,11 +282,29 @@
       return;
     }
 
-    const roleLabel = {
-      founder: "Founder & Director",
-      instructor: "Authorised Instructor",
-      student: "Student"
-    }[userRole];
+    const roleSelector = canSignAsFounderAndInstructor
+      ? `
+        <label class="sign-label" for="strez-sign-role">
+          Sign in which official capacity?
+        </label>
+
+        <select
+          id="strez-sign-role"
+          class="sign-select"
+          aria-label="Choose signature role"
+        >
+          <option value="founder"
+            ${signatureType === "founder" ? "selected" : ""}>
+            Founder / Director
+          </option>
+
+          <option value="instructor"
+            ${signatureType === "instructor" ? "selected" : ""}>
+            Instructor
+          </option>
+        </select>
+      `
+      : "";
 
     section.innerHTML = `
       <div style="color:#38d9c2;font-weight:bold">
@@ -228,13 +318,19 @@
         Your signature is stored privately in your account.
       </p>
 
-      <span class="sign-role">${roleLabel}</span>
+      ${roleSelector}
+
+      <span class="sign-role" id="strez-sign-role-label">
+        ${selectedRoleLabel()}
+      </span>
 
       <div class="sign-card">
         <h3>Draw your signature</h3>
 
-        <canvas id="strez-sign-canvas"
-          aria-label="Digital signature drawing area"></canvas>
+        <canvas
+          id="strez-sign-canvas"
+          aria-label="Digital signature drawing area">
+        </canvas>
 
         <p class="sign-muted">
           Draw inside the white area above.
@@ -261,10 +357,12 @@
         </div>
       </div>
 
-      <div id="strez-sign-message"
+      <div
+        id="strez-sign-message"
         class="sign-message"
         role="status"
-        aria-live="polite"></div>
+        aria-live="polite">
+      </div>
 
       <p class="sign-muted">
         Your signature is private. Do not sign on behalf of another person.
@@ -272,9 +370,33 @@
     `;
 
     setupCanvas();
+
     el("strez-sign-undo").onclick = undo;
     el("strez-sign-clear").onclick = clearCanvas;
     el("strez-sign-save").onclick = saveSignature;
+
+    const selector = el("strez-sign-role");
+
+    if (selector) {
+      selector.addEventListener("change", function () {
+        signatureType = selector.value;
+
+        clearCanvas();
+
+        const label = el("strez-sign-role-label");
+        if (label) {
+          label.textContent = selectedRoleLabel();
+        }
+
+        message(
+          "Signing capacity changed to " +
+          selectedRoleLabel() +
+          "."
+        );
+
+        loadSavedSignature();
+      });
+    }
 
     loadSavedSignature();
   }
@@ -286,11 +408,16 @@
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.max(window.devicePixelRatio || 1, 1);
 
-    canvas.width = Math.round(rect.width * ratio);
+    canvas.width = Math.max(
+      1,
+      Math.round(rect.width * ratio)
+    );
+
     canvas.height = Math.round(190 * ratio);
 
     const ctx = canvas.getContext("2d");
-    ctx.scale(ratio, ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.lineWidth = 2.8;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -354,8 +481,9 @@
 
     try {
       history.push(canvas.toDataURL("image/png"));
-    } catch (e) {}
-
+    } catch (e) {
+      console.error("Could not save drawing history:", e);
+    }
   }
 
   function restore(data) {
@@ -365,8 +493,23 @@
     const image = new Image();
 
     image.onload = function () {
+      const ratio = Math.max(
+        window.devicePixelRatio || 1,
+        1
+      );
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(image, 0, 0, canvas.clientWidth, 190);
+
+      ctx.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       hasDrawing = true;
     };
 
@@ -382,7 +525,10 @@
     history.pop();
 
     const ctx = canvas.getContext("2d");
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     hasDrawing = false;
 
     if (history.length) {
@@ -394,16 +540,28 @@
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const ratio = Math.max(
+      window.devicePixelRatio || 1,
+      1
+    );
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     history = [];
     hasDrawing = false;
+
     message("Drawing area cleared.");
   }
 
   async function loadSavedSignature() {
     const area = el("strez-sign-saved");
     if (!area) return;
+
+    area.textContent = "Loading your signature...";
 
     try {
       const result = await client
@@ -415,14 +573,27 @@
 
       if (result.error) throw result.error;
 
+      // Ignore an old request if the user changed signing capacity.
+      if (signatureType !== (
+        el("strez-sign-role")
+          ? el("strez-sign-role").value
+          : signatureType
+      )) {
+        return;
+      }
+
       if (!result.data) {
-        area.textContent = "No signature has been saved yet.";
+        area.textContent =
+          "No signature has been saved for this capacity yet.";
         return;
       }
 
       const signed = await client.storage
         .from(BUCKET)
-        .createSignedUrl(result.data.signature_path, 3600);
+        .createSignedUrl(
+          result.data.signature_path,
+          3600
+        );
 
       if (signed.error) throw signed.error;
 
@@ -431,14 +602,19 @@
         : "Saved — awaiting approval where required";
 
       area.innerHTML = `
-        <img class="sign-preview"
+        <img
+          class="sign-preview"
           src="${signed.data.signedUrl}"
           alt="Your saved signature">
-        <p class="sign-muted">${approval}</p>
+
+        <p class="sign-muted">
+          ${approval}
+        </p>
       `;
 
     } catch (error) {
       console.error("Signature loading failed:", error);
+
       area.textContent =
         "Unable to load your saved signature. Please refresh.";
     }
@@ -446,11 +622,16 @@
 
   async function saveSignature() {
     if (!canvas || !hasDrawing) {
-      message("Please draw your signature before saving.", true);
+      message(
+        "Please draw your signature before saving.",
+        true
+      );
       return;
     }
 
     const button = el("strez-sign-save");
+    if (!button) return;
+
     button.disabled = true;
 
     try {
@@ -458,13 +639,21 @@
         canvas.toBlob(resolve, "image/png");
       });
 
-      if (!blob) throw new Error("Could not create signature image.");
-
-      if (blob.size > 512 * 1024) {
-        throw new Error("Signature image is too large. Please draw a simpler signature.");
+      if (!blob) {
+        throw new Error("Could not create signature image.");
       }
 
-      const path = user.id + "/" + signatureType + "/signature.png";
+      if (blob.size > 512 * 1024) {
+        throw new Error(
+          "Signature image is too large. Please draw a simpler signature."
+        );
+      }
+
+      const path =
+        user.id +
+        "/" +
+        signatureType +
+        "/signature.png";
 
       const upload = await client.storage
         .from(BUCKET)
@@ -485,12 +674,21 @@
 
       if (saved.error) throw saved.error;
 
-      message("Your signature has been saved successfully.");
+      message(
+        selectedRoleLabel() +
+        " signature saved successfully."
+      );
+
       await loadSavedSignature();
 
     } catch (error) {
       console.error("Signature saving failed:", error);
-      message(error.message || "Unable to save your signature.", true);
+
+      message(
+        error.message || "Unable to save your signature.",
+        true
+      );
+
     } finally {
       button.disabled = false;
     }
@@ -505,6 +703,7 @@
     if (!user || !client) {
       userRole = "student";
       signatureType = "student";
+      canSignAsFounderAndInstructor = false;
       render();
       return;
     }
@@ -512,13 +711,16 @@
     try {
       await identifyRole();
       render();
+
     } catch (error) {
       console.error("Signature role lookup failed:", error);
+
       const section = panel();
 
       if (section) {
         section.innerHTML = `
           <h2>Digital Signature Centre</h2>
+
           <p class="sign-muted">
             We could not verify your account role.
             Please refresh or contact STREZLESS Education support.
@@ -541,14 +743,19 @@
         }
       });
 
-      observer.observe(host, { childList: true });
+      observer.observe(host, {
+        childList: true
+      });
     }
 
     let previous = "";
 
     window.setInterval(() => {
       const ctx = getContext();
-      const key = (ctx.user ? ctx.user.id : "guest");
+
+      const key = ctx.user
+        ? ctx.user.id
+        : "guest";
 
       if (key !== previous) {
         previous = key;
