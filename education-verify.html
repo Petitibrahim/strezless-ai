@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Certificate Verification | STREZLESS Education</title>
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #102033;
+      --teal: #38d9c2;
+      --text: #eef7fa;
+      --muted: #aab9c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 25px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      padding: 30px 24px;
+      background: var(--panel);
+      border: 1px solid rgba(56,217,194,.3);
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      border: 2px solid var(--teal);
+      border-radius: 18px;
+      color: var(--teal);
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    h1 {
+      color: var(--teal);
+      font-size: 25px;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 22px 0 8px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #38516a;
+      border-radius: 10px;
+      background: #07111f;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--teal);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #07111f;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #result {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #07111f;
+      border: 1px solid #38516a;
+      overflow-wrap: anywhere;
+    }
+
+    #result.success { border-color: #38d9c2; }
+    #result.error { border-color: #f87171; }
+
+    .status {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .success .status { color: #38d9c2; }
+    .error .status { color: #f87171; }
+
+    .detail {
+      padding: 10px 0;
+      border-bottom: 1px solid #263e53;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .detail:last-child { border-bottom: 0; }
+
+    .detail strong {
+      display: block;
+      color: var(--teal);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .language {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .language button {
+      width: auto;
+      margin: 0;
+      padding: 8px 15px;
+      background: #263e53;
+      color: white;
+      font-size: 12px;
+    }
+
+    .language button.active {
+      background: var(--teal);
+      color: #07111f;
+    }
+
+    @media (max-width: 450px) {
+      .container { padding: 23px 17px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="brand">
+      <div class="brand-mark">S</div>
+      <h1>STREZLESS Education</h1>
+      <div class="subtitle" id="subtitle">
+        Official Certificate Verification Centre
+      </div>
+    </header>
+
+    <div class="language">
+      <button type="button" class="active" id="englishBtn">
+        English
+      </button>
+      <button type="button" id="frenchBtn">
+        Français
+      </button>
+    </div>
+
+    <form id="verificationForm">
+      <label for="verificationCode" id="inputLabel">
+        Certificate Verification Code
+      </label>
+
+      <input
+        id="verificationCode"
+        type="text"
+        maxlength="32"
+        minlength="32"
+        placeholder="Enter your 32-character code"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        required
+      >
+
+      <button type="submit" id="verifyBtn">
+        Verify Certificate
+      </button>
+    </form>
+
+    <section id="result" aria-live="polite"></section>
+
+    <footer class="footer" id="footer">
+      This service verifies certificates issued by STREZLESS Education.
+      <br>
+      Private student information is protected.
+      <br><br>
+      © STREZLESS Education
+    </footer>
+
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /*
+      IMPORTANT:
+      Replace these two values with the same public
+      Supabase URL and anon/publishable key already
+      used by your Education website.
+      
+      Never put your service_role key here.
+    */
+
+    const SUPABASE_URL = "irmeakzndaszehoowecf";
+    const SUPABASE_ANON_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+
+    const form = document.getElementById("verificationForm");
+    const codeInput = document.getElementById("verificationCode");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const resultBox = document.getElementById("result");
+
+    let language = "en";
+
+    const translations = {
+      en: {
+        subtitle: "Official Certificate Verification Centre",
+        label: "Certificate Verification Code",
+        placeholder: "Enter your 32-character code",
+        verify: "Verify Certificate",
+        checking: "Checking certificate...",
+        valid: "GENUINE CERTIFICATE",
+        revoked: "CERTIFICATE REVOKED",
+        invalid: "CERTIFICATE NOT VERIFIED",
+        name: "Student",
+        pathway: "Education Pathway",
+        date: "Completion Date",
+        status: "Certificate Status",
+        validStatus: "VALID",
+        revokedStatus: "REVOKED",
+        invalidMessage: "No matching certificate was found. Check the code and try again.",
+        error: "Verification service is temporarily unavailable. Please try again.",
+        required: "Enter a valid 32-character verification code.",
+        footer: "This service verifies certificates issued by STREZLESS Education."
+      },
+      fr: {
+        subtitle: "Centre officiel de vérification des certificats",
+        label: "Code de vérification du certificat",
+        placeholder: "Entrez votre code de 32 caractères",
+        verify: "Vérifier le certificat",
+        checking: "Vérification en cours...",
+        valid: "CERTIFICAT AUTHENTIQUE",
+        revoked: "CERTIFICAT RÉVOQUÉ",
+        invalid: "CERTIFICAT NON VÉRIFIÉ",
+        name: "Étudiant",
+        pathway: "Parcours éducatif",
+        date: "Date d'achèvement",
+        status: "Statut du certificat",
+        validStatus: "VALIDE",
+        revokedStatus: "RÉVOQUÉ",
+        invalidMessage: "Aucun certificat correspondant. Vérifiez le code et réessayez.",
+        error: "Le service est temporairement indisponible. Réessayez.",
+        required: "Entrez un code de vérification valide de 32 caractères.",
+        footer: "Ce service vérifie les certificats délivrés par STREZLESS Education."
+      }
+    };
+
+    function t(key) {
+      return translations[language][key];
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function (char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char];
+      });
+    }
+
+    function setLanguage(nextLanguage) {
+      language = nextLanguage;
+
+      document.getElementById("englishBtn")
+        .classList.toggle("active", language === "en");
+
+      document.getElementById("frenchBtn")
+        .classList.toggle("active", language === "fr");
+
+      document.getElementById("subtitle").textContent = t("subtitle");
+      document.getElementById("inputLabel").textContent = t("label");
+      codeInput.placeholder = t("placeholder");
+      verifyBtn.textContent = t("verify");
+      document.getElementById("footer").innerHTML =
+        escapeHTML(t("footer")) +
+        "<br><br>© STREZLESS Education";
+    }
+
+    document.getElementById("englishBtn").addEventListener(
+      "click",
+      function () { setLanguage("en"); }
+    );
+
+    document.getElementById("frenchBtn").addEventListener(
+      "click",
+      function () { setLanguage("fr"); }
+    );
+
+    function showError(message) {
+      resultBox.className = "error";
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <div class="status">${escapeHTML(t("invalid"))}</div>
+        <div>${escapeHTML(message)}</div>
+      `;
+    }
+
+    function showResult(record) {
+      const isValid = record.verified === true &&
+                      record.certificate_status === "VALID";
+
+      const isRevoked = record.certificate_status === "REVOKED";
+
+      if (!isValid && !isRevoked) {
+        showError(t("invalidMessage"));
+        return;
+      }
+
+      resultBox.className = isValid ? "success" : "error";
+      resultBox.style.display = "block";
+
+      const statusHeading = isValid ? t("valid") : t("revoked");
+      const statusText = isValid ? t("validStatus") : t("revokedStatus");
+
+      const date = record.completed_at
+        ? new Date(record.completed_at).toLocaleDateString(
+            language === "fr" ? "fr-FR" : "en-GB",
+            { year: "numeric", month: "long", day: "numeric" }
+          )
+        : "—";
+
+      resultBox.innerHTML = `
+        <div class="status">${escapeHTML(statusHeading)}</div>
+
+        <div class="detail">
+          <strong>${escapeHTML(t("name"))}</strong>
+          ${escapeHTML(record.display_name || "—")}
+        </div>
+
+        <div class="detail">
+          <strong>${escapeHTML(t("pathway"))}</strong>
+          ${escapeHTML(record.pathway || "—")}
+        </div>
+
+        <div class="detail">
+          <strong>${escapeHTML(t("date"))}</strong>
+          ${escapeHTML(date)}
+        </div>
+
+        <div class="detail">
+          <strong>${escapeHTML(t("status"))}</strong>
+          ${escapeHTML(statusText)}
+        </div>
+      `;
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const code = codeInput.value.trim().toUpperCase();
+
+      if (!/^[A-F0-9]{32}$/.test(code)) {
+        showError(t("required"));
+        return;
+      }
+
+      if (
+        SUPABASE_URL.startsWith("PASTE_") ||
+        SUPABASE_ANON_KEY.startsWith("PASTE_")
+      ) {
+        showError(
+          "Verification service has not been configured yet."
+        );
+        return;
+      }
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = t("checking");
+
+      resultBox.style.display = "none";
+
+      try {
+        const response = await fetch(
+          SUPABASE_URL.replace(/\/$/, "") +
+          "/rest/v1/rpc/verify_education_certificate",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": "Bearer " + SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({
+              p_verification_code: code
+            })
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Verification request failed");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          showError(t("invalidMessage"));
+        } else {
+          showResult(data[0]);
+        }
+
+      } catch (error) {
+        console.error("Certificate verification:", error);
+        showError(t("error"));
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = t("verify");
+      }
+    });
+
+    setLanguage("en");
+
+  })();
+  </script>
+
+</body>
+</html>
