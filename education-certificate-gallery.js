@@ -1,18 +1,20 @@
 
 /* =========================================================
    STREZLESS EDUCATION — PROTECTED CERTIFICATE GALLERY
-   Version 2.0
+   Version 3.0
+
+   FOUNDER:
+   - View all student verification codes.
+   - Copy and verify any student's certificate.
+   - View full certificate records.
+
+   INSTRUCTORS:
+   - View full certificate records.
+   - See and copy only their own verification codes.
 
    STUDENTS:
-   - View privacy-safe certificate previews.
-   - Open their own full certificate.
-   - See and copy their own verification code.
-   - Open the public certificate verification page.
-
-   FOUNDER / AUTHORIZED INSTRUCTORS:
-   - View full certificate records.
-   - Open private student photos.
-   - Print certificate record details.
+   - View privacy-safe previews.
+   - See and copy only their own verification codes.
 
    Original education-certificates.js remains untouched.
 ========================================================= */
@@ -20,8 +22,8 @@
 (function () {
   "use strict";
 
-  if (window.__strezCertificateGalleryV2) return;
-  window.__strezCertificateGalleryV2 = true;
+  if (window.__strezCertificateGalleryV3) return;
+  window.__strezCertificateGalleryV3 = true;
 
   const PHOTO_BUCKET = "education-certificates";
 
@@ -31,6 +33,7 @@
   let client = null;
   let currentUser = null;
   let isStaff = false;
+  let isFounder = false;
   let galleryRows = [];
   let ownRows = [];
   let staffRows = [];
@@ -477,12 +480,22 @@
     return ownRows.find((row) => row.id === id);
   }
 
-  async function copyOwnVerificationCode(id, button) {
+  function findVerificationRecord(id) {
+    if (isFounder) {
+      return staffRows.find((row) => row.id === id) || null;
+    }
+
     const record = findOwnRecord(id);
+    if (!record || record.user_id !== currentUser?.id) return null;
+    return record;
+  }
+
+  async function copyVerificationCode(id, button) {
+    const record = findVerificationRecord(id);
 
     if (
       !record ||
-      record.user_id !== currentUser?.id ||
+      (!isFounder && record.user_id !== currentUser?.id) ||
       !record.verification_code
     ) {
       alert("Your verification code is not available.");
@@ -523,12 +536,12 @@
     }
   }
 
-  function openOwnVerificationPage(id) {
-    const record = findOwnRecord(id);
+  function openVerificationPage(id) {
+    const record = findVerificationRecord(id);
 
     if (
       !record ||
-      record.user_id !== currentUser?.id ||
+      (!isFounder && record.user_id !== currentUser?.id) ||
       !record.verification_code
     ) {
       alert("Your verification code is not available.");
@@ -553,11 +566,14 @@
 
     const cards = rows.map((row) => {
       const ownRecord = findOwnRecord(row.certificate_id);
+      const verificationRecord = isFounder
+        ? staffRows.find((item) => item.id === row.certificate_id)
+        : ownRecord;
 
-      const canShowOwnCode =
-        !!ownRecord &&
-        ownRecord.user_id === currentUser?.id &&
-        !!ownRecord.verification_code;
+      const canShowVerificationCode =
+        !!verificationRecord &&
+        !!verificationRecord.verification_code &&
+        (isFounder || verificationRecord.user_id === currentUser?.id);
 
       const action = isStaff
         ? `<button type="button" data-action="staff-view"
@@ -573,15 +589,15 @@
                Protected preview — full certificate is private.
              </div>`;
 
-      const verificationSection = canShowOwnCode
+      const verificationSection = canShowVerificationCode
         ? `
           <div class="strez-gallery-verification">
             <span class="strez-verification-label">
-              YOUR PRIVATE VERIFICATION CODE
+              ${isFounder ? "STUDENT VERIFICATION CODE" : "YOUR PRIVATE VERIFICATION CODE"}
             </span>
 
             <span class="strez-verification-code">
-              ${escapeHTML(ownRecord.verification_code)}
+              ${escapeHTML(verificationRecord.verification_code)}
             </span>
 
             <div class="strez-verification-actions">
@@ -652,7 +668,7 @@
       <div class="strez-gallery-muted">
         Private photographs, signatures and complete certificate numbers
         are not displayed in student gallery previews.
-        Your verification code is visible only on your own certificate card.
+        Verification codes are restricted to the Founder and each certificate owner.
       </div>
     `;
   }
@@ -832,11 +848,11 @@
     }
 
     if (button.dataset.action === "copy-code") {
-      await copyOwnVerificationCode(id, button);
+      await copyVerificationCode(id, button);
     }
 
     if (button.dataset.action === "verify-code") {
-      openOwnVerificationPage(id);
+      openVerificationPage(id);
     }
   }
 
@@ -865,6 +881,16 @@
 
       isStaff = !staffResult.error && staffResult.data === true;
 
+      const founderResult = await client.rpc(
+        "is_education_founder"
+      );
+
+      isFounder = !founderResult.error && founderResult.data === true;
+      isStaff = isStaff || isFounder;
+
+      // Founder access is granted only by the database role-check function.
+      // Instructors never request other students' verification_code values.
+
       const galleryResult = await client.rpc(
         "get_education_certificate_gallery"
       );
@@ -875,7 +901,7 @@
 
       galleryRows = galleryResult.data || [];
 
-      if (isStaff) {
+      if (isFounder) {
         const result = await client
           .from("education_writing_certificates")
           .select(
@@ -885,10 +911,31 @@
         if (result.error) throw result.error;
 
         staffRows = result.data || [];
-
         ownRows = staffRows.filter(
           (row) => row.user_id === currentUser.id
         );
+
+      } else if (isStaff) {
+        // Instructor full-record access excludes all verification codes.
+        const staffResult = await client
+          .from("education_writing_certificates")
+          .select(
+            "id,user_id,pathway,full_name,certificate_number,completed_at,student_photo_path"
+          );
+
+        if (staffResult.error) throw staffResult.error;
+        staffRows = staffResult.data || [];
+
+        // Only the instructor's own records include their verification code.
+        const ownResult = await client
+          .from("education_writing_certificates")
+          .select(
+            "id,user_id,pathway,full_name,certificate_number,completed_at,student_photo_path,verification_code"
+          )
+          .eq("user_id", currentUser.id);
+
+        if (ownResult.error) throw ownResult.error;
+        ownRows = ownResult.data || [];
 
       } else {
         const result = await client
