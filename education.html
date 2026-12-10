@@ -1069,6 +1069,7 @@ async function initialiseAuth() {
     EDUCATION_SUPABASE_PUBLISHABLE_KEY
   );
 
+  window.supabaseClient = supabaseClient;
   document.getElementById("studentStatus").textContent =
     "Checking your student session...";
 
