@@ -1,16 +1,17 @@
 
 /* =========================================================
    STREZLESS EDUCATION — PROTECTED CERTIFICATE GALLERY
-   Version 1.0
+   Version 2.0
 
    STUDENTS:
    - View privacy-safe certificate previews.
-   - See masked names and certificate numbers.
-   - Open their own full certificate only.
+   - Open their own full certificate.
+   - See and copy their own verification code.
+   - Open the public certificate verification page.
 
    FOUNDER / AUTHORIZED INSTRUCTORS:
    - View full certificate records.
-   - Open private student photo when available.
+   - Open private student photos.
    - Print certificate record details.
 
    Original education-certificates.js remains untouched.
@@ -19,10 +20,13 @@
 (function () {
   "use strict";
 
-  if (window.__strezCertificateGalleryV1) return;
-  window.__strezCertificateGalleryV1 = true;
+  if (window.__strezCertificateGalleryV2) return;
+  window.__strezCertificateGalleryV2 = true;
 
   const PHOTO_BUCKET = "education-certificates";
+
+  const VERIFICATION_PAGE_URL =
+    "https://strezless-ai.pages.dev/education-verify.html";
 
   let client = null;
   let currentUser = null;
@@ -192,7 +196,7 @@
         border: 0;
         border-radius: 8px;
         padding: 10px 13px;
-        margin-top: 13px;
+        margin: 13px 7px 0 0;
         background: #38d9c2;
         color: #07111f;
         font-weight: 700;
@@ -217,6 +221,52 @@
         color: #c4d2df;
         font-size: 13px;
         line-height: 1.6;
+      }
+
+      #strez-certificate-gallery .strez-gallery-verification {
+        margin-top: 15px;
+        padding: 13px;
+        border: 1px solid rgba(56,217,194,.3);
+        border-radius: 10px;
+        background: rgba(56,217,194,.06);
+      }
+
+      #strez-certificate-gallery .strez-verification-label {
+        display: block;
+        margin-bottom: 7px;
+        color: #38d9c2;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .5px;
+      }
+
+      #strez-certificate-gallery .strez-verification-code {
+        display: block;
+        padding: 10px;
+        border-radius: 7px;
+        background: #07111f;
+        color: #fff;
+        font-family: monospace;
+        font-size: 13px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+        user-select: text;
+      }
+
+      #strez-certificate-gallery .strez-verification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      #strez-certificate-gallery .strez-verification-actions button {
+        flex: 1 1 120px;
+        margin: 8px 0 0;
+      }
+
+      #strez-certificate-gallery .strez-verify-button {
+        background: #fff !important;
+        color: #07111f !important;
       }
 
       #strez-certificate-gallery-modal {
@@ -399,6 +449,7 @@
 
   function showMessage(message) {
     const target = document.getElementById("strez-gallery-content");
+
     if (target) {
       target.innerHTML = `
         <div class="strez-gallery-message">
@@ -426,6 +477,71 @@
     return ownRows.find((row) => row.id === id);
   }
 
+  async function copyOwnVerificationCode(id, button) {
+    const record = findOwnRecord(id);
+
+    if (
+      !record ||
+      record.user_id !== currentUser?.id ||
+      !record.verification_code
+    ) {
+      alert("Your verification code is not available.");
+      return;
+    }
+
+    const code = String(record.verification_code).trim();
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        const temporary = document.createElement("textarea");
+        temporary.value = code;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+
+        const copied = document.execCommand("copy");
+        temporary.remove();
+
+        if (!copied) throw new Error("Copy failed");
+      }
+
+      const oldText = button.textContent;
+      button.textContent = "Copied!";
+
+      setTimeout(() => {
+        if (button.isConnected) {
+          button.textContent = oldText;
+        }
+      }, 1800);
+
+    } catch (error) {
+      console.error("Copy verification code:", error);
+      alert("Copy failed. You can select and copy the code manually.");
+    }
+  }
+
+  function openOwnVerificationPage(id) {
+    const record = findOwnRecord(id);
+
+    if (
+      !record ||
+      record.user_id !== currentUser?.id ||
+      !record.verification_code
+    ) {
+      alert("Your verification code is not available.");
+      return;
+    }
+
+    window.open(
+      VERIFICATION_PAGE_URL,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
   function renderGallery(rows) {
     const target = document.getElementById("strez-gallery-content");
     if (!target) return;
@@ -437,6 +553,11 @@
 
     const cards = rows.map((row) => {
       const ownRecord = findOwnRecord(row.certificate_id);
+
+      const canShowOwnCode =
+        !!ownRecord &&
+        ownRecord.user_id === currentUser?.id &&
+        !!ownRecord.verification_code;
 
       const action = isStaff
         ? `<button type="button" data-action="staff-view"
@@ -452,12 +573,51 @@
                Protected preview — full certificate is private.
              </div>`;
 
+      const verificationSection = canShowOwnCode
+        ? `
+          <div class="strez-gallery-verification">
+            <span class="strez-verification-label">
+              YOUR PRIVATE VERIFICATION CODE
+            </span>
+
+            <span class="strez-verification-code">
+              ${escapeHTML(ownRecord.verification_code)}
+            </span>
+
+            <div class="strez-verification-actions">
+              <button
+                type="button"
+                data-action="copy-code"
+                data-id="${escapeHTML(row.certificate_id)}">
+                Copy Verification Code
+              </button>
+
+              <button
+                type="button"
+                class="strez-verify-button"
+                data-action="verify-code"
+                data-id="${escapeHTML(row.certificate_id)}">
+                Verify Certificate
+              </button>
+            </div>
+          </div>
+        `
+        : ownRecord
+          ? `
+            <div class="strez-gallery-muted">
+              Your verification code is not available for this certificate.
+            </div>
+          `
+          : "";
+
       return `
         <article class="strez-gallery-card">
           <span class="strez-gallery-tag">STREZLESS CERTIFICATE</span>
+
           <div class="strez-gallery-name">
             ${escapeHTML(row.display_name || "Student")}
           </div>
+
           <div class="strez-gallery-meta">
             <strong>Pathway:</strong>
             ${escapeHTML(row.pathway || "Education")}
@@ -468,7 +628,9 @@
             <strong>Certificate:</strong>
             ${escapeHTML(row.masked_certificate_number || "Protected")}
           </div>
+
           ${action}
+          ${verificationSection}
         </article>
       `;
     }).join("");
@@ -482,12 +644,15 @@
           aria-label="Search certificate gallery"
         >
       </div>
+
       <div class="strez-gallery-grid" id="strez-gallery-grid">
         ${cards}
       </div>
+
       <div class="strez-gallery-muted">
         Private photographs, signatures and complete certificate numbers
         are not displayed in student gallery previews.
+        Your verification code is visible only on your own certificate card.
       </div>
     `;
   }
@@ -547,6 +712,7 @@
     if (!isStaff) return;
 
     const record = staffRows.find((row) => row.id === id);
+
     if (!record) {
       alert("The full certificate record could not be found.");
       return;
@@ -632,7 +798,8 @@
 
   function openOwnCertificate(id) {
     const record = findOwnRecord(id);
-    if (!record) return;
+
+    if (!record || record.user_id !== currentUser?.id) return;
 
     const panel = document.getElementById("strez-certificate");
 
@@ -662,6 +829,14 @@
 
     if (button.dataset.action === "staff-view") {
       await showStaffRecord(id);
+    }
+
+    if (button.dataset.action === "copy-code") {
+      await copyOwnVerificationCode(id, button);
+    }
+
+    if (button.dataset.action === "verify-code") {
+      openOwnVerificationPage(id);
     }
   }
 
@@ -704,20 +879,22 @@
         const result = await client
           .from("education_writing_certificates")
           .select(
-            "id,user_id,pathway,full_name,certificate_number,completed_at,student_photo_path"
+            "id,user_id,pathway,full_name,certificate_number,completed_at,student_photo_path,verification_code"
           );
 
         if (result.error) throw result.error;
 
         staffRows = result.data || [];
+
         ownRows = staffRows.filter(
           (row) => row.user_id === currentUser.id
         );
+
       } else {
         const result = await client
           .from("education_writing_certificates")
           .select(
-            "id,user_id,pathway,full_name,certificate_number,completed_at,student_photo_path"
+            "id,user_id,pathway,full_name,certificate_number,completed_at,student_photo_path,verification_code"
           )
           .eq("user_id", currentUser.id);
 
