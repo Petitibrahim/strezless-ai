@@ -37,8 +37,20 @@
     })[char]);
 
   function getClient() {
-    return window.supabaseClient || null;
+  try {
+    if (window.supabaseClient) {
+      return window.supabaseClient;
+    }
+
+    if (typeof supabaseClient !== "undefined") {
+      return supabaseClient;
+    }
+  } catch (error) {
+    console.error("Supabase connection:", error);
   }
+
+  return null;
+}
 
   function addStyles() {
     if (document.getElementById(STYLE_ID)) return;
