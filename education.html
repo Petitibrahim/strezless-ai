@@ -543,7 +543,7 @@ const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
 
 /* CURRICULUM DATA */
 const msaWeeks = [
-  ["Arabic sounds and the alphabet","Recognise Arabic letters, their names and basic sounds.","Learn the Arabic alphabet. Practise identifying letters and distinguishing similar sounds.","Learn five to seven letters at a time. Write each letter and say its sound aloud.","الْحُرُوفُ الْعَرَبِيَّةُ"],
+    ["Arabic sounds and the alphabet","Recognise, pronounce and write the 28 Arabic letters accurately.","Learn the names, shapes and sounds of all 28 Arabic letters. Study them in manageable groups, paying attention to similar sounds and correct pronunciation.","Practise recognising each letter, pronouncing it aloud, listening to its sound and writing it independently. Review the letters learned before moving to the next group.","الْحُرُوفُ الْعَرَبِيَّةُ"],
   ["Letter shapes and joining","Identify initial, middle, final and isolated letter forms.","Understand that many Arabic letters change shape according to their position. Learn which letters do not connect to the following letter.","Copy connected letter patterns and read short combinations.","بَابٌ"],
   ["Short vowels and pronunciation","Read letters with Fatha, Kasra and Damma.","Study the three short vowel marks and how they change pronunciation. Practise reading simple syllables.","Read aloud groups of syllables and record your own practice.","بَ بِ بُ"],
   ["Sukoon, Shaddah and Tanween","Recognise common Arabic reading marks.","Study Sukoon, Shaddah and the three forms of Tanween. Practise reading marked words.","Read a short list of fully vowelled words carefully.","مُدَرِّسٌ"],
@@ -568,6 +568,7 @@ const msaWeeks = [
   ["Writing and connected communication","Write organised paragraphs and longer conversations.","Connect sentences using common conjunctions. Review grammar and vocabulary from earlier weeks.","Write a paragraph about your daily life and prepare a spoken presentation.","أُحِبُّ تَعَلُّمَ الْعَرَبِيَّةِ"],
   ["Review and final assessment","Demonstrate your progress across the six-month foundation.","Review reading, writing, listening, speaking, vocabulary and essential grammar. Complete a final assessment.","Prepare a self-introduction, read a passage, write a paragraph and complete a review quiz.","مُبَارَكٌ!"]
 ];
+
 
 const quranWeeks = [
   ["Introduction to Qur'anic Arabic","Understand the aims and structure of Qur'anic Arabic study.","Learn the difference between translation, vocabulary study and grammatical analysis. Understand the role of context.","Create a vocabulary notebook and choose a short passage for guided study.","الْقُرْآنُ الْكَرِيمُ"],
@@ -777,6 +778,32 @@ function renderWeekSelectors() {
   weekSelect.value = String(activeWeek);
 }
 
+/* DETAILED MSA LESSONS */
+const msaDetailedLessons = {
+  0: {
+    en: {
+      explanation: "Arabic is written from right to left. Its alphabet has 28 letters. Each letter has a name and a distinct sound. Learning to recognise and pronounce these letters correctly is the foundation of reading Arabic.",
+      study: "Study the letters in four groups. Group 1: ا ب ت ث ج ح خ. Group 2: د ذ ر ز س ش ص. Group 3: ض ط ظ ع غ ف ق. Group 4: ك ل م ن ه و ي. Learn each letter's name, shape and sound. Pay special attention to letters with similar shapes or sounds.",
+      pronunciation: "ا Alif; ب Baa; ت Taa; ث Thaa; ج Jiim; ح Haa; خ Khaa. Remember that ح is a deep, breathy sound, while ه is a lighter sound. ث is pronounced like the th in English 'think'.",
+      writing: "Practise writing each letter separately. Keep your letters in the correct direction and shape. Arabic letters are written from right to left. Do not confuse the letter name with the sound it represents.",
+      vocabulary: "الْحُرُوفُ — letters (singular: حَرْفٌ; root: ح ر ف). الْعَرَبِيَّةُ — Arabic (root: ع ر ب). اِسْمٌ — name (root: س م و). صَوْتٌ — sound (root: ص و ت).",
+      practice: "Day 1: Study Group 1. Day 2: Study Group 2. Day 3: Study Group 3. Day 4: Study Group 4. Day 5: Review all 28 letters. Say each letter aloud, identify it when shown and write it from memory.",
+      task: "Write all 28 letters in your notebook. Beside each letter, write its Arabic name and practise pronouncing it. Ask someone to point to letters in a random order so you can identify them.",
+      reminder: "Alif (ا) is not the same thing as Hamzah (ء). Hamzah represents a glottal stop and may appear on different letter carriers. We will study this distinction more carefully in later lessons."
+    },
+    fr: {
+      explanation: "L'arabe s'écrit de droite à gauche. Son alphabet comporte 28 lettres. Chaque lettre possède un nom et un son distinct. Apprendre à reconnaître et à prononcer correctement ces lettres est la base de la lecture arabe.",
+      study: "Étudiez les lettres en quatre groupes. Groupe 1 : ا ب ت ث ج ح خ. Groupe 2 : د ذ ر ز س ش ص. Groupe 3 : ض ط ظ ع غ ف ق. Groupe 4 : ك ل م ن ه و ي. Apprenez le nom, la forme et le son de chaque lettre. Faites attention aux lettres dont les formes ou les sons se ressemblent.",
+      pronunciation: "ا Alif ; ب Baa ; ت Taa ; ث Thaa ; ج Jiim ; ح Haa ; خ Khaa. ح est un son profond et soufflé, tandis que ه est plus léger. ث se prononce comme le « th » anglais de « think ».",
+      writing: "Entraînez-vous à écrire chaque lettre séparément. Respectez sa forme et le sens de l'écriture. L'arabe s'écrit de droite à gauche. Ne confondez pas le nom d'une lettre avec le son qu'elle représente.",
+      vocabulary: "الْحُرُوفُ — les lettres (singulier : حَرْفٌ ; racine : ح ر ف). الْعَرَبِيَّةُ — l'arabe (racine : ع ر ب). اِسْمٌ — nom (racine : س م و). صَوْتٌ — son (racine : ص و ت).",
+      practice: "Jour 1 : étudiez le groupe 1. Jour 2 : étudiez le groupe 2. Jour 3 : étudiez le groupe 3. Jour 4 : étudiez le groupe 4. Jour 5 : révisez les 28 lettres. Prononcez chaque lettre, reconnaissez-la et écrivez-la de mémoire.",
+      task: "Écrivez les 28 lettres dans votre cahier. À côté de chacune, écrivez son nom arabe et entraînez-vous à la prononcer. Demandez à quelqu'un de vous montrer les lettres dans un ordre aléatoire pour les identifier.",
+      reminder: "Alif (ا) n'est pas la même chose que Hamzah (ء). La hamza représente une occlusive glottale et peut apparaître sur différents supports. Nous étudierons cette distinction plus attentivement dans les prochaines leçons."
+    }
+  }
+};
+
 function renderLesson() {
   const weeks = getWeeks();
   const week = weeks[activeWeek];
@@ -799,14 +826,31 @@ function renderLesson() {
   const lessonContent = document.getElementById("lessonContent");
   lessonContent.replaceChildren();
 
-  const lessonSections = [
-    [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
-    [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
-    [lang === "fr" ? "Contenu à étudier" : "Study content", week[2]],
-    [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4]],
-    [content.instruction, week[3]],
-    [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", content.practice]
-  ];
+    const detailed = activePathway === "msa"
+    ? msaDetailedLessons[activeWeek]?.[lang]
+    : null;
+
+  const lessonSections = detailed
+    ? [
+        [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
+        [lang === "fr" ? "Explication" : "Lesson explanation", detailed.explanation],
+        [lang === "fr" ? "Contenu à étudier" : "Study content", detailed.study],
+        [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4]],
+        [lang === "fr" ? "Prononciation" : "Pronunciation", detailed.pronunciation],
+        [lang === "fr" ? "Vocabulaire et racines" : "Vocabulary and roots", detailed.vocabulary],
+        [lang === "fr" ? "Écriture" : "Writing practice", detailed.writing],
+        [lang === "fr" ? "Remarque importante" : "Important note", detailed.reminder],
+        [content.instruction, detailed.task],
+        [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", detailed.practice]
+      ]
+    : [
+        [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
+        [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
+        [lang === "fr" ? "Contenu à étudier" : "Study content", week[2]],
+        [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4]],
+        [content.instruction, week[3]],
+        [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", content.practice]
+      ];
 
   lessonSections.forEach((item, index) => {
     const heading = document.createElement("h4");
