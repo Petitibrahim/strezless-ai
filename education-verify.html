@@ -243,17 +243,20 @@
   (function () {
     "use strict";
 
-    /*
-      IMPORTANT:
-      Replace these two values with the same public
-      Supabase URL and anon/publishable key already
-      used by your Education website.
-      
-      Never put your service_role key here.
-    */
+    /* ==========================================
+       SUPABASE CONFIGURATION
 
-    const SUPABASE_URL = "irmeakzndaszehoowecf";
-    const SUPABASE_ANON_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+       Enter your Publishable key below.
+       NEVER use a Secret or service_role key.
+       ========================================== */
+
+    const SUPABASE_URL =
+      "https://irmeakzndaszehoowecf.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+
+    /* ========================================== */
 
     const form = document.getElementById("verificationForm");
     const codeInput = document.getElementById("verificationCode");
@@ -281,8 +284,10 @@
         invalidMessage: "No matching certificate was found. Check the code and try again.",
         error: "Verification service is temporarily unavailable. Please try again.",
         required: "Enter a valid 32-character verification code.",
+        configuration: "Verification service has not been configured correctly.",
         footer: "This service verifies certificates issued by STREZLESS Education."
       },
+
       fr: {
         subtitle: "Centre officiel de vérification des certificats",
         label: "Code de vérification du certificat",
@@ -301,6 +306,7 @@
         invalidMessage: "Aucun certificat correspondant. Vérifiez le code et réessayez.",
         error: "Le service est temporairement indisponible. Réessayez.",
         required: "Entrez un code de vérification valide de 32 caractères.",
+        configuration: "Le service de vérification n'est pas correctement configuré.",
         footer: "Ce service vérifie les certificats délivrés par STREZLESS Education."
       }
     };
@@ -334,6 +340,7 @@
       document.getElementById("inputLabel").textContent = t("label");
       codeInput.placeholder = t("placeholder");
       verifyBtn.textContent = t("verify");
+
       document.getElementById("footer").innerHTML =
         escapeHTML(t("footer")) +
         "<br><br>© STREZLESS Education";
@@ -341,17 +348,22 @@
 
     document.getElementById("englishBtn").addEventListener(
       "click",
-      function () { setLanguage("en"); }
+      function () {
+        setLanguage("en");
+      }
     );
 
     document.getElementById("frenchBtn").addEventListener(
       "click",
-      function () { setLanguage("fr"); }
+      function () {
+        setLanguage("fr");
+      }
     );
 
     function showError(message) {
       resultBox.className = "error";
       resultBox.style.display = "block";
+
       resultBox.innerHTML = `
         <div class="status">${escapeHTML(t("invalid"))}</div>
         <div>${escapeHTML(message)}</div>
@@ -359,10 +371,12 @@
     }
 
     function showResult(record) {
-      const isValid = record.verified === true &&
-                      record.certificate_status === "VALID";
+      const isValid =
+        record.verified === true &&
+        record.certificate_status === "VALID";
 
-      const isRevoked = record.certificate_status === "REVOKED";
+      const isRevoked =
+        record.certificate_status === "REVOKED";
 
       if (!isValid && !isRevoked) {
         showError(t("invalidMessage"));
@@ -378,7 +392,11 @@
       const date = record.completed_at
         ? new Date(record.completed_at).toLocaleDateString(
             language === "fr" ? "fr-FR" : "en-GB",
-            { year: "numeric", month: "long", day: "numeric" }
+            {
+              year: "numeric",
+              month: "long",
+              day: "numeric"
+            }
           )
         : "—";
 
@@ -417,19 +435,19 @@
         return;
       }
 
+      /* Check Supabase configuration */
+
       if (
-        SUPABASE_URL.startsWith("irmeakzndaszehoowecf") ||
-        SUPABASE_ANON_KEY.startsWith("sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ")
+        !SUPABASE_URL.startsWith("https://") ||
+        !SUPABASE_URL.endsWith(".supabase.co") ||
+        !SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
       ) {
-        showError(
-          "Verification service has not been configured yet."
-        );
+        showError(t("configuration"));
         return;
       }
 
       verifyBtn.disabled = true;
       verifyBtn.textContent = t("checking");
-
       resultBox.style.display = "none";
 
       try {
@@ -440,8 +458,7 @@
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "apikey": SUPABASE_ANON_KEY,
-              "Authorization": "Bearer " + SUPABASE_ANON_KEY
+              "apikey": SUPABASE_PUBLISHABLE_KEY
             },
             body: JSON.stringify({
               p_verification_code: code
@@ -450,7 +467,17 @@
         );
 
         if (!response.ok) {
-          throw new Error("Verification request failed");
+          const errorDetails = await response.text();
+
+          console.error(
+            "Supabase verification error:",
+            response.status,
+            errorDetails
+          );
+
+          throw new Error(
+            "Verification request failed: " + response.status
+          );
         }
 
         const data = await response.json();
@@ -464,6 +491,7 @@
       } catch (error) {
         console.error("Certificate verification:", error);
         showError(t("error"));
+
       } finally {
         verifyBtn.disabled = false;
         verifyBtn.textContent = t("verify");
