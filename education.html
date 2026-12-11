@@ -459,6 +459,39 @@ footer a{color:var(--accent)}
           </div>
           <p id="membershipDescription"></p>
         </div>
+<!-- FOUNDER TEACHER MANAGEMENT -->
+<div id="founderTeacherPanel" class="engine-panel" hidden
+     style="margin-top:20px;border-color:var(--accent)">
+  <div class="membership-heading">
+    <h3>Founder — Teacher Management</h3>
+    <button class="engine-button" type="button"
+            id="refreshTeacherAccounts">
+      Refresh accounts
+    </button>
+  </div>
+
+  <p class="muted">
+    Review registered student and teacher accounts.
+    Only the authorized Founder can change teacher appointments.
+  </p>
+
+  <div class="membership-panel">
+    <strong>Registered students: </strong>
+    <span id="teacherStudentCount">0</span>
+    <br>
+    <strong>Appointed teachers: </strong>
+    <span id="teacherCount">0</span>
+  </div>
+
+  <h3 style="margin-top:20px">Students</h3>
+  <div id="teacherStudentList"></div>
+
+  <h3 style="margin-top:24px">Teachers</h3>
+  <div id="teacherList"></div>
+
+  <p class="message" id="teacherManagementMessage"
+     role="status"></p>
+</div>
 
         <div class="auth-fields">
           <div class="field">
@@ -1254,6 +1287,7 @@ renderWeekSelectors();
 renderLesson();
 initialiseAuth();
 </script>
+<script src="education-teacher-management.js"></script>
 <script src="education-assessments.js"></script>
 <script src="education-audio.js"></script>
 <script src="education-exam-audio.js"></script>
