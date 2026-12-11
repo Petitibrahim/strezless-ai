@@ -74,6 +74,17 @@ export async function onRequestPost({ request, env }) {
       }, 401);
     }
 
+// Restrict teacher management to the authorized STREZLESS Founder.
+const FOUNDER_USER_ID =
+  "3fb53625-51db-4a51-958f-7f1c02a0aec6";
+
+if (user.id !== FOUNDER_USER_ID) {
+  return response({
+    success: false,
+    error: "Only the authorized STREZLESS Founder can manage teachers."
+  }, 403);
+}
+
     // Read and validate the requested action.
     const body = await request.json();
 
