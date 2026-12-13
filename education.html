@@ -384,10 +384,14 @@ footer a{color:var(--accent)}
           <h3>Choose your pathway</h3>
           <div class="field">
             <label for="pathwaySelect">Learning programme</label>
-            <select id="pathwaySelect">
-              <option value="msa">Arabic for Communication — MSA</option>
-              <option value="quran">Qur'anic Arabic</option>
-            </select>
+          
+
+<select id="pathwaySelect">
+  <option value="msa">Beginner — Arabic Foundations</option>
+  <option value="companions">Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ</option>
+  <option value="quran">Advanced — Qur'anic Arabic</option>
+</select>
+
           </div>
 
           <div class="field">
@@ -630,6 +634,144 @@ const quranWeeks = [
   ["Review and final assessment","Demonstrate foundational Qur'anic Arabic analysis skills.","Review vocabulary, word categories, roots, Sarf, Nahw and introductory Balaghah.","Complete a guided passage analysis and explain your grammatical reasoning.","مُرَاجَعَةٌ شَامِلَةٌ"]
 ];
 
+
+/* =========================================================
+   STREZLESS INTERMEDIATE ARABIC
+   صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ
+   FIRST 18 WEEKS — APPROVED ORDER
+   Existing Beginner and Qur'anic pathways are preserved.
+   Each entry: title, objective, study content, task, Arabic.
+========================================================= */
+
+const companionWeeks = [
+  [
+    "Week 1 — Abu Bakr al-Siddiq",
+    "Understand faith, loyalty, sacrifice and trustworthy leadership.",
+    "Study the life of Abu Bakr al-Siddiq رضي الله عنه. Explore his early acceptance of Islam, his close companionship with Prophet Muhammad ﷺ, his support during the Hijrah and his responsibility as the first caliph. Examine the qualities of truthfulness, loyalty, courage and generosity.",
+    "Write an Arabic biography of Abu Bakr using at least ten vocabulary words. Explain why truthfulness and loyalty are important in leadership.",
+    "أَبُو بَكْرٍ الصِّدِّيقُ صَاحِبُ رَسُولِ اللَّهِ ﷺ"
+  ],
+  [
+    "Week 2 — Umar ibn al-Khattab",
+    "Understand justice, accountability, consultation and responsible leadership.",
+    "Study Umar ibn al-Khattab رضي الله عنه, his acceptance of Islam, his role among the early Muslims and his caliphate. Explore justice, public responsibility, consultation and concern for the welfare of the community. Distinguish established reports from later historical anecdotes.",
+    "Prepare an Arabic presentation explaining the relationship between justice and leadership. Use past-tense and present-tense verbs.",
+    "عُمَرُ بْنُ الْخَطَّابِ مِثَالٌ فِي الْعَدْلِ وَالْمَسْؤُولِيَّةِ"
+  ],
+  [
+    "Week 3 — Uthman ibn Affan",
+    "Understand modesty, generosity, service and the preservation of the Qur'an.",
+    "Study Uthman ibn Affan رضي الله عنه, his generosity, his marriages to Ruqayyah and Umm Kulthum, his public service and his role in the preparation and distribution of standard written copies of the Qur'an during his caliphate.",
+    "Write a paragraph about generosity and community service. Explain the historical importance of the standardisation of the written Qur'anic copies.",
+    "عُثْمَانُ بْنُ عَفَّانَ ذُو النُّورَيْنِ"
+  ],
+  [
+    "Week 4 — Ali ibn Abi Talib",
+    "Explore knowledge, courage, wisdom, family and responsibility.",
+    "Study Ali ibn Abi Talib رضي الله عنه, his relationship with the Prophet ﷺ, his early acceptance of Islam, his knowledge and his role in the early Muslim community. Discuss courage, patience, wisdom and the responsibilities of leadership.",
+    "Write an Arabic description of three qualities associated with Ali. Use adjectives and supporting examples.",
+    "عَلِيُّ بْنُ أَبِي طَالِبٍ مِنْ أَهْلِ بَيْتِ النَّبِيِّ ﷺ"
+  ],
+  [
+    "Week 5 — Khadijah bint Khuwaylid",
+    "Understand faith, sacrifice, emotional support and steadfastness.",
+    "Study Khadijah bint Khuwaylid رضي الله عنها, the first wife of Prophet Muhammad ﷺ and the first person to believe in his message. Explore her character, her support during the beginning of revelation and her contribution to the early Muslim household.",
+    "Write an Arabic biography highlighting faith, patience and support. Practise feminine nouns and adjective agreement.",
+    "خَدِيجَةُ بِنْتُ خُوَيْلِدٍ أَوَّلُ مَنْ آمَنَ بِالرَّسُولِ ﷺ"
+  ],
+  [
+    "Week 6 — Hamzah ibn Abd al-Muttalib",
+    "Explore courage, sacrifice and defending the vulnerable.",
+    "Study Hamzah ibn Abd al-Muttalib رضي الله عنه, the Prophet's uncle and a respected Companion. Examine his acceptance of Islam, his support for the Muslim community and his martyrdom at Uhud. Discuss courage without confusing it with recklessness.",
+    "Prepare a short Arabic speech about courage and responsibility. Practise descriptive adjectives and past-tense verbs.",
+    "حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ مِنْ شُهَدَاءِ أُحُدٍ"
+  ],
+  [
+    "Week 7 — Fatimah bint Muhammad",
+    "Understand family values, patience, dignity and devotion.",
+    "Study Fatimah رضي الله عنها, daughter of Prophet Muhammad ﷺ and wife of Ali ibn Abi Talib. Explore her family life, her character, her patience and her place in the Prophet's household. Discuss respect, humility and family responsibility.",
+    "Write an Arabic paragraph about family values and dignity. Practise feminine forms and possessive constructions.",
+    "فَاطِمَةُ بِنْتُ مُحَمَّدٍ مِنْ أَهْلِ بَيْتِهِ ﷺ"
+  ],
+  [
+    "Week 8 — Anas ibn Malik",
+    "Understand service, learning, memory and companionship.",
+    "Study Anas ibn Malik رضي الله عنه, who served the Prophet ﷺ when he was young. Explore his long life, his transmission of hadith and the importance of learning through observation, service and careful memory.",
+    "Write a short Arabic account about learning through service. Identify verbs, nouns and attached pronouns in your paragraph.",
+    "أَنَسُ بْنُ مَالِكٍ خَدَمَ رَسُولَ اللَّهِ ﷺ"
+  ],
+  [
+    "Week 9 — Abu Ayyub al-Ansari",
+    "Understand hospitality, generosity and commitment to community.",
+    "Study Abu Ayyub al-Ansari رضي الله عنه and his hospitality toward the Prophet ﷺ after the Hijrah to Madinah. Explore the values of welcoming others, sharing resources and supporting a new community.",
+    "Write a dialogue in Arabic between a host and a guest. Practise polite expressions and prepositions of place.",
+    "أَبُو أَيُّوبَ الْأَنْصَارِيُّ أَكْرَمَ رَسُولَ اللَّهِ ﷺ فِي الْمَدِينَةِ"
+  ],
+  [
+    "Week 10 — Bilal ibn Rabah",
+    "Understand steadfast faith, patience and human dignity.",
+    "Study Bilal ibn Rabah رضي الله عنه, his early faith, the persecution he endured and his position as the well-known mu'adhdhin of the Muslim community. Explore patience, equality and the rejection of arrogance based on ancestry or social status.",
+    "Write an Arabic reflection on patience and human dignity. Practise opposites, descriptive phrases and sentence connectors.",
+    "بِلَالُ بْنُ رَبَاحٍ مُؤَذِّنُ رَسُولِ اللَّهِ ﷺ"
+  ],
+  [
+    "Week 11 — Salman al-Farisi",
+    "Understand the search for truth, perseverance and the value of knowledge.",
+    "Study Salman al-Farisi رضي الله عنه and the biographical accounts of his search for truth before joining the Muslim community. Explore his association with the Battle of the Trench and the importance of perseverance, learning and wisdom. Distinguish historical biographical reports from rigorously authenticated hadith.",
+    "Prepare an Arabic presentation about the search for knowledge. Practise verbal nouns and words derived from three-letter roots.",
+    "سَلْمَانُ الْفَارِسِيُّ رَحَلَ فِي طَلَبِ الْحَقِّ"
+  ],
+  [
+    "Week 12 — Asma bint Abi Bakr",
+    "Understand courage, responsibility, resourcefulness and family support.",
+    "Study Asma bint Abi Bakr رضي الله عنها, her role during the Hijrah and her support for her family. Explore courage, practical responsibility and resourcefulness. Examine the historical account behind her title ذات النطاقين.",
+    "Write an Arabic narrative about responsibility during a difficult situation. Practise feminine nouns, past-tense verbs and sequencing expressions.",
+    "أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ ذَاتُ النِّطَاقَيْنِ"
+  ],
+  [
+    "Week 13 — Abdullah ibn Mas'ud",
+    "Understand Qur'anic recitation, knowledge and humility.",
+    "Study Abdullah ibn Mas'ud رضي الله عنه, his close association with the Qur'an, his knowledge and his contribution to teaching and transmitting Islamic learning. Explore the importance of accurate recitation, humility and disciplined study.",
+    "Prepare an Arabic explanation of why accurate learning matters. Practise idafah constructions and vocabulary related to knowledge and recitation.",
+    "عَبْدُ اللَّهِ بْنُ مَسْعُودٍ مِنْ أَهْلِ الْعِلْمِ وَالْقُرْآنِ"
+  ],
+  [
+    "Week 14 — Khabbab ibn al-Aratt",
+    "Understand patience, perseverance and steadfastness under hardship.",
+    "Study Khabbab ibn al-Aratt رضي الله عنه, one of the early Muslims who endured persecution for his faith. Explore his patience, his commitment and the importance of remaining principled during hardship. Treat individual historical reports carefully.",
+    "Write an Arabic reflection about patience during hardship. Practise conditional expressions and words describing emotions and endurance.",
+    "خَبَّابُ بْنُ الْأَرَتِّ صَبَرَ عَلَى الْأَذَى"
+  ],
+  [
+    "Week 15 — Suhayb al-Rumi",
+    "Understand sacrifice, migration, generosity and commitment.",
+    "Study Suhayb al-Rumi رضي الله عنه, his early Muslim experience and the historical account of his sacrifice during the migration to Madinah. Explore the relationship between faith, sacrifice and personal priorities.",
+    "Write a short Arabic story about making a difficult decision. Practise connectors, cause-and-effect expressions and past-tense verbs.",
+    "صُهَيْبٌ الرُّومِيُّ ضَحَّى فِي سَبِيلِ دِينِهِ"
+  ],
+  [
+    "Week 16 — Abu Dharr al-Ghifari",
+    "Understand simplicity, honesty, humility and social responsibility.",
+    "Study Abu Dharr al-Ghifari رضي الله عنه, his acceptance of Islam, his commitment to truth and his simple way of life. Explore honesty, concern for the poor and the ethical responsibilities associated with wealth.",
+    "Prepare an Arabic argument about honesty and social responsibility. Practise comparative expressions and sentence expansion.",
+    "أَبُو ذَرٍّ الْغِفَارِيُّ عُرِفَ بِالصِّدْقِ وَالزُّهْدِ"
+  ],
+  [
+    "Week 17 — Umm Salamah",
+    "Understand wisdom, patience, migration and thoughtful counsel.",
+    "Study Umm Salamah رضي الله عنها, also known as Hind bint Abi Umayyah. Explore her migrations, her patience through hardship, her family life and the well-known account of her counsel at Hudaybiyyah. Discuss wisdom, consultation and thoughtful decision-making.",
+    "Write an Arabic paragraph about wisdom and consultation. Practise feminine forms, reported speech and expressions of advice.",
+    "أُمُّ سَلَمَةَ امْرَأَةٌ حَكِيمَةٌ صَابِرَةٌ"
+  ],
+  [
+    "Week 18 — Mus'ab ibn Umayr",
+    "Understand teaching, sacrifice, communication and community building.",
+    "Study Mus'ab ibn Umayr رضي الله عنه, his early life, his acceptance of Islam and his mission to teach the people of Yathrib. Explore his role in preparing the community before the Hijrah, his participation in the early Muslim community and his martyrdom at Uhud.",
+    "Prepare an Arabic presentation about education and community service. Practise connected paragraphs, relative pronouns and vocabulary related to teaching.",
+    "مُصْعَبُ بْنُ عُمَيْرٍ دَاعِيَةٌ وَمُعَلِّمٌ"
+  ]
+];
+
 /* COURSE CONTENT AND QUIZZES */
 const examples = {
   msa: {
@@ -644,6 +786,20 @@ const examples = {
       instruction:"Votre exercice hebdomadaire"
     }
   },
+
+  companions: {
+    en: {
+      explanation:"Learn Arabic through the lives, experiences and qualities of the Companions of Prophet Muhammad ﷺ. Develop reading, vocabulary, grammar, writing and communication skills through historical biographies.",
+      practice:"Read the weekly biography, identify unfamiliar Arabic vocabulary, practise reading the Arabic example aloud and write a short reflection in Arabic.",
+      instruction:"Your weekly Arabic assignment"
+    },
+    fr: {
+      explanation:"Apprenez l'arabe à travers la vie, les expériences et les qualités des Compagnons du prophète Muhammad ﷺ. Développez vos compétences en lecture, vocabulaire, grammaire, écriture et communication grâce aux biographies historiques.",
+      practice:"Lisez la biographie de la semaine, identifiez le vocabulaire arabe inconnu, entraînez-vous à lire l'exemple à voix haute et rédigez une courte réflexion en arabe.",
+      instruction:"Votre exercice hebdomadaire d'arabe"
+    }
+  },
+
   quran: {
     en: {
       explanation:"Qur'anic Arabic study combines vocabulary, morphology, syntax and careful attention to context. Grammar study supports understanding but does not replace qualified tafsir.",
@@ -658,6 +814,7 @@ const examples = {
   }
 };
 
+
 const pathwaySelect = document.getElementById("pathwaySelect");
 const weekSelect = document.getElementById("weekSelect");
 const weekList = document.getElementById("weekList");
@@ -670,9 +827,13 @@ let supabaseClient = null;
 let completedLessons = new Set();
 let currentMembership = null;
 
+
 function getWeeks() {
-  return activePathway === "msa" ? msaWeeks : quranWeeks;
+  if (activePathway === "companions") return companionWeeks;
+  if (activePathway === "quran") return quranWeeks;
+  return msaWeeks;
 }
+
 
 function getProgressId(pathway, index) {
   const number = String(index + 1).padStart(2, "0");
@@ -844,12 +1005,20 @@ function renderLesson() {
 
   const lang = getLanguage();
   const content = examples[activePathway][lang];
-  const pathwayName = activePathway === "msa"
-    ? "Arabic for Communication — MSA"
-    : "Qur'anic Arabic";
+  const pathwayName =
+  activePathway === "msa"
+    ? "Beginner Arabic Foundations"
+    : activePathway === "companions"
+      ? "Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ"
+      : "Advanced Qur'anic Arabic";
+  
 
-  document.getElementById("pathwayStatus").textContent =
-    activePathway === "msa" ? "MSA · 24 weeks" : "Qur'anic Arabic · 24 weeks";
+document.getElementById("pathwayStatus").textContent =
+  activePathway === "msa"
+    ? "Beginner · Arabic Foundations"
+    : activePathway === "companions"
+      ? "Intermediate · 18 of 30 weeks currently coded"
+      : "Advanced · Qur'anic Arabic";
 
   document.getElementById("lessonTitle").textContent =
     (lang === "fr" ? "Semaine " : "Week ") + (activeWeek + 1) + ": " + week[0];
@@ -956,15 +1125,29 @@ function renderLesson() {
   });
 }
 
+
 function updateProgressDisplay() {
   const prefix = activePathway + "-week-";
-  const count = [...completedLessons].filter(id => id.startsWith(prefix)).length;
-  const percent = Math.round((count / 24) * 100);
 
-  document.getElementById("weekProgressFill").style.width = percent + "%";
+  const weeks = getWeeks();
+  const totalWeeks = weeks.length;
+
+  const count = [...completedLessons].filter(id =>
+    id.startsWith(prefix)
+  ).length;
+
+  const percent = totalWeeks > 0
+    ? Math.min(100, Math.round((count / totalWeeks) * 100))
+    : 0;
+
+  document.getElementById("weekProgressFill").style.width =
+    percent + "%";
+
   document.getElementById("weekProgressLabel").textContent =
-    count + " of 24 weeks completed (" + percent + "%)";
+    count + " of " + totalWeeks +
+    " weeks completed (" + percent + "%)";
 }
+
 
 /* SAVE STUDENT PROGRESS */
 async function saveWeekProgress() {
@@ -1015,6 +1198,7 @@ async function saveWeekProgress() {
   }
 }
 
+
 async function loadProgress() {
   if (!supabaseClient || !currentUser) return;
 
@@ -1038,17 +1222,20 @@ async function loadProgress() {
         )
         .map(row => row.course_id)
         .filter(id =>
-          /^(msa|quran)-week-(0[1-9]|1[0-9]|2[0-4])$/.test(id)
+          /^(msa|quran|companions)-week-(0[1-9]|[12][0-9]|30)$/.test(id)
         )
     );
 
     renderWeekSelectors();
     renderLesson();
+    updateProgressDisplay();
+
   } catch (error) {
     document.getElementById("authMessage").textContent =
       "Could not load progress. Please check your connection.";
   }
 }
+
 
 /* STUDENT ACCOUNT */
 function setAuthView(user) {
@@ -1239,8 +1426,11 @@ document.getElementById("completeWeek").addEventListener("click", async () => {
   await saveWeekProgress();
 });
 
+
 document.getElementById("nextWeek").addEventListener("click", () => {
-  if (activeWeek < 23) {
+  const totalWeeks = getWeeks().length;
+
+  if (activeWeek < totalWeeks - 1) {
     activeWeek++;
     weekSelect.value = String(activeWeek);
     renderLesson();
