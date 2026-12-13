@@ -224,6 +224,59 @@ footer a{color:var(--accent)}
   .panel,.engine-panel{padding:17px}
   .lesson-actions .engine-button{flex:1}
 }
+
+
+.arabic-vocabulary-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 24px;
+  border-radius: 10px;
+}
+
+.arabic-vocabulary-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.arabic-vocabulary-table th,
+.arabic-vocabulary-table td {
+  border: 1px solid rgba(56, 217, 194, 0.22);
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.arabic-vocabulary-table th {
+  background: rgba(56, 217, 194, 0.12);
+  color: #38d9c2;
+  font-weight: 700;
+}
+
+.arabic-vocabulary-table tbody tr:nth-child(even) {
+  background: rgba(56, 217, 194, 0.045);
+}
+
+.arabic-vocabulary-word {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .arabic-vocabulary-table {
+    font-size: 12px;
+  }
+
+  .arabic-vocabulary-table th,
+  .arabic-vocabulary-table td {
+    padding: 8px;
+  }
+}
+
+
 </style>
 </head>
 
@@ -1094,16 +1147,79 @@ document.getElementById("pathwayStatus").textContent =
     : [
         [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
         [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
-        [lang === "fr" ? "Contenu à étudier" : "Study content", week[2]],
+        [lang === "fr" ? "Biographie en arabe" : "Arabic biography", detailed.study],
+[
+  lang === "fr" ? "Traduction complète" : "Complete translation",
+  detailed.translation
+],
         [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4]],
         [content.instruction, week[3]],
         [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", content.practice]
       ];
 
-  lessonSections.forEach((item, index) => {
-    const heading = document.createElement("h4");
-    heading.textContent = item[0];
+  
+lessonSections.forEach((item, index) => {
+  const heading = document.createElement("h4");
+  heading.textContent = item[0];
+  lessonContent.appendChild(heading);
 
+  if (Array.isArray(item[1])) {
+    const table = document.createElement("table");
+    table.className = "arabic-vocabulary-table";
+
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    const headers = lang === "fr"
+      ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
+      : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
+
+    headers.forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    item[1].forEach(entry => {
+      const row = document.createElement("tr");
+
+      const values = [
+        entry[0],
+        entry[1],
+        entry[2],
+        entry[3],
+        lang === "fr" ? entry[5] : entry[4]
+      ];
+
+      values.forEach((value, columnIndex) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+
+        if (columnIndex === 0) {
+          cell.lang = "ar";
+          cell.dir = "rtl";
+          cell.className = "arabic-vocabulary-word";
+        }
+
+        row.appendChild(cell);
+      });
+
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "arabic-vocabulary-wrapper";
+    wrapper.appendChild(table);
+    lessonContent.appendChild(wrapper);
+
+  } else {
     const paragraph = document.createElement("p");
     paragraph.textContent = item[1];
 
@@ -1112,6 +1228,11 @@ document.getElementById("pathwayStatus").textContent =
       paragraph.lang = "ar";
       paragraph.dir = "rtl";
     }
+
+    lessonContent.appendChild(paragraph);
+  }
+});
+
 
     lessonContent.appendChild(heading);
     lessonContent.appendChild(paragraph);
