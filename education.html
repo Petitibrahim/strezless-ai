@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,13 +133,13 @@ select{border-color:var(--accent)}
 .week-button.done::after{content:" ✓";color:var(--accent);font-weight:bold}
 .lesson-content{color:var(--muted);overflow-wrap:anywhere}
 .lesson-content h4{color:var(--text);margin:17px 0 6px}
-.lesson-content p{margin:8px 0}
+.lesson-content p{margin:8px 0;white-space:pre-line}
 .lesson-content ul{padding-left:22px;margin:8px 0}
 .lesson-content li{margin:5px 0}
 .lesson-content .arabic-example{
   direction:rtl;text-align:right;color:var(--accent);
   font-size:25px;padding:10px;background:var(--surface2);
-  border-radius:8px;
+  border-radius:8px;white-space:normal;
 }
 .lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .engine-button{
@@ -225,7 +224,6 @@ footer a{color:var(--accent)}
   .lesson-actions .engine-button{flex:1}
 }
 
-
 .arabic-vocabulary-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -275,8 +273,6 @@ footer a{color:var(--accent)}
     padding: 8px;
   }
 }
-
-
 </style>
 </head>
 
@@ -437,14 +433,11 @@ footer a{color:var(--accent)}
           <h3>Choose your pathway</h3>
           <div class="field">
             <label for="pathwaySelect">Learning programme</label>
-          
-
-<select id="pathwaySelect">
-  <option value="msa">Beginner — Arabic Foundations</option>
-  <option value="companions">Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ</option>
-  <option value="quran">Advanced — Qur'anic Arabic</option>
-</select>
-
+            <select id="pathwaySelect">
+              <option value="msa">Beginner — Arabic Foundations</option>
+              <option value="companions">Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ</option>
+              <option value="quran">Advanced — Qur'anic Arabic</option>
+            </select>
           </div>
 
           <div class="field">
@@ -462,9 +455,9 @@ footer a{color:var(--accent)}
         </div>
 
         <div class="engine-panel">
-          <span class="status" id="pathwayStatus">MSA · Beginner</span>
+          <span class="status" id="pathwayStatus">Beginner · Arabic Foundations</span>
           <h2 id="lessonTitle" style="margin:12px 0">Week 1</h2>
-          <p class="muted" id="lessonMeta">Arabic for Communication</p>
+          <p class="muted" id="lessonMeta">Beginner Arabic Foundations</p>
           <div class="progress-track">
             <div class="progress-fill" id="weekProgressFill"></div>
           </div>
@@ -516,39 +509,40 @@ footer a{color:var(--accent)}
           </div>
           <p id="membershipDescription"></p>
         </div>
-<!-- FOUNDER TEACHER MANAGEMENT -->
-<div id="founderTeacherPanel" class="engine-panel" hidden
-     style="margin-top:20px;border-color:var(--accent)">
-  <div class="membership-heading">
-    <h3>Founder — Teacher Management</h3>
-    <button class="engine-button" type="button"
-            id="refreshTeacherAccounts">
-      Refresh accounts
-    </button>
-  </div>
 
-  <p class="muted">
-    Review registered student and teacher accounts.
-    Only the authorized Founder can change teacher appointments.
-  </p>
+        <!-- FOUNDER TEACHER MANAGEMENT -->
+        <div id="founderTeacherPanel" class="engine-panel" hidden
+             style="margin-top:20px;border-color:var(--accent)">
+          <div class="membership-heading">
+            <h3>Founder — Teacher Management</h3>
+            <button class="engine-button" type="button"
+                    id="refreshTeacherAccounts">
+              Refresh accounts
+            </button>
+          </div>
 
-  <div class="membership-panel">
-    <strong>Registered students: </strong>
-    <span id="teacherStudentCount">0</span>
-    <br>
-    <strong>Appointed teachers: </strong>
-    <span id="teacherCount">0</span>
-  </div>
+          <p class="muted">
+            Review registered student and teacher accounts.
+            Only the authorized Founder can change teacher appointments.
+          </p>
 
-  <h3 style="margin-top:20px">Students</h3>
-  <div id="teacherStudentList"></div>
+          <div class="membership-panel">
+            <strong>Registered students: </strong>
+            <span id="teacherStudentCount">0</span>
+            <br>
+            <strong>Appointed teachers: </strong>
+            <span id="teacherCount">0</span>
+          </div>
 
-  <h3 style="margin-top:24px">Teachers</h3>
-  <div id="teacherList"></div>
+          <h3 style="margin-top:20px">Students</h3>
+          <div id="teacherStudentList"></div>
 
-  <p class="message" id="teacherManagementMessage"
-     role="status"></p>
-</div>
+          <h3 style="margin-top:24px">Teachers</h3>
+          <div id="teacherList"></div>
+
+          <p class="message" id="teacherManagementMessage"
+             role="status"></p>
+        </div>
 
         <div class="auth-fields">
           <div class="field">
@@ -633,7 +627,7 @@ const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
 
 /* CURRICULUM DATA */
 const msaWeeks = [
-    ["Arabic sounds and the alphabet","Recognise, pronounce and write the 28 Arabic letters accurately.","Learn the names, shapes and sounds of all 28 Arabic letters. Study them in manageable groups, paying attention to similar sounds and correct pronunciation.","Practise recognising each letter, pronouncing it aloud, listening to its sound and writing it independently. Review the letters learned before moving to the next group.","الْحُرُوفُ الْعَرَبِيَّةُ"],
+  ["Arabic sounds and the alphabet","Recognise, pronounce and write the 28 Arabic letters accurately.","Learn the names, shapes and sounds of all 28 Arabic letters. Study them in manageable groups, paying attention to similar sounds and correct pronunciation.","Practise recognising each letter, pronouncing it aloud, listening to its sound and writing it independently. Review the letters learned before moving to the next group.","الْحُرُوفُ الْعَرَبِيَّةُ"],
   ["Letter shapes and joining","Identify initial, middle, final and isolated letter forms.","Understand that many Arabic letters change shape according to their position. Learn which letters do not connect to the following letter.","Copy connected letter patterns and read short combinations.","بَابٌ"],
   ["Short vowels and pronunciation","Read letters with Fatha, Kasra and Damma.","Study the three short vowel marks and how they change pronunciation. Practise reading simple syllables.","Read aloud groups of syllables and record your own practice.","بَ بِ بُ"],
   ["Sukoon, Shaddah and Tanween","Recognise common Arabic reading marks.","Study Sukoon, Shaddah and the three forms of Tanween. Practise reading marked words.","Read a short list of fully vowelled words carefully.","مُدَرِّسٌ"],
@@ -646,8 +640,8 @@ const msaWeeks = [
   ["Definite and indefinite nouns","Understand the role of ال.","Compare indefinite nouns and definite nouns. Practise reading the definite article.","Change simple nouns from indefinite to definite.","الْبَيْتُ"],
   ["Adjectives and agreement","Describe people and objects.","Study basic adjective agreement in gender and definiteness.","Describe five people or objects in complete sentences.","الْبَيْتُ الْكَبِيرُ"],
   ["Nominal sentences","Build basic sentences without a present-tense verb.","Study Mubtada and Khabar at an introductory level. Practise simple statements.","Write ten nominal sentences about yourself and your surroundings.","الطَّالِبُ مُجْتَهِدٌ"],
-  ["Present-tense verbs","Recognise and use common present-tense verbs.","Study common daily verbs and introductory present-tense patterns.","Describe your daily routine using simple verbs.","أَدْرُسُ الْعَرَبِيَّةَ"],
-  ["Past-tense verbs","Talk about completed actions.","Study common past-tense forms and basic subject changes.","Write a short paragraph about yesterday.","ذَهَبْتُ إِلَى الْمَدْرَسَةِ"],
+  ["Present-t-ense verbs","Recognise and use common present-tense verbs.","Study common daily verbs and introductory present-tense patterns.","Describe your daily routine using simple verbs.","أَدْرُسُ الْعَرَبِيَّةَ"],
+  ["Past-tense verbs","Talk about completed actions.","Study common past-t-ense forms and basic subject changes.","Write a short paragraph about yesterday.","ذَهَبْتُ إِلَى الْمَدْرَسَةِ"],
   ["Questions and answers","Ask and answer common questions.","Study من، ما، أين، متى، كيف، لماذا and هل.","Prepare and answer ten simple questions.","أَيْنَ تَسْكُنُ؟"],
   ["Prepositions","Describe locations and relationships.","Study في، إلى، من، على، مع، عن and common expressions.","Describe where objects and people are located.","الْكِتَابُ عَلَى الْمَكْتَبِ"],
   ["Numbers, time and dates","Use basic numbers and time expressions.","Practise numbers, days, months, telling time and asking about dates.","Write your weekly timetable in Arabic.","السَّاعَةُ الثَّامِنَةُ"],
@@ -658,7 +652,6 @@ const msaWeeks = [
   ["Writing and connected communication","Write organised paragraphs and longer conversations.","Connect sentences using common conjunctions. Review grammar and vocabulary from earlier weeks.","Write a paragraph about your daily life and prepare a spoken presentation.","أُحِبُّ تَعَلُّمَ الْعَرَبِيَّةِ"],
   ["Review and final assessment","Demonstrate your progress across the six-month foundation.","Review reading, writing, listening, speaking, vocabulary and essential grammar. Complete a final assessment.","Prepare a self-introduction, read a passage, write a paragraph and complete a review quiz.","مُبَارَكٌ!"]
 ];
-
 
 const quranWeeks = [
   ["Introduction to Qur'anic Arabic","Understand the aims and structure of Qur'anic Arabic study.","Learn the difference between translation, vocabulary study and grammatical analysis. Understand the role of context.","Create a vocabulary notebook and choose a short passage for guided study.","الْقُرْآنُ الْكَرِيمُ"],
@@ -687,15 +680,12 @@ const quranWeeks = [
   ["Review and final assessment","Demonstrate foundational Qur'anic Arabic analysis skills.","Review vocabulary, word categories, roots, Sarf, Nahw and introductory Balaghah.","Complete a guided passage analysis and explain your grammatical reasoning.","مُرَاجَعَةٌ شَامِلَةٌ"]
 ];
 
-
 /* =========================================================
    STREZLESS INTERMEDIATE ARABIC
    صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ
    FIRST 18 WEEKS — APPROVED ORDER
-   Existing Beginner and Qur'anic pathways are preserved.
    Each entry: title, objective, study content, task, Arabic.
 ========================================================= */
-
 const companionWeeks = [
   [
     "Week 1 — Abu Bakr al-Siddiq",
@@ -736,7 +726,7 @@ const companionWeeks = [
     "Week 6 — Hamzah ibn Abd al-Muttalib",
     "Explore courage, sacrifice and defending the vulnerable.",
     "Study Hamzah ibn Abd al-Muttalib رضي الله عنه, the Prophet's uncle and a respected Companion. Examine his acceptance of Islam, his support for the Muslim community and his martyrdom at Uhud. Discuss courage without confusing it with recklessness.",
-    "Prepare a short Arabic speech about courage and responsibility. Practise descriptive adjectives and past-tense verbs.",
+    "Prepare a short Arabic speech about courage and responsibility. Practise descriptive adjectives and past-t-ense verbs.",
     "حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ مِنْ شُهَدَاءِ أُحُدٍ"
   ],
   [
@@ -839,7 +829,6 @@ const examples = {
       instruction:"Votre exercice hebdomadaire"
     }
   },
-
   companions: {
     en: {
       explanation:"Learn Arabic through the lives, experiences and qualities of the Companions of Prophet Muhammad ﷺ. Develop reading, vocabulary, grammar, writing and communication skills through historical biographies.",
@@ -852,7 +841,6 @@ const examples = {
       instruction:"Votre exercice hebdomadaire d'arabe"
     }
   },
-
   quran: {
     en: {
       explanation:"Qur'anic Arabic study combines vocabulary, morphology, syntax and careful attention to context. Grammar study supports understanding but does not replace qualified tafsir.",
@@ -867,7 +855,6 @@ const examples = {
   }
 };
 
-
 const pathwaySelect = document.getElementById("pathwaySelect");
 const weekSelect = document.getElementById("weekSelect");
 const weekList = document.getElementById("weekList");
@@ -880,13 +867,11 @@ let supabaseClient = null;
 let completedLessons = new Set();
 let currentMembership = null;
 
-
 function getWeeks() {
   if (activePathway === "companions") return companionWeeks;
   if (activePathway === "quran") return quranWeeks;
   return msaWeeks;
 }
-
 
 function getProgressId(pathway, index) {
   const number = String(index + 1).padStart(2, "0");
@@ -1051,6 +1036,8 @@ const msaDetailedLessons = {
   }
 };
 
+/* DETAILED COMPANIONS LESSONS */
+const companionsDetailedLessons = {};
 
 companionsDetailedLessons[0] = {
   en: {
@@ -1227,8 +1214,6 @@ companionsDetailedLessons[0] = {
 companionsDetailedLessons[0].fr.vocabulary =
   companionsDetailedLessons[0].en.vocabulary;
 
-
-
 function renderLesson() {
   const weeks = getWeeks();
   const week = weeks[activeWeek];
@@ -1237,19 +1222,18 @@ function renderLesson() {
   const lang = getLanguage();
   const content = examples[activePathway][lang];
   const pathwayName =
-  activePathway === "msa"
-    ? "Beginner Arabic Foundations"
-    : activePathway === "companions"
-      ? "Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ"
-      : "Advanced Qur'anic Arabic";
-  
+    activePathway === "msa"
+      ? "Beginner Arabic Foundations"
+      : activePathway === "companions"
+        ? "Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ"
+        : "Advanced Qur'anic Arabic";
 
-document.getElementById("pathwayStatus").textContent =
-  activePathway === "msa"
-    ? "Beginner · Arabic Foundations"
-    : activePathway === "companions"
-      ? "Intermediate · 18 of 30 weeks currently coded"
-      : "Advanced · Qur'anic Arabic";
+  document.getElementById("pathwayStatus").textContent =
+    activePathway === "msa"
+      ? "Beginner · Arabic Foundations"
+      : activePathway === "companions"
+        ? "Intermediate · 18 of 30 weeks currently coded"
+        : "Advanced · Qur'anic Arabic";
 
   document.getElementById("lessonTitle").textContent =
     (lang === "fr" ? "Semaine " : "Week ") + (activeWeek + 1) + ": " + week[0];
@@ -1260,11 +1244,11 @@ document.getElementById("pathwayStatus").textContent =
   lessonContent.replaceChildren();
 
   const detailed =
-  activePathway === "msa"
-    ? msaDetailedLessons[activeWeek]?.[lang]
-    : activePathway === "companions"
-      ? companionsDetailedLessons[activeWeek]?.[lang]
-      : null;
+    activePathway === "msa"
+      ? msaDetailedLessons[activeWeek]?.[lang]
+      : activePathway === "companions"
+        ? companionsDetailedLessons[activeWeek]?.[lang]
+        : null;
 
   const lessonSections = detailed
     ? [
@@ -1282,95 +1266,84 @@ document.getElementById("pathwayStatus").textContent =
     : [
         [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
         [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
-        [lang === "fr" ? "Biographie en arabe" : "Arabic biography", detailed.study],
-[
-  lang === "fr" ? "Traduction complète" : "Complete translation",
-  detailed.translation
-],
+        [lang === "fr" ? "Contenu à étudier" : "Study content", week[2]],
         [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4]],
         [content.instruction, week[3]],
         [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", content.practice]
       ];
 
-  
-lessonSections.forEach((item, index) => {
-  const heading = document.createElement("h4");
-  heading.textContent = item[0];
-  lessonContent.appendChild(heading);
+  lessonSections.forEach((item, index) => {
+    const heading = document.createElement("h4");
+    heading.textContent = item[0];
+    lessonContent.appendChild(heading);
 
-  if (Array.isArray(item[1])) {
-    const table = document.createElement("table");
-    table.className = "arabic-vocabulary-table";
+    if (Array.isArray(item[1])) {
+      const table = document.createElement("table");
+      table.className = "arabic-vocabulary-table";
 
-    const thead = document.createElement("thead");
-    const headerRow = document.createElement("tr");
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
 
-    const headers = lang === "fr"
-      ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
-      : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
+      const headers = lang === "fr"
+        ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
+        : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
 
-    headers.forEach(label => {
-      const th = document.createElement("th");
-      th.textContent = label;
-      headerRow.appendChild(th);
-    });
-
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-
-    const tbody = document.createElement("tbody");
-
-    item[1].forEach(entry => {
-      const row = document.createElement("tr");
-
-      const values = [
-        entry[0],
-        entry[1],
-        entry[2],
-        entry[3],
-        lang === "fr" ? entry[5] : entry[4]
-      ];
-
-      values.forEach((value, columnIndex) => {
-        const cell = document.createElement("td");
-        cell.textContent = value;
-
-        if (columnIndex === 0) {
-          cell.lang = "ar";
-          cell.dir = "rtl";
-          cell.className = "arabic-vocabulary-word";
-        }
-
-        row.appendChild(cell);
+      headers.forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        headerRow.appendChild(th);
       });
 
-      tbody.appendChild(row);
-    });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
 
-    table.appendChild(tbody);
+      const tbody = document.createElement("tbody");
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "arabic-vocabulary-wrapper";
-    wrapper.appendChild(table);
-    lessonContent.appendChild(wrapper);
+      item[1].forEach(entry => {
+        const row = document.createElement("tr");
 
-  } else {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = item[1];
+        const values = [
+          entry[0],
+          entry[1],
+          entry[2],
+          entry[3],
+          lang === "fr" ? entry[5] : entry[4]
+        ];
 
-    if (index === 3) {
-      paragraph.className = "arabic-example";
-      paragraph.lang = "ar";
-      paragraph.dir = "rtl";
+        values.forEach((value, columnIndex) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+
+          if (columnIndex === 0) {
+            cell.lang = "ar";
+            cell.dir = "rtl";
+            cell.className = "arabic-vocabulary-word";
+          }
+
+          row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+      });
+
+      table.appendChild(tbody);
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "arabic-vocabulary-wrapper";
+      wrapper.appendChild(table);
+      lessonContent.appendChild(wrapper);
+    } else {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = item[1];
+
+      if (index === 3) {
+        paragraph.className = "arabic-example";
+        paragraph.lang = "ar";
+        paragraph.dir = "rtl";
+      }
+
+      lessonContent.appendChild(paragraph);
     }
-
-    lessonContent.appendChild(paragraph);
-  }
-});
-
-
-    lessonContent.appendChild(heading);
-    lessonContent.appendChild(paragraph);
   });
 
   document.getElementById("quizHeading").textContent =
@@ -1427,7 +1400,6 @@ lessonSections.forEach((item, index) => {
   });
 }
 
-
 function updateProgressDisplay() {
   const prefix = activePathway + "-week-";
 
@@ -1449,7 +1421,6 @@ function updateProgressDisplay() {
     count + " of " + totalWeeks +
     " weeks completed (" + percent + "%)";
 }
-
 
 /* SAVE STUDENT PROGRESS */
 async function saveWeekProgress() {
@@ -1500,7 +1471,6 @@ async function saveWeekProgress() {
   }
 }
 
-
 async function loadProgress() {
   if (!supabaseClient || !currentUser) return;
 
@@ -1531,13 +1501,11 @@ async function loadProgress() {
     renderWeekSelectors();
     renderLesson();
     updateProgressDisplay();
-
   } catch (error) {
     document.getElementById("authMessage").textContent =
       "Could not load progress. Please check your connection.";
   }
 }
-
 
 /* STUDENT ACCOUNT */
 function setAuthView(user) {
@@ -1623,6 +1591,7 @@ async function initialiseAuth() {
 
   if (
     !EDUCATION_SUPABASE_PUBLISHABLE_KEY ||
+    EDUCATION_SUPABASE_PUBLISHABLE_KEY === "XXXX" ||
     EDUCATION_SUPABASE_PUBLISHABLE_KEY.includes("REPLACE_WITH_YOUR")
   ) {
     document.getElementById("authMessage").textContent =
@@ -1728,7 +1697,6 @@ document.getElementById("completeWeek").addEventListener("click", async () => {
   await saveWeekProgress();
 });
 
-
 document.getElementById("nextWeek").addEventListener("click", () => {
   const totalWeeks = getWeeks().length;
 
@@ -1783,7 +1751,7 @@ initialiseAuth();
 <script src="education-assessments.js"></script>
 <script src="education-audio.js"></script>
 <script src="education-exam-audio.js"></script>
-  <script src="education-writing-aid.js"></script>
+<script src="education-writing-aid.js"></script>
 <script src="education-certificates.js"></script>
 <script src="education-certificate-gallery.js"></script>
 <script src="education-signatures.js"></script>
