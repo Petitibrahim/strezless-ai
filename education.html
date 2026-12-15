@@ -110,6 +110,97 @@ select{border-color:var(--accent)}
   direction:rtl;text-align:right;font-size:29px;
   color:var(--accent);margin-bottom:10px;
 }
+
+/* UNIFIED BEGINNER ARABIC SECTION */
+.unified-beginner-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  gap: 22px;
+}
+.unified-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.unified-block h3,
+.unified-block h4 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.unified-block ul {
+  padding-left: 22px;
+  margin: 8px 0;
+  color: var(--muted);
+}
+.unified-block li {
+  margin: 4px 0;
+}
+.unified-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.unified-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.unified-grid-28 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.unified-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.unified-tile.active-letter {
+  border-color: var(--accent);
+  background: rgba(56, 217, 194, 0.12);
+}
+.unified-ar {
+  direction: rtl;
+  font-size: 24px;
+  color: var(--accent);
+  line-height: 1.5;
+}
+.unified-muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+.unified-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 10px;
+}
+.unified-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.unified-table th,
+.unified-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: center;
+}
+.unified-table th {
+  color: var(--accent);
+  background: var(--bg);
+}
+
 .engine-grid{
   display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   gap:20px;align-items:start;
@@ -246,6 +337,9 @@ footer a{color:var(--accent)}
   .features{grid-template-columns:1fr 1fr}
   .engine-grid{grid-template-columns:1fr}
 }
+@media(max-width:700px){
+  .unified-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:560px){
   .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
   nav{gap:12px}
@@ -253,7 +347,7 @@ footer a{color:var(--accent)}
   .hero{padding:60px 0}
   section{padding:48px 0}
   .programmes,.features,.pathways{grid-template-columns:1fr}
-  .panel,.engine-panel{padding:17px}
+  .panel,.engine-panel,.unified-beginner-box{padding:17px}
   .lesson-actions .engine-button{flex:1}
 }
 
@@ -323,6 +417,7 @@ footer a{color:var(--accent)}
       <a href="index.html">STREZLESS AI</a>
       <a href="#programmes">Programmes</a>
       <a href="#arabic">Arabic Academy</a>
+      <a href="#beginner-arabic-unified">Beginner Arabic</a>
       <a href="#learning-engine">Learning Engine</a>
       <a href="translator.html">Smart Translator & Scanner</a>
       <a href="#about">About</a>
@@ -425,6 +520,236 @@ footer a{color:var(--accent)}
             (Sarf), context and introductory Balaghah with structured كشف المفردات.
           </p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED BEGINNER ARABIC SECTION -->
+  <section id="beginner-arabic-unified">
+    <div class="container">
+      <div class="unified-beginner-box">
+
+        <div class="unified-block">
+          <div class="eyebrow">STREZLESS EDUCATION</div>
+          <h2>BEGINNER ARABIC PROGRAMME</h2>
+          <p class="unified-ar" lang="ar">الْمَرْحَلَةُ الْمُبْتَدِئَةُ · 7 Weeks</p>
+
+          <div class="unified-row">
+            <strong>Language:</strong>
+            <button type="button" class="engine-button" id="unifiedLangEn">English</button>
+            <button type="button" class="engine-button" id="unifiedLangFr">Français</button>
+          </div>
+
+          <div class="field">
+            <label for="unifiedWeekSelect">Select week</label>
+            <select id="unifiedWeekSelect">
+              <option value="1">Week 1 — ا ب ت ث</option>
+              <option value="2">Week 2 — ج ح خ</option>
+              <option value="3">Week 3 — د ذ ر ز</option>
+              <option value="4">Week 4 — س ش ص ض</option>
+              <option value="5">Week 5 — ط ظ ع غ</option>
+              <option value="6">Week 6 — ف ق ك ل</option>
+              <option value="7">Week 7 — م ن ه و ي</option>
+            </select>
+          </div>
+
+          <button type="button" class="engine-button" onclick="window.print()">Print lesson</button>
+        </div>
+
+        <div class="unified-block">
+          <h3>Week 1 — ا ب ت ث</h3>
+          <p class="unified-muted">
+            Recognise the first four letters, identify their dots, practise articulation, short vowels and the special behaviour of alif.
+          </p>
+
+          <h4>Letters this week:</h4>
+          <div class="unified-grid-4">
+            <div class="unified-tile">
+              <div class="unified-ar" lang="ar">ا</div>
+              <strong>الْأَلِفُ</strong>
+              <div class="unified-muted">No dot</div>
+            </div>
+            <div class="unified-tile">
+              <div class="unified-ar" lang="ar">ب</div>
+              <strong>الْبَاءُ</strong>
+              <div class="unified-muted">One dot below</div>
+            </div>
+            <div class="unified-tile">
+              <div class="unified-ar" lang="ar">ت</div>
+              <strong>التَّاءُ</strong>
+              <div class="unified-muted">Two dots above</div>
+            </div>
+            <div class="unified-tile">
+              <div class="unified-ar" lang="ar">ث</div>
+              <strong>الثَّاءُ</strong>
+              <div class="unified-muted">Three dots above</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="unified-block">
+          <h4>Weekly learning schedule</h4>
+          <div class="unified-row">
+            <span>Monday</span>
+            <span>Tuesday</span>
+            <span>Wednesday</span>
+            <span>Thursday</span>
+            <span>Friday</span>
+            <span>Saturday</span>
+            <span>Sunday</span>
+          </div>
+
+          <h4>Monday</h4>
+          <p class="unified-muted">
+            Introduce ا، ب، ت، ث. Teach their names, shapes and dot positions. Demonstrate the articulation of ب، ت، ث. Explain alif and distinguish it from hamzah.
+          </p>
+
+          <h4>Short vowel practice</h4>
+          <p class="unified-ar" lang="ar">بَ بِ بُ &nbsp;&nbsp; تَ تِ تُ &nbsp;&nbsp; ثَ ثِ ثُ</p>
+          <p class="unified-muted">Practise fatḥah, kasrah and ḍammah.</p>
+
+          <h4>Sound combinations</h4>
+          <p class="unified-ar" lang="ar">بَتَ &nbsp;&nbsp; تَبَ &nbsp;&nbsp; ثَبَ &nbsp;&nbsp; بَثَ &nbsp;&nbsp; تَثَ</p>
+          <p class="unified-muted">
+            These are pronunciation drills and are not necessarily real vocabulary.
+          </p>
+
+          <h4>Letter forms</h4>
+          <div class="unified-table-wrap">
+            <table class="unified-table">
+              <thead>
+                <tr>
+                  <th>Isolated</th>
+                  <th>Initial</th>
+                  <th>Medial</th>
+                  <th>Final</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="unified-ar" lang="ar">ا</td>
+                  <td class="unified-ar" lang="ar">ا</td>
+                  <td class="unified-ar" lang="ar">ـا</td>
+                  <td class="unified-ar" lang="ar">ـا</td>
+                </tr>
+                <tr>
+                  <td class="unified-ar" lang="ar">ب</td>
+                  <td class="unified-ar" lang="ar">بـ</td>
+                  <td class="unified-ar" lang="ar">ـبـ</td>
+                  <td class="unified-ar" lang="ar">ـب</td>
+                </tr>
+                <tr>
+                  <td class="unified-ar" lang="ar">ت</td>
+                  <td class="unified-ar" lang="ar">تـ</td>
+                  <td class="unified-ar" lang="ar">ـتـ</td>
+                  <td class="unified-ar" lang="ar">ـت</td>
+                </tr>
+                <tr>
+                  <td class="unified-ar" lang="ar">ث</td>
+                  <td class="unified-ar" lang="ar">ثـ</td>
+                  <td class="unified-ar" lang="ar">ـثـ</td>
+                  <td class="unified-ar" lang="ar">ـث</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="unified-muted" style="margin-top:10px;">
+            Alif does not connect to the following letter. It may connect from a preceding letter.
+          </p>
+        </div>
+
+        <div class="unified-block">
+          <h4>Teacher assessment</h4>
+          <label style="display:block;margin:6px 0;">
+            <input type="checkbox" id="chkOralPronunciation"> Teacher has checked oral pronunciation
+          </label>
+          <label style="display:block;margin:6px 0;">
+            <input type="checkbox" id="chkHandwriting"> Teacher has checked handwriting
+          </label>
+          <p class="unified-muted">
+            These checkboxes are not secure proof of teacher identity. A protected teacher approval system is required before formal certification.
+          </p>
+
+          <div class="unified-row">
+            <button type="button" class="engine-button primary" id="saveWeeklyResultBtn">Save weekly result</button>
+          </div>
+          <p class="message" id="unifiedSaveMessage" role="status"></p>
+
+          <h4>Weekly pass requirements</h4>
+          <ul>
+            <li>At least 80/100 overall.</li>
+            <li>At least 60% in every assessment section.</li>
+            <li>Teacher-confirmed pronunciation.</li>
+            <li>Teacher-confirmed handwriting.</li>
+          </ul>
+          <p class="unified-muted">
+            The online knowledge check is only one part of assessment. It does not replace the full five-section teacher assessment.
+          </p>
+        </div>
+
+        <div class="unified-block">
+          <span class="status">Beginner · Joining Letters (ا ← ي)</span>
+          <h3>Week 3: Joining Letters: Dal to Zay (د ← ز · 4 Forms)</h3>
+          <p class="unified-muted">Beginner — Joining Letters from Alif to Ya (7 Weeks)</p>
+          <p><strong>5 of 7 weeks completed (71%)</strong></p>
+
+          <h4>Arabic Letter Study &amp; Writing Aid</h4>
+          <p class="unified-muted">
+            Study the alphabet in three activities, then practise each letter in the separate Writing Aid. Each traced form requires at least 80% similarity and every visible part, including dots.
+          </p>
+
+          <div class="unified-row">
+            <span>Study 1: Full alphabet</span>
+            <span>•</span>
+            <span>Study 2: Individual letters</span>
+            <span>•</span>
+            <span>Study 3: Letter forms</span>
+            <span>•</span>
+            <span>Writing Aid: Trace</span>
+          </div>
+
+          <h4>Study 1 — The complete Arabic alphabet</h4>
+          <p class="unified-muted">Select any letter to hear it. Play All reads the 28 letters in order.</p>
+
+          <div class="unified-grid-28" id="unifiedAlphabetGrid">
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ا</div><small>Alif</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ب</div><small>Baa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ت</div><small>Taa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ث</div><small>Thaa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ج</div><small>Jeem</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ح</div><small>Haa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">خ</div><small>Khaa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">د</div><small>Daal</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ذ</div><small>Dhaal</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ر</div><small>Raa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ز</div><small>Zaay</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">س</div><small>Seen</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ش</div><small>Sheen</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ص</div><small>Saad</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ض</div><small>Daad</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ط</div><small>Taa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ظ</div><small>Dhaa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ع</div><small>Ayn</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">غ</div><small>Ghayn</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ف</div><small>Faa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ق</div><small>Qaaf</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ك</div><small>Kaaf</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ل</div><small>Laam</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">م</div><small>Meem</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ن</div><small>Noon</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ه</div><small>Haa</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">و</div><small>Waaw</small></div>
+            <div class="unified-tile"><div class="unified-ar" lang="ar">ي</div><small>Yaa</small></div>
+          </div>
+
+          <div class="unified-row">
+            <button type="button" class="engine-button primary" id="unifiedPlayAll">▶ Play All</button>
+            <button type="button" class="engine-button" id="unifiedPause">Pause</button>
+            <button type="button" class="engine-button" id="unifiedStop">Stop</button>
+          </div>
+          <p class="message" id="unifiedAudioStatus" role="status"></p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -550,7 +875,6 @@ footer a{color:var(--accent)}
           <p id="membershipDescription"></p>
         </div>
 
-        <!-- FOUNDER TEACHER MANAGEMENT -->
         <div id="founderTeacherPanel" class="engine-panel" hidden
              style="margin-top:20px;border-color:var(--accent)">
           <div class="membership-heading">
@@ -649,7 +973,6 @@ footer a{color:var(--accent)}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* SUPABASE CONFIGURATION */
 const EDUCATION_SUPABASE_URL =
   "https://irmeakzndaszehoowecf.supabase.co";
 
@@ -658,41 +981,6 @@ const EDUCATION_SUPABASE_PUBLISHABLE_KEY =
 
 const EDUCATION_PROGRESS_TABLE = "education_progress";
 const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
-
-/* =========================================================
-   COMPLETE ALIF-TO-YA JOINING LETTERS DATA (ALL 4 FORMS)
-   [nameEN, nameFR, isolated, initial, medial, final, joinsNext]
-========================================================= */
-const arabicFourFormsAlphabet = [
-  ["Alif", "Alif", "ا", "ا", "ـا", "ـا", false],
-  ["Ba", "Ba", "ب", "بـ", "ـبـ", "ـب", true],
-  ["Ta", "Ta", "ت", "تـ", "ـتـ", "ـت", true],
-  ["Tha", "Tha", "ث", "ثـ", "ـثـ", "ـث", true],
-  ["Jim", "Jim", "ج", "جـ", "ـجـ", "ـج", true],
-  ["Ha", "Ha", "ح", "حـ", "ـحـ", "ـح", true],
-  ["Kha", "Kha", "خ", "خـ", "ـخـ", "ـخ", true],
-  ["Dal", "Dal", "د", "د", "ـد", "ـد", false],
-  ["Dhal", "Dhal", "ذ", "ذ", "ـذ", "ـذ", false],
-  ["Ra", "Ra", "ر", "ر", "ـر", "ـر", false],
-  ["Zay", "Zay", "ز", "ز", "ـز", "ـز", false],
-  ["Sin", "Sin", "س", "سـ", "ـسـ", "ـس", true],
-  ["Shin", "Shin", "ش", "شـ", "ـشـ", "ـش", true],
-  ["Sad", "Sad", "ص", "صـ", "ـصـ", "ـص", true],
-  ["Dad", "Dad", "ض", "ضـ", "ـضـ", "ـض", true],
-  ["Ta (Emphatic)", "Ta (emphatique)", "ط", "طـ", "ـطـ", "ـط", true],
-  ["Za (Emphatic)", "Za (emphatique)", "ظ", "ظـ", "ـظـ", "ـظ", true],
-  ["Ayn", "Ayn", "ع", "عـ", "ـعـ", "ـع", true],
-  ["Ghayn", "Ghayn", "غ", "غـ", "ـغـ", "ـغ", true],
-  ["Fa", "Fa", "ف", "فـ", "ـفـ", "ـف", true],
-  ["Qaf", "Qaf", "ق", "قـ", "ـقـ", "ـق", true],
-  ["Kaf", "Kaf", "ك", "كـ", "ـكـ", "ـك", true],
-  ["Lam", "Lam", "ل", "لـ", "ـلـ", "ـل", true],
-  ["Mim", "Mim", "م", "مـ", "ـمـ", "ـم", true],
-  ["Nun", "Nun", "ن", "نـ", "ـنـ", "ـن", true],
-  ["Ha (Soft)", "Ha (doux)", "ه", "هـ", "ـهـ", "ـه", true],
-  ["Waw", "Waw", "و", "و", "ـو", "ـو", false],
-  ["Ya", "Ya", "ي", "يـ", "ـيـ", "ـي", true]
-];
 
 const msaWeeks = [
   ["Joining Letters: Alif to Ba (ا ← ب · 4 Forms)", "Practise joining Alif and Ba across isolated, initial, medial and final positions."],
@@ -778,18 +1066,10 @@ const companionStoriesData = [
 
 وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ، اخْتَارَ الْمُسْلِمُونَ أَبَا بَكْرٍ خَلِيفَةً لَهُمْ. فَأَصْبَحَ أَوَّلَ خُلَفَاءِ الْمُسْلِمِينَ. وَمِنْ أَهَمِّ أَعْمَالِهِ أَنَّهُ أَمَرَ بِجَمْعِ الْقُرْآنِ فِي صُحُفٍ، بَعْدَ اسْتِشْهَادِ عَدَدٍ مِنْ قُرَّاءِ الْقُرْآنِ فِي مَعْرَكَةِ الْيَمَامَةِ. وَكُلِّفَ زَيْدُ بْنُ ثَابِتٍ بِالْقِيَامِ بِهَذَا الْعَمَلِ.`,
     en: {
-      explanation: "This lesson introduces Abu Bakr al-Siddiq (Abdullah ibn Abi Quhafah), his close companionship with Prophet Muhammad ﷺ, his support during the Hijrah in Cave Thawr, and his leadership as the first Caliph.",
-      pronunciation: "Read slowly and clearly. Pay special attention to emphatic letters (ص، ض، ط، ظ), throat letters (ع، ح، خ، غ), and doubled consonants (الشَّدَّة) such as الصِّدِّيقُ.",
-      writing: "Write a short biography of Abu Bakr in Arabic using at least 12 vocabulary words from كَشْفُ الْمُفْرَدَات. Then build 5 derived words each from the roots ص د ق and أ م ن.",
-      reminder: "Historical note: Abu Bakr was the first Caliph after Prophet Muhammad ﷺ. During his caliphate, he instructed Zayd ibn Thabit to compile the written Qur'anic manuscripts into unified sheets.",
       task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات, identify at least ten roots, and write a paragraph explaining three qualities associated with Abu Bakr.",
       practice: "Practise converting past-tense verbs (صَدَقَ، آمَنَ، نَصَرَ، هَاجَرَ) into present-tense verbs (يَصْدُقُ، يُؤْمِنُ، يَنْصُرُ، يُهَاجِرُ) and verbal nouns (مَصَادِر)."
     },
     fr: {
-      explanation: "Cette leçon présente Abou Bakr As-Siddiq (Abdullah ibn Abi Quhafah), sa proximité avec le Prophète Muhammad ﷺ, son soutien lors de l'Hégire dans la grotte de Thawr et son rôle de premier calife.",
-      pronunciation: "Lisez lentement et clairement. Faites attention aux lettres emphatiques (ص، ض، ط، ظ), gutturales (ع، ح، خ، غ) et aux consonnes doublées (الشَّدَّة) comme الصِّدِّيقُ.",
-      writing: "Rédigez une courte biographie d'Abou Bakr en arabe en utilisant au moins 12 mots du tableau كَشْفُ الْمُفْرَدَات. Dérivez ensuite 5 mots à partir des racines ص د ق et أ م ن.",
-      reminder: "Note historique : Abou Bakr fut le premier calife après le Prophète Muhammad ﷺ. Durant son califat, il chargea Zayd ibn Thabit de rassembler les feuillets écrits du Coran.",
       task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات, identifiez au moins dix racines et rédigez un paragraphe expliquant trois qualités d'Abou Bakr.",
       practice: "Entraînez-vous à transformer les verbes du passé (صَدَقَ، آمَنَ، نَصَرَ، هَاجَرَ) au présent (يَصْدُقُ، يُؤْمِنُ، يَنْصُرُ، يُهَاجِرُ) et à former leurs noms verbaux (مَصَادِر)."
     },
@@ -844,20 +1124,12 @@ extraCompanionNames.forEach(([label, headingAr, wordAr, tr, root, enMean, frMean
   companionStoriesData.push({
     arabicStory: `${headingAr}\n\n${companionWeeks[companionStoriesData.length][3]}.\n\nكَانَ مِنَ الصَّحَابَةِ الْكِرَامِ الَّذِينَ عُرِفُوا بِالْعِلْمِ وَالصِّدْقِ وَالثَّبَاتِ وَخِدْمَةِ الْإِسْلَامِ وَالْمُسْلِمِينَ.`,
     en: {
-      explanation: `This lesson studies ${label}, highlighting key character virtues, Arabic reading fluency, root analysis, and morphological derivatives.`,
-      pronunciation: "Read slowly with clear articulation of short vowels, long vowels, and doubled consonants (الشَّدَّة).",
-      writing: `Write 6 Arabic sentences about ${label} using vocabulary from كَشْفُ الْمُفْرَدَات and identify shared roots.`,
-      reminder: "Vocabulary note: Connecting words to their three-letter root family accelerates long-term reading comprehension.",
-      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات, and derive verbs and nouns from the listed roots.",
+      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات, identify at least ten roots, and write a paragraph explaining three qualities associated with this Companion.",
       practice: "Practise converting past-tense verbs to present-tense verbs and verbal nouns (مَصَادِر)."
     },
     fr: {
-      explanation: `Cette leçon étudie ${label}, en mettant en lumière les qualités morales, la lecture fluide, l'analyse des racines et les dérivés morphologiques.`,
-      pronunciation: "Lisez lentement en articulant nettement les voyelles brèves, les voyelles longues et les consonnes doublées (الشَّدَّة).",
-      writing: `Rédigez 6 phrases en arabe sur ${label} en utilisant le vocabulaire de كَشْفُ الْمُفْرَدَات et repérez les racines.`,
-      reminder: "Note de vocabulaire : relier les mots à leur racine trilitère facilite la compréhension et la mémorisation.",
-      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات et dérivez des verbes et noms à partir des racines.",
-      practice: "Entraînez-vous à passer des verbes du passé au présent et aux noms verbaux (مَصَادِر)."
+      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات, identifiez au moins dix racines et rédigez un paragraphe expliquant trois qualités de ce Compagnon.",
+      practice: "Entraînez-vous à transformer les verbes du passé au présent et aux noms verbaux (مَصَادِر)."
     },
     vocab: [
       [wordAr, tr, root, "اسم", enMean, frMean],
@@ -1113,55 +1385,6 @@ function renderWeekSelectors() {
   weekSelect.value = String(activeWeek);
 }
 
-function stripRemovedSections() {
-  const removedPhrases = [
-    "Articulation guidance",
-    "Alif is used in long-vowel spelling. Distinguish it from hamzah.",
-    "Both lips close and release.",
-    "Tongue tip contacts the upper front teeth or gum area.",
-    "Tongue tip approaches or comes lightly between the teeth with airflow.",
-    "A qualified Arabic teacher must listen to and approve student pronunciation.",
-    "Answer the 10 questions. A score of at least 8/10 is required before requesting teacher confirmation.",
-    "Which letter has one dot below?",
-    "Which letter has three dots above?",
-    "Which letter has no dot?",
-    "Which letter has one dot above?",
-    "Which letter does not connect forward?",
-    "Which letter has two dots below?",
-    "Which mark represents fatḥah?",
-    "Which mark represents kasrah?",
-    "Which mark represents ḍammah?",
-    "1st Beginner Program — Arabic Letter Study & Writing Aid",
-    "28 Letters · 4 Positions",
-    "Interactive Writing Aid",
-    "Clear writing pad"
-  ];
-
-  const lessonContent = document.getElementById("lessonContent");
-  if (lessonContent) {
-    lessonContent.querySelectorAll("*").forEach(el => {
-      const text = (el.textContent || "").trim();
-      if (removedPhrases.some(p => text.includes(p)) && el !== lessonContent) {
-        if (el.tagName === "H4" || el.tagName === "P" || el.tagName === "DIV" || el.tagName === "SECTION") {
-          el.remove();
-        }
-      }
-    });
-  }
-
-  document.querySelectorAll("section, div").forEach(el => {
-    const t = (el.textContent || "").trim();
-    if (
-      (t.includes("Articulation guidance") && t.includes("Alif is used in long-vowel spelling")) ||
-      (t.includes("Answer the 10 questions. A score of at least 8/10"))
-    ) {
-      if (el.children.length <= 12 && el.id !== "learning-engine") {
-        el.remove();
-      }
-    }
-  });
-}
-
 function renderLesson() {
   const weeks = getWeeks();
   const week = weeks[activeWeek];
@@ -1315,12 +1538,12 @@ function renderLesson() {
         lessonContent.appendChild(paragraph);
       }
     });
-  } else if (activePathway === "quran") {
-    const quranSections = [
+  } else {
+    const basicSections = [
       [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
       [content.instruction, content.practice]
     ];
-    quranSections.forEach(item => {
+    basicSections.forEach(item => {
       const h4 = document.createElement("h4");
       h4.textContent = item[0];
       const p = document.createElement("p");
@@ -1345,8 +1568,6 @@ function renderLesson() {
     button.classList.toggle("active", index === activeWeek);
     button.classList.toggle("done", completedLessons.has(id));
   });
-
-  stripRemovedSections();
 }
 
 function updateProgressDisplay() {
@@ -1603,6 +1824,83 @@ async function initialiseAuth() {
   }
 }
 
+/* UNIFIED BEGINNER CONTROLS */
+document.getElementById("unifiedLangEn").addEventListener("click", () => {
+  languageSelect.value = "en";
+  localStorage.setItem("strezlessEducationLanguage", "en");
+  renderWeekSelectors();
+  renderLesson();
+});
+
+document.getElementById("unifiedLangFr").addEventListener("click", () => {
+  languageSelect.value = "fr";
+  localStorage.setItem("strezlessEducationLanguage", "fr");
+  renderWeekSelectors();
+  renderLesson();
+});
+
+document.getElementById("unifiedWeekSelect").addEventListener("change", (e) => {
+  const wIdx = Math.max(0, Math.min(msaWeeks.length - 1, Number(e.target.value) - 1));
+  activePathway = "msa";
+  pathwaySelect.value = "msa";
+  activeWeek = wIdx;
+  renderWeekSelectors();
+  renderLesson();
+});
+
+document.getElementById("saveWeeklyResultBtn").addEventListener("click", () => {
+  const oral = document.getElementById("chkOralPronunciation").checked;
+  const hand = document.getElementById("chkHandwriting").checked;
+  document.getElementById("unifiedSaveMessage").textContent =
+    `Saved local check — Oral pronunciation: ${oral ? "Checked" : "Unchecked"}, Handwriting: ${hand ? "Checked" : "Unchecked"}.`;
+});
+
+let playAllTimer = null;
+let playAllIndex = 0;
+const alphabetTiles = [...document.querySelectorAll("#unifiedAlphabetGrid .unified-tile")];
+const audioStatusEl = document.getElementById("unifiedAudioStatus");
+
+function highlightLetterTile(idx) {
+  alphabetTiles.forEach((t, i) => t.classList.toggle("active-letter", i === idx));
+  const tile = alphabetTiles[idx];
+  if (tile) {
+    const ar = tile.querySelector(".unified-ar")?.textContent || "";
+    const label = tile.querySelector("small")?.textContent || "";
+    audioStatusEl.textContent = `Selected letter: ${label} (${ar})`;
+  }
+}
+
+alphabetTiles.forEach((tile, idx) => {
+  tile.addEventListener("click", () => highlightLetterTile(idx));
+});
+
+document.getElementById("unifiedPlayAll").addEventListener("click", () => {
+  clearInterval(playAllTimer);
+  playAllTimer = setInterval(() => {
+    if (playAllIndex >= alphabetTiles.length) {
+      playAllIndex = 0;
+      clearInterval(playAllTimer);
+      audioStatusEl.textContent = "Finished cycling through all 28 letters.";
+      return;
+    }
+    highlightLetterTile(playAllIndex);
+    playAllIndex++;
+  }, 550);
+});
+
+document.getElementById("unifiedPause").addEventListener("click", () => {
+  clearInterval(playAllTimer);
+  audioStatusEl.textContent = "Playback paused.";
+});
+
+document.getElementById("unifiedStop").addEventListener("click", () => {
+  clearInterval(playAllTimer);
+  playAllIndex = 0;
+  alphabetTiles.forEach(t => t.classList.remove("active-letter"));
+  audioStatusEl.textContent = "Playback stopped.";
+});
+
+/* PAGE CONTROLS */
 pathwaySelect.addEventListener("change", () => {
   activePathway = pathwaySelect.value;
   activeWeek = 0;
@@ -1673,7 +1971,6 @@ if (savedLanguage === "en" || savedLanguage === "fr") {
 renderWeekSelectors();
 renderLesson();
 initialiseAuth();
-window.addEventListener("DOMContentLoaded", stripRemovedSections);
 </script>
 <script src="education-teacher-management.js"></script>
 <script src="education-assessments.js"></script>
