@@ -9,106 +9,264 @@
 
 <style>
 :root {
-  --bg:#07111f;
-  --surface:#101e30;
-  --surface2:#14263b;
-  --accent:#38d9c2;
-  --text:#f4f8fc;
-  --muted:#a9b8c9;
-  --border:rgba(255,255,255,.1);
+  --bg: #07111f;
+  --surface: #101e30;
+  --surface2: #14263b;
+  --accent: #38d9c2;
+  --text: #f4f8fc;
+  --muted: #a9b8c9;
+  --border: rgba(255, 255, 255, 0.1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.7;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:3px;
+
+html {
+  scroll-behavior: smooth;
 }
-.container{width:min(1120px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(7,17,31,.97);
-  border-bottom:1px solid var(--border);
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
 }
-.navbar{
-  min-height:72px;display:flex;align-items:center;
-  justify-content:space-between;gap:18px;flex-wrap:wrap;
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.logo{font-size:20px;font-weight:800;letter-spacing:1px}
-.logo span{color:var(--accent)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{font-size:13px;color:var(--muted)}
-nav a:hover{color:var(--accent)}
-.hero{
-  padding:85px 0;text-align:center;
-  background:radial-gradient(ellipse at top,rgba(56,217,194,.14),transparent 65%);
+
+button,
+input,
+select {
+  font: inherit;
 }
-.eyebrow{
-  color:var(--accent);font-size:12px;font-weight:800;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:15px;
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-h1{font-size:clamp(36px,7vw,64px);line-height:1.12;margin-bottom:20px}
-h1 span{color:var(--accent)}
-.hero p,.section-heading p{
-  color:var(--muted);max-width:720px;margin:0 auto 25px;
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
 }
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.button{
-  display:inline-block;padding:12px 20px;border-radius:8px;
-  font-size:14px;font-weight:700;
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 17, 31, 0.97);
+  border-bottom: 1px solid var(--border);
 }
-.primary{background:var(--accent);color:#07111f}
-.secondary{border:1px solid var(--accent);color:var(--accent)}
-section{padding:65px 0}
-.section-heading{text-align:center;margin-bottom:32px}
-.section-heading h2{font-size:clamp(26px,4vw,37px);margin-bottom:10px}
-.panel{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:15px;padding:24px;min-width:0;
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
 }
-.language-panel{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:18px;flex-wrap:wrap;
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
-.language-panel p,.muted{color:var(--muted);font-size:14px}
-select,input{
-  background:var(--bg);color:var(--text);
-  border:1px solid var(--border);border-radius:8px;padding:12px;
-  max-width:100%;
+
+.logo span {
+  color: var(--accent);
 }
-select{border-color:var(--accent)}
-.programmes,.features{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
 }
-.features{grid-template-columns:repeat(4,1fr)}
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:14px;padding:23px;
+
+nav a {
+  font-size: 13px;
+  color: var(--muted);
 }
-.card h3{margin:8px 0}
-.card p{font-size:14px;color:var(--muted)}
-.card-icon{font-size:30px}
-.status{
-  display:inline-block;color:var(--accent);
-  border:1px solid rgba(56,217,194,.35);
-  border-radius:20px;padding:4px 10px;font-size:11px;
+
+nav a:hover {
+  color: var(--accent);
 }
-.pathways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.pathway{
-  background:var(--surface2);border:1px solid var(--border);
-  border-radius:14px;padding:24px;
+
+.hero {
+  padding: 85px 0;
+  text-align: center;
+  background: radial-gradient(ellipse at top, rgba(56, 217, 194, 0.14), transparent 65%);
 }
-.pathway p{color:var(--muted);font-size:14px}
-.arabic{
-  direction:rtl;text-align:right;font-size:29px;
-  color:var(--accent);margin-bottom:10px;
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.hero p,
+.section-heading p {
+  color: var(--muted);
+  max-width: 720px;
+  margin: 0 auto 25px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.primary {
+  background: var(--accent);
+  color: #07111f;
+}
+
+.secondary {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+section {
+  padding: 65px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  font-size: clamp(26px, 4vw, 37px);
+  margin-bottom: 10px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.language-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.language-panel p,
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+select,
+input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  max-width: 100%;
+}
+
+select {
+  border-color: var(--accent);
+}
+
+.programmes,
+.features,
+.pathways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.features {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.card h3 {
+  margin: 8px 0;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.card-icon {
+  font-size: 30px;
+}
+
+.status {
+  display: inline-block;
+  color: var(--accent);
+  border: 1px solid rgba(56, 217, 194, 0.35);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.pathway {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.pathway p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.arabic {
+  direction: rtl;
+  text-align: right;
+  font-size: 29px;
+  color: var(--accent);
+  margin-bottom: 10px;
 }
 
 /* UNIFIED BEGINNER ARABIC SECTION */
@@ -120,25 +278,30 @@ select{border-color:var(--accent)}
   display: grid;
   gap: 22px;
 }
+
 .unified-block {
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px;
 }
+
 .unified-block h3,
 .unified-block h4 {
   color: var(--accent);
   margin-bottom: 10px;
 }
+
 .unified-block ul {
   padding-left: 22px;
   margin: 8px 0;
   color: var(--muted);
 }
+
 .unified-block li {
   margin: 4px 0;
 }
+
 .unified-row {
   display: flex;
   flex-wrap: wrap;
@@ -146,209 +309,405 @@ select{border-color:var(--accent)}
   align-items: center;
   margin: 10px 0;
 }
+
 .unified-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 12px 0;
 }
+
 .unified-grid-28 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   gap: 8px;
   margin: 12px 0;
 }
+
 .unified-tile {
   background: var(--bg);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px;
   text-align: center;
   cursor: pointer;
 }
+
 .unified-tile.active-letter {
   border-color: var(--accent);
   background: rgba(56, 217, 194, 0.12);
 }
+
 .unified-ar {
   direction: rtl;
   font-size: 24px;
   color: var(--accent);
   line-height: 1.5;
 }
+
 .unified-muted {
   color: var(--muted);
   font-size: 14px;
 }
+
 .unified-table-wrap {
   width: 100%;
   overflow-x: auto;
   margin-top: 10px;
 }
+
 .unified-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
 }
+
 .unified-table th,
 .unified-table td {
   border: 1px solid var(--border);
   padding: 8px 10px;
   text-align: center;
 }
+
 .unified-table th {
   color: var(--accent);
   background: var(--bg);
 }
 
-.engine-grid{
-  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-  gap:20px;align-items:start;
-}
-.engine-panel{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:15px;padding:22px;min-width:0;
-}
-.engine-panel h3{margin-bottom:12px}
-.field{display:grid;gap:7px;margin:14px 0}
-.field label{font-size:13px;color:var(--muted)}
-.field select,.field input{width:100%}
-.week-list{display:grid;gap:9px;max-height:570px;overflow:auto}
-.week-button{
-  text-align:left;width:100%;padding:13px;
-  color:var(--text);background:var(--surface2);
-  border:1px solid var(--border);border-radius:9px;cursor:pointer;
-}
-.week-button.active{border-color:var(--accent)}
-.week-button small{display:block;color:var(--muted);font-size:11px}
-.week-button.done::after{content:" ✓";color:var(--accent);font-weight:bold}
-.lesson-content{color:var(--muted);overflow-wrap:anywhere}
-.lesson-content h4{color:var(--text);margin:17px 0 6px}
-.lesson-content p{margin:8px 0;white-space:pre-line}
-.lesson-content ul{padding-left:22px;margin:8px 0}
-.lesson-content li{margin:5px 0}
-.lesson-content .arabic-example{
-  direction:rtl;text-align:right;color:var(--accent);
-  font-size:25px;padding:12px;background:var(--surface2);
-  border-radius:8px;white-space:normal;
-}
-.lesson-content .arabic-story-box{
-  direction:rtl;text-align:right;color:var(--text);
-  font-size:21px;line-height:2.05;padding:18px;background:var(--surface2);
-  border:1px solid rgba(56,217,194,.28);border-radius:10px;
-  white-space:pre-line;
+/* ADVANCED MORPHOLOGY (الصرف والنحو) */
+.morphology-root-card {
+  background: var(--surface2);
+  border: 1px solid rgba(56, 217, 194, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
 }
 
-.lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.engine-button{
-  padding:10px 14px;border:1px solid var(--accent);
-  border-radius:8px;background:transparent;color:var(--accent);
-  font-weight:700;cursor:pointer;
+.morphology-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0 16px;
 }
-.engine-button.primary{background:var(--accent);color:#07111f}
-.engine-button:disabled{opacity:.5;cursor:not-allowed}
-.progress-track{
-  height:9px;background:var(--surface2);
-  border-radius:20px;overflow:hidden;margin:10px 0;
+
+.morphology-meta strong {
+  color: var(--text);
 }
-.progress-fill{height:100%;width:0;background:var(--accent);transition:width .2s}
-.quiz{
-  background:var(--surface2);padding:15px;
-  border-radius:10px;margin:14px 0;
+
+.morphology-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
 }
-.quiz label{display:block;margin:9px 0;color:var(--muted)}
-.quiz input{margin-right:7px}
-.message{color:var(--accent);font-size:13px;margin-top:12px;min-height:22px}
-.auth-fields{display:grid;gap:10px;margin-top:14px}
-.auth-fields input{width:100%}
-.notice{
-  background:rgba(56,217,194,.07);
-  border-left:3px solid var(--accent);
-  padding:15px;border-radius:0 8px 8px 0;
-  color:var(--muted);font-size:13px;margin-top:22px;
+
+.morphology-subpanel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
 }
-.membership-panel{
-  background:rgba(56,217,194,.07);
-  border:1px solid rgba(56,217,194,.3);
-  border-radius:12px;
-  padding:16px;
-  margin-top:16px;
+
+.morphology-subpanel h5 {
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-size: 15px;
 }
-.membership-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:7px;
+
+.morphology-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
 }
-.membership-label{
-  display:inline-block;
-  padding:4px 10px;
-  border-radius:20px;
-  border:1px solid rgba(56,217,194,.4);
-  color:var(--accent);
-  font-size:11px;
-  font-weight:700;
+
+.morphology-table th,
+.morphology-table td {
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
 }
-.membership-panel p{
-  color:var(--muted);
-  font-size:13px;
+
+.morphology-table th {
+  background: var(--surface);
+  color: var(--accent);
 }
-.vocab-toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:10px 0 8px;
+
+.ar-cell {
+  direction: rtl;
+  text-align: right !important;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
 }
-.vocab-toolbar input{
-  flex:1;
-  min-width:220px;
-  padding:9px 12px;
-  font-size:13px;
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
 }
-.vocab-stats-pill{
-  background:rgba(56,217,194,.12);
-  border:1px solid rgba(56,217,194,.35);
-  color:var(--accent);
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:700;
+
+.engine-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  min-width: 0;
 }
-.learning-model{
-  text-align:center;background:var(--surface);
-  border:1px solid var(--border);border-radius:16px;padding:30px;
+
+.engine-panel h3 {
+  margin-bottom: 12px;
 }
-.learning-model p{color:var(--muted);margin:12px auto;max-width:750px}
-footer{
-  border-top:1px solid var(--border);padding:25px 0;
-  text-align:center;color:var(--muted);font-size:13px;
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
 }
-footer a{color:var(--accent)}
-[hidden]{display:none!important}
-@media(max-width:900px){
-  .pathways{grid-template-columns:1fr}
+
+.field label {
+  font-size: 13px;
+  color: var(--muted);
 }
-@media(max-width:800px){
-  .programmes{grid-template-columns:1fr 1fr}
-  .features{grid-template-columns:1fr 1fr}
-  .engine-grid{grid-template-columns:1fr}
+
+.field select,
+.field input {
+  width: 100%;
 }
-@media(max-width:700px){
-  .unified-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.week-list {
+  display: grid;
+  gap: 9px;
+  max-height: 570px;
+  overflow: auto;
 }
-@media(max-width:560px){
-  .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
-  nav{gap:12px}
-  nav a{font-size:12px}
-  .hero{padding:60px 0}
-  section{padding:48px 0}
-  .programmes,.features,.pathways{grid-template-columns:1fr}
-  .panel,.engine-panel,.unified-beginner-box{padding:17px}
-  .lesson-actions .engine-button{flex:1}
+
+.week-button {
+  text-align: left;
+  width: 100%;
+  padding: 13px;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.week-button.active {
+  border-color: var(--accent);
+}
+
+.week-button small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.week-button.done::after {
+  content: " ✓";
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.lesson-content {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.lesson-content h4 {
+  color: var(--text);
+  margin: 17px 0 6px;
+}
+
+.lesson-content p {
+  margin: 8px 0;
+  white-space: pre-line;
+}
+
+.lesson-content .arabic-example {
+  direction: rtl;
+  text-align: right;
+  color: var(--accent);
+  font-size: 25px;
+  padding: 12px;
+  background: var(--surface2);
+  border-radius: 8px;
+  white-space: normal;
+}
+
+.lesson-content .arabic-story-box {
+  direction: rtl;
+  text-align: right;
+  color: var(--text);
+  font-size: 21px;
+  line-height: 2.05;
+  padding: 18px;
+  background: var(--surface2);
+  border: 1px solid rgba(56, 217, 194, 0.28);
+  border-radius: 10px;
+  white-space: pre-line;
+}
+
+.lesson-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.engine-button {
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.engine-button.primary {
+  background: var(--accent);
+  color: #07111f;
+}
+
+.engine-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.progress-track {
+  height: 9px;
+  background: var(--surface2);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.message {
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 22px;
+}
+
+.auth-fields {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.auth-fields input {
+  width: 100%;
+}
+
+.notice {
+  background: rgba(56, 217, 194, 0.07);
+  border-left: 3px solid var(--accent);
+  padding: 15px;
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.membership-panel {
+  background: rgba(56, 217, 194, 0.07);
+  border: 1px solid rgba(56, 217, 194, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.membership-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.membership-label {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(56, 217, 194, 0.4);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.membership-panel p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.vocab-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+
+.vocab-toolbar input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.vocab-stats-pill {
+  background: rgba(56, 217, 194, 0.12);
+  border: 1px solid rgba(56, 217, 194, 0.35);
+  color: var(--accent);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.learning-model {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.learning-model p {
+  color: var(--muted);
+  margin: 12px auto;
+  max-width: 750px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .arabic-vocabulary-wrapper {
@@ -396,6 +755,67 @@ footer a{color:var(--accent)}
   white-space: nowrap;
 }
 
+@media (max-width: 900px) {
+  .pathways,
+  .morphology-subgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .programmes,
+  .features,
+  .engine-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .unified-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    padding: 14px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  .programmes,
+  .features,
+  .pathways {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .engine-panel,
+  .unified-beginner-box {
+    padding: 17px;
+  }
+
+  .lesson-actions .engine-button {
+    flex: 1;
+  }
+}
+
 @media (max-width: 600px) {
   .arabic-vocabulary-table {
     font-size: 12px;
@@ -413,13 +833,13 @@ footer a{color:var(--accent)}
 <header>
   <div class="container navbar">
     <a class="logo" href="index.html">STREZLESS <span>EDUCATION</span></a>
-    <nav>
+    <nav aria-label="Primary navigation">
       <a href="index.html">STREZLESS AI</a>
       <a href="#programmes">Programmes</a>
       <a href="#arabic">Arabic Academy</a>
       <a href="#beginner-arabic-unified">Beginner Arabic</a>
       <a href="#learning-engine">Learning Engine</a>
-      <a href="translator.html">Smart Translator & Scanner</a>
+      <a href="translator.html">Smart Translator &amp; Scanner</a>
       <a href="#about">About</a>
     </nav>
   </div>
@@ -508,8 +928,9 @@ footer a{color:var(--accent)}
           <h3>2. Intermediate — 30 Companions (30 Weeks)</h3>
           <p>
             Build reading comprehension, sentence structure and root-family
-            vocabulary through all 30 Companions' biographies and كشف المفردات
-            targeting 15,000+ words, roots and derivatives (500 words/week).
+            vocabulary through all 30 Companions' biographies, Advanced
+            Morphology (لَفْظٌ &amp; ضَرْبٌ), and كشف المفردات targeting 15,000+
+            words, roots and derivatives (500 words/week).
           </p>
         </article>
         <article class="pathway">
@@ -536,7 +957,7 @@ footer a{color:var(--accent)}
 
           <div class="unified-row">
             <strong>Language:</strong>
-            <button type="button" class="engine-button" id="unifiedLangEn">English</button>
+            <button type="button" class="engine-button primary" id="unifiedLangEn">English</button>
             <button type="button" class="engine-button" id="unifiedLangFr">Français</button>
           </div>
 
@@ -557,8 +978,8 @@ footer a{color:var(--accent)}
         </div>
 
         <div class="unified-block">
-          <h3>Week 1 — ا ب ت ث</h3>
-          <p class="unified-muted">
+          <h3 id="unifiedWeekHeading">Week 1 — ا ب ت ث</h3>
+          <p class="unified-muted" id="unifiedWeekSummary">
             Recognise the first four letters, identify their dots, practise articulation, short vowels and the special behaviour of alif.
           </p>
 
@@ -689,9 +1110,9 @@ footer a{color:var(--accent)}
 
         <div class="unified-block">
           <span class="status">Beginner · Joining Letters (ا ← ي)</span>
-          <h3>Week 3: Joining Letters: Dal to Zay (د ← ز · 4 Forms)</h3>
+          <h3 id="unifiedActiveWeekTitle">Week 1: Joining Letters: Alif to Ba (ا ← ب · 4 Forms)</h3>
           <p class="unified-muted">Beginner — Joining Letters from Alif to Ya (7 Weeks)</p>
-          <p><strong>5 of 7 weeks completed (71%)</strong></p>
+          <p id="unifiedCompletionSummary"><strong>0 of 7 weeks completed (0%)</strong></p>
 
           <h4>Arabic Letter Study &amp; Writing Aid</h4>
           <p class="unified-muted">
@@ -712,34 +1133,34 @@ footer a{color:var(--accent)}
           <p class="unified-muted">Select any letter to hear it. Play All reads the 28 letters in order.</p>
 
           <div class="unified-grid-28" id="unifiedAlphabetGrid">
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ا</div><small>Alif</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ب</div><small>Baa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ت</div><small>Taa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ث</div><small>Thaa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ج</div><small>Jeem</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ح</div><small>Haa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">خ</div><small>Khaa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">د</div><small>Daal</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ذ</div><small>Dhaal</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ر</div><small>Raa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ز</div><small>Zaay</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">س</div><small>Seen</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ش</div><small>Sheen</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ص</div><small>Saad</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ض</div><small>Daad</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ط</div><small>Taa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ظ</div><small>Dhaa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ع</div><small>Ayn</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">غ</div><small>Ghayn</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ف</div><small>Faa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ق</div><small>Qaaf</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ك</div><small>Kaaf</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ل</div><small>Laam</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">م</div><small>Meem</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ن</div><small>Noon</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ه</div><small>Haa</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">و</div><small>Waaw</small></div>
-            <div class="unified-tile"><div class="unified-ar" lang="ar">ي</div><small>Yaa</small></div>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ا</span><small>Alif</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ب</span><small>Baa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ت</span><small>Taa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ث</span><small>Thaa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ج</span><small>Jeem</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ح</span><small>Haa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">خ</span><small>Khaa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">د</span><small>Daal</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ذ</span><small>Dhaal</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ر</span><small>Raa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ز</span><small>Zaay</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">س</span><small>Seen</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ش</span><small>Sheen</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ص</span><small>Saad</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ض</span><small>Daad</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ط</span><small>Taa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ظ</span><small>Dhaa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ع</span><small>Ayn</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">غ</span><small>Ghayn</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ف</span><small>Faa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ق</span><small>Qaaf</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ك</span><small>Kaaf</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ل</span><small>Laam</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">م</span><small>Meem</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ن</span><small>Noon</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ه</span><small>Haa</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">و</span><small>Waaw</small></button>
+            <button type="button" class="unified-tile"><span class="unified-ar" lang="ar" style="display:block">ي</span><small>Yaa</small></button>
           </div>
 
           <div class="unified-row">
@@ -785,7 +1206,7 @@ footer a{color:var(--accent)}
       <div class="notice">
         <strong>Development transparency:</strong>
         The structured weekly roadmaps, four-form joining letter reference (Alif to Ya),
-        كَشْفُ الْمُفْرَدَات tables and interactive weekly study checks are provided here.
+        كَشْفُ الْمُفْرَدَات tables, Advanced Morphology tables (لَفْظٌ &amp; ضَرْبٌ) and interactive weekly study checks are provided here.
         Advanced AI tutoring, generated audio, speech assessment and a full multimedia
         lesson library are future development stages.
       </div>
@@ -879,8 +1300,7 @@ footer a{color:var(--accent)}
              style="margin-top:20px;border-color:var(--accent)">
           <div class="membership-heading">
             <h3>Founder — Teacher Management</h3>
-            <button class="engine-button" type="button"
-                    id="refreshTeacherAccounts">
+            <button class="engine-button" type="button" id="refreshTeacherAccounts">
               Refresh accounts
             </button>
           </div>
@@ -904,8 +1324,7 @@ footer a{color:var(--accent)}
           <h3 style="margin-top:24px">Teachers</h3>
           <div id="teacherList"></div>
 
-          <p class="message" id="teacherManagementMessage"
-             role="status"></p>
+          <p class="message" id="teacherManagementMessage" role="status"></p>
         </div>
 
         <div class="auth-fields">
@@ -973,12 +1392,8 @@ footer a{color:var(--accent)}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const EDUCATION_SUPABASE_URL =
-  "https://irmeakzndaszehoowecf.supabase.co";
-
-const EDUCATION_SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
-
+const EDUCATION_SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
+const EDUCATION_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 const EDUCATION_PROGRESS_TABLE = "education_progress";
 const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
 
@@ -993,63 +1408,63 @@ const msaWeeks = [
 ];
 
 const quranWeeks = [
-  ["Introduction to Qur'anic Arabic","Understand the aims and structure of Qur'anic Arabic study."],
-  ["Arabic word categories","Distinguish nouns, verbs and particles."],
-  ["Essential Qur'anic vocabulary I","Build a foundation of frequently encountered words."],
-  ["Essential Qur'anic vocabulary II","Recognise common particles and expressions."],
-  ["Pronouns in Qur'anic Arabic","Recognise attached and independent pronouns."],
-  ["Demonstratives and relative words","Recognise words that point to or connect meanings."],
-  ["Root letters and word families","Understand the importance of Arabic roots."],
-  ["Introduction to Sarf","Understand basic morphology."],
-  ["Past and present verb forms","Recognise common verb forms."],
-  ["Verb subjects and attached pronouns","Recognise who performs an action."],
-  ["Derived verb patterns","Recognise introductory verb patterns."],
-  ["Introduction to Nahw","Understand the basic structure of Arabic sentences."],
-  ["Nominal sentences","Analyse Mubtada and Khabar."],
-  ["Verbal sentences","Analyse basic verbal sentence structure."],
-  ["Nominative, accusative and genitive","Recognise the basic grammatical cases."],
-  ["Prepositions and genitive structures","Understand common prepositional phrases."],
-  ["Idafah constructions","Recognise possessive and descriptive noun structures."],
-  ["Adjectives and agreement","Understand basic adjective relationships."],
-  ["Particles and their effects","Recognise selected grammatical particles."],
-  ["Sentence analysis practice","Apply vocabulary, Sarf and Nahw together."],
-  ["Context and meaning","Understand why context matters in interpretation."],
-  ["Introduction to Balaghah","Understand the purpose of Arabic eloquence."],
-  ["Guided passage analysis","Combine the main skills learned so far."],
-  ["Review and final assessment","Demonstrate foundational Qur'anic Arabic analysis skills."]
+  ["Introduction to Qur'anic Arabic", "Understand the aims and structure of Qur'anic Arabic study."],
+  ["Arabic word categories", "Distinguish nouns, verbs and particles."],
+  ["Essential Qur'anic vocabulary I", "Build a foundation of frequently encountered words."],
+  ["Essential Qur'anic vocabulary II", "Recognise common particles and expressions."],
+  ["Pronouns in Qur'anic Arabic", "Recognise attached and independent pronouns."],
+  ["Demonstratives and relative words", "Recognise words that point to or connect meanings."],
+  ["Root letters and word families", "Understand the importance of Arabic roots."],
+  ["Introduction to Sarf", "Understand basic morphology."],
+  ["Past and present verb forms", "Recognise common verb forms."],
+  ["Verb subjects and attached pronouns", "Recognise who performs an action."],
+  ["Derived verb patterns", "Recognise introductory verb patterns."],
+  ["Introduction to Nahw", "Understand the basic structure of Arabic sentences."],
+  ["Nominal sentences", "Analyse Mubtada and Khabar."],
+  ["Verbal sentences", "Analyse basic verbal sentence structure."],
+  ["Nominative, accusative and genitive", "Recognise the basic grammatical cases."],
+  ["Prepositions and genitive structures", "Understand common prepositional phrases."],
+  ["Idafah constructions", "Recognise possessive and descriptive noun structures."],
+  ["Adjectives and agreement", "Understand basic adjective relationships."],
+  ["Particles and their effects", "Recognise selected grammatical particles."],
+  ["Sentence analysis practice", "Apply vocabulary, Sarf and Nahw together."],
+  ["Context and meaning", "Understand why context matters in interpretation."],
+  ["Introduction to Balaghah", "Understand the purpose of Arabic eloquence."],
+  ["Guided passage analysis", "Combine the main skills learned so far."],
+  ["Review and final assessment", "Demonstrate foundational Qur'anic Arabic analysis skills."]
 ];
 
 const companionWeeks = [
-  ["Abu Bakr al-Siddiq (أَبُو بَكْرٍ الصِّدِّيقُ)","Understand faith, loyalty, sacrifice and trustworthy leadership.","Comprendre la foi, la loyauté, le sacrifice et le leadership digne de confiance.","أَبُو بَكْرٍ الصِّدِّيقُ صَاحِبُ رَسُولِ اللَّهِ ﷺ"],
-  ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)","Understand justice, accountability, consultation and responsible governance.","Comprendre la justice, la responsabilité, la consultation et la gouvernance équitable.","عُمَرُ بْنُ الْخَطَّابِ مِثَالٌ فِي الْعَدْلِ وَالْمَسْؤُولِيَّةِ"],
-  ["Uthman ibn Affan (عُثْمَانُ بْنُ عَفَّانَ)","Understand modesty, generosity, service and the preservation of the Qur'an.","Comprendre la pudeur, la générosité, le service et la préservation du Coran.","عُثْمَانُ بْنُ عَفَّانَ ذُو النُّورَيْنِ"],
-  ["Ali ibn Abi Talib (عَلِيُّ بْنُ أَبِي طَالِبٍ)","Explore knowledge, courage, eloquence, wisdom and family responsibility.","Explorer la science, le courage, l'éloquence, la sagesse et la responsabilité familiale.","عَلِيُّ بْنُ أَبِي طَالِبٍ مِنْ أَهْلِ بَيْتِ النَّبِيِّ ﷺ"],
-  ["Khadijah bint Khuwaylid (خَدِيجَةُ بِنْتُ خُوَيْلِدٍ)","Understand faith, sacrifice, emotional support and steadfastness.","Comprendre la foi, le sacrifice, le soutien moral et la constance.","خَدِيجَةُ بِنْتُ خُوَيْلِدٍ أَوَّلُ مَنْ آمَنَ بِالرَّسُولِ ﷺ"],
-  ["Hamzah ibn Abd al-Muttalib (حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ)","Explore courage, sacrifice and defending the vulnerable.","Explorer le courage, le sacrifice et la défense des plus vulnérables.","حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ مِنْ شُهَدَاءِ أُحُدٍ"],
-  ["Fatimah bint Muhammad (فَاطِمَةُ بِنْتُ مُحَمَّدٍ)","Understand family values, patience, dignity and devotion.","Comprendre les valeurs familiales, la patience, la dignité et le dévouement.","فَاطِمَةُ بِنْتُ مُحَمَّدٍ مِنْ أَهْلِ بَيْتِهِ ﷺ"],
-  ["Anas ibn Malik (أَنَسُ بْنُ مَالِكٍ)","Understand service, learning, memory and lifelong companionship.","Comprendre le service, l'apprentissage, la mémoire et le compagnonnage durable.","أَنَسُ بْنُ مَالِكٍ خَدَمَ رَسُولَ اللَّهِ ﷺ"],
-  ["Abu Ayyub al-Ansari (أَبُو أَيُّوبَ الْأَنْصَارِيُّ)","Understand hospitality, generosity and commitment to community.","Comprendre l'hospitalité, la générosité et l'engagement envers la communauté.","أَبُو أَيُّوبَ الْأَنْصَارِيُّ أَكْرَمَ رَسُولَ اللَّهِ ﷺ فِي الْمَدِينَةِ"],
-  ["Bilal ibn Rabah (بِلَالُ بْنُ رَبَاحٍ)","Understand steadfast faith, patience under persecution and human dignity.","Comprendre la foi inébranlable, la patience face à l'épreuve et la dignité humaine.","بِلَالُ بْنُ رَبَاحٍ مُؤَذِّنُ رَسُولِ اللَّهِ ﷺ"],
-  ["Salman al-Farisi (سَلْمَانُ الْفَارِسِيُّ)","Understand the search for truth, perseverance and strategic wisdom.","Comprendre la recherche de la vérité, la persévérance et la sagesse stratégique.","سَلْمَانُ الْفَارِسِيُّ رَحَلَ فِي طَلَبِ الْحَقِّ"],
-  ["Asma bint Abi Bakr (أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ)","Understand courage, resourcefulness and family support during the Hijrah.","Comprendre le courage, l'ingéniosité et le soutien familial durant l'Hégire.","أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ ذَاتُ النِّطَاقَيْنِ"],
-  ["Abdullah ibn Mas'ud (عَبْدُ اللَّهِ بْنُ مَسْعُودٍ)","Understand Qur'anic recitation, scholarship, humility and teaching.","Comprendre la récitation coranique, l'érudition, l'humilité et l'enseignement.","عَبْدُ اللَّهِ بْنُ مَسْعُودٍ مِنْ أَهْلِ الْعِلْمِ وَالْقُرْآنِ"],
-  ["Khabbab ibn al-Aratt (خَبَّابُ بْنُ الْأَرَتِّ)","Understand patience, perseverance and steadfastness under hardship.","Comprendre la patience, la persévérance et la fermeté dans l'adversité.","خَبَّابُ بْنُ الْأَرَتِّ صَبَرَ عَلَى الْأَذَى"],
-  ["Suhayb al-Rumi (صُهَيْبٌ الرُّومِيُّ)","Understand sacrifice, migration and prioritizing faith over wealth.","Comprendre le sacrifice, la migration et la priorité donnée à la foi sur les biens.","صُهَيْبٌ الرُّومِيُّ ضَحَّى فِي سَبِيلِ دِينِهِ"],
-  ["Abu Dharr al-Ghifari (أَبُو ذَرٍّ الْغِفَارِيُّ)","Understand simplicity, truthfulness, humility and social responsibility.","Comprendre la simplicité, la véracité, l'humilité et la responsabilité sociale.","أَبُو ذَرٍّ الْغِفَارِيُّ عُرِفَ بِالصِّدْقِ وَالزُّهْدِ"],
-  ["Umm Salamah (أُمُّ سَلَمَةَ)","Understand wisdom, patience, migration and thoughtful counsel.","Comprendre la sagesse, la patience, l'émigration et le conseil avisé.","أُمُّ سَلَمَةَ امْرَأَةٌ حَكِيمَةٌ صَابِرَةٌ"],
-  ["Mus'ab ibn Umayr (مُصْعَبُ بْنُ عُمَيْرٍ)","Understand teaching, sacrifice, communication and community building.","Comprendre l'enseignement, le sacrifice, la communication et la construction communautaire.","مُصْعَبُ بْنُ عُمَيْرٍ دَاعِيَةٌ وَمُعَلِّمٌ"],
-  ["Talhah ibn Ubaydillah (طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ)","Understand generosity, loyalty and bravery in protecting the community.","Comprendre la générosité, la loyauté et la bravoure dans la protection de la communauté.","طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ مِنَ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ"],
-  ["Al-Zubayr ibn al-Awwam (الزُّبَيْرُ بْنُ الْعَوَّامِ)","Explore early faith, courage, trustworthiness and family devotion.","Explorer la foi précoce, le courage, la loyauté et le dévouement familial.","الزُّبَيْرُ بْنُ الْعَوَّامِ حَوَارِيُّ رَسُولِ اللَّهِ ﷺ"],
-  ["Abd al-Rahman ibn Awf (عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ)","Understand ethical commerce, self-reliance and charitable generosity.","Comprendre le commerce éthique, l'autonomie et la générosité charitable.","عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ التَّاجِرُ الْأَمِينُ الْكَرِيمُ"],
-  ["Sa'd ibn Abi Waqqas (سَعْدُ بْنُ أَبِي وَقَّاصٍ)","Understand filial respect, answered supplication and disciplined leadership.","Comprendre le respect filial, l'invocation exaucée et le leadership discipliné.","سَعْدُ بْنُ أَبِي وَقَّاصٍ مُسْتَجَابُ الدَّعْوَةِ"],
-  ["Sa'id ibn Zayd (سَعِيدُ بْنُ زَيْدٍ)","Explore upright character, early acceptance of truth and steadfastness.","Explorer la droiture morale, l'adhésion précoce à la vérité et la constance.","سَعِيدُ بْنُ زَيْدٍ مِنَ السَّابِقِينَ الْأَوَّلِينَ"],
-  ["Abu Ubaydah ibn al-Jarrah (أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ)","Understand trustworthiness, gentleness, humility and moral integrity.","Comprendre la fiabilité, la douceur, l'humilité et l'intégrité morale.","أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ أَمِينُ هَذِهِ الْأُمَّةِ"],
-  ["A'ishah bint Abi Bakr (عَائِشَةُ بِنْتُ أَبِي بَكْرٍ)","Understand scholarship, memory, jurisprudence and teaching future generations.","Comprendre l'érudition, la mémoire, la jurisprudence et la transmission du savoir.","عَائِشَةُ بِنْتُ أَبِي بَكْرٍ فَقِيهَةٌ وَمُعَلِّمَةٌ"],
-  ["Mu'adh ibn Jabal (مُعَاذُ بْنُ جَبَلٍ)","Understand deep legal insight, teaching methodology and gentle guidance.","Comprendre la compréhension profonde du droit, la pédagogie et la douceur dans l'enseignement.","مُعَاذُ بْنُ جَبَلٍ أَعْلَمُ الْأُمَّةِ بِالْحَلَالِ وَالْحَرَامِ"],
-  ["Zayd ibn Thabit (زَيْدُ بْنُ ثَابِتٍ)","Understand literacy, language mastery, accuracy and compiling the Qur'an.","Comprendre l'écriture, la maîtrise des langues, la précision et la compilation du Coran.","زَيْدُ بْنُ ثَابِتٍ كَاتِبُ الْوَحْيِ وَجَامِعُ الْقُرْآنِ"],
-  ["Ammar ibn Yasir (عَمَّارُ بْنُ يَاسِرٍ)","Understand family resilience, sincerity and unwavering faith under trial.","Comprendre la résilience familiale, la sincérité et la foi inébranlable dans l'épreuve.","عَمَّارُ بْنُ يَاسِرٍ صَبَرَ مَعَ أُسْرَتِهِ عَلَى الْبَلَاءِ"],
-  ["Ja'far ibn Abi Talib (جَعْفَرُ بْنُ أَبِي طَالِبٍ)","Understand eloquent advocacy, compassion for the poor and diplomacy.","Comprendre l'éloquence, la compassion envers les pauvres et la diplomatie.","جَعْفَرُ بْنُ أَبِي طَالِبٍ أَبُو الْمَسَاكِينِ"],
-  ["Abu Hurayrah (أَبُو هُرَيْرَةَ)","Understand dedication to memorization, preserving prophetic traditions and gratitude.","Comprendre le dévouement à la mémorisation, la préservation des traditions prophétiques et la gratitude.","أَبُو هُرَيْرَةَ حَافِظُ الْحَدِيثِ وَصَاحِبُ الْعِلْمِ"]
+  ["Abu Bakr al-Siddiq (أَبُو بَكْرٍ الصِّدِّيقُ)", "Understand faith, loyalty, sacrifice and trustworthy leadership.", "Comprendre la foi, la loyauté, le sacrifice et le leadership digne de confiance.", "أَبُو بَكْرٍ الصِّدِّيقُ صَاحِبُ رَسُولِ اللَّهِ ﷺ"],
+  ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)", "Understand justice, accountability, consultation and responsible governance.", "Comprendre la justice, la responsabilité, la consultation et la gouvernance équitable.", "عُمَرُ بْنُ الْخَطَّابِ مِثَالٌ فِي الْعَدْلِ وَالْمَسْؤُولِيَّةِ"],
+  ["Uthman ibn Affan (عُثْمَانُ بْنُ عَفَّانَ)", "Understand modesty, generosity, service and the preservation of the Qur'an.", "Comprendre la pudeur, la générosité, le service et la préservation du Coran.", "عُثْمَانُ بْنُ عَفَّانَ ذُو النُّورَيْنِ"],
+  ["Ali ibn Abi Talib (عَلِيُّ بْنُ أَبِي طَالِبٍ)", "Explore knowledge, courage, eloquence, wisdom and family responsibility.", "Explorer la science, le courage, l'éloquence, la sagesse et la responsabilité familiale.", "عَلِيُّ بْنُ أَبِي طَالِبٍ مِنْ أَهْلِ بَيْتِ النَّبِيِّ ﷺ"],
+  ["Khadijah bint Khuwaylid (خَدِيجَةُ بِنْتُ خُوَيْلِدٍ)", "Understand faith, sacrifice, emotional support and steadfastness.", "Comprendre la foi, le sacrifice, le soutien moral et la constance.", "خَدِيجَةُ بِنْتُ خُوَيْلِدٍ أَوَّلُ مَنْ آمَنَ بِالرَّسُولِ ﷺ"],
+  ["Hamzah ibn Abd al-Muttalib (حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ)", "Explore courage, sacrifice and defending the vulnerable.", "Explorer le courage, le sacrifice et la défense des plus vulnérables.", "حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ مِنْ شُهَدَاءِ أُحُدٍ"],
+  ["Fatimah bint Muhammad (فَاطِمَةُ بِنْتُ مُحَمَّدٍ)", "Understand family values, patience, dignity and devotion.", "Comprendre les valeurs familiales, la patience, la dignité et le dévouement.", "فَاطِمَةُ بِنْتُ مُحَمَّدٍ مِنْ أَهْلِ بَيْتِهِ ﷺ"],
+  ["Anas ibn Malik (أَنَسُ بْنُ مَالِكٍ)", "Understand service, learning, memory and lifelong companionship.", "Comprendre le service, l'apprentissage, la mémoire et le compagnonnage durable.", "أَنَسُ بْنُ مَالِكٍ خَدَمَ رَسُولَ اللَّهِ ﷺ"],
+  ["Abu Ayyub al-Ansari (أَبُو أَيُّوبَ الْأَنْصَارِيُّ)", "Understand hospitality, generosity and commitment to community.", "Comprendre l'hospitalité, la générosité et l'engagement envers la communauté.", "أَبُو أَيُّوبَ الْأَنْصَارِيُّ أَكْرَمَ رَسُولَ اللَّهِ ﷺ فِي الْمَدِينَةِ"],
+  ["Bilal ibn Rabah (بِلَالُ بْنُ رَبَاحٍ)", "Understand steadfast faith, patience under persecution and human dignity.", "Comprendre la foi inébranlable, la patience face à l'épreuve et la dignité humaine.", "بِلَالُ بْنُ رَبَاحٍ مُؤَذِّنُ رَسُولِ اللَّهِ ﷺ"],
+  ["Salman al-Farisi (سَلْمَانُ الْفَارِسِيُّ)", "Understand the search for truth, perseverance and strategic wisdom.", "Comprendre la recherche de la vérité, la persévérance et la sagesse stratégique.", "سَلْمَانُ الْفَارِسِيُّ رَحَلَ فِي طَلَبِ الْحَقِّ"],
+  ["Asma bint Abi Bakr (أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ)", "Understand courage, resourcefulness and family support during the Hijrah.", "Comprendre le courage, l'ingéniosité et le soutien familial durant l'Hégire.", "أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ ذَاتُ النِّطَاقَيْنِ"],
+  ["Abdullah ibn Mas'ud (عَبْدُ اللَّهِ بْنُ مَسْعُودٍ)", "Understand Qur'anic recitation, scholarship, humility and teaching.", "Comprendre la récitation coranique, l'érudition, l'humilité et l'enseignement.", "عَبْدُ اللَّهِ بْنُ مَسْعُودٍ مِنْ أَهْلِ الْعِلْمِ وَالْقُرْآنِ"],
+  ["Khabbab ibn al-Aratt (خَبَّابُ بْنُ الْأَرَتِّ)", "Understand patience, perseverance and steadfastness under hardship.", "Comprendre la patience, la persévérance et la fermeté dans l'adversité.", "خَبَّابُ بْنُ الْأَرَتِّ صَبَرَ عَلَى الْأَذَى"],
+  ["Suhayb al-Rumi (صُهَيْبٌ الرُّومِيُّ)", "Understand sacrifice, migration and prioritizing faith over wealth.", "Comprendre le sacrifice, la migration et la priorité donnée à la foi sur les biens.", "صُهَيْبٌ الرُّومِيُّ ضَحَّى فِي سَبِيلِ دِينِهِ"],
+  ["Abu Dharr al-Ghifari (أَبُو ذَرٍّ الْغِفَارِيُّ)", "Understand simplicity, truthfulness, humility and social responsibility.", "Comprendre la simplicité, la véracité, l'humilité et la responsabilité sociale.", "أَبُو ذَرٍّ الْغِفَارِيُّ عُرِفَ بِالصِّدْقِ وَالزُّهْدِ"],
+  ["Umm Salamah (أُمُّ سَلَمَةَ)", "Understand wisdom, patience, migration and thoughtful counsel.", "Comprendre la sagesse, la patience, l'émigration et le conseil avisé.", "أُمُّ سَلَمَةَ امْرَأَةٌ حَكِيمَةٌ صَابِرَةٌ"],
+  ["Mus'ab ibn Umayr (مُصْعَبُ بْنُ عُمَيْرٍ)", "Understand teaching, sacrifice, communication and community building.", "Comprendre l'enseignement, le sacrifice, la communication et la construction communautaire.", "مُصْعَبُ بْنُ عُمَيْرٍ دَاعِيَةٌ وَمُعَلِّمٌ"],
+  ["Talhah ibn Ubaydillah (طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ)", "Understand generosity, loyalty and bravery in protecting the community.", "Comprendre la générosité, la loyauté et la bravoure dans la protection de la communauté.", "طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ مِنَ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ"],
+  ["Al-Zubayr ibn al-Awwam (الزُّبَيْرُ بْنُ الْعَوَّامِ)", "Explore early faith, courage, trustworthiness and family devotion.", "Explorer la foi précoce, le courage, la loyauté et le dévouement familial.", "الزُّبَيْرُ بْنُ الْعَوَّامِ حَوَارِيُّ رَسُولِ اللَّهِ ﷺ"],
+  ["Abd al-Rahman ibn Awf (عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ)", "Understand ethical commerce, self-reliance and charitable generosity.", "Comprendre le commerce éthique, l'autonomie et la générosité charitable.", "عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ التَّاجِرُ الْأَمِينُ الْكَرِيمُ"],
+  ["Sa'd ibn Abi Waqqas (سَعْدُ بْنُ أَبِي وَقَّاصٍ)", "Understand filial respect, answered supplication and disciplined leadership.", "Comprendre le respect filial, l'invocation exaucée et le leadership discipliné.", "سَعْدُ بْنُ أَبِي وَقَّاصٍ مُسْتَجَابُ الدَّعْوَةِ"],
+  ["Sa'id ibn Zayd (سَعِيدُ بْنُ زَيْدٍ)", "Explore upright character, early acceptance of truth and steadfastness.", "Explorer la droiture morale, l'adhésion précoce à la vérité et la constance.", "سَعِيدُ بْنُ زَيْدٍ مِنَ السَّابِقِينَ الْأَوَّلِينَ"],
+  ["Abu Ubaydah ibn al-Jarrah (أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ)", "Understand trustworthiness, gentleness, humility and moral integrity.", "Comprendre la fiabilité, la douceur, l'humilité et l'intégrité morale.", "أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ أَمِينُ هَذِهِ الْأُمَّةِ"],
+  ["A'ishah bint Abi Bakr (عَائِشَةُ بِنْتُ أَبِي بَكْرٍ)", "Understand scholarship, memory, jurisprudence and teaching future generations.", "Comprendre l'érudition, la mémoire, la jurisprudence et la transmission du savoir.", "عَائِشَةُ بِنْتُ أَبِي بَكْرٍ فَقِيهَةٌ وَمُعَلِّمَةٌ"],
+  ["Mu'adh ibn Jabal (مُعَاذُ بْنُ جَبَلٍ)", "Understand deep legal insight, teaching methodology and gentle guidance.", "Comprendre la compréhension profonde du droit, la pédagogie et la douceur dans l'enseignement.", "مُعَاذُ بْنُ جَبَلٍ أَعْلَمُ الْأُمَّةِ بِالْحَلَالِ وَالْحَرَامِ"],
+  ["Zayd ibn Thabit (زَيْدُ بْنُ ثَابِتٍ)", "Understand literacy, language mastery, accuracy and compiling the Qur'an.", "Comprendre l'écriture, la maîtrise des langues, la précision et la compilation du Coran.", "زَيْدُ بْنُ ثَابِتٍ كَاتِبُ الْوَحْيِ وَجَامِعُ الْقُرْآنِ"],
+  ["Ammar ibn Yasir (عَمَّارُ بْنُ يَاسِرٍ)", "Understand family resilience, sincerity and unwavering faith under trial.", "Comprendre la résilience familiale, la sincérité et la foi inébranlable dans l'épreuve.", "عَمَّارُ بْنُ يَاسِرٍ صَبَرَ مَعَ أُسْرَتِهِ عَلَى الْبَلَاءِ"],
+  ["Ja'far ibn Abi Talib (جَعْفَرُ بْنُ أَبِي طَالِبٍ)", "Understand eloquent advocacy, compassion for the poor and diplomacy.", "Comprendre l'éloquence, la compassion envers les pauvres et la diplomatie.", "جَعْفَرُ بْنُ أَبِي طَالِبٍ أَبُو الْمَسَاكِينِ"],
+  ["Abu Hurayrah (أَبُو هُرَيْرَةَ)", "Understand dedication to memorization, preserving prophetic traditions and gratitude.", "Comprendre le dévouement à la mémorisation, la préservation des traditions prophétiques et la gratitude.", "أَبُو هُرَيْرَةَ حَافِظُ الْحَدِيثِ وَصَاحِبُ الْعِلْمِ"]
 ];
 
 const companionStoriesData = [
@@ -1066,98 +1481,382 @@ const companionStoriesData = [
 
 وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ، اخْتَارَ الْمُسْلِمُونَ أَبَا بَكْرٍ خَلِيفَةً لَهُمْ. فَأَصْبَحَ أَوَّلَ خُلَفَاءِ الْمُسْلِمِينَ. وَمِنْ أَهَمِّ أَعْمَالِهِ أَنَّهُ أَمَرَ بِجَمْعِ الْقُرْآنِ فِي صُحُفٍ، بَعْدَ اسْتِشْهَادِ عَدَدٍ مِنْ قُرَّاءِ الْقُرْآنِ فِي مَعْرَكَةِ الْيَمَامَةِ. وَكُلِّفَ زَيْدُ بْنُ ثَابِتٍ بِالْقِيَامِ بِهَذَا الْعَمَلِ.`,
     en: {
-      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات, identify at least ten roots, and write a paragraph explaining three qualities associated with Abu Bakr.",
-      practice: "Practise converting past-tense verbs (صَدَقَ، آمَنَ، نَصَرَ، هَاجَرَ) into present-tense verbs (يَصْدُقُ، يُؤْمِنُ، يَنْصُرُ، يُهَاجِرُ) and verbal nouns (مَصَادِر)."
+      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات and Advanced Morphology (لَفْظٌ & ضَرْبٌ), identify at least ten roots, and write a paragraph explaining three qualities associated with Abu Bakr.",
+      practice: "Practise converting past-tense verbs (لَفَظَ، ضَرَبَ، صَدَقَ، آمَنَ) into present-tense verbs (يَلْفِظُ، يَضْرِبُ، يَصْدُقُ، يُؤْمِنُ) and verbal nouns (مَصَادِر)."
     },
     fr: {
-      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات, identifiez au moins dix racines et rédigez un paragraphe expliquant trois qualités d'Abou Bakr.",
-      practice: "Entraînez-vous à transformer les verbes du passé (صَدَقَ، آمَنَ، نَصَرَ، هَاجَرَ) au présent (يَصْدُقُ، يُؤْمِنُ، يَنْصُرُ، يُهَاجِرُ) et à former leurs noms verbaux (مَصَادِر)."
+      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات et la morphologie avancée (لَفْظٌ & ضَرْبٌ), identifiez au moins dix racines et rédigez un paragraphe expliquant trois qualités d'Abou Bakr.",
+      practice: "Entraînez-vous à transformer les verbes du passé (لَفَظَ، ضَرَبَ، صَدَقَ، آمَنَ) au présent (يَلْفِظُ، يَضْرِبُ، يَصْدُقُ، يُؤْمِنُ) et à former leurs noms verbaux (مَصَادِر)."
     },
     vocab: [
-      ["أَبٌ","abun","أ ب و","اسم مذكّر","father","père"],
-      ["صَدِيقٌ","ṣadīqun","ص د ق","اسم مذكّر","friend","ami"],
-      ["الصِّدْقُ","aṣ-ṣidqu","ص د ق","اسم مذكّر","truthfulness","sincérité"],
-      ["أَمَانَةٌ","amānatun","أ م ن","اسم مؤنّث","trustworthiness","honnêteté"],
-      ["إِيمَانٌ","īmānun","أ م ن","مصدر","faith","foi"],
-      ["أَصْحَابٌ","aṣḥābun","ص ح ب","جمع","companions","compagnons"],
-      ["نَصْرٌ","naṣrun","ن ص ر","اسم مذكّر","support / victory","soutien / victoire"],
-      ["هِجْرَةٌ","hijratun","ه ج ر","اسم مؤنّث","migration","émigration"],
-      ["غَارٌ","ghārun","غ و ر","اسم مذكّر","cave","grotte"],
-      ["خَلِيفَةٌ","khalīfatun","خ ل ف","اسم مذكّر","caliph / successor","calife / successeur"]
+      ["لَفْظٌ / لَفَظَ", "lafẓun / lafaẓa", "ل ف ظ", "اسم / فعل ماضٍ", "utterance / he uttered", "énonciation / il a prononcé"],
+      ["ضَرْبٌ / ضَرَبَ", "ḍarbun / ḍaraba", "ض ر ب", "اسم / فعل ماضٍ", "striking / he struck", "frappe / il a frappé"],
+      ["أَبٌ", "abun", "أ ب و", "اسم مذكّر", "father", "père"],
+      ["صَدِيقٌ", "ṣadīqun", "ص د ق", "اسم مذكّر", "friend", "ami"],
+      ["الصِّدْقُ", "aṣ-ṣidqu", "ص د ق", "اسم مذكّر", "truthfulness", "sincérité"],
+      ["أَمَانَةٌ", "amānatun", "أ م ن", "اسم مؤنّث", "trustworthiness", "honnêteté"],
+      ["إِيمَانٌ", "īmānun", "أ م ن", "مصدر", "faith", "foi"],
+      ["أَصْحَابٌ", "aṣḥābun", "ص ح ب", "جمع", "companions", "compagnons"],
+      ["نَصْرٌ", "naṣrun", "ن ص ر", "اسم مذكّر", "support / victory", "soutien / victoire"],
+      ["هِجْرَةٌ", "hijratun", "ه ج ر", "اسم مؤنّث", "migration", "émigration"],
+      ["غَارٌ", "ghārun", "غ و ر", "اسم مذكّر", "cave", "grotte"],
+      ["خَلِيفَةٌ", "khalīfatun", "خ ل ف", "اسم مذكّر", "caliph / successor", "calife / successeur"]
     ]
   }
 ];
 
 const extraCompanionNames = [
-  ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)","عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ","عَدْلٌ","ʿadlun","ع د ل","justice","justice"],
-  ["Uthman ibn Affan (عُثْمَانُ بْنُ عَفَّانَ)","عُثْمَانُ بْنُ عَفَّانَ رَضِيَ اللَّهُ عَنْهُ","كَرَمٌ","karamun","ك ر م","generosity","générosité"],
-  ["Ali ibn Abi Talib (عَلِيُّ بْنُ أَبِي طَالِبٍ)","عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ","فَصَاحَةٌ","faṣāḥatun","ف ص ح","eloquence","éloquence"],
-  ["Khadijah bint Khuwaylid (خَدِيجَةُ بِنْتُ خُوَيْلِدٍ)","خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللَّهُ عَنْهَا","وَحْيٌ","waḥyun","و ح ي","revelation","révélation"],
-  ["Hamzah ibn Abd al-Muttalib (حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ)","حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ","شَجَاعَةٌ","shajāʿatun","ش ج ع","courage","courage"],
-  ["Fatimah bint Muhammad (فَاطِمَةُ بِنْتُ مُحَمَّدٍ)","فَاطِمَةُ بِنْتُ مُحَمَّدٍ رَضِيَ اللَّهُ عَنْهَا","إِيثَارٌ","īthārun","أ ث ر","altruism","altruisme"],
-  ["Anas ibn Malik (أَنَسُ بْنُ مَالِكٍ)","أَنَسُ بْنُ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ","خِدْمَةٌ","khidmatun","خ د م","service","service"],
-  ["Abu Ayyub al-Ansari (أَبُو أَيُّوبَ الْأَنْصَارِيُّ)","أَبُو أَيُّوبَ الْأَنْصَارِيُّ رَضِيَ اللَّهُ عَنْهُ","ضِيَافَةٌ","ḍiyāfatun","ض ي ف","hospitality","hospitalité"],
-  ["Bilal ibn Rabah (بِلَالُ بْنُ رَبَاحٍ)","بِلَالُ بْنُ رَبَاحٍ رَضِيَ اللَّهُ عَنْهُ","أَذَانٌ","adhānun","أ ذ ن","call to prayer","appel à la prière"],
-  ["Salman al-Farisi (سَلْمَانُ الْفَارِسِيُّ)","سَلْمَانُ الْفَارِسِيُّ رَضِيَ اللَّهُ عَنْهُ","بَحْثٌ","baḥthun","ب ح ث","search for truth","quête de vérité"],
-  ["Asma bint Abi Bakr (أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ)","أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا","شَجَاعَةٌ","shajāʿatun","ش ج ع","bravery","bravoure"],
-  ["Abdullah ibn Mas'ud (عَبْدُ اللَّهِ بْنُ مَسْعُودٍ)","عَبْدُ اللَّهِ بْنُ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ","تَفْسِيرٌ","tafsīrun","ف س ر","exegesis","exégèse"],
-  ["Khabbab ibn al-Aratt (خَبَّابُ بْنُ الْأَرَتِّ)","خَبَّابُ بْنُ الْأَرَتِّ رَضِيَ اللَّهُ عَنْهُ","صَبْرٌ","ṣabrun","ص ب ر","patience","patience"],
-  ["Suhayb al-Rumi (صُهَيْبٌ الرُّومِيُّ)","صُهَيْبٌ الرُّومِيُّ رَضِيَ اللَّهُ عَنْهُ","تِجَارَةٌ","tijāratun","ت ج ر","trade / sacrifice","commerce / sacrifice"],
-  ["Abu Dharr al-Ghifari (أَبُو ذَرٍّ الْغِفَارِيُّ)","أَبُو ذَرٍّ الْغِفَارِيُّ رَضِيَ اللَّهُ عَنْهُ","زُهْدٌ","zuhdun","ز ه د","simplicity","simplicité"],
-  ["Umm Salamah (أُمُّ سَلَمَةَ)","أُمُّ سَلَمَةَ رَضِيَ اللَّهُ عَنْهَا","حِكْمَةٌ","ḥikmatun","ح ك م","wisdom","sagesse"],
-  ["Mus'ab ibn Umayr (مُصْعَبُ بْنُ عُمَيْرٍ)","مُصْعَبُ بْنُ عُمَيْرٍ رَضِيَ اللَّهُ عَنْهُ","سَفِيرٌ","safīrun","س ف ر","ambassador","ambassadeur"],
-  ["Talhah ibn Ubaydillah (طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ)","طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُ","جُودٌ","jūdun","ج و د","generosity","générosité"],
-  ["Al-Zubayr ibn al-Awwam (الزُّبَيْرُ بْنُ الْعَوَّامِ)","الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ","حَوَارِيٌّ","ḥawāriyyun","ح و ر","loyal supporter","soutien fidèle"],
-  ["Abd al-Rahman ibn Awf (عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ)","عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ رَضِيَ اللَّهُ عَنْهُ","صَدَقَةٌ","ṣadaqatun","ص د ق","charity","charité"],
-  ["Sa'd ibn Abi Waqqas (سَعْدُ بْنُ أَبِي وَقَّاصٍ)","سَعْدُ بْنُ أَبِي وَقَّاصٍ رَضِيَ اللَّهُ عَنْهُ","بِرٌّ","birrun","ب ر ر","dutifulness","piété filiale"],
-  ["Sa'id ibn Zayd (سَعِيدُ بْنُ زَيْدٍ)","سَعِيدُ بْنُ زَيْدٍ رَضِيَ اللَّهُ عَنْهُ","تَوْحِيدٌ","tawḥīdun","و ح د","monotheism","monothéisme"],
-  ["Abu Ubaydah ibn al-Jarrah (أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ)","أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ رَضِيَ اللَّهُ عَنْهُ","رِفْقٌ","rifqun","ر ف ق","gentleness","douceur"],
-  ["A'ishah bint Abi Bakr (عَائِشَةُ بِنْتُ أَبِي بَكْرٍ)","عَائِشَةُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا","فِقْهٌ","fiqhun","ف ق ه","jurisprudence","jurisprudence"],
-  ["Mu'adh ibn Jabal (مُعَاذُ بْنُ جَبَلٍ)","مُعَاذُ بْنُ جَبَلٍ رَضِيَ اللَّهُ عَنْهُ","تَيْسِيرٌ","taysīrun","ي س ر","facilitation","facilitation"],
-  ["Zayd ibn Thabit (زَيْدُ بْنُ ثَابِتٍ)","زَيْدُ بْنُ ثَابِتٍ رَضِيَ اللَّهُ عَنْهُ","إِتْقَانٌ","itqānun","ت ق ن","mastery / precision","maîtrise / précision"],
-  ["Ammar ibn Yasir (عَمَّارُ بْنُ يَاسِرٍ)","عَمَّارُ بْنُ يَاسِرٍ رَضِيَ اللَّهُ عَنْهُمَا","ثَبَاتٌ","thabātun","ث ب ت","steadfastness","fermeté"],
-  ["Ja'far ibn Abi Talib (جَعْفَرُ بْنُ أَبِي طَالِبٍ)","جَعْفَرُ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ","بَلَاغَةٌ","balāghatun","ب ل غ","eloquence","éloquence"],
-  ["Abu Hurayrah (أَبُو هُرَيْرَةَ)","أَبُو هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ","سُنَّةٌ","sunnatun","س ن ن","tradition / memory","tradition / mémoire"]
+  ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)", "عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ", "عَدْلٌ", "ʿadlun", "ع د ل", "justice", "justice"],
+  ["Uthman ibn Affan (عُثْمَانُ بْنُ عَفَّانَ)", "عُثْمَانُ بْنُ عَفَّانَ رَضِيَ اللَّهُ عَنْهُ", "كَرَمٌ", "karamun", "ك ر م", "generosity", "générosité"],
+  ["Ali ibn Abi Talib (عَلِيُّ بْنُ أَبِي طَالِبٍ)", "عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ", "فَصَاحَةٌ", "faṣāḥatun", "ف ص ح", "eloquence", "éloquence"],
+  ["Khadijah bint Khuwaylid (خَدِيجَةُ بِنْتُ خُوَيْلِدٍ)", "خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللَّهُ عَنْهَا", "وَحْيٌ", "waḥyun", "و ح ي", "revelation", "révélation"],
+  ["Hamzah ibn Abd al-Muttalib (حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ)", "حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ", "شَجَاعَةٌ", "shajāʿatun", "ش ج ع", "courage", "courage"],
+  ["Fatimah bint Muhammad (فَاطِمَةُ بِنْتُ مُحَمَّدٍ)", "فَاطِمَةُ بِنْتُ مُحَمَّدٍ رَضِيَ اللَّهُ عَنْهَا", "إِيثَارٌ", "īthārun", "أ ث ر", "altruism", "altruisme"],
+  ["Anas ibn Malik (أَنَسُ بْنُ مَالِكٍ)", "أَنَسُ بْنُ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ", "خِدْمَةٌ", "khidmatun", "خ د م", "service", "service"],
+  ["Abu Ayyub al-Ansari (أَبُو أَيُّوبَ الْأَنْصَارِيُّ)", "أَبُو أَيُّوبَ الْأَنْصَارِيُّ رَضِيَ اللَّهُ عَنْهُ", "ضِيَافَةٌ", "ḍiyāfatun", "ض ي ف", "hospitality", "hospitalité"],
+  ["Bilal ibn Rabah (بِلَالُ بْنُ رَبَاحٍ)", "بِلَالُ بْنُ رَبَاحٍ رَضِيَ اللَّهُ عَنْهُ", "أَذَانٌ", "adhānun", "أ ذ ن", "call to prayer", "appel à la prière"],
+  ["Salman al-Farisi (سَلْمَانُ الْفَارِسِيُّ)", "سَلْمَانُ الْفَارِسِيُّ رَضِيَ اللَّهُ عَنْهُ", "بَحْثٌ", "baḥthun", "ب ح ث", "search for truth", "quête de vérité"],
+  ["Asma bint Abi Bakr (أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ)", "أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا", "شَجَاعَةٌ", "shajāʿatun", "ش ج ع", "bravery", "bravoure"],
+  ["Abdullah ibn Mas'ud (عَبْدُ اللَّهِ بْنُ مَسْعُودٍ)", "عَبْدُ اللَّهِ بْنُ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ", "تَفْسِيرٌ", "tafsīrun", "ف س ر", "exegesis", "exégèse"],
+  ["Khabbab ibn al-Aratt (خَبَّابُ بْنُ الْأَرَتِّ)", "خَبَّابُ بْنُ الْأَرَتِّ رَضِيَ اللَّهُ عَنْهُ", "صَبْرٌ", "ṣabrun", "ص ب ر", "patience", "patience"],
+  ["Suhayb al-Rumi (صُهَيْبٌ الرُّومِيُّ)", "صُهَيْبٌ الرُّومِيُّ رَضِيَ اللَّهُ عَنْهُ", "تِجَارَةٌ", "tijāratun", "ت ج ر", "trade / sacrifice", "commerce / sacrifice"],
+  ["Abu Dharr al-Ghifari (أَبُو ذَرٍّ الْغِفَارِيُّ)", "أَبُو ذَرٍّ الْغِفَارِيُّ رَضِيَ اللَّهُ عَنْهُ", "زُهْدٌ", "zuhdun", "ز ه د", "simplicity", "simplicité"],
+  ["Umm Salamah (أُمُّ سَلَمَةَ)", "أُمُّ سَلَمَةَ رَضِيَ اللَّهُ عَنْهَا", "حِكْمَةٌ", "ḥikmatun", "ح ك م", "wisdom", "sagesse"],
+  ["Mus'ab ibn Umayr (مُصْعَبُ بْنُ عُمَيْرٍ)", "مُصْعَبُ بْنُ عُمَيْرٍ رَضِيَ اللَّهُ عَنْهُ", "سَفِيرٌ", "safīrun", "س ف ر", "ambassador", "ambassadeur"],
+  ["Talhah ibn Ubaydillah (طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ)", "طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُ", "جُودٌ", "jūdun", "ج و د", "generosity", "générosité"],
+  ["Al-Zubayr ibn al-Awwam (الزُّبَيْرُ بْنُ الْعَوَّامِ)", "الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ", "حَوَارِيٌّ", "ḥawāriyyun", "ح و ر", "loyal supporter", "soutien fidèle"],
+  ["Abd al-Rahman ibn Awf (عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ)", "عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ رَضِيَ اللَّهُ عَنْهُ", "صَدَقَةٌ", "ṣadaqatun", "ص د ق", "charity", "charité"],
+  ["Sa'd ibn Abi Waqqas (سَعْدُ بْنُ أَبِي وَقَّاصٍ)", "سَعْدُ بْنُ أَبِي وَقَّاصٍ رَضِيَ اللَّهُ عَنْهُ", "بِرٌّ", "birrun", "ب ر ر", "dutifulness", "piété filiale"],
+  ["Sa'id ibn Zayd (سَعِيدُ بْنُ زَيْدٍ)", "سَعِيدُ بْنُ زَيْدٍ رَضِيَ اللَّهُ عَنْهُ", "تَوْحِيدٌ", "tawḥīdun", "و ح د", "monotheism", "monothéisme"],
+  ["Abu Ubaydah ibn al-Jarrah (أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ)", "أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ رَضِيَ اللَّهُ عَنْهُ", "رِفْقٌ", "rifqun", "ر ف ق", "gentleness", "douceur"],
+  ["A'ishah bint Abi Bakr (عَائِشَةُ بِنْتُ أَبِي بَكْرٍ)", "عَائِشَةُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا", "فِقْهٌ", "fiqhun", "ف ق ه", "jurisprudence", "jurisprudence"],
+  ["Mu'adh ibn Jabal (مُعَاذُ بْنُ جَبَلٍ)", "مُعَاذُ بْنُ جَبَلٍ رَضِيَ اللَّهُ عَنْهُ", "تَيْسِيرٌ", "taysīrun", "ي س ر", "facilitation", "facilitation"],
+  ["Zayd ibn Thabit (زَيْدُ بْنُ ثَابِتٍ)", "زَيْدُ بْنُ ثَابِتٍ رَضِيَ اللَّهُ عَنْهُ", "إِتْقَانٌ", "itqānun", "ت ق ن", "mastery / precision", "maîtrise / précision"],
+  ["Ammar ibn Yasir (عَمَّارُ بْنُ يَاسِرٍ)", "عَمَّارُ بْنُ يَاسِرٍ رَضِيَ اللَّهُ عَنْهُمَا", "ثَبَاتٌ", "thabātun", "ث ب ت", "steadfastness", "fermeté"],
+  ["Ja'far ibn Abi Talib (جَعْفَرُ بْنُ أَبِي طَالِبٍ)", "جَعْفَرُ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ", "بَلَاغَةٌ", "balāghatun", "ب ل غ", "eloquence", "éloquence"],
+  ["Abu Hurayrah (أَبُو هُرَيْرَةَ)", "أَبُو هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ", "سُنَّةٌ", "sunnatun", "س ن ن", "tradition / memory", "tradition / mémoire"]
 ];
 
-extraCompanionNames.forEach(([label, headingAr, wordAr, tr, root, enMean, frMean]) => {
+extraCompanionNames.forEach(([, headingAr, wordAr, tr, root, enMean, frMean]) => {
   companionStoriesData.push({
     arabicStory: `${headingAr}\n\n${companionWeeks[companionStoriesData.length][3]}.\n\nكَانَ مِنَ الصَّحَابَةِ الْكِرَامِ الَّذِينَ عُرِفُوا بِالْعِلْمِ وَالصِّدْقِ وَالثَّبَاتِ وَخِدْمَةِ الْإِسْلَامِ وَالْمُسْلِمِينَ.`,
     en: {
-      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات, identify at least ten roots, and write a paragraph explaining three qualities associated with this Companion.",
+      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات and Advanced Morphology (لَفْظٌ & ضَرْبٌ), identify at least ten roots, and write a paragraph explaining three qualities associated with this Companion.",
       practice: "Practise converting past-tense verbs to present-tense verbs and verbal nouns (مَصَادِر)."
     },
     fr: {
-      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات, identifiez au moins dix racines et rédigez un paragraphe expliquant trois qualités de ce Compagnon.",
+      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات et la morphologie avancée (لَفْظٌ & ضَرْبٌ), identifiez au moins dix racines et rédigez un paragraphe expliquant trois qualités de ce Compagnon.",
       practice: "Entraînez-vous à transformer les verbes du passé au présent et aux noms verbaux (مَصَادِر)."
     },
     vocab: [
       [wordAr, tr, root, "اسم", enMean, frMean],
-      ["صِدْقٌ","ṣidqun","ص د ق","اسم مذكّر","truthfulness","sincérité"],
-      ["عِلْمٌ","ʿilmun","ع ل م","اسم مذكّر","knowledge","science / savoir"],
-      ["ثَبَاتٌ","thabātun","ث ب ت","اسم مذكّر","steadfastness","fermeté"],
-      ["عَمَلٌ","ʿamalun","ع م ل","اسم مذكّر","deed / action","action / œuvre"]
+      ["لَفْظٌ / لَفَظَ", "lafẓun / lafaẓa", "ل ف ظ", "اسم / فعل ماضٍ", "utterance / he uttered", "énonciation / il a prononcé"],
+      ["ضَرْبٌ / ضَرَبَ", "ḍarbun / ḍaraba", "ض ر ب", "اسم / فعل ماضٍ", "striking / he struck", "frappe / il a frappé"],
+      ["صِدْقٌ", "ṣidqun", "ص د ق", "اسم مذكّر", "truthfulness", "sincérité"],
+      ["عِلْمٌ", "ʿilmun", "ع ل م", "اسم مذكّر", "knowledge", "science / savoir"],
+      ["ثَبَاتٌ", "thabātun", "ث ب ت", "اسم مذكّر", "steadfastness", "fermeté"],
+      ["عَمَلٌ", "ʿamalun", "ع م ل", "اسم مذكّر", "deed / action", "action / œuvre"]
     ]
   });
 });
 
+/* ADVANCED MORPHOLOGY DATA (الصرف والنحو) FOR لَفْظٌ AND ضَرْبٌ */
+const advancedMorphologyData = [
+  {
+    key: "lafz",
+    titleEn: "1. Advanced Arabic Morphology: لَفْظٌ (ل – ف – ظ)",
+    titleFr: "1. Morphologie arabe avancée : لَفْظٌ (ل – ف – ظ)",
+    headword: "لَفْظٌ",
+    root: "ل – ف – ظ",
+    wazn: "فَعَلَ – يَفْعِلُ",
+    meaningEn: "Utterance, pronunciation, expression, or articulation (note: لَفْظًا is the accusative form).",
+    meaningFr: "Énonciation, prononciation, expression ou articulation (note : لَفْظًا est la forme à l'accusatif).",
+    derivations: [
+      { catEn: "Noun (الاسم)", catFr: "Nom (الاسم)", ar: "لَفْظٌ", en: "Utterance / pronunciation", fr: "Énonciation / prononciation" },
+      { catEn: "Past verb (الماضي)", catFr: "Passé (الماضي)", ar: "لَفَظَ", en: "He uttered / pronounced", fr: "Il a prononcé / énoncé" },
+      { catEn: "Present verb (المضارع)", catFr: "Présent (المضارع)", ar: "يَلْفِظُ", en: "He utters / pronounces", fr: "Il prononce / énonce" },
+      { catEn: "Present continuous (المستمر)", catFr: "Présent continu", ar: "يَلْفِظُ الآنَ", en: "He is uttering now (present + الآنَ)", fr: "Il est en train de prononcer maintenant" },
+      { catEn: "Future (المستقبل)", catFr: "Futur (المستقبل)", ar: "سَيَلْفِظُ", en: "He will utter", fr: "Il prononcera" },
+      { catEn: "Imperative (الأمر)", catFr: "Impératif (الأمر)", ar: "اِلْفِظْ", en: "Utter! (m. sg.)", fr: "Prononce ! (masc. sg.)" },
+      { catEn: "Negative command (النهي)", catFr: "Défense / Négation (النهي)", ar: "لَا تَلْفِظْ", en: "Do not utter!", fr: "Ne prononce pas !" },
+      { catEn: "Verbal noun (المصدر)", catFr: "Nom verbal (المصدر)", ar: "لَفْظٌ", en: "Uttering / pronunciation", fr: "Action de prononcer / énoncer" },
+      { catEn: "Active participle (اسم الفاعل)", catFr: "Participe actif (اسم الفاعل)", ar: "لَافِظٌ", en: "One who utters / pronouncer", fr: "Celui qui prononce" },
+      { catEn: "Passive participle (اسم المفعول)", catFr: "Participe passif (اسم المفعول)", ar: "مَلْفُوظٌ", en: "Uttered / pronounced", fr: "Prononcé / énoncé" },
+      { catEn: "Adjective (الصفة)", catFr: "Adjectif (الصفة)", ar: "لَفْظِيٌّ", en: "Verbal / phonetic / lexical", fr: "Verbal / phonétique / lexical" },
+      { catEn: "Adverbial expression", catFr: "Expression adverbiale", ar: "لَفْظِيًّا", en: "Verbally / phonetically", fr: "Verbalement / phonétiquement" }
+    ],
+    cases: [
+      { caseEn: "Nominative (مرفوع)", caseFr: "Nominatif (مرفوع)", ar: "لَفْظٌ", fnEn: "Subject / nominative function", fnFr: "Sujet ou fonction nominative" },
+      { caseEn: "Accusative (منصوب)", caseFr: "Accusatif (منصوب)", ar: "لَفْظًا", fnEn: "Direct object or adverbial/specification use depending on context", fnFr: "Complément d'objet ou usage adverbial selon le contexte" },
+      { caseEn: "Genitive (مجرور)", caseFr: "Génitif (مجرور)", ar: "لَفْظٍ", fnEn: "After a preposition or in a genitive (iḍāfah) construction", fnFr: "Après une préposition ou dans une annexion (iḍāfah)" }
+    ],
+    pastConj: [
+      ["هُوَ", "لَفَظَ", "He uttered", "Il a prononcé"],
+      ["هُمَا (م)", "لَفَظَا", "They two (m.) uttered", "Ils deux ont prononcé"],
+      ["هُمْ", "لَفَظُوا", "They (m. pl.) uttered", "Ils ont prononcé"],
+      ["هِيَ", "لَفَظَتْ", "She uttered", "Elle a prononcé"],
+      ["هُمَا (ف)", "لَفَظَتَا", "They two (f.) uttered", "Elles deux ont prononcé"],
+      ["هُنَّ", "لَفَظْنَ", "They (f. pl.) uttered", "Elles ont prononcé"],
+      ["أَنْتَ", "لَفَظْتَ", "You (m. sg.) uttered", "Tu (masc.) as prononcé"],
+      ["أَنْتُمَا", "لَفَظْتُمَا", "You two uttered", "Vous deux avez prononcé"],
+      ["أَنْتُمْ", "لَفَظْتُمْ", "You (m. pl.) uttered", "Vous (masc. pl.) avez prononcé"],
+      ["أَنْتِ", "لَفَظْتِ", "You (f. sg.) uttered", "Tu (fém.) as prononcé"],
+      ["أَنْتُمَا", "لَفَظْتُمَا", "You two uttered", "Vous deux avez prononcé"],
+      ["أَنْتُنَّ", "لَفَظْتُنَّ", "You (f. pl.) uttered", "Vous (fém. pl.) avez prononcé"],
+      ["أَنَا", "لَفَظْتُ", "I uttered", "J'ai prononcé"],
+      ["نَحْنُ", "لَفَظْنَا", "We uttered", "Nous avons prononcé"]
+    ],
+    presentConj: [
+      ["هُوَ", "يَلْفِظُ", "He utters", "Il prononce"],
+      ["هُمَا (م)", "يَلْفِظَانِ", "They two (m.) utter", "Ils deux prononcent"],
+      ["هُمْ", "يَلْفِظُونَ", "They (m. pl.) utter", "Ils prononcent"],
+      ["هِيَ", "تَلْفِظُ", "She utters", "Elle prononce"],
+      ["هُمَا (ف)", "تَلْفِظَانِ", "They two (f.) utter", "Elles deux prononcent"],
+      ["هُنَّ", "يَلْفِظْنَ", "They (f. pl.) utter", "Elles prononcent"],
+      ["أَنْتَ", "تَلْفِظُ", "You (m. sg.) utter", "Tu (masc.) prononces"],
+      ["أَنْتُمَا", "تَلْفِظَانِ", "You two utter", "Vous deux prononcez"],
+      ["أَنْتُمْ", "تَلْفِظُونَ", "You (m. pl.) utter", "Vous (masc. pl.) prononcez"],
+      ["أَنْتِ", "تَلْفِظِينَ", "You (f. sg.) utter", "Tu (fém.) prononces"],
+      ["أَنْتُمَا", "تَلْفِظَانِ", "You two utter", "Vous deux prononcez"],
+      ["أَنْتُنَّ", "تَلْفِظْنَ", "You (f. pl.) utter", "Vous (fém. pl.) prononcez"],
+      ["أَنَا", "أَلْفِظُ", "I utter", "Je prononce"],
+      ["نَحْنُ", "نَلْفِظُ", "We utter", "Nous prononçons"]
+    ]
+  },
+  {
+    key: "darb",
+    titleEn: "2. Advanced Arabic Morphology: ضَرْبٌ (ض – ر – ب)",
+    titleFr: "2. Morphologie arabe avancée : ضَرْبٌ (ض – ر – ب)",
+    headword: "ضَرْبٌ",
+    root: "ض – ر – ب",
+    wazn: "فَعَلَ – يَفْعِلُ",
+    meaningEn: "Hitting, striking, beating (and multiplication or type/kind depending on context).",
+    meaningFr: "Frapper, battre (ainsi que la multiplication ou le type/genre selon le contexte).",
+    derivations: [
+      { catEn: "Noun (الاسم)", catFr: "Nom (الاسم)", ar: "ضَرْبٌ", en: "Hitting / striking / type", fr: "Frappe / coup / type" },
+      { catEn: "Past verb (الماضي)", catFr: "Passé (الماضي)", ar: "ضَرَبَ", en: "He hit / struck", fr: "Il a frappé" },
+      { catEn: "Present verb (المضارع)", catFr: "Présent (المضارع)", ar: "يَضْرِبُ", en: "He hits / strikes", fr: "Il frappe" },
+      { catEn: "Present continuous (المستمر)", catFr: "Présent continu", ar: "يَضْرِبُ الآنَ", en: "He is hitting now (present + الآنَ)", fr: "Il est en train de frapper maintenant" },
+      { catEn: "Future (المستقبل)", catFr: "Futur (المستقبل)", ar: "سَيَضْرِبُ", en: "He will hit / strike", fr: "Il frappera" },
+      { catEn: "Imperative (الأمر)", catFr: "Impératif (الأمر)", ar: "اِضْرِبْ", en: "Hit / strike! (m. sg.)", fr: "Frappe ! (masc. sg.)" },
+      { catEn: "Negative command (النهي)", catFr: "Défense / Négation (النهي)", ar: "لَا تَضْرِبْ", en: "Do not hit / strike!", fr: "Ne frappe pas !" },
+      { catEn: "Verbal noun (المصدر)", catFr: "Nom verbal (المصدر)", ar: "ضَرْبٌ", en: "Hitting / striking / multiplying", fr: "Action de frapper / multiplier" },
+      { catEn: "Active participle (اسم الفاعل)", catFr: "Participe actif (اسم الفاعل)", ar: "ضَارِبٌ", en: "One who hits / strikes", fr: "Celui qui frappe" },
+      { catEn: "Passive participle (اسم المفعول)", catFr: "Participe passif (اسم المفعول)", ar: "مَضْرُوبٌ", en: "Hit / struck / multiplied", fr: "Frappé / multiplié" },
+      { catEn: "Adjective (الصفة)", catFr: "Adjectif (الصفة)", ar: "ضَارِبٌ / مَضْرُوبٌ", en: "Striking / struck", fr: "Frappant / frappé" },
+      { catEn: "Adverbial expression", catFr: "Expression adverbiale", ar: "بِشِدَّةٍ / ضَرْبًا", en: "Forcefully / by way of striking", fr: "Avec force / de manière frappée" }
+    ],
+    cases: [
+      { caseEn: "Nominative (مرفوع)", caseFr: "Nominatif (مرفوع)", ar: "ضَرْبٌ", fnEn: "Subject / nominative function", fnFr: "Sujet ou fonction nominative" },
+      { caseEn: "Accusative (منصوب)", caseFr: "Accusatif (منصوب)", ar: "ضَرْبًا", fnEn: "Direct object or cognate adverbial (mafʿūl muṭlaq)", fnFr: "Complément d'objet ou complément absolu (mafʿūl muṭlaq)" },
+      { caseEn: "Genitive (مجرور)", caseFr: "Génitif (مجرور)", ar: "ضَرْبٍ", fnEn: "After a preposition or in a genitive (iḍāfah) construction", fnFr: "Après une préposition ou dans une annexion (iḍāfah)" }
+    ],
+    pastConj: [
+      ["هُوَ", "ضَرَبَ", "He hit", "Il a frappé"],
+      ["هُمَا (م)", "ضَرَبَا", "They two (m.) hit", "Ils deux ont frappé"],
+      ["هُمْ", "ضَرَبُوا", "They (m. pl.) hit", "Ils ont frappé"],
+      ["هِيَ", "ضَرَبَتْ", "She hit", "Elle a frappé"],
+      ["هُمَا (ف)", "ضَرَبَتَا", "They two (f.) hit", "Elles deux ont frappé"],
+      ["هُنَّ", "ضَرَبْنَ", "They (f. pl.) hit", "Elles ont frappé"],
+      ["أَنْتَ", "ضَرَبْتَ", "You (m. sg.) hit", "Tu (masc.) as frappé"],
+      ["أَنْتُمَا", "ضَرَبْتُمَا", "You two hit", "Vous deux avez frappé"],
+      ["أَنْتُمْ", "ضَرَبْتُمْ", "You (m. pl.) hit", "Vous (masc. pl.) avez frappé"],
+      ["أَنْتِ", "ضَرَبْتِ", "You (f. sg.) hit", "Tu (fém.) as frappé"],
+      ["أَنْتُمَا", "ضَرَبْتُمَا", "You two hit", "Vous deux avez frappé"],
+      ["أَنْتُنَّ", "ضَرَبْتُنَّ", "You (f. pl.) hit", "Vous (fém. pl.) avez frappé"],
+      ["أَنَا", "ضَرَبْتُ", "I hit", "J'ai frappé"],
+      ["نَحْنُ", "ضَرَبْنَا", "We hit", "Nous avons frappé"]
+    ],
+    presentConj: [
+      ["هُوَ", "يَضْرِبُ", "He hits", "Il frappe"],
+      ["هُمَا (م)", "يَضْرِبَانِ", "They two (m.) hit", "Ils deux frappent"],
+      ["هُمْ", "يَضْرِبُونَ", "They (m. pl.) hit", "Ils frappent"],
+      ["هِيَ", "تَضْرِبُ", "She hits", "Elle frappe"],
+      ["هُمَا (ف)", "تَضْرِبَانِ", "They two (f.) hit", "Elles deux frappent"],
+      ["هُنَّ", "يَضْرِبْنَ", "They (f. pl.) hit", "Elles frappent"],
+      ["أَنْتَ", "تَضْرِبُ", "You (m. sg.) hit", "Tu (masc.) frappes"],
+      ["أَنْتُمَا", "تَضْرِبَانِ", "You two hit", "Vous deux frappez"],
+      ["أَنْتُمْ", "تَضْرِبُونَ", "You (m. pl.) hit", "Vous (masc. pl.) frappez"],
+      ["أَنْتِ", "تَضْرِبِينَ", "You (f. sg.) hit", "Tu (fém.) frappes"],
+      ["أَنْتُمَا", "تَضْرِبَانِ", "You two hit", "Vous deux frappez"],
+      ["أَنْتُنَّ", "تَضْرِبْنَ", "You (f. pl.) hit", "Vous (fém. pl.) frappez"],
+      ["أَنَا", "أَضْرِبُ", "I hit", "Je frappe"],
+      ["نَحْنُ", "نَضْرِبُ", "We hit", "Nous frappons"]
+    ]
+  }
+];
+
+function buildAdvancedMorphologySection(lang) {
+  const container = document.createElement("div");
+
+  const introNote = document.createElement("div");
+  introNote.className = "notice";
+  introNote.style.marginTop = "10px";
+  introNote.innerHTML = lang === "fr"
+    ? "<strong>Note grammaticale (الصَّرْف وَالنَّحْو) :</strong> L'arabe et le français ne fonctionnent pas exactement de la même manière. Le présent continu s'exprime souvent par le présent (المضارع) accompagné d'un marqueur comme <strong>الآنَ</strong> (maintenant), et le futur se forme avec <strong>سَـ</strong>. De plus, <strong>لَفْظًا</strong> est la forme à l'accusatif (منصوب) de <strong>لَفْظٌ</strong>."
+    : "<strong>Grammar note (الصَّرْف وَالنَّحْو):</strong> Arabic and English grammar do not map one-to-one. Present continuous is typically expressed with the present verb (المضارع) plus context such as <strong>الآنَ</strong> (now), and future tense uses the prefix <strong>سَـ</strong>. Also, <strong>لَفْظًا</strong> is the accusative (منصوب) form of <strong>لَفْظٌ</strong>.";
+  container.appendChild(introNote);
+
+  advancedMorphologyData.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "morphology-root-card";
+
+    const h4 = document.createElement("h4");
+    h4.style.marginTop = "0";
+    h4.style.color = "var(--accent)";
+    h4.textContent = lang === "fr" ? item.titleFr : item.titleEn;
+    card.appendChild(h4);
+
+    const meta = document.createElement("div");
+    meta.className = "morphology-meta";
+    meta.innerHTML = lang === "fr"
+      ? `<span><strong>Racine (الجذر) :</strong> <span lang="ar">${item.root}</span></span>
+         <span><strong>Schème (الوزن) :</strong> <span lang="ar">${item.wazn}</span></span>
+         <span><strong>Sens :</strong> ${item.meaningFr}</span>`
+      : `<span><strong>Root (الجذر):</strong> <span lang="ar">${item.root}</span></span>
+         <span><strong>Verb pattern (الوزن):</strong> <span lang="ar">${item.wazn}</span></span>
+         <span><strong>Meaning:</strong> ${item.meaningEn}</span>`;
+    card.appendChild(meta);
+
+    // A. Derivation Table
+    const derivWrap = document.createElement("div");
+    derivWrap.className = "unified-table-wrap";
+    const derivTitle = document.createElement("h5");
+    derivTitle.style.color = "var(--text)";
+    derivTitle.style.marginBottom = "6px";
+    derivTitle.textContent = lang === "fr"
+      ? "A. Dérivation morphologique (الاشتقاق)"
+      : "A. Morphological derivation (الاشتقاق)";
+    derivWrap.appendChild(derivTitle);
+
+    const derivTable = document.createElement("table");
+    derivTable.className = "morphology-table";
+    derivTable.innerHTML = lang === "fr"
+      ? "<thead><tr><th>Catégorie</th><th>Arabe</th><th>Français</th></tr></thead>"
+      : "<thead><tr><th>Grammar category</th><th>Arabic</th><th>Meaning</th></tr></thead>";
+    const derivTbody = document.createElement("tbody");
+    item.derivations.forEach(row => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${lang === "fr" ? row.catFr : row.catEn}</td>
+        <td class="ar-cell" lang="ar">${row.ar}</td>
+        <td>${lang === "fr" ? row.fr : row.en}</td>
+      `;
+      derivTbody.appendChild(tr);
+    });
+    derivTable.appendChild(derivTbody);
+    derivWrap.appendChild(derivTable);
+    card.appendChild(derivWrap);
+
+    // B. Case Declension Table
+    const caseWrap = document.createElement("div");
+    caseWrap.className = "unified-table-wrap";
+    caseWrap.style.marginTop = "14px";
+    const caseTitle = document.createElement("h5");
+    caseTitle.style.color = "var(--text)";
+    caseTitle.style.marginBottom = "6px";
+    caseTitle.textContent = lang === "fr"
+      ? "B. Déclinaison casuelle (الإعراب)"
+      : "B. Case declension (الإعراب)";
+    caseWrap.appendChild(caseTitle);
+
+    const caseTable = document.createElement("table");
+    caseTable.className = "morphology-table";
+    caseTable.innerHTML = lang === "fr"
+      ? "<thead><tr><th>Cas grammatical</th><th>Arabe</th><th>Fonction</th></tr></thead>"
+      : "<thead><tr><th>Grammatical case</th><th>Arabic</th><th>Function</th></tr></thead>";
+    const caseTbody = document.createElement("tbody");
+    item.cases.forEach(row => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${lang === "fr" ? row.caseFr : row.caseEn}</td>
+        <td class="ar-cell" lang="ar">${row.ar}</td>
+        <td>${lang === "fr" ? row.fnFr : row.fnEn}</td>
+      `;
+      caseTbody.appendChild(tr);
+    });
+    caseTable.appendChild(caseTbody);
+    caseWrap.appendChild(caseTable);
+    card.appendChild(caseWrap);
+
+    // C & D. Past & Present Conjugation across all 14 Pronouns
+    const conjGrid = document.createElement("div");
+    conjGrid.className = "morphology-subgrid";
+
+    const pastPanel = document.createElement("div");
+    pastPanel.className = "morphology-subpanel";
+    pastPanel.innerHTML = `<h5>${lang === "fr" ? "C. Conjugaison au passé (الماضي · 14 pronoms)" : "C. Past tense conjugation (الماضي · 14 pronouns)"}</h5>`;
+    const pastTableWrap = document.createElement("div");
+    pastTableWrap.className = "unified-table-wrap";
+    const pastTable = document.createElement("table");
+    pastTable.className = "morphology-table";
+    pastTable.innerHTML = lang === "fr"
+      ? "<thead><tr><th>Pronom</th><th>Arabe</th><th>Français</th></tr></thead>"
+      : "<thead><tr><th>Pronoun</th><th>Arabic</th><th>English</th></tr></thead>";
+    const pastTbody = document.createElement("tbody");
+    item.pastConj.forEach(([pro, ar, en, fr]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="ar-cell" lang="ar">${pro}</td>
+        <td class="ar-cell" lang="ar">${ar}</td>
+        <td>${lang === "fr" ? fr : en}</td>
+      `;
+      pastTbody.appendChild(tr);
+    });
+    pastTable.appendChild(pastTbody);
+    pastTableWrap.appendChild(pastTable);
+    pastPanel.appendChild(pastTableWrap);
+    conjGrid.appendChild(pastPanel);
+
+    const presPanel = document.createElement("div");
+    presPanel.className = "morphology-subpanel";
+    presPanel.innerHTML = `<h5>${lang === "fr" ? "D. Conjugaison au présent (المضارع · 14 pronoms)" : "D. Present tense conjugation (المضارع · 14 pronouns)"}</h5>`;
+    const presTableWrap = document.createElement("div");
+    presTableWrap.className = "unified-table-wrap";
+    const presTable = document.createElement("table");
+    presTable.className = "morphology-table";
+    presTable.innerHTML = lang === "fr"
+      ? "<thead><tr><th>Pronom</th><th>Arabe</th><th>Français</th></tr></thead>"
+      : "<thead><tr><th>Pronoun</th><th>Arabic</th><th>English</th></tr></thead>";
+    const presTbody = document.createElement("tbody");
+    item.presentConj.forEach(([pro, ar, en, fr]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="ar-cell" lang="ar">${pro}</td>
+        <td class="ar-cell" lang="ar">${ar}</td>
+        <td>${lang === "fr" ? fr : en}</td>
+      `;
+      presTbody.appendChild(tr);
+    });
+    presTable.appendChild(presTbody);
+    presTableWrap.appendChild(presTable);
+    presPanel.appendChild(presTableWrap);
+    conjGrid.appendChild(presPanel);
+
+    card.appendChild(conjGrid);
+    container.appendChild(card);
+  });
+
+  return container;
+}
+
 const coreMorphologyBank = [
-  ["كِتَابٌ","kitābun","ك ت ب","اسم مذكّر","book","livre"],
-  ["كَتَبَ","kataba","ك ت ب","فعل ماضٍ","he wrote","il a écrit"],
-  ["يَكْتُبُ","yaktubu","ك ت ب","فعل مضارع","he writes","il écrit"],
-  ["كَاتِبٌ","kātibun","ك ت ب","اسم فاعل","writer / scribe","écrivain / scribe"],
-  ["مَكْتَبَةٌ","maktabatun","ك ت ب","اسم مكان","library / desk","bibliothèque / bureau"],
-  ["عَلِمَ","ʿalima","ع ل م","فعل ماضٍ","he knew","il a su"],
-  ["يَعْلَمُ","yaʿlamu","ع ل م","فعل مضارع","he knows","il sait"],
-  ["مُعَلِّمٌ","muʿallimun","ع ل م","اسم فاعل","teacher","enseignant"],
-  ["قَرَأَ","qaraʾa","ق ر أ","فعل ماضٍ","he read","il a lu"],
-  ["يَقْرَأُ","yaqraʾu","ق ر أ","فعل مضارع","he reads","il lit"],
-  ["فَهِمَ","fahima","ف ه م","فعل ماضٍ","he understood","il a compris"],
-  ["فَهْمٌ","fahmun","ف ه م","مصدر","understanding","compréhension"],
-  ["صَبَرَ","ṣabara","ص ب ر","فعل ماضٍ","he was patient","il a patienté"],
-  ["صَابِرٌ","ṣābirun","ص ب ر","اسم فاعل","patient person","patient"],
-  ["شَكَرَ","shakara","ش ك ر","فعل ماضٍ","he thanked","il a remercié"],
-  ["شُكْرٌ","shukrun","ش ك ر","مصدر","gratitude","gratitude"]
+  ["كِتَابٌ", "kitābun", "ك ت ب", "اسم مذكّر", "book", "livre"],
+  ["كَتَبَ", "kataba", "ك ت ب", "فعل ماضٍ", "he wrote", "il a écrit"],
+  ["يَكْتُبُ", "yaktubu", "ك ت ب", "فعل مضارع", "he writes", "il écrit"],
+  ["كَاتِبٌ", "kātibun", "ك ت ب", "اسم فاعل", "writer / scribe", "écrivain / scribe"],
+  ["مَكْتَبَةٌ", "maktabatun", "ك ت ب", "اسم مكان", "library / desk", "bibliothèque / bureau"],
+  ["عَلِمَ", "ʿalima", "ع ل م", "فعل ماضٍ", "he knew", "il a su"],
+  ["يَعْلَمُ", "yaʿlamu", "ع ل م", "فعل مضارع", "he knows", "il sait"],
+  ["مُعَلِّمٌ", "muʿallimun", "ع ل م", "اسم فاعل", "teacher", "enseignant"],
+  ["قَرَأَ", "qaraʾa", "ق ر أ", "فعل ماضٍ", "he read", "il a lu"],
+  ["يَقْرَأُ", "yaqraʾu", "ق ر أ", "فعل مضارع", "he reads", "il lit"],
+  ["فَهِمَ", "fahima", "ف ه م", "فعل ماضٍ", "he understood", "il a compris"],
+  ["فَهْمٌ", "fahmun", "ف ه م", "مصدر", "understanding", "compréhension"],
+  ["صَبَرَ", "ṣabara", "ص ب ر", "فعل ماضٍ", "he was patient", "il a patienté"],
+  ["صَابِرٌ", "ṣābirun", "ص ب ر", "اسم فاعل", "patient person", "patient"],
+  ["شَكَرَ", "shakara", "ش ك ر", "فعل ماضٍ", "he thanked", "il a remercié"],
+  ["شُكْرٌ", "shukrun", "ش ك ر", "مصدر", "gratitude", "gratitude"]
 ];
 
 function getWeekVocabulary(weekIndex) {
@@ -1185,38 +1884,38 @@ function getWeekVocabulary(weekIndex) {
 const examples = {
   msa: {
     en: {
-      explanation:"Beginner Arabic joining letters from Alif (ا) to Ya (ي) across all four positional forms.",
-      practice:"Review how each letter joins in initial, medial and final positions.",
-      instruction:"Your weekly task"
+      explanation: "Beginner Arabic joining letters from Alif (ا) to Ya (ي) across all four positional forms.",
+      practice: "Review how each letter joins in initial, medial and final positions.",
+      instruction: "Your weekly task"
     },
     fr: {
-      explanation:"Lettres liées de l'arabe débutant de Alif (ا) à Ya (ي) sous leurs quatre formes.",
-      practice:"Observez comment chaque lettre se lie aux positions initiale, médiane et finale.",
-      instruction:"Votre exercice hebdomadaire"
+      explanation: "Lettres liées de l'arabe débutant de Alif (ا) à Ya (ي) sous leurs quatre formes.",
+      practice: "Observez comment chaque lettre se lie aux positions initiale, médiane et finale.",
+      instruction: "Votre exercice hebdomadaire"
     }
   },
   companions: {
     en: {
-      explanation:"Learn Arabic through the stories of all 30 Companions of Prophet Muhammad ﷺ (Suwar min Hayat al-Sahabah). Each week builds reading fluency, root analysis, grammar and writing toward our 15,000-word vocabulary mastery target (500 words, roots & derivatives per week).",
-      practice:"Read the weekly Arabic biography aloud, study the كَشْفُ الْمُفْرَدَات table, practise deriving verb and noun forms, and write a short reflection in Arabic.",
-      instruction:"Your weekly Arabic assignment"
+      explanation: "Learn Arabic through the stories of all 30 Companions of Prophet Muhammad ﷺ (Suwar min Hayat al-Sahabah). Each week builds reading fluency, root analysis, grammar and writing toward our 15,000-word vocabulary mastery target (500 words, roots & derivatives per week).",
+      practice: "Read the weekly Arabic biography aloud, study the كَشْفُ الْمُفْرَدَات table and the Advanced Morphology tables (لَفْظٌ & ضَرْبٌ), and write a short reflection in Arabic.",
+      instruction: "Your weekly Arabic assignment"
     },
     fr: {
-      explanation:"Apprenez l'arabe à travers les histoires des 30 Compagnons du Prophète Muhammad ﷺ (Suwar min Hayat al-Sahabah). Chaque semaine développe la lecture, l'analyse des racines, la grammaire et l'écriture vers notre objectif de maîtrise de 15 000 mots de vocabulaire (500 mots, racines et dérivés par semaine).",
-      practice:"Lisez la biographie arabe de la semaine à voix haute, étudiez le tableau كَشْفُ الْمُفْرَدَات, entraînez-vous à dériver les formes verbales et nominales, et rédigez une courte réflexion en arabe.",
-      instruction:"Votre exercice hebdomadaire d'arabe"
+      explanation: "Apprenez l'arabe à travers les histoires des 30 Compagnons du Prophète Muhammad ﷺ (Suwar min Hayat al-Sahabah). Chaque semaine développe la lecture, l'analyse des racines, la grammaire et l'écriture vers notre objectif de maîtrise de 15 000 mots de vocabulaire (500 mots, racines et dérivés par semaine).",
+      practice: "Lisez la biographie arabe de la semaine à voix haute, étudiez le tableau كَشْفُ الْمُفْرَدَات ainsi que les tableaux de morphologie avancée (لَفْظٌ & ضَرْبٌ), et rédigez une courte réflexion en arabe.",
+      instruction: "Votre exercice hebdomadaire d'arabe"
     }
   },
   quran: {
     en: {
-      explanation:"Qur'anic Arabic study combines vocabulary (كَشْفُ الْمُفْرَدَات), morphology, syntax and careful attention to context. Grammar study supports understanding but does not replace qualified tafsir.",
-      practice:"Study the example, identify the words you recognise and consult a reliable Arabic reference for unfamiliar forms.",
-      instruction:"Your weekly task"
+      explanation: "Qur'anic Arabic study combines vocabulary (كَشْفُ الْمُفْرَدَات), morphology, syntax and careful attention to context. Grammar study supports understanding but does not replace qualified tafsir.",
+      practice: "Study the example, identify the words you recognise and consult a reliable Arabic reference for unfamiliar forms.",
+      instruction: "Your weekly task"
     },
     fr: {
-      explanation:"L'étude de l'arabe coranique associe le vocabulaire (كَشْفُ الْمُفْرَدَات), la morphologie, la syntaxe et l'attention au contexte. La grammaire aide à comprendre, mais ne remplace pas un tafsir qualifié.",
-      practice:"Étudiez l'exemple, identifiez les mots que vous connaissez et consultez une référence arabe fiable pour les formes inconnues.",
-      instruction:"Votre exercice hebdomadaire"
+      explanation: "L'étude de l'arabe coranique associe le vocabulaire (كَشْفُ الْمُفْرَدَات), la morphologie, la syntaxe et l'attention au contexte. La grammaire aide à comprendre, mais ne remplace pas un tafsir qualifié.",
+      practice: "Étudiez l'exemple, identifiez les mots que vous connaissez et consultez une référence arabe fiable pour les formes inconnues.",
+      instruction: "Votre exercice hebdomadaire"
     }
   }
 };
@@ -1225,6 +1924,7 @@ const pathwaySelect = document.getElementById("pathwaySelect");
 const weekSelect = document.getElementById("weekSelect");
 const weekList = document.getElementById("weekList");
 const languageSelect = document.getElementById("explanationLanguage");
+const unifiedWeekSelect = document.getElementById("unifiedWeekSelect");
 
 let activePathway = "msa";
 let activeWeek = 0;
@@ -1248,10 +1948,34 @@ function getLanguage() {
   return languageSelect.value === "fr" ? "fr" : "en";
 }
 
+function syncLanguageButtons() {
+  const lang = getLanguage();
+  document.getElementById("unifiedLangEn").classList.toggle("primary", lang === "en");
+  document.getElementById("unifiedLangFr").classList.toggle("primary", lang === "fr");
+}
+
+function syncUnifiedBeginnerSection() {
+  const lang = getLanguage();
+  const msaIndex = activePathway === "msa"
+    ? Math.max(0, Math.min(msaWeeks.length - 1, activeWeek))
+    : Math.max(0, Math.min(msaWeeks.length - 1, Number(unifiedWeekSelect.value) - 1));
+
+  unifiedWeekSelect.value = String(msaIndex + 1);
+
+  const msaCount = [...completedLessons].filter(id => id.startsWith("msa-week-")).length;
+  const msaPercent = Math.min(100, Math.round((msaCount / msaWeeks.length) * 100));
+
+  document.getElementById("unifiedActiveWeekTitle").textContent =
+    (lang === "fr" ? "Semaine " : "Week ") + (msaIndex + 1) + ": " + msaWeeks[msaIndex][0];
+
+  document.getElementById("unifiedCompletionSummary").innerHTML = lang === "fr"
+    ? `<strong>${msaCount} sur ${msaWeeks.length} semaines terminées (${msaPercent}%)</strong>`
+    : `<strong>${msaCount} of ${msaWeeks.length} weeks completed (${msaPercent}%)</strong>`;
+}
+
 function showGuestMembership() {
   currentMembership = null;
-  const panel = document.getElementById("membershipPanel");
-  panel.hidden = true;
+  document.getElementById("membershipPanel").hidden = true;
 }
 
 function displayMembership(membership) {
@@ -1270,11 +1994,7 @@ function displayMembership(membership) {
   const role = membership.account_role || "student";
   const plan = membership.membership_plan || "free";
   const status = membership.subscription_status || "active";
-
-  const expiry = membership.expires_at
-    ? new Date(membership.expires_at)
-    : null;
-
+  const expiry = membership.expires_at ? new Date(membership.expires_at) : null;
   const expired = expiry && expiry.getTime() <= Date.now();
 
   if (role === "founder") {
@@ -1314,23 +2034,20 @@ async function loadMembership() {
       .maybeSingle();
 
     if (error) {
-      message.textContent =
-        "You are signed in, but membership information could not be loaded.";
+      message.textContent = "You are signed in, but membership information could not be loaded.";
       showGuestMembership();
       return;
     }
 
     if (!data) {
-      message.textContent =
-        "Your account is active, but no membership record was found. Please contact support.";
+      message.textContent = "Your account is active, but no membership record was found. Please contact support.";
       showGuestMembership();
       return;
     }
 
     displayMembership(data);
-  } catch (error) {
-    message.textContent =
-      "Could not load your membership. Please refresh the page.";
+  } catch (_error) {
+    message.textContent = "Could not load your membership. Please refresh the page.";
     showGuestMembership();
   }
 }
@@ -1376,6 +2093,7 @@ function renderWeekSelectors() {
 
     button.addEventListener("click", () => {
       activeWeek = index;
+      weekSelect.value = String(index);
       renderLesson();
     });
 
@@ -1386,6 +2104,9 @@ function renderWeekSelectors() {
 }
 
 function renderLesson() {
+  syncLanguageButtons();
+  syncUnifiedBeginnerSection();
+
   const weeks = getWeeks();
   const week = weeks[activeWeek];
   if (!week) return;
@@ -1409,8 +2130,8 @@ function renderLesson() {
       ? (lang === "fr" ? "Débutant · Lettres liées (ا ← ي)" : "Beginner · Joining Letters (ا ← ي)")
       : activePathway === "companions"
         ? (lang === "fr"
-            ? "Intermédiaire · 30 semaines · Objectif 15 000 mots"
-            : "Intermediate · 30 Weeks · 15,000-Word Target")
+            ? "Intermédiaire · 30 semaines · Morphologie & 15 000 mots"
+            : "Intermediate · 30 Weeks · Morphology & 15,000-Word Target")
         : (lang === "fr" ? "Avancé · Arabe coranique (24 semaines)" : "Advanced · Qur'anic Arabic (24 Weeks)");
 
   document.getElementById("lessonTitle").textContent =
@@ -1427,127 +2148,140 @@ function renderLesson() {
     const vocabList = getWeekVocabulary(activeWeek);
     const arabicExampleText = week[3];
 
-    const lessonSections = [
-      [lang === "fr" ? "Histoire du Compagnon (en arabe)" : "Story of the Companion (Arabic Text)", storyData.arabicStory, "story"],
-      [lang === "fr" ? "Exemple arabe clé" : "Key Arabic example", arabicExampleText, "example"],
-      [lang === "fr" ? "كَشْفُ الْمُفْرَدَات — Vocabulaire et racines (500 mots/semaine · 15 000 au total)" : "كَشْفُ الْمُفْرَدَات — Vocabulary and roots (500 words/week · 15,000 total)", vocabList, "vocab"],
+    // 1. Story
+    const storyHeading = document.createElement("h4");
+    storyHeading.textContent = lang === "fr" ? "Histoire du Compagnon (en arabe)" : "Story of the Companion (Arabic Text)";
+    lessonContent.appendChild(storyHeading);
+
+    const storyPara = document.createElement("p");
+    storyPara.className = "arabic-story-box";
+    storyPara.lang = "ar";
+    storyPara.dir = "rtl";
+    storyPara.textContent = storyData.arabicStory;
+    lessonContent.appendChild(storyPara);
+
+    // 2. Key Arabic Example
+    const exHeading = document.createElement("h4");
+    exHeading.textContent = lang === "fr" ? "Exemple arabe clé" : "Key Arabic example";
+    lessonContent.appendChild(exHeading);
+
+    const exPara = document.createElement("p");
+    exPara.className = "arabic-example";
+    exPara.lang = "ar";
+    exPara.dir = "rtl";
+    exPara.textContent = arabicExampleText;
+    lessonContent.appendChild(exPara);
+
+    // 3. Advanced Morphology (الصرف والنحو) for لَفْظٌ and ضَرْبٌ
+    const morphHeading = document.createElement("h4");
+    morphHeading.textContent = lang === "fr"
+      ? "Morphologie avancée (الصَّرْف وَالنَّحْو) — لَفْظٌ & ضَرْبٌ"
+      : "Advanced Morphology (الصَّرْف وَالنَّحْو) — لَفْظٌ & ضَرْبٌ";
+    lessonContent.appendChild(morphHeading);
+    lessonContent.appendChild(buildAdvancedMorphologySection(lang));
+
+    // 4. Vocabulary Table (كشف المفردات)
+    const vocabHeading = document.createElement("h4");
+    vocabHeading.textContent = lang === "fr"
+      ? "كَشْفُ الْمُفْرَدَات — Vocabulaire et racines (objectif 500 mots/semaine · 15 000 au total)"
+      : "كَشْفُ الْمُفْرَدَات — Vocabulary and roots (500 words/week target · 15,000 total)";
+    lessonContent.appendChild(vocabHeading);
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "vocab-toolbar";
+
+    const searchInput = document.createElement("input");
+    searchInput.type = "search";
+    searchInput.placeholder = lang === "fr"
+      ? "Rechercher un mot arabe, une racine ou une traduction..."
+      : "Search Arabic word, root letters, or meaning...";
+    searchInput.setAttribute("aria-label", searchInput.placeholder);
+
+    const pill = document.createElement("span");
+    pill.className = "vocab-stats-pill";
+    const weekMilestone = (activeWeek + 1) * 500;
+    pill.textContent = lang === "fr"
+      ? `Jalons cumulés : ${weekMilestone.toLocaleString()} / 15 000 mots`
+      : `Cumulative Pace: ${weekMilestone.toLocaleString()} / 15,000 words`;
+
+    toolbar.appendChild(searchInput);
+    toolbar.appendChild(pill);
+    lessonContent.appendChild(toolbar);
+
+    const table = document.createElement("table");
+    table.className = "arabic-vocabulary-table";
+
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const headers = lang === "fr"
+      ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
+      : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
+
+    headers.forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    function populateRows(filterQuery) {
+      tbody.replaceChildren();
+      const q = (filterQuery || "").trim().toLowerCase();
+
+      vocabList.forEach(entry => {
+        const meaning = lang === "fr" ? entry[5] : entry[4];
+        const searchable = `${entry[0]} ${entry[1]} ${entry[2]} ${entry[3]} ${meaning}`.toLowerCase();
+        if (q && !searchable.includes(q)) return;
+
+        const row = document.createElement("tr");
+        const values = [entry[0], entry[1], entry[2], entry[3], meaning];
+
+        values.forEach((value, columnIndex) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          if (columnIndex === 0) {
+            cell.lang = "ar";
+            cell.dir = "rtl";
+            cell.className = "arabic-vocabulary-word";
+          }
+          row.appendChild(cell);
+        });
+        tbody.appendChild(row);
+      });
+    }
+
+    populateRows("");
+    searchInput.addEventListener("input", () => populateRows(searchInput.value));
+    table.appendChild(tbody);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "arabic-vocabulary-wrapper";
+    wrapper.appendChild(table);
+    lessonContent.appendChild(wrapper);
+
+    // 5. Assignment & Practice
+    [
       [content.instruction, localized.task],
       [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", localized.practice]
-    ];
-
-    lessonSections.forEach(item => {
-      const heading = document.createElement("h4");
-      heading.textContent = item[0];
-      lessonContent.appendChild(heading);
-
-      if (Array.isArray(item[1])) {
-        const toolbar = document.createElement("div");
-        toolbar.className = "vocab-toolbar";
-
-        const searchInput = document.createElement("input");
-        searchInput.type = "search";
-        searchInput.placeholder = lang === "fr"
-          ? "Rechercher un mot arabe, une racine ou une traduction..."
-          : "Search Arabic word, root letters, or meaning...";
-        searchInput.setAttribute("aria-label", searchInput.placeholder);
-
-        const pill = document.createElement("span");
-        pill.className = "vocab-stats-pill";
-        const weekMilestone = (activeWeek + 1) * 500;
-        pill.textContent = lang === "fr"
-          ? `Jalons cumulés : ${weekMilestone.toLocaleString()} / 15 000 mots`
-          : `Cumulative Pace: ${weekMilestone.toLocaleString()} / 15,000 words`;
-
-        toolbar.appendChild(searchInput);
-        toolbar.appendChild(pill);
-        lessonContent.appendChild(toolbar);
-
-        const table = document.createElement("table");
-        table.className = "arabic-vocabulary-table";
-
-        const thead = document.createElement("thead");
-        const headerRow = document.createElement("tr");
-
-        const headers = lang === "fr"
-          ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
-          : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
-
-        headers.forEach(label => {
-          const th = document.createElement("th");
-          th.textContent = label;
-          headerRow.appendChild(th);
-        });
-
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
-
-        const tbody = document.createElement("tbody");
-
-        function populateRows(filterQuery) {
-          tbody.replaceChildren();
-          const q = (filterQuery || "").trim().toLowerCase();
-
-          item[1].forEach(entry => {
-            const meaning = lang === "fr" ? entry[5] : entry[4];
-            const searchable = `${entry[0]} ${entry[1]} ${entry[2]} ${entry[3]} ${meaning}`.toLowerCase();
-            if (q && !searchable.includes(q)) return;
-
-            const row = document.createElement("tr");
-            const values = [entry[0], entry[1], entry[2], entry[3], meaning];
-
-            values.forEach((value, columnIndex) => {
-              const cell = document.createElement("td");
-              cell.textContent = value;
-
-              if (columnIndex === 0) {
-                cell.lang = "ar";
-                cell.dir = "rtl";
-                cell.className = "arabic-vocabulary-word";
-              }
-
-              row.appendChild(cell);
-            });
-
-            tbody.appendChild(row);
-          });
-        }
-
-        populateRows("");
-        searchInput.addEventListener("input", () => populateRows(searchInput.value));
-
-        table.appendChild(tbody);
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "arabic-vocabulary-wrapper";
-        wrapper.appendChild(table);
-        lessonContent.appendChild(wrapper);
-      } else {
-        const paragraph = document.createElement("p");
-        paragraph.textContent = item[1];
-
-        if (item[2] === "example") {
-          paragraph.className = "arabic-example";
-          paragraph.lang = "ar";
-          paragraph.dir = "rtl";
-        } else if (item[2] === "story") {
-          paragraph.className = "arabic-story-box";
-          paragraph.lang = "ar";
-          paragraph.dir = "rtl";
-        }
-
-        lessonContent.appendChild(paragraph);
-      }
+    ].forEach(([headingText, bodyText]) => {
+      const h4 = document.createElement("h4");
+      h4.textContent = headingText;
+      const p = document.createElement("p");
+      p.textContent = bodyText;
+      lessonContent.appendChild(h4);
+      lessonContent.appendChild(p);
     });
   } else {
-    const basicSections = [
+    [
       [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
       [content.instruction, content.practice]
-    ];
-    basicSections.forEach(item => {
+    ].forEach(([headingText, bodyText]) => {
       const h4 = document.createElement("h4");
-      h4.textContent = item[0];
+      h4.textContent = headingText;
       const p = document.createElement("p");
-      p.textContent = item[1];
+      p.textContent = bodyText;
       lessonContent.appendChild(h4);
       lessonContent.appendChild(p);
     });
@@ -1557,7 +2291,6 @@ function renderLesson() {
     lang === "fr" ? "Marquer la semaine comme terminée" : "Mark week complete";
   document.getElementById("nextWeek").textContent =
     lang === "fr" ? "Semaine suivante →" : "Next week →";
-
   document.getElementById("lessonMessage").textContent = "";
 
   updateProgressDisplay();
@@ -1573,21 +2306,12 @@ function renderLesson() {
 function updateProgressDisplay() {
   const prefix = activePathway + "-week-";
   const lang = getLanguage();
+  const totalWeeks = getWeeks().length;
 
-  const weeks = getWeeks();
-  const totalWeeks = weeks.length;
+  const count = [...completedLessons].filter(id => id.startsWith(prefix)).length;
+  const percent = totalWeeks > 0 ? Math.min(100, Math.round((count / totalWeeks) * 100)) : 0;
 
-  const count = [...completedLessons].filter(id =>
-    id.startsWith(prefix)
-  ).length;
-
-  const percent = totalWeeks > 0
-    ? Math.min(100, Math.round((count / totalWeeks) * 100))
-    : 0;
-
-  document.getElementById("weekProgressFill").style.width =
-    percent + "%";
-
+  document.getElementById("weekProgressFill").style.width = percent + "%";
   document.getElementById("weekProgressLabel").textContent =
     lang === "fr"
       ? count + " sur " + totalWeeks + " semaines terminées (" + percent + "%)"
@@ -1603,6 +2327,8 @@ function updateProgressDisplay() {
   } else {
     vocabTargetLabel.hidden = true;
   }
+
+  syncUnifiedBeginnerSection();
 }
 
 async function saveWeekProgress() {
@@ -1647,9 +2373,8 @@ async function saveWeekProgress() {
     message.textContent = getLanguage() === "fr"
       ? "Semaine terminée et progression sauvegardée."
       : "Week completed and progress saved successfully.";
-  } catch (error) {
-    message.textContent =
-      "A connection error prevented your progress from being saved.";
+  } catch (_error) {
+    message.textContent = "A connection error prevented your progress from being saved.";
   }
 }
 
@@ -1670,20 +2395,15 @@ async function loadProgress() {
 
     completedLessons = new Set(
       (data || [])
-        .filter(row =>
-          row.completed === true ||
-          Number(row.progress_percent) >= 100
-        )
+        .filter(row => row.completed === true || Number(row.progress_percent) >= 100)
         .map(row => row.course_id)
-        .filter(id =>
-          /^(msa|quran|companions)-week-(0[1-9]|[12][0-9]|30)$/.test(id)
-        )
+        .filter(id => /^(msa|quran|companions)-week-(0[1-9]|[12][0-9]|30)$/.test(id))
     );
 
     renderWeekSelectors();
     renderLesson();
     updateProgressDisplay();
-  } catch (error) {
+  } catch (_error) {
     document.getElementById("authMessage").textContent =
       "Could not load progress. Please check your connection.";
   }
@@ -1711,8 +2431,7 @@ async function handleAuth(mode) {
   const password = document.getElementById("educationPassword").value;
 
   if (!supabaseClient) {
-    message.textContent =
-      "Student accounts are not configured. Check the Supabase publishable key.";
+    message.textContent = "Student accounts are not configured. Check the Supabase publishable key.";
     return;
   }
 
@@ -1743,8 +2462,7 @@ async function handleAuth(mode) {
     }
 
     if (mode === "signup" && result.data.user && !result.data.session) {
-      message.textContent =
-        "Account created. Check your email for confirmation, then sign in.";
+      message.textContent = "Account created. Check your email for confirmation, then sign in.";
       return;
     }
 
@@ -1755,7 +2473,7 @@ async function handleAuth(mode) {
     message.textContent = mode === "signup"
       ? "Your student account has been created."
       : "You are signed in. Your membership and progress are ready.";
-  } catch (error) {
+  } catch (_error) {
     message.textContent = "Account request failed. Check your connection and try again.";
   } finally {
     signup.disabled = false;
@@ -1772,7 +2490,7 @@ async function initialiseAuth() {
 
   if (
     !EDUCATION_SUPABASE_PUBLISHABLE_KEY ||
-    EDUCATION_SUPABASE_PUBLISHABLE_KEY === "XXXX" ||
+    EDUCATION_SUPABASE_PUBLISHABLE_KEY === "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ" ||
     EDUCATION_SUPABASE_PUBLISHABLE_KEY.includes("REPLACE_WITH_YOUR")
   ) {
     document.getElementById("authMessage").textContent =
@@ -1786,12 +2504,10 @@ async function initialiseAuth() {
   );
 
   window.supabaseClient = supabaseClient;
-  document.getElementById("studentStatus").textContent =
-    "Checking your student session...";
+  document.getElementById("studentStatus").textContent = "Checking your student session...";
 
   try {
     const { data, error } = await supabaseClient.auth.getSession();
-
     if (error) throw error;
 
     if (data.session) {
@@ -1805,7 +2521,6 @@ async function initialiseAuth() {
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (session) {
         setAuthView(session.user);
-
         Promise.resolve().then(async () => {
           await loadMembership();
           await loadProgress();
@@ -1817,7 +2532,7 @@ async function initialiseAuth() {
         renderLesson();
       }
     });
-  } catch (error) {
+  } catch (_error) {
     setAuthView(null);
     document.getElementById("authMessage").textContent =
       "Could not check your student session. Please refresh the page.";
@@ -1825,21 +2540,18 @@ async function initialiseAuth() {
 }
 
 /* UNIFIED BEGINNER CONTROLS */
-document.getElementById("unifiedLangEn").addEventListener("click", () => {
-  languageSelect.value = "en";
-  localStorage.setItem("strezlessEducationLanguage", "en");
+function setLanguagePreference(lang) {
+  languageSelect.value = lang === "fr" ? "fr" : "en";
+  localStorage.setItem("strezlessEducationLanguage", languageSelect.value);
+  syncLanguageButtons();
   renderWeekSelectors();
   renderLesson();
-});
+}
 
-document.getElementById("unifiedLangFr").addEventListener("click", () => {
-  languageSelect.value = "fr";
-  localStorage.setItem("strezlessEducationLanguage", "fr");
-  renderWeekSelectors();
-  renderLesson();
-});
+document.getElementById("unifiedLangEn").addEventListener("click", () => setLanguagePreference("en"));
+document.getElementById("unifiedLangFr").addEventListener("click", () => setLanguagePreference("fr"));
 
-document.getElementById("unifiedWeekSelect").addEventListener("change", (e) => {
+unifiedWeekSelect.addEventListener("change", e => {
   const wIdx = Math.max(0, Math.min(msaWeeks.length - 1, Number(e.target.value) - 1));
   activePathway = "msa";
   pathwaySelect.value = "msa";
@@ -1871,7 +2583,11 @@ function highlightLetterTile(idx) {
 }
 
 alphabetTiles.forEach((tile, idx) => {
-  tile.addEventListener("click", () => highlightLetterTile(idx));
+  tile.addEventListener("click", () => {
+    clearInterval(playAllTimer);
+    playAllIndex = idx;
+    highlightLetterTile(idx);
+  });
 });
 
 document.getElementById("unifiedPlayAll").addEventListener("click", () => {
@@ -1913,11 +2629,7 @@ weekSelect.addEventListener("change", () => {
   renderLesson();
 });
 
-languageSelect.addEventListener("change", () => {
-  localStorage.setItem("strezlessEducationLanguage", languageSelect.value);
-  renderWeekSelectors();
-  renderLesson();
-});
+languageSelect.addEventListener("change", () => setLanguagePreference(languageSelect.value));
 
 document.getElementById("completeWeek").addEventListener("click", async () => {
   await saveWeekProgress();
@@ -1938,30 +2650,24 @@ document.getElementById("nextWeek").addEventListener("click", () => {
   }
 });
 
-document.getElementById("educationSignUp")
-  .addEventListener("click", () => handleAuth("signup"));
+document.getElementById("educationSignUp").addEventListener("click", () => handleAuth("signup"));
+document.getElementById("educationSignIn").addEventListener("click", () => handleAuth("signin"));
 
-document.getElementById("educationSignIn")
-  .addEventListener("click", () => handleAuth("signin"));
+document.getElementById("educationSignOut").addEventListener("click", async () => {
+  if (!supabaseClient) return;
 
-document.getElementById("educationSignOut")
-  .addEventListener("click", async () => {
-    if (!supabaseClient) return;
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    document.getElementById("authMessage").textContent = "Sign out failed: " + error.message;
+    return;
+  }
 
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-      document.getElementById("authMessage").textContent =
-        "Sign out failed: " + error.message;
-      return;
-    }
-
-    completedLessons = new Set();
-    setAuthView(null);
-    renderWeekSelectors();
-    renderLesson();
-    document.getElementById("authMessage").textContent = "You have signed out.";
-  });
+  completedLessons = new Set();
+  setAuthView(null);
+  renderWeekSelectors();
+  renderLesson();
+  document.getElementById("authMessage").textContent = "You have signed out.";
+});
 
 const savedLanguage = localStorage.getItem("strezlessEducationLanguage");
 if (savedLanguage === "en" || savedLanguage === "fr") {
@@ -1972,15 +2678,15 @@ renderWeekSelectors();
 renderLesson();
 initialiseAuth();
 </script>
-<script src="education-teacher-management.js"></script>
-<script src="education-assessments.js"></script>
-<script src="education-audio.js"></script>
-<script src="education-exam-audio.js"></script>
-<script src="education-writing-aid.js"></script>
-<script src="education-certificates.js"></script>
-<script src="education-certificate-gallery.js"></script>
-<script src="education-signatures.js"></script>
-<script src="education-certificate-management.js"></script>
-<script src="education-beginner-arabic.js"></script>
+<script defer src="education-teacher-management.js"></script>
+<script defer src="education-assessments.js"></script>
+<script defer src="education-audio.js"></script>
+<script defer src="education-exam-audio.js"></script>
+<script defer src="education-writing-aid.js"></script>
+<script defer src="education-certificates.js"></script>
+<script defer src="education-certificate-gallery.js"></script>
+<script defer src="education-signatures.js"></script>
+<script defer src="education-certificate-management.js"></script>
+<script defer src="education-beginner-arabic.js"></script>
 </body>
 </html>
