@@ -148,125 +148,6 @@ select{border-color:var(--accent)}
   white-space:pre-line;
 }
 
-/* FOUR-FORM JOINING LETTERS & WRITING AID STYLES */
-.forms-aid-box{
-  background:var(--surface2);
-  border:1px solid rgba(56,217,194,.3);
-  border-radius:12px;
-  padding:16px;
-  margin:12px 0 18px;
-}
-.forms-aid-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.forms-aid-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin:12px 0;
-}
-.form-tile{
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:12px 8px;
-  text-align:center;
-}
-.form-tile .form-role{
-  font-size:11px;
-  color:var(--accent);
-  font-weight:700;
-  margin-bottom:6px;
-}
-.form-tile .form-glyph{
-  direction:rtl;
-  font-size:32px;
-  color:var(--text);
-  line-height:1.4;
-}
-.form-tile .form-sub{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
-}
-.letter-strip{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  direction:rtl;
-  margin:10px 0 14px;
-}
-.letter-chip{
-  min-width:40px;
-  padding:6px 8px;
-  border-radius:8px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  font-size:18px;
-  cursor:pointer;
-  text-align:center;
-}
-.letter-chip.selected{
-  border-color:var(--accent);
-  background:rgba(56,217,194,.16);
-  color:var(--accent);
-  font-weight:700;
-}
-.writing-pad-wrap{
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:14px;
-  align-items:start;
-  margin-top:12px;
-}
-canvas.writing-canvas{
-  background:#07111f;
-  border:1px solid rgba(56,217,194,.45);
-  border-radius:10px;
-  touch-action:none;
-  cursor:crosshair;
-  max-width:100%;
-}
-.forms-table-wrap{
-  width:100%;
-  overflow-x:auto;
-  max-height:460px;
-  overflow-y:auto;
-  border:1px solid rgba(56,217,194,.22);
-  border-radius:10px;
-  margin-top:12px;
-}
-table.forms-table{
-  width:100%;
-  min-width:620px;
-  border-collapse:collapse;
-  font-size:14px;
-}
-table.forms-table th,table.forms-table td{
-  border:1px solid rgba(56,217,194,.2);
-  padding:9px 10px;
-  text-align:center;
-}
-table.forms-table th{
-  position:sticky;
-  top:0;
-  background:#102438;
-  color:var(--accent);
-  z-index:2;
-}
-table.forms-table td.glyph-cell{
-  direction:rtl;
-  font-size:24px;
-  font-weight:700;
-  color:var(--text);
-}
-
 .lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .engine-button{
   padding:10px 14px;border:1px solid var(--accent);
@@ -364,7 +245,6 @@ footer a{color:var(--accent)}
   .programmes{grid-template-columns:1fr 1fr}
   .features{grid-template-columns:1fr 1fr}
   .engine-grid{grid-template-columns:1fr}
-  .writing-pad-wrap{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
@@ -373,7 +253,6 @@ footer a{color:var(--accent)}
   .hero{padding:60px 0}
   section{padding:48px 0}
   .programmes,.features,.pathways{grid-template-columns:1fr}
-  .forms-aid-grid{grid-template-columns:1fr 1fr}
   .panel,.engine-panel{padding:17px}
   .lesson-actions .engine-button{flex:1}
 }
@@ -493,7 +372,7 @@ footer a{color:var(--accent)}
           <div class="card-icon">🌍</div>
           <span class="status">Arabic curriculum available</span>
           <h3>Arabic Academy</h3>
-          <p>Progressive Arabic starting with Arabic Letter Study &amp; Writing Aid + Joining Letters (Alif to Ya in all 4 forms), then 30 Companions biographies (30 weeks · 15,000-word mastery track) and Qur'anic Arabic (24 weeks).</p>
+          <p>Progressive Arabic starting with Beginner Arabic joining letters from Alif to Ya, then 30 Companions biographies (30 weeks · 15,000-word mastery track) and Qur'anic Arabic (24 weeks).</p>
           <a href="#arabic" style="color:var(--accent)">Explore pathways →</a>
         </article>
         <article class="card">
@@ -517,16 +396,16 @@ footer a{color:var(--accent)}
       <div class="section-heading">
         <div class="eyebrow">STREZLESS Arabic Academy</div>
         <h2>Three-Stage Progression with كشف المفردات</h2>
-        <p>Start with Arabic Letter Study &amp; Writing Aid + Joining Letters (Alif to Ya in all 4 forms) and progress to 15,000+ words and Qur'anic Arabic.</p>
+        <p>Start with Beginner Arabic joining letters from Alif to Ya and progress to 15,000+ words and Qur'anic Arabic.</p>
       </div>
       <div class="pathways">
         <article class="pathway">
-          <div class="arabic" lang="ar">دِرَاسَةُ الْحُرُوفِ وَوَصْلُهَا (أ ← ي)</div>
-          <h3>1. Beginner — Letter Study, Writing Aid &amp; Joining Letters</h3>
+          <div class="arabic" lang="ar">وَصْلُ الْحُرُوفِ (أ ← ي)</div>
+          <h3>1. Beginner — Joining Letters (Alif to Ya)</h3>
           <p>
-            First program under Beginner Arabic: Arabic Letter Study &amp; Writing Aid
-            paired with joining letters from Alif (ا) to Ya (ي) in all four forms
-            (Isolated, Initial, Medial, Final) and كَشْفُ الْمُفْرَدَات.
+            First program under Beginner Arabic: joining letters from Alif (ا)
+            to Ya (ي) across all four positional forms (Isolated, Initial,
+            Medial, Final).
           </p>
         </article>
         <article class="pathway">
@@ -575,15 +454,15 @@ footer a{color:var(--accent)}
         <article class="card">
           <div class="card-icon">👁️</div>
           <h3>Visual Learning</h3>
-          <p>Four-form joining charts, interactive writing aid and root families.</p>
+          <p>Four-form joining charts and root families.</p>
         </article>
       </div>
       <div class="notice">
         <strong>Development transparency:</strong>
-        The structured weekly roadmaps, four-form joining letter charts (Alif to Ya),
-        interactive writing pad, كشف المفردات tables and interactive weekly study
-        checks are provided here. Advanced AI tutoring, generated audio, speech
-        assessment and a full multimedia lesson library are future development stages.
+        The structured weekly roadmaps, four-form joining letter reference (Alif to Ya),
+        كَشْفُ الْمُفْرَدَات tables and interactive weekly study checks are provided here.
+        Advanced AI tutoring, generated audio, speech assessment and a full multimedia
+        lesson library are future development stages.
       </div>
     </div>
   </section>
@@ -593,7 +472,7 @@ footer a{color:var(--accent)}
       <div class="section-heading">
         <div class="eyebrow">STREZLESS Learning Engine</div>
         <h2>Your Arabic Learning Dashboard</h2>
-        <p>Choose a pathway, select your explanation language (English or Français), study the lesson and complete the weekly check.</p>
+        <p>Choose a pathway, select your explanation language (English or Français) and progress week by week.</p>
       </div>
 
       <div class="engine-grid">
@@ -602,7 +481,7 @@ footer a{color:var(--accent)}
           <div class="field">
             <label for="pathwaySelect">Learning programme</label>
             <select id="pathwaySelect">
-              <option value="msa">Beginner — Letter Study, Writing Aid &amp; Joining Letters (ا ← ي · 7 Weeks)</option>
+              <option value="msa">Beginner — Joining Letters from Alif to Ya (7 Weeks)</option>
               <option value="companions">Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ (30 Weeks · 15,000-Word Track)</option>
               <option value="quran">Advanced — Qur'anic Arabic (24 Weeks)</option>
             </select>
@@ -623,28 +502,18 @@ footer a{color:var(--accent)}
         </div>
 
         <div class="engine-panel">
-          <span class="status" id="pathwayStatus">Beginner · Letter Study, Writing Aid &amp; Joining Letters (7 Weeks)</span>
+          <span class="status" id="pathwayStatus">Beginner · Joining Letters (ا ← ي)</span>
           <h2 id="lessonTitle" style="margin:12px 0">Week 1</h2>
-          <p class="muted" id="lessonMeta">Beginner — Letter Study, Writing Aid &amp; Joining Letters</p>
+          <p class="muted" id="lessonMeta"></p>
           <div class="progress-track">
             <div class="progress-fill" id="weekProgressFill"></div>
           </div>
-          <p class="muted" id="weekProgressLabel">0 of 7 weeks completed (0%)</p>
+          <p class="muted" id="weekProgressLabel"></p>
           <p class="muted" id="vocabTargetLabel" hidden style="margin-top:4px;color:var(--accent);font-size:13px;">
             Vocabulary Mastery Target: 0 / 15,000 words &amp; derivatives (500/week pace)
           </p>
 
           <div class="lesson-content" id="lessonContent" style="margin-top:18px"></div>
-
-          <div class="quiz" style="margin-top:20px">
-            <h3 id="quizHeading">Weekly knowledge check</h3>
-            <p id="quizQuestion"></p>
-            <div id="quizOptions"></div>
-            <button class="engine-button primary" type="button" id="checkQuiz">
-              Check my answer
-            </button>
-            <p class="message" id="quizMessage" role="status"></p>
-          </div>
 
           <div class="lesson-actions">
             <button class="engine-button primary" type="button" id="completeWeek">
@@ -792,128 +661,76 @@ const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
 
 /* =========================================================
    COMPLETE ALIF-TO-YA JOINING LETTERS DATA (ALL 4 FORMS)
-   Each entry: [nameEN, nameFR, isolated, initial, medial, final, joinsNext, guideEN, guideFR]
+   [nameEN, nameFR, isolated, initial, medial, final, joinsNext]
 ========================================================= */
 const arabicFourFormsAlphabet = [
-  ["Alif", "Alif", "ا", "ا", "ـا", "ـا", false, "Non-connecting after; stands tall as a vertical stroke.", "Ne se lie pas après ; trait vertical droit."],
-  ["Ba", "Ba", "ب", "بـ", "ـبـ", "ـب", true, "One dot below; connects on both sides.", "Un point dessous ; se lie des deux côtés."],
-  ["Ta", "Ta", "ت", "تـ", "ـتـ", "ـت", true, "Two dots above; connects on both sides.", "Deux points dessus ; se lie des deux côtés."],
-  ["Tha", "Tha", "ث", "ثـ", "ـثـ", "ـث", true, "Three dots above; connects on both sides.", "Trois points dessus ; se lie des deux côtés."],
-  ["Jim", "Jim", "ج", "جـ", "ـجـ", "ـج", true, "Dot below/inside; connects on both sides.", "Point dessous/dedans ; se lie des deux côtés."],
-  ["Ha", "Ha", "ح", "حـ", "ـحـ", "ـح", true, "No dot; connects on both sides.", "Sans point ; se lie des deux côtés."],
-  ["Kha", "Kha", "خ", "خـ", "ـخـ", "ـخ", true, "One dot above; connects on both sides.", "Un point dessus ; se lie des deux côtés."],
-  ["Dal", "Dal", "د", "د", "ـد", "ـد", false, "Non-connecting after; joins only to preceding letter.", "Ne se lie pas après ; se lie seulement à la lettre précédente."],
-  ["Dhal", "Dhal", "ذ", "ذ", "ـذ", "ـذ", false, "Non-connecting after with one dot above.", "Ne se lie pas après avec un point dessus."],
-  ["Ra", "Ra", "ر", "ر", "ـر", "ـر", false, "Non-connecting after; curves below baseline.", "Ne se lie pas après ; courbe sous la ligne."],
-  ["Zay", "Zay", "ز", "ز", "ـز", "ـز", false, "Non-connecting after with one dot above.", "Ne se lie pas après avec un point dessus."],
-  ["Sin", "Sin", "س", "سـ", "ـسـ", "ـس", true, "Three teeth; connects on both sides.", "Trois dents ; se lie des deux côtés."],
-  ["Shin", "Shin", "ش", "شـ", "ـشـ", "ـش", true, "Three teeth with three dots above; connects on both sides.", "Trois dents et trois points dessus ; se lie des deux côtés."],
-  ["Sad", "Sad", "ص", "صـ", "ـصـ", "ـص", true, "Emphatic loop; connects on both sides.", "Boucle emphatique ; se lie des deux côtés."],
-  ["Dad", "Dad", "ض", "ضـ", "ـضـ", "ـض", true, "Emphatic loop with one dot above; connects on both sides.", "Boucle emphatique avec un point dessus ; se lie des deux côtés."],
-  ["Ta (Emphatic)", "Ta (emphatique)", "ط", "طـ", "ـطـ", "ـط", true, "Upright stroke over loop; connects on both sides.", "Hampe verticale sur boucle ; se lie des deux côtés."],
-  ["Za (Emphatic)", "Za (emphatique)", "ظ", "ظـ", "ـظـ", "ـظ", true, "Upright stroke with one dot above; connects on both sides.", "Hampe verticale avec un point dessus ; se lie des deux côtés."],
-  ["Ayn", "Ayn", "ع", "عـ", "ـعـ", "ـع", true, "Throat curve; closed loop in medial/final forms.", "Courbe gutturale ; boucle fermée au milieu/à la fin."],
-  ["Ghayn", "Ghayn", "غ", "غـ", "ـغـ", "ـغ", true, "Ayn shape with one dot above; connects on both sides.", "Forme de Ayn avec un point dessus ; se lie des deux côtés."],
-  ["Fa", "Fa", "ف", "فـ", "ـفـ", "ـف", true, "One dot above; connects on both sides.", "Un point dessus ; se lie des deux côtés."],
-  ["Qaf", "Qaf", "ق", "قـ", "ـقـ", "ـق", true, "Two dots above; connects on both sides.", "Deux points dessus ; se lie des deux côtés."],
-  ["Kaf", "Kaf", "ك", "كـ", "ـكـ", "ـك", true, "Distinctive stroke; connects on both sides.", "Tracé distinctif ; se lie des deux côtés."],
-  ["Lam", "Lam", "ل", "لـ", "ـلـ", "ـل", true, "Tall vertical stroke; connects on both sides.", "Hampe verticale haute ; se lie des deux côtés."],
-  ["Mim", "Mim", "م", "مـ", "ـمـ", "ـم", true, "Small loop; connects on both sides.", "Petite boucle ; se lie des deux côtés."],
-  ["Nun", "Nun", "ن", "نـ", "ـنـ", "ـن", true, "One dot above in initial/medial; bowl in final/isolated.", "Un point dessus au début/milieu ; coupole à la fin/isolé."],
-  ["Ha (Soft)", "Ha (doux)", "ه", "هـ", "ـهـ", "ـه", true, "Changes shape across all four positions; connects on both sides.", "Change de forme dans les 4 positions ; se lie des deux côtés."],
-  ["Waw", "Waw", "و", "و", "ـو", "ـو", false, "Non-connecting after; joins only to preceding letter.", "Ne se lie pas après ; se lie seulement à la lettre précédente."],
-  ["Ya", "Ya", "ي", "يـ", "ـيـ", "ـي", true, "Two dots below in initial/medial; full curve in final/isolated.", "Deux points dessous au début/milieu ; courbe complète à la fin/isolé."]
+  ["Alif", "Alif", "ا", "ا", "ـا", "ـا", false],
+  ["Ba", "Ba", "ب", "بـ", "ـبـ", "ـب", true],
+  ["Ta", "Ta", "ت", "تـ", "ـتـ", "ـت", true],
+  ["Tha", "Tha", "ث", "ثـ", "ـثـ", "ـث", true],
+  ["Jim", "Jim", "ج", "جـ", "ـجـ", "ـج", true],
+  ["Ha", "Ha", "ح", "حـ", "ـحـ", "ـح", true],
+  ["Kha", "Kha", "خ", "خـ", "ـخـ", "ـخ", true],
+  ["Dal", "Dal", "د", "د", "ـد", "ـد", false],
+  ["Dhal", "Dhal", "ذ", "ذ", "ـذ", "ـذ", false],
+  ["Ra", "Ra", "ر", "ر", "ـر", "ـر", false],
+  ["Zay", "Zay", "ز", "ز", "ـز", "ـز", false],
+  ["Sin", "Sin", "س", "سـ", "ـسـ", "ـس", true],
+  ["Shin", "Shin", "ش", "شـ", "ـشـ", "ـش", true],
+  ["Sad", "Sad", "ص", "صـ", "ـصـ", "ـص", true],
+  ["Dad", "Dad", "ض", "ضـ", "ـضـ", "ـض", true],
+  ["Ta (Emphatic)", "Ta (emphatique)", "ط", "طـ", "ـطـ", "ـط", true],
+  ["Za (Emphatic)", "Za (emphatique)", "ظ", "ظـ", "ـظـ", "ـظ", true],
+  ["Ayn", "Ayn", "ع", "عـ", "ـعـ", "ـع", true],
+  ["Ghayn", "Ghayn", "غ", "غـ", "ـغـ", "ـغ", true],
+  ["Fa", "Fa", "ف", "فـ", "ـفـ", "ـف", true],
+  ["Qaf", "Qaf", "ق", "قـ", "ـقـ", "ـق", true],
+  ["Kaf", "Kaf", "ك", "كـ", "ـكـ", "ـك", true],
+  ["Lam", "Lam", "ل", "لـ", "ـلـ", "ـل", true],
+  ["Mim", "Mim", "م", "مـ", "ـمـ", "ـم", true],
+  ["Nun", "Nun", "ن", "نـ", "ـنـ", "ـن", true],
+  ["Ha (Soft)", "Ha (doux)", "ه", "هـ", "ـهـ", "ـه", true],
+  ["Waw", "Waw", "و", "و", "ـو", "ـو", false],
+  ["Ya", "Ya", "ي", "يـ", "ـيـ", "ـي", true]
 ];
 
-/* =========================================================
-   STREZLESS BEGINNER ARABIC — FIRST PROGRAM:
-   ARABIC LETTER STUDY & WRITING AID + JOINING LETTERS (ا ← ي)
-   7-WEEK FOUNDATION + ALL 4 FORMS + كَشْفُ الْمُفْرَدَات
-   Each entry: [title, objectiveEN, studyContent, task, arabicExample]
-========================================================= */
 const msaWeeks = [
-  [
-    "Arabic Letter Study & Writing Aid — Joining Letters (ا ← ي · All 4 Forms)",
-    "Master Arabic Letter Study & Writing Aid as the first Beginner program and examine every letter from Alif (ا) to Ya (ي) in all four forms (Isolated, Initial, Medial, Final).",
-    "Start with Arabic Letter Study & Writing Aid and the complete Alif-to-Ya joining chart showing all four forms (مُنْفَصِلَة، أَوَّلُ الْكَلِمَةِ، وَسَطُ الْكَلِمَةِ، آخِرُ الْكَلِمَةِ). Trace letters on the interactive writing aid pad and identify non-connecting letters (ا د ذ ر ز و).",
-    "Select letters from Alif to Ya in the interactive Letter Study & Writing Aid, trace each of the four forms on the writing pad, and study كَشْفُ الْمُفْرَدَات.",
-    "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و هـ ي"
-  ],
-  [
-    "Joining Letters Group 1 (ا ب ت ث ج ح خ) — All 4 Forms & Writing Aid",
-    "Practise joining and tracing Alif through Kha across isolated, initial, medial and final positions.",
-    "Inspect how ا does not join forward while ب ت ث ج ح خ join on both sides. Use the writing aid to trace initial (بـ تـ ثـ جـ حـ خـ), medial (ـبـ ـتـ ـثـ ـجـ ـحـ ـخـ) and final (ـب ـت ـث ـج ـح ـخ) shapes.",
-    "Trace initial, medial and final forms of ب ت ث ج ح خ on the writing pad and review كَشْفُ الْمُفْرَدَات.",
-    "بـ ـبـ ـب • جـ ـجـ ـج • حـ ـحـ ـح • خـ ـخـ ـخ"
-  ],
-  [
-    "Joining Letters Group 2 (د ذ ر ز س ش) — All 4 Forms & Writing Aid",
-    "Distinguish non-connecting letters (د ذ ر ز) from two-way joining letters (س ش) across all four forms.",
-    "Compare د ذ ر ز (which only join from the right and never connect to the following letter) with س ش (which extend smoothly into initial سـ شـ, medial ـسـ ـشـ, and final ـس ـش forms).",
-    "Practise writing words containing د ذ ر ز alongside س ش in the writing aid and complete كَشْفُ الْمُفْرَدَات.",
-    "د ذ ر ز • سـ ـسـ ـس • شـ ـشـ ـش"
-  ],
-  [
-    "Joining Letters Group 3 (ص ض ط ظ ع غ) — All 4 Forms & Writing Aid",
-    "Master emphatic and throat letters (Sad to Ghayn) in isolated, initial, medial and final joining positions.",
-    "Observe how ص ض ط ظ ع غ preserve their distinct loops or strokes while linking to preceding and following letters in medial and final positions.",
-    "Trace all four forms of ص ض ط ظ ع غ on the writing aid pad and study كَشْفُ الْمُفْرَدَات.",
-    "صـ ـصـ ـص • طـ ـطـ ـط • عـ ـعـ ـع • غـ ـغـ ـغ"
-  ],
-  [
-    "Joining Letters Group 4 (ف ق ك ل م) — All 4 Forms & Writing Aid",
-    "Practise joining Fa, Qaf, Kaf, Lam and Mim across all four word positions.",
-    "Study how فـ قـ كـ لـ مـ connect forward and how ك and ل change in joined vs. final positions.",
-    "Trace initial, medial and final forms of ف ق ك ل م in the writing aid and review كَشْفُ الْمُفْرَدَات.",
-    "فـ ـفـ ـف • كـ ـكـ ـك • لـ ـلـ ـل • مـ ـمـ ـم"
-  ],
-  [
-    "Joining Letters Group 5 (ن و هـ ي) — All 4 Forms & Writing Aid",
-    "Complete the Alif-to-Ya joining sequence with Nun, Waw, Ha and Ya in all four forms.",
-    "Contrast و (non-connecting forward) with ن، هـ، ي (full four-form joining shapes), paying special attention to the four distinct shapes of هـ (ه، هـ، ـهـ، ـه).",
-    "Trace all four forms of ن و هـ ي on the writing aid pad and study كَشْفُ الْمُفْرَدَات.",
-    "نـ ـنـ ـن • و ـو • هـ ـهـ ـه • يـ ـيـ ـي"
-  ],
-  [
-    "Full Alif-to-Ya Joining Synthesis & Vowel Blending",
-    "Combine all 28 letters from Alif to Ya across all four forms with Harakat, Sukoon, Madd and Shaddah.",
-    "Review the complete Alif-to-Ya four-form chart, test your handwriting in the Letter Study & Writing Aid, and read joined Arabic words smoothly.",
-    "Complete a full Alif-to-Ya four-form self-check in the writing aid and finish the Week 7 كَشْفُ الْمُفْرَدَات table.",
-    "رَبَّنَا • مُعَلِّمٌ • السَّلَامُ عَلَيْكُمْ"
-  ]
+  ["Joining Letters: Alif to Ba (ا ← ب · 4 Forms)", "Practise joining Alif and Ba across isolated, initial, medial and final positions."],
+  ["Joining Letters: Ta to Kha (ت ← خ · 4 Forms)", "Practise joining Ta, Tha, Jim, Ha and Kha across all four forms."],
+  ["Joining Letters: Dal to Zay (د ← ز · 4 Forms)", "Practise joining non-connecting-after letters Dal, Dhal, Ra and Zay."],
+  ["Joining Letters: Sin to Dad (س ← ض · 4 Forms)", "Practise joining Sin, Shin, Sad and Dad across all four forms."],
+  ["Joining Letters: Ta to Ghayn (ط ← غ · 4 Forms)", "Practise joining emphatic and throat letters Ta, Za, Ayn and Ghayn."],
+  ["Joining Letters: Fa to Mim (ف ← م · 4 Forms)", "Practise joining Fa, Qaf, Kaf, Lam and Mim across all four forms."],
+  ["Joining Letters: Nun to Ya (ن ← ي · 4 Forms)", "Practise joining Nun, Waw, Ha and Ya across all four forms."]
 ];
 
 const quranWeeks = [
-  ["Introduction to Qur'anic Arabic","Understand the aims and structure of Qur'anic Arabic study.","Learn the difference between translation, vocabulary study and grammatical analysis. Understand the role of context.","Create a vocabulary notebook and choose a short passage for guided study.","الْقُرْآنُ الْكَرِيمُ"],
-  ["Arabic word categories","Distinguish nouns, verbs and particles.","Study Ism, Fi'l and Harf as the three broad word categories in Arabic grammar.","Classify selected examples with guidance.","اسْمٌ، فِعْلٌ، حَرْفٌ"],
-  ["Essential Qur'anic vocabulary I","Build a foundation of frequently encountered words.","Study selected words connected with Allah, people, creation and worship.","Review vocabulary using flashcards and example contexts.","اللَّهُ، رَبٌّ، نَاسٌ"],
-  ["Essential Qur'anic vocabulary II","Recognise common particles and expressions.","Study selected particles, prepositions and recurring expressions in Qur'anic passages.","Identify familiar words in a short passage.","مِنْ، فِي، إِلَى"],
-  ["Pronouns in Qur'anic Arabic","Recognise attached and independent pronouns.","Study common pronouns and how they attach to nouns and verbs.","Identify pronouns in selected examples.","هُوَ، هُمْ، كَ"],
-  ["Demonstratives and relative words","Recognise words that point to or connect meanings.","Study selected demonstratives and relative expressions.","Find these structures in guided examples.","هَذَا، الَّذِي"],
-  ["Root letters and word families","Understand the importance of Arabic roots.","Introduce three-letter roots and how related words can share a root.","Build a small word-family chart.","ع ل م"],
-  ["Introduction to Sarf","Understand basic morphology.","Study how Arabic word forms convey different patterns and meanings.","Compare a small set of related forms.","عَلِمَ، يَعْلَمُ"],
-  ["Past and present verb forms","Recognise common verb forms.","Study selected past and present forms and how context affects meaning.","Identify verbs in short guided examples.","خَلَقَ"],
-  ["Verb subjects and attached pronouns","Recognise who performs an action.","Study common subject endings and attached pronouns in verb forms.","Analyse selected examples with a teacher or reference.","قُلْنَا"],
-  ["Derived verb patterns","Recognise introductory verb patterns.","Explore common derived forms and the idea of changes in meaning.","Compare carefully selected examples.","عَلَّمَ"],
-  ["Introduction to Nahw","Understand the basic structure of Arabic sentences.","Introduce grammatical roles and the difference between nominal and verbal sentences.","Identify the main parts of short sentences.","جُمْلَةٌ اسْمِيَّةٌ"],
-  ["Nominal sentences","Analyse Mubtada and Khabar.","Study subject and predicate in simple nominal structures.","Mark the basic parts of guided examples.","اللَّهُ غَفُورٌ"],
-  ["Verbal sentences","Analyse basic verbal sentence structure.","Study the verb, subject and object at an introductory level.","Identify the verb and its participants in examples.","خَلَقَ اللَّهُ"],
-  ["Nominative, accusative and genitive","Recognise the basic grammatical cases.","Introduce Raf', Nasb and Jarr and their common signs.","Identify case relationships in fully explained examples.","مَرْفُوعٌ، مَنْصُوبٌ، مَجْرُورٌ"],
-  ["Prepositions and genitive structures","Understand common prepositional phrases.","Study how prepositions affect following nouns and how phrases are formed.","Analyse selected phrases.","فِي الْأَرْضِ"],
-  ["Idafah constructions","Recognise possessive and descriptive noun structures.","Study Mudaf and Mudaf Ilayh in simple constructions.","Identify the two parts of guided examples.","كِتَابُ اللَّهِ"],
-  ["Adjectives and agreement","Understand basic adjective relationships.","Study how adjectives relate to nouns in gender, number and definiteness.","Analyse selected noun-adjective pairs.","آيَاتٌ بَيِّنَاتٌ"],
-  ["Particles and their effects","Recognise selected grammatical particles.","Study selected particles and how they influence sentence structure.","Sort examples by grammatical function.","إِنَّ، أَنْ، لَمْ"],
-  ["Sentence analysis practice","Apply vocabulary, Sarf and Nahw together.","Work through short, carefully selected passages with guided word-by-word analysis.","Create a table of word, category, root and grammatical role.","تَحْلِيلُ الْجُمْلَةِ"],
-  ["Context and meaning","Understand why context matters in interpretation.","Compare word meanings in context and avoid relying on isolated dictionary meanings.","Explain a short passage using vocabulary and grammar references.","السِّيَاقُ"],
-  ["Introduction to Balaghah","Understand the purpose of Arabic eloquence.","Introduce selected ideas such as emphasis, comparison and rhetorical expression.","Identify a taught rhetorical feature in an example.","الْبَلَاغَةُ"],
-  ["Guided passage analysis","Combine the main skills learned so far.","Analyse a short passage through vocabulary, roots, morphology and syntax.","Prepare a guided analysis with references.","تَفْسِيرٌ لُغَوِيٌّ"],
-  ["Review and final assessment","Demonstrate foundational Qur'anic Arabic analysis skills.","Review vocabulary, word categories, roots, Sarf, Nahw and introductory Balaghah.","Complete a guided passage analysis and explain your grammatical reasoning.","مُرَاجَعَةٌ شَامِلَةٌ"]
+  ["Introduction to Qur'anic Arabic","Understand the aims and structure of Qur'anic Arabic study."],
+  ["Arabic word categories","Distinguish nouns, verbs and particles."],
+  ["Essential Qur'anic vocabulary I","Build a foundation of frequently encountered words."],
+  ["Essential Qur'anic vocabulary II","Recognise common particles and expressions."],
+  ["Pronouns in Qur'anic Arabic","Recognise attached and independent pronouns."],
+  ["Demonstratives and relative words","Recognise words that point to or connect meanings."],
+  ["Root letters and word families","Understand the importance of Arabic roots."],
+  ["Introduction to Sarf","Understand basic morphology."],
+  ["Past and present verb forms","Recognise common verb forms."],
+  ["Verb subjects and attached pronouns","Recognise who performs an action."],
+  ["Derived verb patterns","Recognise introductory verb patterns."],
+  ["Introduction to Nahw","Understand the basic structure of Arabic sentences."],
+  ["Nominal sentences","Analyse Mubtada and Khabar."],
+  ["Verbal sentences","Analyse basic verbal sentence structure."],
+  ["Nominative, accusative and genitive","Recognise the basic grammatical cases."],
+  ["Prepositions and genitive structures","Understand common prepositional phrases."],
+  ["Idafah constructions","Recognise possessive and descriptive noun structures."],
+  ["Adjectives and agreement","Understand basic adjective relationships."],
+  ["Particles and their effects","Recognise selected grammatical particles."],
+  ["Sentence analysis practice","Apply vocabulary, Sarf and Nahw together."],
+  ["Context and meaning","Understand why context matters in interpretation."],
+  ["Introduction to Balaghah","Understand the purpose of Arabic eloquence."],
+  ["Guided passage analysis","Combine the main skills learned so far."],
+  ["Review and final assessment","Demonstrate foundational Qur'anic Arabic analysis skills."]
 ];
 
-/* =========================================================
-   STREZLESS INTERMEDIATE ARABIC
-   صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ — ALL 30 COMPANIONS (30 WEEKS)
-========================================================= */
 const companionWeeks = [
   ["Abu Bakr al-Siddiq (أَبُو بَكْرٍ الصِّدِّيقُ)","Understand faith, loyalty, sacrifice and trustworthy leadership.","Comprendre la foi, la loyauté, le sacrifice et le leadership digne de confiance.","أَبُو بَكْرٍ الصِّدِّيقُ صَاحِبُ رَسُولِ اللَّهِ ﷺ"],
   ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)","Understand justice, accountability, consultation and responsible governance.","Comprendre la justice, la responsabilité, la consultation et la gouvernance équitable.","عُمَرُ بْنُ الْخَطَّابِ مِثَالٌ فِي الْعَدْلِ وَالْمَسْؤُولِيَّةِ"],
@@ -947,9 +764,6 @@ const companionWeeks = [
   ["Abu Hurayrah (أَبُو هُرَيْرَةَ)","Understand dedication to memorization, preserving prophetic traditions and gratitude.","Comprendre le dévouement à la mémorisation, la préservation des traditions prophétiques et la gratitude.","أَبُو هُرَيْرَةَ حَافِظُ الْحَدِيثِ وَصَاحِبُ الْعِلْمِ"]
 ];
 
-/* =========================================================
-   30 COMPANIONS BIOGRAPHIES, BILINGUAL EXPLANATIONS & VOCABULARY
-========================================================= */
 const companionStoriesData = [
   {
     arabicStory: `أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللَّهُ عَنْهُ
@@ -994,7 +808,6 @@ const companionStoriesData = [
   }
 ];
 
-/* Fill remaining Companions 2..30 cleanly */
 const extraCompanionNames = [
   ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)","عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ","عَدْلٌ","ʿadlun","ع د ل","justice","justice"],
   ["Uthman ibn Affan (عُثْمَانُ بْنُ عَفَّانَ)","عُثْمَانُ بْنُ عَفَّانَ رَضِيَ اللَّهُ عَنْهُ","كَرَمٌ","karamun","ك ر م","generosity","générosité"],
@@ -1035,7 +848,7 @@ extraCompanionNames.forEach(([label, headingAr, wordAr, tr, root, enMean, frMean
       pronunciation: "Read slowly with clear articulation of short vowels, long vowels, and doubled consonants (الشَّدَّة).",
       writing: `Write 6 Arabic sentences about ${label} using vocabulary from كَشْفُ الْمُفْرَدَات and identify shared roots.`,
       reminder: "Vocabulary note: Connecting words to their three-letter root family accelerates long-term reading comprehension.",
-      task: "Read the Arabic passage aloud, study كَشْفُ الْمُفْرَدَات, and derive verbs and nouns from the listed roots.",
+      task: "Read the Arabic biography aloud, study كَشْفُ الْمُفْرَدَات, and derive verbs and nouns from the listed roots.",
       practice: "Practise converting past-tense verbs to present-tense verbs and verbal nouns (مَصَادِر)."
     },
     fr: {
@@ -1043,7 +856,7 @@ extraCompanionNames.forEach(([label, headingAr, wordAr, tr, root, enMean, frMean
       pronunciation: "Lisez lentement en articulant nettement les voyelles brèves, les voyelles longues et les consonnes doublées (الشَّدَّة).",
       writing: `Rédigez 6 phrases en arabe sur ${label} en utilisant le vocabulaire de كَشْفُ الْمُفْرَدَات et repérez les racines.`,
       reminder: "Note de vocabulaire : relier les mots à leur racine trilitère facilite la compréhension et la mémorisation.",
-      task: "Lisez le passage arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات et dérivez des verbes et noms à partir des racines.",
+      task: "Lisez la biographie arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات et dérivez des verbes et noms à partir des racines.",
       practice: "Entraînez-vous à passer des verbes du passé au présent et aux noms verbaux (مَصَادِر)."
     },
     vocab: [
@@ -1056,9 +869,6 @@ extraCompanionNames.forEach(([label, headingAr, wordAr, tr, root, enMean, frMean
   });
 });
 
-/* =========================================================
-   MORPHOLOGICAL DERIVATION ENGINE (15,000-WORD TARGET)
-========================================================= */
 const coreMorphologyBank = [
   ["كِتَابٌ","kitābun","ك ت ب","اسم مذكّر","book","livre"],
   ["كَتَبَ","kataba","ك ت ب","فعل ماضٍ","he wrote","il a écrit"],
@@ -1100,17 +910,16 @@ function getWeekVocabulary(weekIndex) {
   return combined;
 }
 
-/* COURSE CONTENT AND QUIZZES */
 const examples = {
   msa: {
     en: {
-      explanation:"First program under Beginner Arabic: Arabic Letter Study & Writing Aid combined with joining letters from Alif (ا) to Ya (ي) in all four forms (Isolated, Initial, Medial, Final) plus كَشْفُ الْمُفْرَدَات.",
-      practice:"Select any letter from Alif to Ya to inspect all four forms, trace on the writing aid pad, and review كَشْفُ الْمُفْرَدَات.",
+      explanation:"Beginner Arabic joining letters from Alif (ا) to Ya (ي) across all four positional forms.",
+      practice:"Review how each letter joins in initial, medial and final positions.",
       instruction:"Your weekly task"
     },
     fr: {
-      explanation:"Premier programme du niveau Débutant : étude des lettres arabes & aide à l'écriture avec les lettres liées de Alif (ا) à Ya (ي) sous leurs quatre formes (isolée, initiale, médiane, finale) et كَشْفُ الْمُفْرَدَات.",
-      practice:"Sélectionnez une lettre de Alif à Ya pour voir ses quatre formes, entraînez-vous sur l'aide à l'écriture et étudiez كَشْفُ الْمُفْرَدَات.",
+      explanation:"Lettres liées de l'arabe débutant de Alif (ا) à Ya (ي) sous leurs quatre formes.",
+      practice:"Observez comment chaque lettre se lie aux positions initiale, médiane et finale.",
       instruction:"Votre exercice hebdomadaire"
     }
   },
@@ -1147,7 +956,6 @@ const languageSelect = document.getElementById("explanationLanguage");
 
 let activePathway = "msa";
 let activeWeek = 0;
-let selectedLetterIndex = 0;
 let currentUser = null;
 let supabaseClient = null;
 let completedLessons = new Set();
@@ -1168,7 +976,6 @@ function getLanguage() {
   return languageSelect.value === "fr" ? "fr" : "en";
 }
 
-/* MEMBERSHIP DISPLAY */
 function showGuestMembership() {
   currentMembership = null;
   const panel = document.getElementById("membershipPanel");
@@ -1256,7 +1063,6 @@ async function loadMembership() {
   }
 }
 
-/* CURRICULUM DISPLAY */
 function renderWeekSelectors() {
   const weeks = getWeeks();
   const lang = getLanguage();
@@ -1307,319 +1113,53 @@ function renderWeekSelectors() {
   weekSelect.value = String(activeWeek);
 }
 
-/* BUILD INTERACTIVE LETTER STUDY & WRITING AID (ALIF TO YA · ALL 4 FORMS) */
-function buildBeginnerLetterStudyAndWritingAid(lang) {
-  const container = document.createElement("div");
-  container.className = "forms-aid-box";
+function stripRemovedSections() {
+  const removedPhrases = [
+    "Articulation guidance",
+    "Alif is used in long-vowel spelling. Distinguish it from hamzah.",
+    "Both lips close and release.",
+    "Tongue tip contacts the upper front teeth or gum area.",
+    "Tongue tip approaches or comes lightly between the teeth with airflow.",
+    "A qualified Arabic teacher must listen to and approve student pronunciation.",
+    "Answer the 10 questions. A score of at least 8/10 is required before requesting teacher confirmation.",
+    "Which letter has one dot below?",
+    "Which letter has three dots above?",
+    "Which letter has no dot?",
+    "Which letter has one dot above?",
+    "Which letter does not connect forward?",
+    "Which letter has two dots below?",
+    "Which mark represents fatḥah?",
+    "Which mark represents kasrah?",
+    "Which mark represents ḍammah?",
+    "1st Beginner Program — Arabic Letter Study & Writing Aid",
+    "28 Letters · 4 Positions",
+    "Interactive Writing Aid",
+    "Clear writing pad"
+  ];
 
-  const header = document.createElement("div");
-  header.className = "forms-aid-header";
-
-  const title = document.createElement("strong");
-  title.style.color = "var(--accent)";
-  title.textContent = lang === "fr"
-    ? "1er programme Débutant — Étude des lettres & Aide à l'écriture (Alif ا → Ya ي · 4 formes)"
-    : "1st Beginner Program — Arabic Letter Study & Writing Aid (Alif ا → Ya ي · All 4 Forms)";
-
-  const badge = document.createElement("span");
-  badge.className = "status";
-  badge.textContent = lang === "fr" ? "28 lettres · 4 positions" : "28 Letters · 4 Positions";
-
-  header.appendChild(title);
-  header.appendChild(badge);
-  container.appendChild(header);
-
-  const intro = document.createElement("p");
-  intro.textContent = lang === "fr"
-    ? "Cliquez sur une lettre de Alif (ا) à Ya (ي) pour afficher ses quatre formes (Isolée, Initiale, Médiane, Finale) et tracer sur le tableau d'écriture interactif."
-    : "Click any letter from Alif (ا) to Ya (ي) to display all four forms (Isolated, Initial, Medial, Final) and trace on the interactive writing aid pad.";
-  container.appendChild(intro);
-
-  /* Letter selector strip from Alif (0) to Ya (27) */
-  const strip = document.createElement("div");
-  strip.className = "letter-strip";
-
-  const fourFormsGrid = document.createElement("div");
-  fourFormsGrid.className = "forms-aid-grid";
-
-  const activeLetterInfo = document.createElement("p");
-  activeLetterInfo.className = "muted";
-
-  function updateSelectedLetter(idx) {
-    selectedLetterIndex = idx;
-    const item = arabicFourFormsAlphabet[idx];
-    const letterName = lang === "fr" ? item[1] : item[0];
-    const guide = lang === "fr" ? item[8] : item[7];
-
-    strip.querySelectorAll(".letter-chip").forEach((chip, i) => {
-      chip.classList.toggle("selected", i === idx);
+  const lessonContent = document.getElementById("lessonContent");
+  if (lessonContent) {
+    lessonContent.querySelectorAll("*").forEach(el => {
+      const text = (el.textContent || "").trim();
+      if (removedPhrases.some(p => text.includes(p)) && el !== lessonContent) {
+        if (el.tagName === "H4" || el.tagName === "P" || el.tagName === "DIV" || el.tagName === "SECTION") {
+          el.remove();
+        }
+      }
     });
-
-    fourFormsGrid.replaceChildren();
-    const roles = [
-      [lang === "fr" ? "Isolée (مُنْفَصِلَة)" : "Isolated (مُنْفَصِلَة)", item[2], lang === "fr" ? "Seule" : "Standalone"],
-      [lang === "fr" ? "Initiale (أَوَّل)" : "Initial (أَوَّل)", item[3], lang === "fr" ? "Début de mot" : "Start of word"],
-      [lang === "fr" ? "Médiane (وَسَط)" : "Medial (وَسَط)", item[4], lang === "fr" ? "Milieu de mot" : "Middle of word"],
-      [lang === "fr" ? "Finale (آخِر)" : "Final (آخِر)", item[5], lang === "fr" ? "Fin de mot" : "End of word"]
-    ];
-
-    roles.forEach(([roleLabel, glyph, subLabel]) => {
-      const tile = document.createElement("div");
-      tile.className = "form-tile";
-
-      const rEl = document.createElement("div");
-      rEl.className = "form-role";
-      rEl.textContent = roleLabel;
-
-      const gEl = document.createElement("div");
-      gEl.className = "form-glyph";
-      gEl.lang = "ar";
-      gEl.dir = "rtl";
-      gEl.textContent = glyph;
-
-      const sEl = document.createElement("div");
-      sEl.className = "form-sub";
-      sEl.textContent = subLabel;
-
-      tile.appendChild(rEl);
-      tile.appendChild(gEl);
-      tile.appendChild(sEl);
-      fourFormsGrid.appendChild(tile);
-    });
-
-    const joinStatus = item[6]
-      ? (lang === "fr" ? "Se lie à la lettre suivante." : "Connects to the following letter.")
-      : (lang === "fr" ? "Ne se lie pas à la lettre suivante." : "Does not connect to the following letter.");
-
-    activeLetterInfo.textContent = `${letterName} (${item[2]}) — ${joinStatus} ${guide}`;
   }
 
-  arabicFourFormsAlphabet.forEach((entry, idx) => {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "letter-chip";
-    chip.lang = "ar";
-    chip.dir = "rtl";
-    chip.textContent = entry[2];
-    chip.title = lang === "fr" ? entry[1] : entry[0];
-    chip.addEventListener("click", () => updateSelectedLetter(idx));
-    strip.appendChild(chip);
-  });
-
-  container.appendChild(strip);
-  container.appendChild(fourFormsGrid);
-  container.appendChild(activeLetterInfo);
-
-  /* Interactive Writing Aid Pad */
-  const padWrap = document.createElement("div");
-  padWrap.className = "writing-pad-wrap";
-
-  const canvas = document.createElement("canvas");
-  canvas.width = 240;
-  canvas.height = 170;
-  canvas.className = "writing-canvas";
-  canvas.setAttribute("aria-label", lang === "fr" ? "Zone d'écriture arabe" : "Arabic writing practice canvas");
-
-  const ctx = canvas.getContext("2d");
-  function drawGuideLines() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.save();
-    ctx.strokeStyle = "rgba(56, 217, 194, 0.18)";
-    ctx.setLineDash([5, 5]);
-    ctx.beginPath();
-    ctx.moveTo(0, canvas.height * 0.62);
-    ctx.lineTo(canvas.width, canvas.height * 0.62);
-    ctx.stroke();
-    ctx.restore();
-  }
-  drawGuideLines();
-
-  let drawing = false;
-  function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: ((clientX - rect.left) / rect.width) * canvas.width,
-      y: ((clientY - rect.top) / rect.height) * canvas.height
-    };
-  }
-  function startDraw(e) {
-    drawing = true;
-    const p = getPos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-    ctx.strokeStyle = "#38d9c2";
-    ctx.lineWidth = 4;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-  }
-  function moveDraw(e) {
-    if (!drawing) return;
-    if (e.touches) e.preventDefault();
-    const p = getPos(e);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-  }
-  function endDraw() {
-    drawing = false;
-  }
-
-  canvas.addEventListener("mousedown", startDraw);
-  canvas.addEventListener("mousemove", moveDraw);
-  window.addEventListener("mouseup", endDraw);
-  canvas.addEventListener("touchstart", startDraw, { passive: false });
-  canvas.addEventListener("touchmove", moveDraw, { passive: false });
-  window.addEventListener("touchend", endDraw);
-
-  const padControls = document.createElement("div");
-  const padTitle = document.createElement("h4");
-  padTitle.style.marginTop = "0";
-  padTitle.textContent = lang === "fr" ? "Aide à l'écriture interactive" : "Interactive Writing Aid";
-
-  const padHint = document.createElement("p");
-  padHint.className = "muted";
-  padHint.textContent = lang === "fr"
-    ? "Tracez la lettre sélectionnée sous ses quatre formes (Isolée, Initiale, Médiane, Finale) de droite à gauche."
-    : "Trace the selected letter across all four forms (Isolated, Initial, Medial, Final) from right to left.";
-
-  const clearBtn = document.createElement("button");
-  clearBtn.type = "button";
-  clearBtn.className = "engine-button";
-  clearBtn.style.marginTop = "8px";
-  clearBtn.textContent = lang === "fr" ? "Effacer l'ardoise" : "Clear writing pad";
-  clearBtn.addEventListener("click", drawGuideLines);
-
-  padControls.appendChild(padTitle);
-  padControls.appendChild(padHint);
-  padControls.appendChild(clearBtn);
-
-  padWrap.appendChild(canvas);
-  padWrap.appendChild(padControls);
-  container.appendChild(padWrap);
-
-  /* Complete Alif-to-Ya Four-Form Table */
-  const tableHeading = document.createElement("h4");
-  tableHeading.textContent = lang === "fr"
-    ? "Tableau complet de liaison (Alif ا → Ya ي · 4 formes)"
-    : "Complete Alif-to-Ya Joining Chart (All 4 Forms)";
-  container.appendChild(tableHeading);
-
-  const tableWrap = document.createElement("div");
-  tableWrap.className = "forms-table-wrap";
-
-  const table = document.createElement("table");
-  table.className = "forms-table";
-
-  const thead = document.createElement("thead");
-  const hRow = document.createElement("tr");
-  const cols = lang === "fr"
-    ? ["Lettre", "Isolée", "Initiale", "Médiane", "Finale", "Liaison"]
-    : ["Letter", "Isolated", "Initial", "Medial", "Final", "Joining"];
-  cols.forEach(c => {
-    const th = document.createElement("th");
-    th.textContent = c;
-    hRow.appendChild(th);
-  });
-  thead.appendChild(hRow);
-  table.appendChild(thead);
-
-  const tbody = document.createElement("tbody");
-  arabicFourFormsAlphabet.forEach((row, idx) => {
-    const tr = document.createElement("tr");
-    tr.style.cursor = "pointer";
-    tr.addEventListener("click", () => updateSelectedLetter(idx));
-
-    const nameCell = document.createElement("td");
-    nameCell.textContent = lang === "fr" ? row[1] : row[0];
-    tr.appendChild(nameCell);
-
-    [row[2], row[3], row[4], row[5]].forEach(glyph => {
-      const td = document.createElement("td");
-      td.className = "glyph-cell";
-      td.lang = "ar";
-      td.dir = "rtl";
-      td.textContent = glyph;
-      tr.appendChild(td);
-    });
-
-    const joinCell = document.createElement("td");
-    joinCell.textContent = row[6]
-      ? (lang === "fr" ? "Avant & après" : "Both sides")
-      : (lang === "fr" ? "Avant seulement" : "Right only");
-    tr.appendChild(joinCell);
-
-    tbody.appendChild(tr);
-  });
-  table.appendChild(tbody);
-  tableWrap.appendChild(table);
-  container.appendChild(tableWrap);
-
-  updateSelectedLetter(selectedLetterIndex);
-  return container;
-}
-
-/* DETAILED BEGINNER LESSONS — FIRST PROGRAM: LETTER STUDY & WRITING AID + JOINING LETTERS (ا ← ي) */
-const msaDetailedLessons = {
-  0: {
-    en: {
-      explanation: "Week 1 starts with Arabic Letter Study & Writing Aid as the first Beginner program, introducing joining letters from Alif (ا) to Ya (ي) with every letter shown in all four forms: Isolated, Initial, Medial, and Final.",
-      study: "Every Arabic letter from ا to ي appears in four positions:\n• Isolated (مُنْفَصِلَة): standalone form\n• Initial (أَوَّلُ الْكَلِمَةِ): at the start of a word\n• Medial (وَسَطُ الْكَلِمَةِ): connected in the middle of a word\n• Final (آخِرُ الْكَلِمَةِ): at the end of a word\nNote that ا د ذ ر ز و do not connect forward to the next letter.",
-      pronunciation: "Pronounce each letter name cleanly from Alif (ا) to Ya (ي) while inspecting its four positional shapes.",
-      writing: "Use the Arabic Letter Study & Writing Aid above to click letters from ا to ي and trace all four forms.",
-      vocabulary: [
-        ["حَرْفٌ", "ḥarfun", "ح ر ف", "اسم مذكّر", "letter", "lettre"],
-        ["وَصْلٌ", "waṣlun", "و ص ل", "مصدر", "joining / connecting", "liaison / jonction"],
-        ["أَوَّلٌ", "awwalun", "أ و ل", "صفة / اسم", "initial / first", "initial / premier"],
-        ["وَسَطٌ", "wasaṭun", "و س ط", "اسم مذكّر", "medial / middle", "médian / milieu"],
-        ["آخِرٌ", "ākhirun", "أ خ ر", "صفة / اسم", "final / last", "final / dernier"]
-      ],
-      practice: "Click through all 28 letters from ا to ي in the four-form viewer and compare initial vs. medial shapes.",
-      task: "Use the Letter Study & Writing Aid on at least 10 letters from Alif to Ya and complete the Week 1 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "Alif (ا), Dal (د), Dhal (ذ), Ra (ر), Zay (ز), and Waw (و) join to a preceding joining letter, but never connect forward to the following letter."
-    },
-    fr: {
-      explanation: "La semaine 1 débute par l'étude des lettres arabes & aide à l'écriture comme premier programme Débutant, avec les lettres liées de Alif (ا) à Ya (ي) sous leurs quatre formes : isolée, initiale, médiane et finale.",
-      study: "Chaque lettre de ا à ي apparaît dans quatre positions :\n• Isolée (مُنْفَصِلَة) : forme séparée\n• Initiale (أَوَّلُ الْكَلِمَةِ) : début de mot\n• Médiane (وَسَطُ الْكَلِمَةِ) : reliée au milieu d'un mot\n• Finale (آخِرُ الْكَلِمَةِ) : fin de mot\nLes lettres ا د ذ ر ز و ne se lient pas vers l'avant.",
-      pronunciation: "Prononcez nettement le nom de chaque lettre de Alif (ا) à Ya (ي) en observant ses quatre formes.",
-      writing: "Utilisez l'aide à l'écriture ci-dessus pour sélectionner des lettres de ا à ي et tracer leurs quatre formes.",
-      vocabulary: null,
-      practice: "Parcourez les 28 lettres de ا à ي dans le sélecteur des quatre formes et comparez les formes initiale et médiane.",
-      task: "Utilisez l'aide à l'écriture sur au moins 10 lettres de Alif à Ya et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 1.",
-      reminder: "Alif (ا), Dal (د), Dhal (ذ), Ra (ر), Zay (ز) et Waw (و) se lient à la lettre précédente mais jamais à la lettre suivante."
+  document.querySelectorAll("section, div").forEach(el => {
+    const t = (el.textContent || "").trim();
+    if (
+      (t.includes("Articulation guidance") && t.includes("Alif is used in long-vowel spelling")) ||
+      (t.includes("Answer the 10 questions. A score of at least 8/10"))
+    ) {
+      if (el.children.length <= 12 && el.id !== "learning-engine") {
+        el.remove();
+      }
     }
-  }
-};
-
-for (let w = 1; w < 7; w++) {
-  msaDetailedLessons[w] = {
-    en: {
-      explanation: msaWeeks[w][1],
-      study: msaWeeks[w][2],
-      pronunciation: "Articulate each letter and joining transition clearly from right to left while tracing all four forms in the Letter Study & Writing Aid.",
-      writing: msaWeeks[w][3],
-      vocabulary: msaDetailedLessons[0].en.vocabulary,
-      practice: "Select each letter of this week's group in the Alif-to-Ya four-form aid and trace its four positions.",
-      task: msaWeeks[w][3],
-      reminder: "Every letter from Alif to Ya can be inspected in Isolated, Initial, Medial, and Final forms above."
-    },
-    fr: {
-      explanation: msaWeeks[w][1],
-      study: msaWeeks[w][2],
-      pronunciation: "Articulez nettement chaque lettre et chaque liaison de droite à gauche tout en traçant les quatre formes dans l'aide à l'écriture.",
-      writing: msaWeeks[w][3],
-      vocabulary: msaDetailedLessons[0].en.vocabulary,
-      practice: "Sélectionnez chaque lettre du groupe de cette semaine dans l'aide à l'écriture et tracez ses quatre positions.",
-      task: msaWeeks[w][3],
-      reminder: "Chaque lettre de Alif à Ya peut être consultée sous ses formes isolée, initiale, médiane et finale ci-dessus."
-    }
-  };
-}
-
-for (let i = 0; i < 7; i++) {
-  if (msaDetailedLessons[i]?.en?.vocabulary) {
-    msaDetailedLessons[i].fr.vocabulary = msaDetailedLessons[i].en.vocabulary;
-  }
+  });
 }
 
 function renderLesson() {
@@ -1633,8 +1173,8 @@ function renderLesson() {
   const pathwayName =
     activePathway === "msa"
       ? (lang === "fr"
-          ? "Débutant — Étude des lettres, Aide à l'écriture & Lettres liées (ا ← ي · 7 semaines)"
-          : "Beginner — Letter Study, Writing Aid & Joining Letters (ا ← ي · 7 Weeks)")
+          ? "Débutant — Lettres liées de Alif à Ya (7 semaines)"
+          : "Beginner — Joining Letters from Alif to Ya (7 Weeks)")
       : activePathway === "companions"
         ? (lang === "fr"
             ? "Intermédiaire — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ (30 semaines)"
@@ -1643,9 +1183,7 @@ function renderLesson() {
 
   document.getElementById("pathwayStatus").textContent =
     activePathway === "msa"
-      ? (lang === "fr"
-          ? "Débutant · Lettres, Aide à l'écriture & Liaison (ا ← ي)"
-          : "Beginner · Letter Study, Writing Aid & Joining (ا ← ي)")
+      ? (lang === "fr" ? "Débutant · Lettres liées (ا ← ي)" : "Beginner · Joining Letters (ا ← ي)")
       : activePathway === "companions"
         ? (lang === "fr"
             ? "Intermédiaire · 30 semaines · Objectif 15 000 mots"
@@ -1660,219 +1198,143 @@ function renderLesson() {
   const lessonContent = document.getElementById("lessonContent");
   lessonContent.replaceChildren();
 
-  let lessonSections = [];
-  let weeklyObjective = week[1];
-
-  if (activePathway === "msa" && msaDetailedLessons[activeWeek]?.[lang]) {
-    const detailed = msaDetailedLessons[activeWeek][lang];
-    lessonSections = [
-      [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
-      [lang === "fr" ? "Explication" : "Lesson explanation", detailed.explanation],
-      ["letterStudyAidWidget", "", "letterAid"],
-      [lang === "fr" ? "Contenu à étudier" : "Study content", detailed.study],
-      [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4], "example"],
-      [lang === "fr" ? "Prononciation" : "Pronunciation", detailed.pronunciation],
-      [lang === "fr" ? "كَشْفُ الْمُفْرَدَات — Vocabulaire et racines" : "كَشْفُ الْمُفْرَدَات — Vocabulary and roots", detailed.vocabulary, "vocab"],
-      [lang === "fr" ? "Écriture" : "Writing practice", detailed.writing],
-      [lang === "fr" ? "Remarque importante" : "Important note", detailed.reminder],
-      [content.instruction, detailed.task],
-      [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", detailed.practice]
-    ];
-  } else if (activePathway === "companions") {
+  if (activePathway === "companions") {
     const storyData = companionStoriesData[activeWeek];
     const localized = storyData[lang];
     const vocabList = getWeekVocabulary(activeWeek);
-
-    weeklyObjective = lang === "fr" ? week[2] : week[1];
     const arabicExampleText = week[3];
 
-    lessonSections = [
-      [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", weeklyObjective],
-      [lang === "fr" ? "Explication de la leçon" : "Lesson explanation", localized.explanation],
+    const lessonSections = [
       [lang === "fr" ? "Histoire du Compagnon (en arabe)" : "Story of the Companion (Arabic Text)", storyData.arabicStory, "story"],
       [lang === "fr" ? "Exemple arabe clé" : "Key Arabic example", arabicExampleText, "example"],
-      [lang === "fr" ? "Prononciation et lecture" : "Pronunciation", localized.pronunciation],
       [lang === "fr" ? "كَشْفُ الْمُفْرَدَات — Vocabulaire et racines (500 mots/semaine · 15 000 au total)" : "كَشْفُ الْمُفْرَدَات — Vocabulary and roots (500 words/week · 15,000 total)", vocabList, "vocab"],
-      [lang === "fr" ? "Écriture" : "Writing practice", localized.writing],
-      [lang === "fr" ? "Remarque historique et linguistique" : "Important historical & linguistic note", localized.reminder],
       [content.instruction, localized.task],
       [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", localized.practice]
     ];
-  } else {
-    lessonSections = [
-      [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
-      [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
-      [lang === "fr" ? "Contenu à étudier" : "Study content", week[2]],
-      [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4], "example"],
-      [content.instruction, week[3]],
-      [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", content.practice]
-    ];
-  }
 
-  lessonSections.forEach(item => {
-    if (item[2] === "letterAid") {
-      lessonContent.appendChild(buildBeginnerLetterStudyAndWritingAid(lang));
-      return;
-    }
+    lessonSections.forEach(item => {
+      const heading = document.createElement("h4");
+      heading.textContent = item[0];
+      lessonContent.appendChild(heading);
 
-    const heading = document.createElement("h4");
-    heading.textContent = item[0];
-    lessonContent.appendChild(heading);
+      if (Array.isArray(item[1])) {
+        const toolbar = document.createElement("div");
+        toolbar.className = "vocab-toolbar";
 
-    if (Array.isArray(item[1])) {
-      const toolbar = document.createElement("div");
-      toolbar.className = "vocab-toolbar";
+        const searchInput = document.createElement("input");
+        searchInput.type = "search";
+        searchInput.placeholder = lang === "fr"
+          ? "Rechercher un mot arabe, une racine ou une traduction..."
+          : "Search Arabic word, root letters, or meaning...";
+        searchInput.setAttribute("aria-label", searchInput.placeholder);
 
-      const searchInput = document.createElement("input");
-      searchInput.type = "search";
-      searchInput.placeholder = lang === "fr"
-        ? "Rechercher un mot arabe, une racine ou une traduction..."
-        : "Search Arabic word, root letters, or meaning...";
-      searchInput.setAttribute("aria-label", searchInput.placeholder);
-
-      const pill = document.createElement("span");
-      pill.className = "vocab-stats-pill";
-      if (activePathway === "companions") {
+        const pill = document.createElement("span");
+        pill.className = "vocab-stats-pill";
         const weekMilestone = (activeWeek + 1) * 500;
         pill.textContent = lang === "fr"
           ? `Jalons cumulés : ${weekMilestone.toLocaleString()} / 15 000 mots`
           : `Cumulative Pace: ${weekMilestone.toLocaleString()} / 15,000 words`;
-      } else {
-        pill.textContent = lang === "fr"
-          ? `${item[1].length} entrées lexicales`
-          : `${item[1].length} vocabulary entries`;
-      }
 
-      toolbar.appendChild(searchInput);
-      toolbar.appendChild(pill);
-      lessonContent.appendChild(toolbar);
+        toolbar.appendChild(searchInput);
+        toolbar.appendChild(pill);
+        lessonContent.appendChild(toolbar);
 
-      const table = document.createElement("table");
-      table.className = "arabic-vocabulary-table";
+        const table = document.createElement("table");
+        table.className = "arabic-vocabulary-table";
 
-      const thead = document.createElement("thead");
-      const headerRow = document.createElement("tr");
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
 
-      const headers = lang === "fr"
-        ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
-        : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
+        const headers = lang === "fr"
+          ? ["العَرَبِيَّة", "Translittération", "Racine", "Type / genre", "Français"]
+          : ["العَرَبِيَّة", "Transliteration", "Root", "Word type / gender", "English"];
 
-      headers.forEach(label => {
-        const th = document.createElement("th");
-        th.textContent = label;
-        headerRow.appendChild(th);
-      });
-
-      thead.appendChild(headerRow);
-      table.appendChild(thead);
-
-      const tbody = document.createElement("tbody");
-
-      function populateRows(filterQuery) {
-        tbody.replaceChildren();
-        const q = (filterQuery || "").trim().toLowerCase();
-
-        item[1].forEach(entry => {
-          const meaning = lang === "fr" ? entry[5] : entry[4];
-          const searchable = `${entry[0]} ${entry[1]} ${entry[2]} ${entry[3]} ${meaning}`.toLowerCase();
-          if (q && !searchable.includes(q)) return;
-
-          const row = document.createElement("tr");
-          const values = [entry[0], entry[1], entry[2], entry[3], meaning];
-
-          values.forEach((value, columnIndex) => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-
-            if (columnIndex === 0) {
-              cell.lang = "ar";
-              cell.dir = "rtl";
-              cell.className = "arabic-vocabulary-word";
-            }
-
-            row.appendChild(cell);
-          });
-
-          tbody.appendChild(row);
+        headers.forEach(label => {
+          const th = document.createElement("th");
+          th.textContent = label;
+          headerRow.appendChild(th);
         });
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+
+        function populateRows(filterQuery) {
+          tbody.replaceChildren();
+          const q = (filterQuery || "").trim().toLowerCase();
+
+          item[1].forEach(entry => {
+            const meaning = lang === "fr" ? entry[5] : entry[4];
+            const searchable = `${entry[0]} ${entry[1]} ${entry[2]} ${entry[3]} ${meaning}`.toLowerCase();
+            if (q && !searchable.includes(q)) return;
+
+            const row = document.createElement("tr");
+            const values = [entry[0], entry[1], entry[2], entry[3], meaning];
+
+            values.forEach((value, columnIndex) => {
+              const cell = document.createElement("td");
+              cell.textContent = value;
+
+              if (columnIndex === 0) {
+                cell.lang = "ar";
+                cell.dir = "rtl";
+                cell.className = "arabic-vocabulary-word";
+              }
+
+              row.appendChild(cell);
+            });
+
+            tbody.appendChild(row);
+          });
+        }
+
+        populateRows("");
+        searchInput.addEventListener("input", () => populateRows(searchInput.value));
+
+        table.appendChild(tbody);
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "arabic-vocabulary-wrapper";
+        wrapper.appendChild(table);
+        lessonContent.appendChild(wrapper);
+      } else {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = item[1];
+
+        if (item[2] === "example") {
+          paragraph.className = "arabic-example";
+          paragraph.lang = "ar";
+          paragraph.dir = "rtl";
+        } else if (item[2] === "story") {
+          paragraph.className = "arabic-story-box";
+          paragraph.lang = "ar";
+          paragraph.dir = "rtl";
+        }
+
+        lessonContent.appendChild(paragraph);
       }
+    });
+  } else if (activePathway === "quran") {
+    const quranSections = [
+      [lang === "fr" ? "Explication" : "Lesson explanation", content.explanation],
+      [content.instruction, content.practice]
+    ];
+    quranSections.forEach(item => {
+      const h4 = document.createElement("h4");
+      h4.textContent = item[0];
+      const p = document.createElement("p");
+      p.textContent = item[1];
+      lessonContent.appendChild(h4);
+      lessonContent.appendChild(p);
+    });
+  }
 
-      populateRows("");
-      searchInput.addEventListener("input", () => populateRows(searchInput.value));
-
-      table.appendChild(tbody);
-
-      const wrapper = document.createElement("div");
-      wrapper.className = "arabic-vocabulary-wrapper";
-      wrapper.appendChild(table);
-      lessonContent.appendChild(wrapper);
-    } else {
-      const paragraph = document.createElement("p");
-      paragraph.textContent = item[1];
-
-      if (item[2] === "example") {
-        paragraph.className = "arabic-example";
-        paragraph.lang = "ar";
-        paragraph.dir = "rtl";
-      } else if (item[2] === "story") {
-        paragraph.className = "arabic-story-box";
-        paragraph.lang = "ar";
-        paragraph.dir = "rtl";
-      }
-
-      lessonContent.appendChild(paragraph);
-    }
-  });
-
-  document.getElementById("quizHeading").textContent =
-    lang === "fr" ? "Vérification des connaissances" : "Weekly knowledge check";
-
-  document.getElementById("quizQuestion").textContent =
-    lang === "fr"
-      ? "Quel est l'objectif principal de cette semaine ?"
-      : "What is the main learning objective this week?";
-
-  const quizOptions = document.getElementById("quizOptions");
-  quizOptions.replaceChildren();
-
-  const options = [
-    {
-      value: "wrong",
-      text: lang === "fr" ? "Étudier un sujet sans rapport" : "Study an unrelated topic"
-    },
-    {
-      value: "correct",
-      text: weeklyObjective
-    },
-    {
-      value: "wrong",
-      text: lang === "fr" ? "Ignorer les exercices" : "Skip all practice"
-    }
-  ];
-
-  options.forEach((item, index) => {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-
-    input.type = "radio";
-    input.name = "weekQuiz";
-    input.value = item.value;
-    input.id = "weekQuizOption" + index;
-
-    label.htmlFor = input.id;
-    label.appendChild(input);
-    label.appendChild(document.createTextNode(" " + item.text));
-    quizOptions.appendChild(label);
-  });
-
-  document.getElementById("checkQuiz").textContent =
-    lang === "fr" ? "Vérifier ma réponse" : "Check my answer";
   document.getElementById("completeWeek").textContent =
     lang === "fr" ? "Marquer la semaine comme terminée" : "Mark week complete";
   document.getElementById("nextWeek").textContent =
     lang === "fr" ? "Semaine suivante →" : "Next week →";
 
-  document.getElementById("quizMessage").textContent = "";
   document.getElementById("lessonMessage").textContent = "";
 
   updateProgressDisplay();
@@ -1883,6 +1345,8 @@ function renderLesson() {
     button.classList.toggle("active", index === activeWeek);
     button.classList.toggle("done", completedLessons.has(id));
   });
+
+  stripRemovedSections();
 }
 
 function updateProgressDisplay() {
@@ -1920,7 +1384,6 @@ function updateProgressDisplay() {
   }
 }
 
-/* SAVE STUDENT PROGRESS */
 async function saveWeekProgress() {
   const id = getProgressId(activePathway, activeWeek);
   const message = document.getElementById("lessonMessage");
@@ -2005,7 +1468,6 @@ async function loadProgress() {
   }
 }
 
-/* STUDENT ACCOUNT */
 function setAuthView(user) {
   currentUser = user || null;
 
@@ -2141,7 +1603,6 @@ async function initialiseAuth() {
   }
 }
 
-/* PAGE CONTROLS */
 pathwaySelect.addEventListener("change", () => {
   activePathway = pathwaySelect.value;
   activeWeek = 0;
@@ -2160,39 +1621,7 @@ languageSelect.addEventListener("change", () => {
   renderLesson();
 });
 
-document.getElementById("checkQuiz").addEventListener("click", () => {
-  const selected = document.querySelector('input[name="weekQuiz"]:checked');
-  const message = document.getElementById("quizMessage");
-
-  if (!selected) {
-    message.textContent = getLanguage() === "fr"
-      ? "Veuillez choisir une réponse."
-      : "Please select an answer.";
-    return;
-  }
-
-  if (selected.value === "correct") {
-    message.textContent = getLanguage() === "fr"
-      ? "Bonne réponse ! Vous pouvez maintenant terminer la semaine."
-      : "Correct! You can now mark this week complete.";
-  } else {
-    message.textContent = getLanguage() === "fr"
-      ? "Réessayez après avoir relu l'objectif."
-      : "Try again after reviewing the weekly objective.";
-  }
-});
-
 document.getElementById("completeWeek").addEventListener("click", async () => {
-  const selected = document.querySelector('input[name="weekQuiz"]:checked');
-
-  if (!selected || selected.value !== "correct") {
-    document.getElementById("lessonMessage").textContent =
-      getLanguage() === "fr"
-        ? "Répondez correctement à la vérification avant de terminer la semaine."
-        : "Answer the weekly check correctly before completing this week.";
-    return;
-  }
-
   await saveWeekProgress();
 });
 
@@ -2236,7 +1665,6 @@ document.getElementById("educationSignOut")
     document.getElementById("authMessage").textContent = "You have signed out.";
   });
 
-/* START */
 const savedLanguage = localStorage.getItem("strezlessEducationLanguage");
 if (savedLanguage === "en" || savedLanguage === "fr") {
   languageSelect.value = savedLanguage;
@@ -2245,6 +1673,7 @@ if (savedLanguage === "en" || savedLanguage === "fr") {
 renderWeekSelectors();
 renderLesson();
 initialiseAuth();
+window.addEventListener("DOMContentLoaded", stripRemovedSections);
 </script>
 <script src="education-teacher-management.js"></script>
 <script src="education-assessments.js"></script>
