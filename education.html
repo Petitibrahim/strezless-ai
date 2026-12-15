@@ -147,6 +147,126 @@ select{border-color:var(--accent)}
   border:1px solid rgba(56,217,194,.28);border-radius:10px;
   white-space:pre-line;
 }
+
+/* FOUR-FORM JOINING LETTERS & WRITING AID STYLES */
+.forms-aid-box{
+  background:var(--surface2);
+  border:1px solid rgba(56,217,194,.3);
+  border-radius:12px;
+  padding:16px;
+  margin:12px 0 18px;
+}
+.forms-aid-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.forms-aid-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:12px 0;
+}
+.form-tile{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 8px;
+  text-align:center;
+}
+.form-tile .form-role{
+  font-size:11px;
+  color:var(--accent);
+  font-weight:700;
+  margin-bottom:6px;
+}
+.form-tile .form-glyph{
+  direction:rtl;
+  font-size:32px;
+  color:var(--text);
+  line-height:1.4;
+}
+.form-tile .form-sub{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.letter-strip{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  direction:rtl;
+  margin:10px 0 14px;
+}
+.letter-chip{
+  min-width:40px;
+  padding:6px 8px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  font-size:18px;
+  cursor:pointer;
+  text-align:center;
+}
+.letter-chip.selected{
+  border-color:var(--accent);
+  background:rgba(56,217,194,.16);
+  color:var(--accent);
+  font-weight:700;
+}
+.writing-pad-wrap{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:14px;
+  align-items:start;
+  margin-top:12px;
+}
+canvas.writing-canvas{
+  background:#07111f;
+  border:1px solid rgba(56,217,194,.45);
+  border-radius:10px;
+  touch-action:none;
+  cursor:crosshair;
+  max-width:100%;
+}
+.forms-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  max-height:460px;
+  overflow-y:auto;
+  border:1px solid rgba(56,217,194,.22);
+  border-radius:10px;
+  margin-top:12px;
+}
+table.forms-table{
+  width:100%;
+  min-width:620px;
+  border-collapse:collapse;
+  font-size:14px;
+}
+table.forms-table th,table.forms-table td{
+  border:1px solid rgba(56,217,194,.2);
+  padding:9px 10px;
+  text-align:center;
+}
+table.forms-table th{
+  position:sticky;
+  top:0;
+  background:#102438;
+  color:var(--accent);
+  z-index:2;
+}
+table.forms-table td.glyph-cell{
+  direction:rtl;
+  font-size:24px;
+  font-weight:700;
+  color:var(--text);
+}
+
 .lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .engine-button{
   padding:10px 14px;border:1px solid var(--accent);
@@ -244,6 +364,7 @@ footer a{color:var(--accent)}
   .programmes{grid-template-columns:1fr 1fr}
   .features{grid-template-columns:1fr 1fr}
   .engine-grid{grid-template-columns:1fr}
+  .writing-pad-wrap{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   .navbar{padding:14px 0;align-items:flex-start;flex-direction:column}
@@ -252,6 +373,7 @@ footer a{color:var(--accent)}
   .hero{padding:60px 0}
   section{padding:48px 0}
   .programmes,.features,.pathways{grid-template-columns:1fr}
+  .forms-aid-grid{grid-template-columns:1fr 1fr}
   .panel,.engine-panel{padding:17px}
   .lesson-actions .engine-button{flex:1}
 }
@@ -371,7 +493,7 @@ footer a{color:var(--accent)}
           <div class="card-icon">🌍</div>
           <span class="status">Arabic curriculum available</span>
           <h3>Arabic Academy</h3>
-          <p>Progressive Arabic from Al-Qa'idah An-Nooraniyyah (7 weeks) to 30 Companions biographies (30 weeks · 15,000-word mastery track) and Qur'anic Arabic (24 weeks), organized with كشف المفردات.</p>
+          <p>Progressive Arabic starting with Arabic Letter Study &amp; Writing Aid + Joining Letters (Alif to Ya in all 4 forms), then 30 Companions biographies (30 weeks · 15,000-word mastery track) and Qur'anic Arabic (24 weeks).</p>
           <a href="#arabic" style="color:var(--accent)">Explore pathways →</a>
         </article>
         <article class="card">
@@ -395,16 +517,16 @@ footer a{color:var(--accent)}
       <div class="section-heading">
         <div class="eyebrow">STREZLESS Arabic Academy</div>
         <h2>Three-Stage Progression with كشف المفردات</h2>
-        <p>Start with zero Arabic experience and progress step by step to 15,000+ words and Qur'anic Arabic.</p>
+        <p>Start with Arabic Letter Study &amp; Writing Aid + Joining Letters (Alif to Ya in all 4 forms) and progress to 15,000+ words and Qur'anic Arabic.</p>
       </div>
       <div class="pathways">
         <article class="pathway">
-          <div class="arabic" lang="ar">الْقَاعِدَةُ النُّورَانِيَّةُ</div>
-          <h3>1. Beginner — Al-Qa'idah An-Nooraniyyah</h3>
+          <div class="arabic" lang="ar">دِرَاسَةُ الْحُرُوفِ وَوَصْلُهَا (أ ← ي)</div>
+          <h3>1. Beginner — Letter Study, Writing Aid &amp; Joining Letters</h3>
           <p>
-            A 7-week foundation covering isolated and joined Arabic letters,
-            harakat, tanween, sukoon, madd and shaddah, paired with
-            كشف المفردات vocabulary discovery.
+            First program under Beginner Arabic: Arabic Letter Study &amp; Writing Aid
+            paired with joining letters from Alif (ا) to Ya (ي) in all four forms
+            (Isolated, Initial, Medial, Final) and كَشْفُ الْمُفْرَدَات.
           </p>
         </article>
         <article class="pathway">
@@ -453,15 +575,15 @@ footer a{color:var(--accent)}
         <article class="card">
           <div class="card-icon">👁️</div>
           <h3>Visual Learning</h3>
-          <p>Root-family breakdowns, writing demonstrations and grammar diagrams.</p>
+          <p>Four-form joining charts, interactive writing aid and root families.</p>
         </article>
       </div>
       <div class="notice">
         <strong>Development transparency:</strong>
-        The structured weekly roadmaps, كشف المفردات tables and interactive
-        weekly study checks are provided here. Advanced AI tutoring, generated
-        audio, speech assessment and a full multimedia lesson library are future
-        development stages. They are not represented as active services yet.
+        The structured weekly roadmaps, four-form joining letter charts (Alif to Ya),
+        interactive writing pad, كشف المفردات tables and interactive weekly study
+        checks are provided here. Advanced AI tutoring, generated audio, speech
+        assessment and a full multimedia lesson library are future development stages.
       </div>
     </div>
   </section>
@@ -480,7 +602,7 @@ footer a{color:var(--accent)}
           <div class="field">
             <label for="pathwaySelect">Learning programme</label>
             <select id="pathwaySelect">
-              <option value="msa">Beginner — الْقَاعِدَةُ النُّورَانِيَّةُ (7 Weeks)</option>
+              <option value="msa">Beginner — Letter Study, Writing Aid &amp; Joining Letters (ا ← ي · 7 Weeks)</option>
               <option value="companions">Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ (30 Weeks · 15,000-Word Track)</option>
               <option value="quran">Advanced — Qur'anic Arabic (24 Weeks)</option>
             </select>
@@ -501,9 +623,9 @@ footer a{color:var(--accent)}
         </div>
 
         <div class="engine-panel">
-          <span class="status" id="pathwayStatus">Beginner · الْقَاعِدَةُ النُّورَانِيَّةُ (7 Weeks)</span>
+          <span class="status" id="pathwayStatus">Beginner · Letter Study, Writing Aid &amp; Joining Letters (7 Weeks)</span>
           <h2 id="lessonTitle" style="margin:12px 0">Week 1</h2>
-          <p class="muted" id="lessonMeta">Beginner — الْقَاعِدَةُ النُّورَانِيَّةُ</p>
+          <p class="muted" id="lessonMeta">Beginner — Letter Study, Writing Aid &amp; Joining Letters</p>
           <div class="progress-track">
             <div class="progress-fill" id="weekProgressFill"></div>
           </div>
@@ -662,71 +784,101 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const EDUCATION_SUPABASE_URL =
   "https://irmeakzndaszehoowecf.supabase.co";
 
-/*
-  IMPORTANT:
-  Keep the actual public publishable key already used by your working
-  education.html file. Do not replace it with the word "Hidden".
-  Never use a Supabase service_role or secret key in browser code.
-*/
 const EDUCATION_SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+  "XXXX";
 
 const EDUCATION_PROGRESS_TABLE = "education_progress";
 const EDUCATION_MEMBERSHIP_TABLE = "education_memberships";
 
 /* =========================================================
-   STREZLESS BEGINNER ARABIC — الْقَاعِدَةُ النُّورَانِيَّةُ
-   7-WEEK FOUNDATION + كَشْفُ الْمُفْرَدَات
-   Each entry: [title, objective, studyContent, task, arabicExample]
+   COMPLETE ALIF-TO-YA JOINING LETTERS DATA (ALL 4 FORMS)
+   Each entry: [nameEN, nameFR, isolated, initial, medial, final, joinsNext, guideEN, guideFR]
+========================================================= */
+const arabicFourFormsAlphabet = [
+  ["Alif", "Alif", "ا", "ا", "ـا", "ـا", false, "Non-connecting after; stands tall as a vertical stroke.", "Ne se lie pas après ; trait vertical droit."],
+  ["Ba", "Ba", "ب", "بـ", "ـبـ", "ـب", true, "One dot below; connects on both sides.", "Un point dessous ; se lie des deux côtés."],
+  ["Ta", "Ta", "ت", "تـ", "ـتـ", "ـت", true, "Two dots above; connects on both sides.", "Deux points dessus ; se lie des deux côtés."],
+  ["Tha", "Tha", "ث", "ثـ", "ـثـ", "ـث", true, "Three dots above; connects on both sides.", "Trois points dessus ; se lie des deux côtés."],
+  ["Jim", "Jim", "ج", "جـ", "ـجـ", "ـج", true, "Dot below/inside; connects on both sides.", "Point dessous/dedans ; se lie des deux côtés."],
+  ["Ha", "Ha", "ح", "حـ", "ـحـ", "ـح", true, "No dot; connects on both sides.", "Sans point ; se lie des deux côtés."],
+  ["Kha", "Kha", "خ", "خـ", "ـخـ", "ـخ", true, "One dot above; connects on both sides.", "Un point dessus ; se lie des deux côtés."],
+  ["Dal", "Dal", "د", "د", "ـد", "ـد", false, "Non-connecting after; joins only to preceding letter.", "Ne se lie pas après ; se lie seulement à la lettre précédente."],
+  ["Dhal", "Dhal", "ذ", "ذ", "ـذ", "ـذ", false, "Non-connecting after with one dot above.", "Ne se lie pas après avec un point dessus."],
+  ["Ra", "Ra", "ر", "ر", "ـر", "ـر", false, "Non-connecting after; curves below baseline.", "Ne se lie pas après ; courbe sous la ligne."],
+  ["Zay", "Zay", "ز", "ز", "ـز", "ـز", false, "Non-connecting after with one dot above.", "Ne se lie pas après avec un point dessus."],
+  ["Sin", "Sin", "س", "سـ", "ـسـ", "ـس", true, "Three teeth; connects on both sides.", "Trois dents ; se lie des deux côtés."],
+  ["Shin", "Shin", "ش", "شـ", "ـشـ", "ـش", true, "Three teeth with three dots above; connects on both sides.", "Trois dents et trois points dessus ; se lie des deux côtés."],
+  ["Sad", "Sad", "ص", "صـ", "ـصـ", "ـص", true, "Emphatic loop; connects on both sides.", "Boucle emphatique ; se lie des deux côtés."],
+  ["Dad", "Dad", "ض", "ضـ", "ـضـ", "ـض", true, "Emphatic loop with one dot above; connects on both sides.", "Boucle emphatique avec un point dessus ; se lie des deux côtés."],
+  ["Ta (Emphatic)", "Ta (emphatique)", "ط", "طـ", "ـطـ", "ـط", true, "Upright stroke over loop; connects on both sides.", "Hampe verticale sur boucle ; se lie des deux côtés."],
+  ["Za (Emphatic)", "Za (emphatique)", "ظ", "ظـ", "ـظـ", "ـظ", true, "Upright stroke with one dot above; connects on both sides.", "Hampe verticale avec un point dessus ; se lie des deux côtés."],
+  ["Ayn", "Ayn", "ع", "عـ", "ـعـ", "ـع", true, "Throat curve; closed loop in medial/final forms.", "Courbe gutturale ; boucle fermée au milieu/à la fin."],
+  ["Ghayn", "Ghayn", "غ", "غـ", "ـغـ", "ـغ", true, "Ayn shape with one dot above; connects on both sides.", "Forme de Ayn avec un point dessus ; se lie des deux côtés."],
+  ["Fa", "Fa", "ف", "فـ", "ـفـ", "ـف", true, "One dot above; connects on both sides.", "Un point dessus ; se lie des deux côtés."],
+  ["Qaf", "Qaf", "ق", "قـ", "ـقـ", "ـق", true, "Two dots above; connects on both sides.", "Deux points dessus ; se lie des deux côtés."],
+  ["Kaf", "Kaf", "ك", "كـ", "ـكـ", "ـك", true, "Distinctive stroke; connects on both sides.", "Tracé distinctif ; se lie des deux côtés."],
+  ["Lam", "Lam", "ل", "لـ", "ـلـ", "ـل", true, "Tall vertical stroke; connects on both sides.", "Hampe verticale haute ; se lie des deux côtés."],
+  ["Mim", "Mim", "م", "مـ", "ـمـ", "ـم", true, "Small loop; connects on both sides.", "Petite boucle ; se lie des deux côtés."],
+  ["Nun", "Nun", "ن", "نـ", "ـنـ", "ـن", true, "One dot above in initial/medial; bowl in final/isolated.", "Un point dessus au début/milieu ; coupole à la fin/isolé."],
+  ["Ha (Soft)", "Ha (doux)", "ه", "هـ", "ـهـ", "ـه", true, "Changes shape across all four positions; connects on both sides.", "Change de forme dans les 4 positions ; se lie des deux côtés."],
+  ["Waw", "Waw", "و", "و", "ـو", "ـو", false, "Non-connecting after; joins only to preceding letter.", "Ne se lie pas après ; se lie seulement à la lettre précédente."],
+  ["Ya", "Ya", "ي", "يـ", "ـيـ", "ـي", true, "Two dots below in initial/medial; full curve in final/isolated.", "Deux points dessous au début/milieu ; courbe complète à la fin/isolé."]
+];
+
+/* =========================================================
+   STREZLESS BEGINNER ARABIC — FIRST PROGRAM:
+   ARABIC LETTER STUDY & WRITING AID + JOINING LETTERS (ا ← ي)
+   7-WEEK FOUNDATION + ALL 4 FORMS + كَشْفُ الْمُفْرَدَات
+   Each entry: [title, objectiveEN, studyContent, task, arabicExample]
 ========================================================= */
 const msaWeeks = [
   [
-    "الْحُرُوفُ الْهِجَائِيَّةُ — Isolated Letters",
-    "Recognise, pronounce and distinguish all 28 Arabic letters in their isolated forms.",
-    "Follow the Nooraniyyah method from right to left across the 28 letters. Group visually similar letters together (such as ب ت ث، ج ح خ، د ذ، ر ز، س ش، ص ض، ط ظ، ع غ، ف ق) and practice clear articulation without adding extra vowel sounds.",
-    "Read all 28 isolated letters aloud three times, write each letter ten times in your notebook, and complete كَشْفُ الْمُفْرَدَات for Week 1.",
+    "Arabic Letter Study & Writing Aid — Joining Letters (ا ← ي · All 4 Forms)",
+    "Master Arabic Letter Study & Writing Aid as the first Beginner program and examine every letter from Alif (ا) to Ya (ي) in all four forms (Isolated, Initial, Medial, Final).",
+    "Start with Arabic Letter Study & Writing Aid and the complete Alif-to-Ya joining chart showing all four forms (مُنْفَصِلَة، أَوَّلُ الْكَلِمَةِ، وَسَطُ الْكَلِمَةِ، آخِرُ الْكَلِمَةِ). Trace letters on the interactive writing aid pad and identify non-connecting letters (ا د ذ ر ز و).",
+    "Select letters from Alif to Ya in the interactive Letter Study & Writing Aid, trace each of the four forms on the writing pad, and study كَشْفُ الْمُفْرَدَات.",
     "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و هـ ي"
   ],
   [
-    "الْحُرُوفُ الْمُرَكَّبَةُ — Joined & Compound Letters",
-    "Identify initial, medial, final and isolated letter shapes inside connected Arabic words.",
-    "Study how Arabic letters connect to form words in Al-Qa'idah An-Nooraniyyah. Notice non-connecting letters (ا د ذ ر ز و) that join only to what precedes them, and spot dots and shapes inside multi-letter combinations.",
-    "Break ten joined letter combinations into their individual letters, note which letters do not connect forward, and review كَشْفُ الْمُفْرَدَات.",
-    "بـ ـبـ ـب • كـ ـكـ ـك • عـ ـعـ ـع • هـ ـهـ ـهـ"
+    "Joining Letters Group 1 (ا ب ت ث ج ح خ) — All 4 Forms & Writing Aid",
+    "Practise joining and tracing Alif through Kha across isolated, initial, medial and final positions.",
+    "Inspect how ا does not join forward while ب ت ث ج ح خ join on both sides. Use the writing aid to trace initial (بـ تـ ثـ جـ حـ خـ), medial (ـبـ ـتـ ـثـ ـجـ ـحـ ـخـ) and final (ـب ـت ـث ـج ـح ـخ) shapes.",
+    "Trace initial, medial and final forms of ب ت ث ج ح خ on the writing pad and review كَشْفُ الْمُفْرَدَات.",
+    "بـ ـبـ ـب • جـ ـجـ ـج • حـ ـحـ ـح • خـ ـخـ ـخ"
   ],
   [
-    "الْحَرَكَاتُ — Short Vowels (Fatha, Kasra, Damma)",
-    "Pronounce every letter accurately with Fatha (ـَ), Kasra (ـِ) and Damma (ـُ).",
-    "In Nooraniyyah, short vowels are read crisply and evenly without stretching them into long vowels. Practice spelling and blending two- and three-letter combinations with Fatha, Kasra and Damma.",
-    "Read vowelled syllables aloud slowly then smoothly, write five short vowelled words, and study كَشْفُ الْمُفْرَدَات.",
-    "كَتَبَ • عَلِمَ • قُتِلَ • كُتِبَ"
+    "Joining Letters Group 2 (د ذ ر ز س ش) — All 4 Forms & Writing Aid",
+    "Distinguish non-connecting letters (د ذ ر ز) from two-way joining letters (س ش) across all four forms.",
+    "Compare د ذ ر ز (which only join from the right and never connect to the following letter) with س ش (which extend smoothly into initial سـ شـ, medial ـسـ ـشـ, and final ـس ـش forms).",
+    "Practise writing words containing د ذ ر ز alongside س ش in the writing aid and complete كَشْفُ الْمُفْرَدَات.",
+    "د ذ ر ز • سـ ـسـ ـس • شـ ـشـ ـش"
   ],
   [
-    "التَّنْوِينُ — Tanween (Double Fatha, Kasra, Damma)",
-    "Recognise and pronounce Tanween (ـً ، ـٍ ، ـٌ) as a light final 'n' sound on indefinite nouns.",
-    "Learn the three forms of Tanween at the end of words: Fathatan (ـً, often written with Alif), Kasratan (ـٍ) and Dammatan (ـٌ). Practice distinguishing the written Alif after Fathatan from a long vowel.",
-    "Read ten words ending with Tanween aloud, classify each Tanween mark, and explore كَشْفُ الْمُفْرَدَات.",
-    "كِتَابٌ • كِتَابًا • كِتَابٍ • عَلِيمٌ حَكِيمٌ"
+    "Joining Letters Group 3 (ص ض ط ظ ع غ) — All 4 Forms & Writing Aid",
+    "Master emphatic and throat letters (Sad to Ghayn) in isolated, initial, medial and final joining positions.",
+    "Observe how ص ض ط ظ ع غ preserve their distinct loops or strokes while linking to preceding and following letters in medial and final positions.",
+    "Trace all four forms of ص ض ط ظ ع غ on the writing aid pad and study كَشْفُ الْمُفْرَدَات.",
+    "صـ ـصـ ـص • طـ ـطـ ـط • عـ ـعـ ـع • غـ ـغـ ـغ"
   ],
   [
-    "السُّكُونُ — Sukoon & Syllable Joining",
-    "Join a vowelled letter smoothly with a following quiescent (Sukoon: ـْ) letter.",
-    "A letter carrying Sukoon has no short vowel of its own and links directly to the preceding letter to form a closed syllable. Master smooth transitions without stopping or adding an unwanted vowel.",
-    "Practice ten closed syllables with Sukoon, read short phrases clearly, and review كَشْفُ الْمُفْرَدَات.",
-    "اِقْرَأْ • يَذْهَبُ • مِنَ الْبَيْتِ"
+    "Joining Letters Group 4 (ف ق ك ل م) — All 4 Forms & Writing Aid",
+    "Practise joining Fa, Qaf, Kaf, Lam and Mim across all four word positions.",
+    "Study how فـ قـ كـ لـ مـ connect forward and how ك and ل change in joined vs. final positions.",
+    "Trace initial, medial and final forms of ف ق ك ل م in the writing aid and review كَشْفُ الْمُفْرَدَات.",
+    "فـ ـفـ ـف • كـ ـكـ ـك • لـ ـلـ ـل • مـ ـمـ ـم"
   ],
   [
-    "حُرُوفُ الْمَدِّ وَاللِّينِ — Long Vowels & Madd",
-    "Stretch long vowels (ا after Fatha, و after Damma, ي after Kasra) evenly for two counts.",
-    "Contrast short harakat with long vowels (حُرُوفُ الْمَدِّ). In Nooraniyyah, keeping two-count elongation consistent prevents distorting word meanings and builds rhythm for reading.",
-    "Read pairs of short-vowel vs. long-vowel words aloud, keep a steady two-count stretch on Madd letters, and study كَشْفُ الْمُفْرَدَات.",
-    "قَالَ • يَقُولُ • قِيلَ • كِتَابٌ"
+    "Joining Letters Group 5 (ن و هـ ي) — All 4 Forms & Writing Aid",
+    "Complete the Alif-to-Ya joining sequence with Nun, Waw, Ha and Ya in all four forms.",
+    "Contrast و (non-connecting forward) with ن، هـ، ي (full four-form joining shapes), paying special attention to the four distinct shapes of هـ (ه، هـ، ـهـ، ـه).",
+    "Trace all four forms of ن و هـ ي on the writing aid pad and study كَشْفُ الْمُفْرَدَات.",
+    "نـ ـنـ ـن • و ـو • هـ ـهـ ـه • يـ ـيـ ـي"
   ],
   [
-    "الشَّدَّةُ وَالْقَوَاعِدُ — Shaddah & Reading Readiness",
-    "Pronounce doubled letters (Shaddah: ـّ) accurately and combine all Nooraniyyah rules in connected reading.",
-    "Shaddah combines a quiescent letter and a vowelled letter of the same kind into a single firm articulation. Complete your Nooraniyyah foundation by reading connected phrases with Harakat, Tanween, Sukoon and Madd together.",
-    "Read ten words containing Shaddah aloud, complete the Week 7 كَشْفُ الْمُفْرَدَات table, and prepare to move into Intermediate Arabic.",
+    "Full Alif-to-Ya Joining Synthesis & Vowel Blending",
+    "Combine all 28 letters from Alif to Ya across all four forms with Harakat, Sukoon, Madd and Shaddah.",
+    "Review the complete Alif-to-Ya four-form chart, test your handwriting in the Letter Study & Writing Aid, and read joined Arabic words smoothly.",
+    "Complete a full Alif-to-Ya four-form self-check in the writing aid and finish the Week 7 كَشْفُ الْمُفْرَدَات table.",
     "رَبَّنَا • مُعَلِّمٌ • السَّلَامُ عَلَيْكُمْ"
   ]
 ];
@@ -761,8 +913,6 @@ const quranWeeks = [
 /* =========================================================
    STREZLESS INTERMEDIATE ARABIC
    صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ — ALL 30 COMPANIONS (30 WEEKS)
-   TARGET: 15,000+ VOCABULARIES, ROOTS & MORPHOLOGICAL DERIVATIVES
-   Each entry: [title, objectiveEN, objectiveFR, arabicExample]
 ========================================================= */
 const companionWeeks = [
   ["Abu Bakr al-Siddiq (أَبُو بَكْرٍ الصِّدِّيقُ)","Understand faith, loyalty, sacrifice and trustworthy leadership.","Comprendre la foi, la loyauté, le sacrifice et le leadership digne de confiance.","أَبُو بَكْرٍ الصِّدِّيقُ صَاحِبُ رَسُولِ اللَّهِ ﷺ"],
@@ -801,7 +951,6 @@ const companionWeeks = [
    30 COMPANIONS BIOGRAPHIES, BILINGUAL EXPLANATIONS & VOCABULARY
 ========================================================= */
 const companionStoriesData = [
-  /* WEEK 1 — ABU BAKR AL-SIDDIQ */
   {
     arabicStory: `أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللَّهُ عَنْهُ
 
@@ -815,7 +964,7 @@ const companionStoriesData = [
 
 وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ، اخْتَارَ الْمُسْلِمُونَ أَبَا بَكْرٍ خَلِيفَةً لَهُمْ. فَأَصْبَحَ أَوَّلَ خُلَفَاءِ الْمُسْلِمِينَ. وَمِنْ أَهَمِّ أَعْمَالِهِ أَنَّهُ أَمَرَ بِجَمْعِ الْقُرْآنِ فِي صُحُفٍ، بَعْدَ اسْتِشْهَادِ عَدَدٍ مِنْ قُرَّاءِ الْقُرْآنِ فِي مَعْرَكَةِ الْيَمَامَةِ. وَكُلِّفَ زَيْدُ بْنُ ثَابِتٍ بِالْقِيَامِ بِهَذَا الْعَمَلِ.`,
     en: {
-      explanation: "This lesson introduces Abu Bakr al-Siddiq (Abdullah ibn Abi Quhafah), his close companionship with Prophet Muhammad ﷺ, his support during the Hijrah in Cave Thawr, and his leadership as the first Caliph. Students learn how Arabic three-letter roots (ص د ق، أ م ن، ن ص ر) produce related families of nouns, verbs and adjectives.",
+      explanation: "This lesson introduces Abu Bakr al-Siddiq (Abdullah ibn Abi Quhafah), his close companionship with Prophet Muhammad ﷺ, his support during the Hijrah in Cave Thawr, and his leadership as the first Caliph.",
       pronunciation: "Read slowly and clearly. Pay special attention to emphatic letters (ص، ض، ط، ظ), throat letters (ع، ح، خ، غ), and doubled consonants (الشَّدَّة) such as الصِّدِّيقُ.",
       writing: "Write a short biography of Abu Bakr in Arabic using at least 12 vocabulary words from كَشْفُ الْمُفْرَدَات. Then build 5 derived words each from the roots ص د ق and أ م ن.",
       reminder: "Historical note: Abu Bakr was the first Caliph after Prophet Muhammad ﷺ. During his caliphate, he instructed Zayd ibn Thabit to compile the written Qur'anic manuscripts into unified sheets.",
@@ -823,7 +972,7 @@ const companionStoriesData = [
       practice: "Practise converting past-tense verbs (صَدَقَ، آمَنَ، نَصَرَ، هَاجَرَ) into present-tense verbs (يَصْدُقُ، يُؤْمِنُ، يَنْصُرُ، يُهَاجِرُ) and verbal nouns (مَصَادِر)."
     },
     fr: {
-      explanation: "Cette leçon présente Abou Bakr As-Siddiq (Abdullah ibn Abi Quhafah), sa proximité avec le Prophète Muhammad ﷺ, son soutien lors de l'Hégire dans la grotte de Thawr et son rôle de premier calife. Les étudiants découvrent comment les racines trilitères arabes (ص د ق، أ م ن، ن ص ر) produisent des familles entières de noms, verbes et adjectifs.",
+      explanation: "Cette leçon présente Abou Bakr As-Siddiq (Abdullah ibn Abi Quhafah), sa proximité avec le Prophète Muhammad ﷺ, son soutien lors de l'Hégire dans la grotte de Thawr et son rôle de premier calife.",
       pronunciation: "Lisez lentement et clairement. Faites attention aux lettres emphatiques (ص، ض، ط، ظ), gutturales (ع، ح، خ، غ) et aux consonnes doublées (الشَّدَّة) comme الصِّدِّيقُ.",
       writing: "Rédigez une courte biographie d'Abou Bakr en arabe en utilisant au moins 12 mots du tableau كَشْفُ الْمُفْرَدَات. Dérivez ensuite 5 mots à partir des racines ص د ق et أ م ن.",
       reminder: "Note historique : Abou Bakr fut le premier calife après le Prophète Muhammad ﷺ. Durant son califat, il chargea Zayd ibn Thabit de rassembler les feuillets écrits du Coran.",
@@ -834,1126 +983,99 @@ const companionStoriesData = [
       ["أَبٌ","abun","أ ب و","اسم مذكّر","father","père"],
       ["صَدِيقٌ","ṣadīqun","ص د ق","اسم مذكّر","friend","ami"],
       ["الصِّدْقُ","aṣ-ṣidqu","ص د ق","اسم مذكّر","truthfulness","sincérité"],
-      ["صَادِقٌ","ṣādiqun","ص د ق","صفة مذكّرة","truthful","véridique"],
-      ["صَدَقَ","ṣadaqa","ص د ق","فعل ماضٍ","he spoke truthfully","il a dit la vérité"],
-      ["يَصْدُقُ","yaṣduqu","ص د ق","فعل مضارع","he speaks truthfully","il dit la vérité"],
-      ["تَصْدِيقٌ","taṣdīqun","ص د ق","مصدر","confirmation / believing","confirmation / adhésion"],
       ["أَمَانَةٌ","amānatun","أ م ن","اسم مؤنّث","trustworthiness","honnêteté"],
-      ["أَمِينٌ","amīnun","أ م ن","صفة مذكّرة","trustworthy","digne de confiance"],
-      ["أَمْنٌ","amnun","أ م ن","اسم مذكّر","security","sécurité"],
       ["إِيمَانٌ","īmānun","أ م ن","مصدر","faith","foi"],
-      ["آمَنَ","āmana","أ م ن","فعل ماضٍ","he believed","il a cru"],
-      ["مُؤْمِنٌ","muʾminun","أ م ن","اسم فاعل مذكّر","believer","croyant"],
       ["أَصْحَابٌ","aṣḥābun","ص ح ب","جمع","companions","compagnons"],
-      ["صَاحِبٌ","ṣāḥibun","ص ح ب","اسم مذكّر","companion","compagnon"],
-      ["صُحْبَةٌ","ṣuḥbatun","ص ح ب","اسم مؤنّث","companionship","compagnonnage"],
-      ["نَصَرَ","naṣara","ن ص ر","فعل ماضٍ","he supported","il a soutenu"],
       ["نَصْرٌ","naṣrun","ن ص ر","اسم مذكّر","support / victory","soutien / victoire"],
-      ["دَعَا","daʿā","د ع و","فعل ماضٍ","he called / invited","il a appelé / invité"],
-      ["دَعْوَةٌ","daʿwatun","د ع و","اسم مؤنّث","invitation / call","appel / invitation"],
-      ["عَمِلَ","ʿamila","ع م ل","فعل ماضٍ","he worked","il a travaillé"],
-      ["عَمَلٌ","ʿamalun","ع م ل","اسم مذكّر","work / deed","travail / action"],
-      ["أَنْفَقَ","anfaqa","ن ف ق","فعل ماضٍ","he spent","il a dépensé"],
-      ["سَاعَدَ","sāʿada","س ع د","فعل ماضٍ","he helped","il a aidé"],
-      ["ضُعَفَاءُ","ḍuʿafāʾu","ض ع ف","جمع","weak people","personnes faibles"],
       ["هِجْرَةٌ","hijratun","ه ج ر","اسم مؤنّث","migration","émigration"],
       ["غَارٌ","ghārun","غ و ر","اسم مذكّر","cave","grotte"],
-      ["ثَبَاتٌ","thabātun","ث ب ت","اسم مذكّر","steadfastness","fermeté"],
-      ["قِيَادَةٌ","qiyādatun","ق و د","اسم مؤنّث","leadership","direction / leadership"],
-      ["خَلِيفَةٌ","khalīfatun","خ ل ف","اسم مذكّر","caliph / successor","calife / successeur"],
-      ["وَحْدَةٌ","waḥdatun","و ح د","اسم مؤنّث","unity","unité"],
-      ["جَمْعٌ","jamʿun","ج م ع","اسم مذكّر","collection / gathering","collection / rassemblement"],
-      ["صَحِيفَةٌ","ṣaḥīfatun","ص ح ف","اسم مؤنّث","sheet / written page","feuille / page écrite"],
-      ["شَجَاعَةٌ","shajāʿatun","ش ج ع","اسم مؤنّث","courage","courage"],
-      ["تَوَاضُعٌ","tawāḍuʿun","و ض ع","مصدر","humility","humilité"],
-      ["وَفَاءٌ","wafāʾun","و ف ي","اسم مذكّر","loyalty","fidélité"],
-      ["حِفْظٌ","ḥifẓun","ح ف ظ","مصدر","preservation","préservation"]
-    ]
-  },
-
-  /* WEEK 2 — UMAR IBN AL-KHATTAB */
-  {
-    arabicStory: `عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ
-
-عُمَرُ بْنُ الْخَطَّابِ هُوَ ثَانِي الْخُلَفَاءِ الرَّاشِدِينَ، وَلُقِّبَ بِالْفَارُوقِ لِأَنَّ اللَّهَ فَرَّقَ بِهِ بَيْنَ الْحَقِّ وَالْبَاطِلِ. كَانَ قَوِيَّ الشَّخْصِيَّةِ، شُجَاعًا، وَعَادِلًا فِي حُكْمِهِ.
-
-قَبْلَ إِسْلَامِهِ كَانَ شَدِيدًا عَلَى الْمُسْلِمِينَ، ثُمَّ شَرَحَ اللَّهُ صَدْرَهُ لِلْإِسْلَامِ بَعْدَ أَنْ سَمِعَ آيَاتٍ مِنْ سُورَةِ طه. فَكَانَ إِسْلَامُهُ عِزًّا وَنَصْرًا لِلْمُسْلِمِينَ فِي مَكَّةَ.
-
-وَلَمَّا تَوَلَّى الْخِلَافَةَ بَعْدَ أَبِي بَكْرٍ، اهْتَمَّ بِإِقَامَةِ الْعَدْلِ بَيْنَ النَّاسِ، وَأَنْشَأَ الدَّوَاوِينَ، وَنَظَّمَ شُؤُونَ الدَّوْلَةِ، وَكَانَ يَتَفَقَّدُ أَحْوَالَ الرَّعِيَّةِ بِنَفْسِهِ لَيْلًا وَنَهَارًا.
-
-وَكَانَ عُمَرُ يَسْتَشِيرُ أَهْلَ الرَّأْيِ وَالْعِلْمِ، وَيَقُولُ: لَا خَيْرَ فِيكُمْ إِنْ لَمْ تَقُولُوهَا، وَلَا خَيْرَ فِينَا إِنْ لَمْ نَسْمَعْهَا. فَجَمَعَ بَيْنَ الْقُوَّةِ وَالرَّحْمَةِ وَالْمَسْؤُولِيَّةِ.`,
-    en: {
-      explanation: "This lesson explores Umar ibn al-Khattab, known as al-Faruq. Students examine his acceptance of Islam, administrative reforms, consultation (Shura), and strict commitment to justice and public accountability.",
-      pronunciation: "Practise pronouncing the emphatic ق in الْفَارُوقِ and الْحَقِّ, and distinguish between ذ and ز (عِزًّا).",
-      writing: "Write 8 Arabic sentences describing how Umar established justice and consultation in society using past and present tense verbs.",
-      reminder: "Linguistic note: Notice how the root ع د ل produces عَدْلٌ (justice), عَادِلٌ (just), مَعْدِلَةٌ (equity), and تَعْدِيلٌ (adjustment).",
-      task: "Read the Arabic passage aloud, extract 8 verbs, identify their roots, and explain the meaning of الْفَارُوقِ in Arabic.",
-      practice: "Build morphological word families from the roots ع د ل، ح ك م، ش و ر، and ن ظ م."
-    },
-    fr: {
-      explanation: "Cette leçon explore la vie d'Umar ibn al-Khattab, surnommé al-Faruq. Les étudiants découvrent sa conversion à l'islam, ses réformes administratives, la consultation (Shura) et son attachement rigoureux à la justice et à la responsabilité publique.",
-      pronunciation: "Entraînez-vous à prononcer le ق emphatique dans الْفَارُوقِ et الْحَقِّ, et distinguez ذ de ز (عِزًّا).",
-      writing: "Rédigez 8 phrases en arabe décrivant comment Umar a établi la justice et la consultation dans la société en utilisant le passé et le présent.",
-      reminder: "Note linguistique : observez comment la racine ع د ل génère عَدْلٌ (justice), عَادِلٌ (juste), مَعْدِلَةٌ (équité) et تَعْدِيلٌ (ajustement).",
-      task: "Lisez le texte arabe à voix haute, relevez 8 verbes, identifiez leurs racines et expliquez le sens de الْفَارُوقِ en arabe.",
-      practice: "Construisez des familles morphologiques à partir des racines ع د ل، ح ك م، ش و ر et ن ظ م."
-    },
-    vocab: [
-      ["عَدْلٌ","ʿadlun","ع د ل","اسم مذكّر","justice","justice"],
-      ["عَادِلٌ","ʿādilun","ع د ل","اسم فاعل","just / fair","juste / équitable"],
-      ["حُكْمٌ","ḥukmun","ح ك م","اسم مذكّر","governance / judgment","gouvernance / jugement"],
-      ["حَاكِمٌ","ḥākimun","ح ك م","اسم فاعل","ruler / judge","gouverneur / juge"],
-      ["فَرَّقَ","farraqa","ف ر ق","فعل ماضٍ","he distinguished","il a distingué"],
-      ["بَاطِلٌ","bāṭilun","ب ط ل","اسم مذكّر","falsehood","faux / erreur"],
-      ["شَخْصِيَّةٌ","shakhṣiyyatun","ش خ ص","اسم مؤنّث","personality / character","personnalité / caractère"],
-      ["عِزٌّ","ʿizzun","ع ز ز","اسم مذكّر","honor / strength","honneur / puissance"],
-      ["أَنْشَأَ","anshaʾa","ن ش أ","فعل ماضٍ","he established","il a institué"],
-      ["نَظَّمَ","naẓẓama","ن ظ م","فعل ماضٍ","he organized","il a organisé"],
-      ["نِظَامٌ","niẓāmun","ن ظ م","اسم مذكّر","system / order","système / ordre"],
-      ["رَعِيَّةٌ","raʿiyyatun","ر ع ي","اسم مؤنّث","citizens / flock","citoyens / administrés"],
-      ["اسْتَشَارَ","istashāra","ش و ر","فعل ماضٍ","he consulted","il a consulté"],
-      ["شُورَى","shūrā","ش و ر","اسم مؤنّث","consultation","consultation"],
-      ["مَسْؤُولِيَّةٌ","masʾūliyyatun","س أ ل","اسم مؤنّث","responsibility","responsabilité"],
-      ["رَحْمَةٌ","raḥmatun","ر ح م","اسم مؤنّث","mercy","miséricorde"]
-    ]
-  },
-
-  /* WEEK 3 — UTHMAN IBN AFFAN */
-  {
-    arabicStory: `عُثْمَانُ بْنُ عَفَّانَ رَضِيَ اللَّهُ عَنْهُ
-
-عُثْمَانُ بْنُ عَفَّانَ هُوَ ثَالِثُ الْخُلَفَاءِ الرَّاشِدِينَ، وَلُقِّبَ بِذِي النُّورَيْنِ لِأَنَّهُ تَزَوَّجَ ابْنَتَيِ النَّبِيِّ ﷺ: رُقَيَّةَ ثُمَّ أُمَّ كُلْثُومٍ. كَانَ مَشْهُورًا بِالْحَيَاءِ وَالْكَرَمِ وَالْإِنْفَاقِ فِي سَبِيلِ اللَّهِ.
-
-اشْتَرَى بِئْرَ رُومَةَ وَجَعَلَهَا وَقْفًا لِلْمُسْلِمِينَ، وَجَهَّزَ جَيْشَ الْعُسْرَةِ بِمَالِهِ الْخَاصِّ. وَكَانَ يُكْثِرُ مِنْ تِلَاوَةِ الْقُرْآنِ الْكَرِيمِ وَقِيَامِ اللَّيْلِ.
-
-وَفِي خِلَافَتِهِ، اتَّسَعَتْ بِلَادُ الْإِسْلَامِ، فَأَمَرَ عُثْمَانُ بِنَسْخِ الْقُرْآنِ الْكَرِيمِ فِي مَصَاحِفَ مُوَحَّدَةٍ وَإِرْسَالِهَا إِلَى الْأَمْصَارِ لِحِفْظِ كِتَابِ اللَّهِ مِنَ الِاخْتِلَافِ.`,
-    en: {
-      explanation: "This lesson covers Uthman ibn Affan (Dhu al-Nurayn), highlighting his modesty (Haya'), public endowment (Waqf), generosity, and the historic standardization of the written Qur'anic mushaf.",
-      pronunciation: "Focus on long vowels (النُّورَيْنِ، الْقُرْآنِ، الْأَمْصَارِ) and dual noun endings (-يْنِ).",
-      writing: "Write a paragraph in Arabic about generosity and community endowment (الْوَقْفُ) inspired by Uthman ibn Affan.",
-      reminder: "Grammar note: ذُو النُّورَيْنِ means 'Possessor of the Two Lights'. Notice the dual ending يْنِ in the genitive case.",
-      task: "Study the Arabic passage, list all nouns related to generosity and the Qur'an, and explain why Uthman unified the written copies.",
-      practice: "Form derivatives from the roots ك ر م، ن ف ق، ج م ع، and ن س خ."
-    },
-    fr: {
-      explanation: "Cette leçon présente Uthman ibn Affan (Dhu al-Nurayn), mettant en lumière sa pudeur (Haya'), les biens de mainmorte (Waqf), sa générosité et la standardisation historique du mushaf coranique écrit.",
-      pronunciation: "Concentrez-vous sur les voyelles longues (النُّورَيْنِ، الْقُرْآنِ، الْأَمْصَارِ) et la terminaison du duel (-يْنِ).",
-      writing: "Rédigez un paragraphe en arabe sur la générosité et l'utilité publique (الْوَقْفُ) inspiré par Uthman ibn Affan.",
-      reminder: "Note grammaticale : ذُو النُّورَيْنِ signifie « Le Possesseur des Deux Lumières ». Observez la marque du duel يْنِ au cas indirect.",
-      task: "Étudiez le passage arabe, relevez tous les noms liés à la générosité et au Coran, et expliquez pourquoi Uthman a unifié les copies écrites.",
-      practice: "Formez des dérivés à partir des racines ك ر م، ن ف ق، ج م ع et ن س خ."
-    },
-    vocab: [
-      ["حَيَاءٌ","ḥayāʾun","ح ي ي","اسم مذكّر","modesty / shyness","pudeur / réserve"],
-      ["كَرَمٌ","karamun","ك ر م","اسم مذكّر","generosity","générosité"],
-      ["كَرِيمٌ","karīmun","ك ر م","صفة مذكّرة","generous / noble","généreux / noble"],
-      ["بِئْرٌ","biʾrun","ب أ ر","اسم مؤنّث","well (of water)","puits"],
-      ["وَقْفٌ","waqfun","و ق ف","اسم مذكّر","endowment / charity","fondation pieuse / legs"],
-      ["جَهَّزَ","jahhaza","ج ه ز","فعل ماضٍ","he equipped","il a équipé"],
-      ["تِلَاوَةٌ","tilāwatun","ت ل و","مصدر","recitation","récitation"],
-      ["نَسَخَ","nasakha","ن س خ","فعل ماضٍ","he copied / transcribed","il a copié / transcrit"],
-      ["مُصْحَفٌ","muṣḥafun","ص ح ف","اسم مذكّر","written copy of Qur'an","exemplaire écrit du Coran"],
-      ["مُوَحَّدٌ","muwaḥḥadun","و ح د","اسم مفعول","unified / standardized","unifié / standardisé"],
-      ["اخْتِلَافٌ","ikhtilāfun","خ ل ف","مصدر","disagreement / difference","divergence / différence"]
-    ]
-  },
-
-  /* WEEK 4 — ALI IBN ABI TALIB */
-  {
-    arabicStory: `عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ
-
-عَلِيُّ بْنُ أَبِي طَالِبٍ هُوَ ابْنُ عَمِّ رَسُولِ اللَّهِ ﷺ وَزَوْجُ ابْنَتِهِ فَاطِمَةَ، وَرَابِعُ الْخُلَفَاءِ الرَّاشِدِينَ. تَرَبَّى فِي بَيْتِ النُّبُوَّةِ مُنْذُ صِغَرِهِ، فَكَانَ أَوَّلَ مَنْ آمَنَ مِنَ الصِّبْيَانِ.
-
-عُرِفَ عَلِيٌّ بِالْعِلْمِ الْغَزِيرِ، وَالْفَصَاحَةِ، وَالشَّجَاعَةِ، وَالْقَضَاءِ الْعَادِلِ. وَبَاتَ فِي فِرَاشِ النَّبِيِّ ﷺ لَيْلَةَ الْهِجْرَةِ لِيَرُدَّ الْأَمَانَاتِ إِلَى أَهْلِهَا فِي مَكَّةَ.
-
-وَمِنْ أَقْوَالِهِ الْمَشْهُورَةِ فِي قِيمَةِ الْعِلْمِ: الْعِلْمُ خَيْرٌ مِنَ الْمَالِ، الْعِلْمُ يَحْرُسُكَ وَأَنْتَ تَحْرُسُ الْمَالَ.`,
-    en: {
-      explanation: "This lesson studies Ali ibn Abi Talib, raised in the Prophet's household, renowned for courage, eloquence (Fasahah), judicial wisdom, and deep scholarship.",
-      pronunciation: "Practise clear articulation of pharyngeal ع in عَلِيٌّ and الْعِلْمِ, and emphatic ض in الْقَضَاءِ.",
-      writing: "Translate and analyze Ali's famous proverb on knowledge vs. wealth, then write 5 Arabic sentences describing the virtues of seeking knowledge.",
-      reminder: "Grammar note: Note the comparative structure خَيْرٌ مِنْ (better than), which remains invariable for masculine, feminine, and plural.",
-      task: "Read the biography aloud, identify the nominal sentences, and memorize the Arabic quote on knowledge.",
-      practice: "Derive word families from ع ل م، ق ض ي، ف ص ح، and ح ر س."
-    },
-    fr: {
-      explanation: "Cette leçon étudie Ali ibn Abi Talib, élevé dans le foyer du Prophète ﷺ, célèbre pour son courage, son éloquence (Fasahah), sa sagesse judiciaire et sa vaste érudition.",
-      pronunciation: "Entraînez-vous à articuler nettement le ع pharyngal dans عَلِيٌّ et الْعِلْمِ, ainsi que le ض emphatique dans الْقَضَاءِ.",
-      writing: "Traduisez et analysez le célèbre proverbe d'Ali sur la science face à la richesse, puis rédigez 5 phrases en arabe sur les vertus du savoir.",
-      reminder: "Note grammaticale : observez la structure comparative خَيْرٌ مِنْ (meilleur que), qui reste invariable en genre et en nombre.",
-      task: "Lisez la biographie à voix haute, identifiez les phrases nominales et mémorisez la citation arabe sur la science.",
-      practice: "Dérivez des familles de mots à partir de ع ل م، ق ض ي، ف ص ح et ح ر س."
-    },
-    vocab: [
-      ["فَصَاحَةٌ","faṣāḥatun","ف ص ح","اسم مؤنّث","eloquence","éloquence"],
-      ["قَضَاءٌ","qaḍāʾun","ق ض ي","اسم مذكّر","judiciary / judgment","justice / jugement"],
-      ["غَزِيرٌ","ghazīrun","غ ز ر","صفة مذكّرة","abundant / deep","abondant / profond"],
-      ["تَرَبَّى","tarabbā","ر ب و","فعل ماضٍ","he was raised","il a été élevé"],
-      ["فِرَاشٌ","firāshun","ف ر ش","اسم مذكّر","bed","lit / couche"],
-      ["رَدَّ","radda","ر د د","فعل ماضٍ","he returned (something)","il a restitué"],
-      ["يَحْرُسُ","yaḥrusu","ح ر س","فعل مضارع","he guards / protects","il garde / protège"],
-      ["قِيمَةٌ","qīmatun","ق و م","اسم مؤنّث","value / worth","valeur"]
-    ]
-  },
-
-  /* WEEK 5 — KHADIJAH BINT KHUWAYLID */
-  {
-    arabicStory: `خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللَّهُ عَنْهَا
-
-خَدِيجَةُ بِنْتُ خُوَيْلِدٍ أُمُّ الْمُؤْمِنِينَ، وَأَوَّلُ زَوْجَاتِ النَّبِيِّ مُحَمَّدٍ ﷺ، وَأَوَّلُ مَنْ آمَنَ بِهِ عَلَى الْإِطْلَاقِ. كَانَتْ سَيِّدَةً شَرِيفَةً، عَاقِلَةً، وَتَاجِرَةً نَاجِحَةً فِي قُرَيْشٍ.
-
-عِنْدَمَا نَزَلَ الْوَحْيُ عَلَى النَّبِيِّ ﷺ فِي غَارِ حِرَاءَ وَعَادَ يَرْتَجِفُ، ثَبَّتَتْهُ خَدِيجَةُ وَقَالَتْ لَهُ: كَلَّا وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ، وَتُكْسِبُ الْمَعْدُومَ، وَتَقْرِي الضَّيْفَ، وَتُعِينُ عَلَى نَوَائِبِ الْحَقِّ.
-
-وَاسَتْهُ بِنَفْسِهَا وَمَالِهَا، وَصَبَرَتْ مَعَهُ فِي الشِّعْبِ أَثْنَاءَ الْحِصَارِ حَتَّى تُوُفِّيَتْ فِي عَامِ الْحُزْنِ.`,
-    en: {
-      explanation: "This lesson focuses on Khadijah bint Khuwaylid, Mother of the Believers and the first person to embrace Islam. Students study her wisdom, moral support at the onset of revelation, and feminine grammatical structures.",
-      pronunciation: "Pay attention to feminine markers (ـة) such as سَيِّدَةً، عَاقِلَةً، نَاجِحَةً and verb endings for feminine subjects (ثَبَّتَتْ، وَاسَتْ، صَبَرَتْ).",
-      writing: "Write a paragraph in Arabic describing Khadijah's character using feminine adjectives and past-tense feminine verbs.",
-      reminder: "Grammar note: Past-tense verbs with a third-person feminine singular subject take a silent تْ (e.g., صَبَرَتْ — she was patient).",
-      task: "Read Khadijah's famous words of reassurance aloud, list five virtues she mentioned, and identify their roots.",
-      practice: "Practise feminine noun-adjective agreement with 8 pairs from the text."
-    },
-    fr: {
-      explanation: "Cette leçon porte sur Khadijah bint Khuwaylid, Mère des Croyants et première personne à embrasser l'islam. Les étudiants étudient sa sagesse, son soutien moral au début de la révélation et les structures grammaticales du féminin.",
-      pronunciation: "Faites attention aux marques du féminin (ـة) comme سَيِّدَةً، عَاقِلَةً، نَاجِحَةً et aux terminaisons verbales féminines (ثَبَّتَتْ، وَاسَتْ، صَبَرَتْ).",
-      writing: "Rédigez un paragraphe en arabe décrivant le caractère de Khadijah en utilisant des adjectifs féminins et des verbes au passé féminin.",
-      reminder: "Note grammaticale : les verbes au passé avec un sujet féminin singulier prennent un تْ muet (ex. صَبَرَتْ — elle a patienté).",
-      task: "Lisez à voix haute les célèbres paroles de réconfort de Khadijah, relevez cinq vertus qu'elle a mentionnées et identifiez leurs racines.",
-      practice: "Entraînez-vous à l'accord nom-adjectif au féminin avec 8 paires tirées du texte."
-    },
-    vocab: [
-      ["وَحْيٌ","waḥyun","و ح ي","اسم مذكّر","revelation","révélation"],
-      ["سَيِّدَةٌ","sayyidatun","س و د","اسم مؤنّث","noble lady","dame noble"],
-      ["تَاجِرَةٌ","tājiratun","ت ج ر","اسم مؤنّث","merchant (f.)","commerçante"],
-      ["ثَبَّتَتْ","thabbata-t","ث ب ت","فعل ماضٍ","she reassured / steadied","elle a rassuré / affermi"],
-      ["صِلَةُ الرَّحِمِ","ṣilatu ar-raḥimi","و ص ل / ر ح م","إضافة","maintaining family ties","maintien des liens de parenté"],
-      ["ضَيْفٌ","ḍayfun","ض ي ف","اسم مذكّر","guest","invité / hôte"],
-      ["حِصَارٌ","ḥiṣārun","ح ص ر","اسم مذكّر","siege / boycott","siège / blocus"],
-      ["مُؤْمِنَاتٌ","muʾminātun","أ م ن","جمع مؤنّث","believing women","croyantes"]
-    ]
-  },
-
-  /* WEEK 6 — HAMZAH IBN ABD AL-MUTTALIB */
-  {
-    arabicStory: `حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ
-
-حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ هُوَ عَمُّ النَّبِيِّ ﷺ وَأَخُوهُ مِنَ الرَّضَاعَةِ، وَلُقِّبَ بِأَسَدِ اللَّهِ وَسَيِّدِ الشُّهَدَاءِ. كَانَ فَارِسًا شُجَاعًا يَأْبَى الظُّلْمَ وَيَنْصُرُ الْمَظْلُومَ.
-
-أَسْلَمَ حَمْزَةُ حِينَ عَلِمَ أَنَّ أَبَا جَهْلٍ آذَى النَّبِيَّ ﷺ، فَوَقَفَ بِشَجَاعَةٍ يُعْلِنُ إِسْلَامَهُ أَمَامَ قُرَيْشٍ. وَكَانَ لِإِسْلَامِهِ أَثَرٌ كَبِيرٌ فِي حِمَايَةِ الْمُسْلِمِينَ.
-
-شَارَكَ فِي غَزْوَةِ بَدْرٍ وَأُحُدٍ، وَاسْتُشْهِدَ فِي مَعْرَكَةِ أُحُدٍ سَنَةَ ثَلَاثٍ لِلْهِجْرَةِ، فَحَزِنَ النَّبِيُّ ﷺ لِفِرَاقِهِ حُزْنًا شَدِيدًا.`,
-    en: {
-      explanation: "This lesson explores Hamzah ibn Abd al-Muttalib, uncle of the Prophet ﷺ, known as Asadullah (Lion of Allah) and Master of the Martyrs, focusing on principled courage and standing against injustice.",
-      pronunciation: "Contrast the voiced emphatic ظ in الظُّلْمَ and الْمَظْلُومَ with the plain ذ.",
-      writing: "Write 6 Arabic sentences distinguishing true courage (الشَّجَاعَةُ) and defending the oppressed from recklessness.",
-      reminder: "Morphology note: ظَالِمٌ (oppressor) is the active participle (اسم فاعل) and مَظْلُومٌ (oppressed) is the passive participle (اسم مفعول) from the root ظ ل م.",
-      task: "Read the text aloud, find the active and passive participles, and summarize Hamzah's role at Badr and Uhud.",
-      practice: "Form active and passive participles from ن ص ر، ظ ل م، ش ه د، and ح م ي."
-    },
-    fr: {
-      explanation: "Cette leçon explore Hamzah ibn Abd al-Muttalib, oncle du Prophète ﷺ, surnommé Asadullah (Lion d'Allah) et Maître des Martyrs, en mettant l'accent sur le courage fondé sur des principes et la défense des opprimés.",
-      pronunciation: "Distinguez la lettre emphatique sonore ظ dans الظُّلْمَ et الْمَظْلُومَ du ذ simple.",
-      writing: "Rédigez 6 phrases en arabe distinguant le vrai courage (الشَّجَاعَةُ) et la défense des opprimés de la témérité.",
-      reminder: "Note morphologique : ظَالِمٌ (oppresseur) est le participe actif (اسم فاعل) et مَظْلُومٌ (opprimé) est le participe passif (اسم مفعول) de la racine ظ ل م.",
-      task: "Lisez le texte à voix haute, relevez les participes actifs et passifs, et résumez le rôle de Hamzah à Badr et Uhud.",
-      practice: "Formez les participes actifs et passifs à partir de ن ص ر، ظ ل م، ش ه د et ح م ي."
-    },
-    vocab: [
-      ["عَمٌّ","ʿammun","ع م م","اسم مذكّر","paternal uncle","oncle paternel"],
-      ["أَسَدٌ","asadun","أ س د","اسم مذكّر","lion","lion"],
-      ["فَارِسٌ","fārisun","ف ر س","اسم مذكّر","knight / horseman","cavalier / chevalier"],
-      ["ظُلْمٌ","ẓulmun","ظ ل م","اسم مذكّر","injustice / oppression","injustice / oppression"],
-      ["مَظْلُومٌ","maẓlūmun","ظ ل م","اسم مفعول","oppressed person","personne opprimée"],
-      ["حِمَايَةٌ","ḥimāyatun","ح م ي","مصدر","protection","protection"],
-      ["شَهِيدٌ","shahīdun","ش ه د","اسم مذكّر","martyr / witness","martyr / témoin"],
-      ["شُهَدَاءُ","shuhadāʾu","ش ه د","جمع","martyrs","martyrs"]
-    ]
-  },
-
-  /* WEEK 7 — FATIMAH BINT MUHAMMAD */
-  {
-    arabicStory: `فَاطِمَةُ بِنْتُ مُحَمَّدٍ رَضِيَ اللَّهُ عَنْهَا
-
-فَاطِمَةُ الزَّهْرَاءُ هِيَ ابْنَةُ رَسُولِ اللَّهِ ﷺ وَخَدِيجَةَ، وَزَوْجَةُ عَلِيِّ بْنِ أَبِي طَالِبٍ، وَأُمُّ الْحَسَنِ وَالْحُسَيْنِ. كَانَتْ أَشْبَهَ النَّاسِ بِأَبِيهَا ﷺ فِي مَشْيَتِهَا وَحَدِيثِهَا وَأَخْلَاقِهَا.
-
-عَاشَتْ فَاطِمَةُ حَيَاةً بَسِيطَةً مَلِيئَةً بِالصَّبْرِ وَالْعَمَلِ وَالْإِيثَارِ، فَتُؤْثِرُ الْفُقَرَاءَ وَالْمَسَاكِينَ بِطَعَامِهَا رَغْمَ حَاجَتِهَا. وَكَانَ النَّبِيُّ ﷺ يُحِبُّهَا حُبًّا عَظِيمًا وَيَقُومُ لَهَا إِذَا دَخَلَتْ عَلَيْهِ.`,
-    en: {
-      explanation: "This lesson covers Fatimah bint Muhammad, highlighting family devotion, humility, altruism (Ithar), and mutual respect within the prophetic household.",
-      pronunciation: "Practise pronouncing the glottal stop hamzah in الزَّهْرَاءُ، الْفُقَرَاءَ، and الْإِيثَارِ.",
-      writing: "Write a short paragraph in Arabic about family respect and altruism using possessive constructions (الإضافة).",
-      reminder: "Vocabulary note: الْإِيثَارُ (altruism) means preferring the needs of others over one's own needs.",
-      task: "Read the text aloud, identify the Idafah constructions (e.g., ابْنَةُ رَسُولِ اللَّهِ), and explain the meaning of الْإِيثَارِ.",
-      practice: "Form Idafah phrases using ابْنَةُ، أُمُّ، زَوْجَةُ، and بَيْتُ."
-    },
-    fr: {
-      explanation: "Cette leçon présente Fatimah bint Muhammad, mettant en valeur le dévouement familial, l'humilité, l'altruisme (Ithar) et le respect mutuel au sein du foyer prophétique.",
-      pronunciation: "Entraînez-vous à prononcer la hamza dans الزَّهْرَاءُ، الْفُقَرَاءَ et الْإِيثَارِ.",
-      writing: "Rédigez un court paragraphe en arabe sur le respect familial et l'altruisme en utilisant des constructions annexes (الإضافة).",
-      reminder: "Note de vocabulaire : الْإِيثَارُ (l'altruisme) désigne le fait de préférer les besoins d'autrui aux siens.",
-      task: "Lisez le texte à voix haute, relevez les constructions annexes (ex. ابْنَةُ رَسُولِ اللَّهِ) et expliquez le sens de الْإِيثَارِ.",
-      practice: "Formez des annexes (Idafah) avec ابْنَةُ، أُمُّ، زَوْجَةُ et بَيْتُ."
-    },
-    vocab: [
-      ["ابْنَةٌ","ibnatun","ب ن ي","اسم مؤنّث","daughter","fille"],
-      ["بَسِيطَةٌ","basīṭatun","ب س ط","صفة مؤنّثة","simple / modest","simple / modeste"],
-      ["إِيثَارٌ","īthārun","أ ث ر","مصدر","altruism / selflessness","altruisme / abnégation"],
-      ["فُقَرَاءُ","fuqarāʾu","ف ق ر","جمع","poor people","pauvres"],
-      ["مَسَاكِينُ","masākīnu","س ك ن","جمع","needy people","nécessiteux"],
-      ["طَعَامٌ","ṭaʿāmun","ط ع م","اسم مذكّر","food","nourriture"],
-      ["أَخْلَاقٌ","akhlāqun","خ ل ق","جمع","character / manners","caractère / mœurs"],
-      ["حَاجَةٌ","ḥājatun","ح و ج","اسم مؤنّث","need","besoin"]
-    ]
-  },
-
-  /* WEEK 8 — ANAS IBN MALIK */
-  {
-    arabicStory: `أَنَسُ بْنُ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ
-
-أَنَسُ بْنُ مَالِكٍ الْأَنْصَارِيُّ صَحَابِيٌّ جَلِيلٌ، جَاءَتْ بِهِ أُمُّهُ أُمُّ سُلَيْمٍ إِلَى النَّبِيِّ ﷺ وَهُوَ غُلَامٌ صَغِيرٌ لِيَخْدُمَهُ وَيَتَعَلَّمَ مِنْهُ.
-
-خَدَمَ أَنَسٌ رَسُولَ اللَّهِ ﷺ عَشْرَ سَنَوَاتٍ فِي الْمَدِينَةِ، فَشَهِدَ أَخْلَاقَهُ الْعَظِيمَةَ وَرَحْمَتَهُ. يَقُولُ أَنَسٌ: خَدَمْتُ النَّبِيَّ ﷺ عَشْرَ سِنِينَ، فَمَا قَالَ لِي أُفٍّ قَطُّ، وَلَا قَالَ لِشَيْءٍ صَنَعْتُهُ لِمَ صَنَعْتَهُ.
-
-وَدَعَا لَهُ النَّبِيُّ ﷺ بِالْبَرَكَةِ فِي مَالِهِ وَوَلَدِهِ وَعُمُرِهِ، فَعَاشَ طَوِيلًا وَرَوَى كَثِيرًا مِنَ الْأَحَادِيثِ النَّبَوِيَّةِ.`,
-    en: {
-      explanation: "This lesson explores Anas ibn Malik, who served the Prophet ﷺ for ten years in Madinah, learning character, patience, and hadith preservation through daily observation.",
-      pronunciation: "Practise attached object pronouns on verbs: يَخْدُمَهُ (to serve him), صَنَعْتُهُ (I made it).",
-      writing: "Write a short Arabic reflection on learning through service and good manners with youth.",
-      reminder: "Grammar note: Attached pronouns (ـهُ، ـهَا، ـكَ، ـي) attach directly to verbs as direct objects and to nouns as possessives.",
-      task: "Read the text aloud, underline all attached pronouns, and identify the nouns or verbs they attach to.",
-      practice: "Attach pronouns (ـهُ، ـهَا، ـهُمْ) to the verb خَدَمَ and the noun أَخْلَاقٌ."
-    },
-    fr: {
-      explanation: "Cette leçon explore Anas ibn Malik, qui a servi le Prophète ﷺ pendant dix ans à Médine, apprenant le bon caractère, la patience et la transmission des hadiths par l'observation quotidienne.",
-      pronunciation: "Entraînez-vous aux pronoms compléments attachés aux verbes : يَخْدُمَهُ (le servir), صَنَعْتُهُ (je l'ai fait).",
-      writing: "Rédigez une courte réflexion en arabe sur l'apprentissage par le service et la bienveillance envers les jeunes.",
-      reminder: "Note grammaticale : les pronoms affixes (ـهُ، ـهَا، ـكَ، ـي) se lient directement aux verbes comme compléments d'objet et aux noms comme possessifs.",
-      task: "Lisez le texte à voix haute, soulignez tous les pronoms affixes et identifiez les mots auxquels ils se rattachent.",
-      practice: "Attachez les pronoms (ـهُ، ـهَا، ـهُمْ) au verbe خَدَمَ et au nom أَخْلَاقٌ."
-    },
-    vocab: [
-      ["خَدَمَ","khadama","خ د م","فعل ماضٍ","he served","il a servi"],
-      ["خِدْمَةٌ","khidmatun","خ د م","اسم مؤنّث","service","service"],
-      ["غُلَامٌ","ghulāmun","غ ل م","اسم مذكّر","young boy","jeune garçon"],
-      ["سَنَوَاتٌ","sanawātun","س ن و","جمع","years","années"],
-      ["بَرَكَةٌ","barakatun","ب ر ك","اسم مؤنّث","blessing","bénédiction"],
-      ["رَوَى","rawā","ر و ي","فعل ماضٍ","he narrated / transmitted","il a rapporté / transmis"],
-      ["حَدِيثٌ","ḥadīthun","ح د ث","اسم مذكّر","narration / speech","récit / parole"],
-      ["عُمُرٌ","ʿumurun","ع م ر","اسم مذكّر","lifespan / age","durée de vie / âge"]
-    ]
-  },
-
-  /* WEEK 9 — ABU AYYUB AL-ANSARI */
-  {
-    arabicStory: `أَبُو أَيُّوبَ الْأَنْصَارِيُّ رَضِيَ اللَّهُ عَنْهُ
-
-عِنْدَمَا وَصَلَ النَّبِيُّ ﷺ مُهَاجِرًا إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ، تَسَابَقَ الْأَنْصَارُ لِاسْتِضَافَتِهِ، فَبَرَكَتْ نَاقَتُهُ أَمَامَ بَيْتِ أَبِي أَيُّوبَ الْأَنْصَارِيِّ.
-
-فَرِحَ أَبُو أَيُّوبَ فَرَحًا عَظِيمًا، وَأَنْزَلَ النَّبِيَّ ﷺ فِي بَيْتِهِ، وَأَكْرَمَهُ هُوَ وَزَوْجَتُهُ أُمُّ أَيُّوبَ أَحْسَنَ إِكْرَامٍ، حَتَّى بُنِيَ الْمَسْجِدُ النَّبَوِيُّ وَحُجُرَاتُهُ.
-
-وَقَدْ ضَرَبَ أَبُو أَيُّوبَ أَرْوَعَ الْأَمْثِلَةِ فِي الْكَرَمِ وَحُسْنِ الضِّيَافَةِ وَمَحَبَّةِ رَسُولِ اللَّهِ ﷺ.`,
-    en: {
-      explanation: "This lesson highlights Abu Ayyub al-Ansari and the Ansari spirit of hospitality (الضِّيَافَةُ) in Madinah following the Hijrah.",
-      pronunciation: "Focus on Form IV verbs like أَكْرَمَ (he honored) and its verbal noun إِكْرَامٌ, as well as Form VI تَسَابَقَ (they raced one another).",
-      writing: "Write a 6-line dialogue in Arabic between a welcoming host and a guest using prepositions of place (فِي، أَمَامَ، عِنْدَ).",
-      reminder: "Morphology note: Form IV (أَفْعَلَ) often expresses causation, e.g., نَزَلَ (he descended) → أَنْزَلَ (he lodged/hosted someone).",
-      task: "Read the text aloud, list all prepositions of place, and explain how Abu Ayyub welcomed the Prophet ﷺ.",
-      practice: "Conjugate أَكْرَمَ and اسْتَضَافَ in the past and present tenses."
-    },
-    fr: {
-      explanation: "Cette leçon met en lumière Abu Ayyub al-Ansari et l'esprit d'hospitalité (الضِّيَافَةُ) des Ansar à Médine après l'Hégire.",
-      pronunciation: "Concentrez-vous sur les verbes de forme IV comme أَكْرَمَ (il a honoré) et son nom verbal إِكْرَامٌ, ainsi que la forme VI تَسَابَقَ (ils ont rivalisé).",
-      writing: "Rédigez un dialogue de 6 lignes en arabe entre un hôte accueillant et un invité en utilisant des prépositions de lieu (فِي، أَمَامَ، عِنْدَ).",
-      reminder: "Note morphologique : la forme IV (أَفْعَلَ) exprime souvent la causativité, ex. نَزَلَ (il est descendu) → أَنْزَلَ (il a hébergé).",
-      task: "Lisez le texte à voix haute, relevez toutes les prépositions de lieu et expliquez comment Abu Ayyub a accueilli le Prophète ﷺ.",
-      practice: "Conjuguez أَكْرَمَ et اسْتَضَافَ au passé et au présent."
-    },
-    vocab: [
-      ["اسْتِضَافَةٌ","istiḍāfatun","ض ي ف","مصدر","hosting / hospitality","accueil / hospitalité"],
-      ["ضِيَافَةٌ","ḍiyāfatun","ض ي ف","اسم مؤنّث","hospitality","hospitalité"],
-      ["أَكْرَمَ","akrama","ك ر م","فعل ماضٍ","he honored / hosted","il a honoré / accueilli"],
-      ["تَسَابَقَ","tasābaqa","س ب ق","فعل ماضٍ","they raced / competed","ils ont rivalisé"],
-      ["نَاقَةٌ","nāqatun","ن و ق","اسم مؤنّث","she-camel","chamelle"],
-      ["حُجُرَاتٌ","ḥujurātun","ح ج ر","جمع","rooms / chambers","chambres / appartements"],
-      ["مَحَبَّةٌ","maḥabbatun","ح ب ب","اسم مؤنّث","affection / love","affection / amour"],
-      ["أَمَامَ","amāma","أ م م","ظرف مكان","in front of","devant"]
-    ]
-  },
-
-  /* WEEK 10 — BILAL IBN RABAH */
-  {
-    arabicStory: `بِلَالُ بْنُ رَبَاحٍ رَضِيَ اللَّهُ عَنْهُ
-
-بِلَالُ بْنُ رَبَاحٍ مِنْ أَوَائِلِ السَّابِقِينَ إِلَى الْإِسْلَامِ، وَأَوَّلُ مُؤَذِّنٍ فِي الْإِسْلَامِ. تَعَرَّضَ لِلتَّعْذِيبِ الشَّدِيدِ فِي مَكَّةَ بِسَبَبِ إِيمَانِهِ، فَكَانَ يَصْبِرُ وَيُرَدِّدُ كَلِمَتَهُ الْخَالِدَةَ: أَحَدٌ، أَحَدٌ.
-
-اشْتَرَاهُ أَبُو بَكْرٍ الصِّدِّيقُ وَأَعْتَقَهُ لِوَجْهِ اللَّهِ. وَلَمَّا شُرِعَ الْأَذَانُ فِي الْمَدِينَةِ، اخْتَارَهُ النَّبِيُّ ﷺ لِجَمَالِ صَوْتِهِ وَقُوَّةِ إِيمَانِهِ.
-
-وَفِي يَوْمِ فَتْحِ مَكَّةَ، أَمَرَهُ النَّبِيُّ ﷺ أَنْ يَصْعَدَ فَوْقَ الْكَعْبَةِ وَيَرْفَعَ الْأَذَانَ، فَأَصْبَحَ رَمْزًا لِلْمُسَاوَاةِ وَالْكَرَامَةِ الْإِنْسَانِيَّةِ.`,
-    en: {
-      explanation: "This lesson tells the story of Bilal ibn Rabah, the first Mu'adhdhin in Islam, exploring endurance under trial, emancipation, human dignity, and equality.",
-      pronunciation: "Practise clear pronunciation of أَحَدٌ، أَحَدٌ and the emphatic ص in يَصْبِرُ and يَصْعَدَ.",
-      writing: "Write a short Arabic essay on patience, human dignity, and equality in Islam.",
-      reminder: "Vocabulary note: مُؤَذِّنٌ (caller to prayer) and أَذَانٌ (call to prayer) come from the root أ ذ ن (to announce/listen).",
-      task: "Read the passage aloud, identify words related to sound, patience, and freedom, and explain Bilal's legacy.",
-      practice: "Explore derivatives of ص ب ر، ع ت ق، أ ذ ن، and س و ي."
-    },
-    fr: {
-      explanation: "Cette leçon raconte l'histoire de Bilal ibn Rabah, le premier mu'adhdhin de l'islam, explorant l'endurance dans l'épreuve, l'affranchissement, la dignité humaine et l'égalité.",
-      pronunciation: "Entraînez-vous à prononcer nettement أَحَدٌ، أَحَدٌ ainsi que le ص emphatique dans يَصْبِرُ et يَصْعَدَ.",
-      writing: "Rédigez un court essai en arabe sur la patience, la dignité humaine et l'égalité en islam.",
-      reminder: "Note de vocabulaire : مُؤَذِّنٌ (muezzin) et أَذَانٌ (appel à la prière) proviennent de la racine أ ذ ن (annoncer / écouter).",
-      task: "Lisez le passage à voix haute, relevez les mots liés au son, à la patience et à la liberté, et expliquez l'héritage de Bilal.",
-      practice: "Explorez les dérivés de ص ب ر، ع ت ق، أ ذ ن et س و ي."
-    },
-    vocab: [
-      ["مُؤَذِّنٌ","muʾadhdhinun","أ ذ ن","اسم فاعل","caller to prayer","muezzin"],
-      ["أَذَانٌ","adhānun","أ ذ ن","اسم مذكّر","call to prayer","appel à la prière"],
-      ["تَعْذِيبٌ","taʿdhībun","ع ذ ب","مصدر","torture / persecution","torture / persécution"],
-      ["أَعْتَقَ","aʿtaqa","ع ت ق","فعل ماضٍ","he freed / emancipated","il a affranchi / libéré"],
-      ["صَعِدَ","ṣaʿida","ص ع د","فعل ماضٍ","he climbed / ascended","il est monté"],
-      ["مُسَاوَاةٌ","musāwātun","س و ي","اسم مؤنّث","equality","égalité"],
-      ["كَرَامَةٌ","karāmatun","ك ر م","اسم مؤنّث","dignity","dignité"],
-      ["رَمْزٌ","ramzun","ر م ز","اسم مذكّر","symbol","symbole"]
-    ]
-  },
-
-  /* WEEK 11 — SALMAN AL-FARISI */
-  {
-    arabicStory: `سَلْمَانُ الْفَارِسِيُّ رَضِيَ اللَّهُ عَنْهُ
-
-سَلْمَانُ الْفَارِسِيُّ صَحَابِيٌّ عُرِفَ بِرِحْلَتِهِ الطَّوِيلَةِ فِي الْبَحْثِ عَنِ الْحَقِيقَةِ. تَرَكَ بِلَادَهُ وَتَنَقَّلَ بَيْنَ الْعُلَمَاءِ وَالرُّهْبَانِ حَتَّى وَصَلَ إِلَى الْمَدِينَةِ وَالْتَقَى بِالنَّبِيِّ ﷺ وَأَسْلَمَ.
-
-وَفِي غَزْوَةِ الْأَحْزَابِ، أَشَارَ سَلْمَانُ عَلَى النَّبِيِّ ﷺ بِحَفْرِ الْخَنْدَقِ حَوْلَ الْمَدِينَةِ لِحِمَايَتِهَا، فَكَانَتْ فِكْرَةً حَكِيمَةً أَنْقَذَتِ الْمُسْلِمِينَ.
-
-وَقَالَ عَنْهُ النَّبِيُّ ﷺ: سَلْمَانُ مِنَّا أَهْلَ الْبَيْتِ، تَكْرِيمًا لِعِلْمِهِ وَإِخْلَاصِهِ.`,
-    en: {
-      explanation: "This lesson follows Salman al-Farisi's determined quest for truth across lands and his strategic counsel to dig the Trench (الخندق) at the Battle of Ahzab.",
-      pronunciation: "Practise pronouncing the uvular خ in الْخَنْدَقِ and إِخْلَاصِهِ.",
-      writing: "Prepare a short Arabic paragraph about perseverance in seeking knowledge and sharing constructive ideas.",
-      reminder: "Morphology note: الْبَحْثُ (searching), التَّنَقُّلُ (traveling), and التَّكْرِيمُ (honoring) are verbal nouns (مَصَادِر).",
-      task: "Read the text aloud, identify the verbal nouns, and summarize Salman's strategic contribution.",
-      practice: "Build word families from ب ح ث، ح ف ر، ف ك ر، and خ ل ص."
-    },
-    fr: {
-      explanation: "Cette leçon suit la quête déterminée de vérité de Salman al-Farisi à travers les contrées et son conseil stratégique de creuser le Fossé (الخندق) lors de la bataille d'Al-Ahzab.",
-      pronunciation: "Entraînez-vous à prononcer le خ uvulaire dans الْخَنْدَقِ et إِخْلَاصِهِ.",
-      writing: "Rédigez un court paragraphe en arabe sur la persévérance dans la recherche du savoir et le partage d'idées constructives.",
-      reminder: "Note morphologique : الْبَحْثُ (recherche), التَّنَقُّلُ (déplacement) et التَّكْرِيمُ (hommage) sont des noms verbaux (مَصَادِر).",
-      task: "Lisez le texte à voix haute, identifiez les noms verbaux et résumez la contribution stratégique de Salman.",
-      practice: "Construisez des familles de mots à partir de ب ح ث، ح ف ر، ف ك ر et خ ل ص."
-    },
-    vocab: [
-      ["بَحْثٌ","baḥthun","ب ح ث","مصدر","search / research","recherche"],
-      ["رُهْبَانٌ","ruhbānun","ر ه ب","جمع","monks","moines"],
-      ["الْتَقَى","iltaqā","ل ق ي","فعل ماضٍ","he met","il a rencontré"],
-      ["حَفَرَ","ḥafara","ح ف ر","فعل ماضٍ","he dug","il a creusé"],
-      ["خَنْدَقٌ","khandaqun","خ ن د ق","اسم مذكّر","trench / ditch","fossé / tranchée"],
-      ["فِكْرَةٌ","fikratun","ف ك ر","اسم مؤنّث","idea / thought","idée / pensée"],
-      ["أَنْقَذَ","anqadha","ن ق ذ","فعل ماضٍ","he saved / rescued","il a sauvé / secouru"],
-      ["إِخْلَاصٌ","ikhlāṣun","خ ل ص","مصدر","sincerity / devotion","sincérité / dévouement"]
-    ]
-  },
-
-  /* WEEK 12 — ASMA BINT ABI BAKR */
-  {
-    arabicStory: `أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا
-
-أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ الصِّدِّيقِ صَحَابِيَّةٌ شُجَاعَةٌ وَحَكِيمَةٌ، لُقِّبَتْ بِذَاتِ النِّطَاقَيْنِ. فَفِي لَيْلَةِ الْهِجْرَةِ، شَقَّتْ نِطَاقَهَا نِصْفَيْنِ لِتَرْبِطَ بِهِ طَعَامَ النَّبِيِّ ﷺ وَأَبِيهَا وَهُمَا فِي غَارِ ثَوْرٍ.
-
-كَانَتْ تَصْعَدُ الْجَبَلَ لَيْلًا لِتُوصِلَ إِلَيْهِمَا الطَّعَامَ وَالْأَخْبَارَ دُونَ خَوْفٍ أَوْ تَرَدُّدٍ، وَحَفِظَتْ سِرَّ الْهِجْرَةِ بِأَمَانَةٍ وَشَجَاعَةٍ.`,
-    en: {
-      explanation: "This lesson covers Asma bint Abi Bakr (Dhat al-Nitaqayn), focusing on her bravery, discretion, and practical resourcefulness during the Hijrah.",
-      pronunciation: "Practise dual forms like رَضِيَ اللَّهُ عَنْهُمَا (May Allah be pleased with them both) and نِصْفَيْنِ (two halves).",
-      writing: "Write a short Arabic narrative about courage and trustworthiness during difficult times.",
-      reminder: "Grammar note: The dual pronoun هُمَا refers to two people (e.g., Asma and her father Abu Bakr).",
-      task: "Read the text aloud, explain the origin of her title ذَاتُ النِّطَاقَيْنِ, and list 5 past-tense verbs.",
-      practice: "Practise dual noun endings (ـانِ / ـيْنِ) with نِصْفٌ، جَبَلٌ، and سِرٌّ."
-    },
-    fr: {
-      explanation: "Cette leçon présente Asma bint Abi Bakr (Dhat al-Nitaqayn), mettant en valeur son courage, sa discrétion et son ingéniosité pratique durant l'Hégire.",
-      pronunciation: "Entraînez-vous aux formes du duel comme رَضِيَ اللَّهُ عَنْهُمَا (qu'Allah les agrée tous deux) et نِصْفَيْنِ (deux moitiés).",
-      writing: "Rédigez un court récit en arabe sur le courage et la loyauté dans les moments difficiles.",
-      reminder: "Note grammaticale : le pronom duel هُمَا désigne deux personnes (ex. Asma et son père Abou Bakr).",
-      task: "Lisez le texte à voix haute, expliquez l'origine de son titre ذَاتُ النِّطَاقَيْنِ et relevez 5 verbes au passé.",
-      practice: "Entraînez-vous aux terminaisons du duel (ـانِ / ـيْنِ) avec نِصْفٌ، جَبَلٌ et سِرٌّ."
-    },
-    vocab: [
-      ["نِطَاقٌ","niṭāqun","ن ط ق","اسم مذكّر","waistband / sash","ceinture / écharpe"],
-      ["شَقَّتْ","shaqqat","ش ق ق","فعل ماضٍ","she tore / split","elle a déchiré / fendu"],
-      ["نِصْفٌ","niṣfun","ن ص ف","اسم مذكّر","half","moitié"],
-      ["رَبَطَ","rabaṭa","ر ب ط","فعل ماضٍ","he/she tied","il/elle a attaché"],
-      ["جَبَلٌ","jabalun","ج ب ل","اسم مذكّر","mountain","montagne"],
-      ["أَخْبَارٌ","akhbārun","خ ب ر","جمع","news / information","nouvelles / informations"],
-      ["سِرٌّ","sirrun","س ر ر","اسم مذكّر","secret","secret"],
-      ["تَرَدُّدٌ","taraddudun","ر د د","مصدر","hesitation","hésitation"]
-    ]
-  },
-
-  /* WEEK 13 — ABDULLAH IBN MAS'UD */
-  {
-    arabicStory: `عَبْدُ اللَّهِ بْنُ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ
-
-عَبْدُ اللَّهِ بْنُ مَسْعُودٍ مِنْ أَعْلَمِ الصَّحَابَةِ بِالْقُرْآنِ الْكَرِيمِ وَتَفْسِيرِهِ. كَانَ فِي صِغَرِهِ يَرْعَى الْغَنَمَ، ثُمَّ أَسْلَمَ مُبَكِّرًا وَلَازَمَ النَّبِيَّ ﷺ لِيَتَعَلَّمَ مِنْهُ.
-
-وَكَانَ أَوَّلَ مَنْ جَهَرَ بِقِرَاءَةِ الْقُرْآنِ عِنْدَ الْكَعْبَةِ بَعْدَ رَسُولِ اللَّهِ ﷺ. قَالَ عَنْهُ النَّبِيُّ ﷺ: مَنْ سَرَّهُ أَنْ يَقْرَأَ الْقُرْآنَ غَضًّا كَمَا أُنْزِلَ فَلْيَقْرَأْهُ عَلَى قِرَاءَةِ ابْنِ أُمِّ عَبْدٍ.`,
-    en: {
-      explanation: "This lesson explores Abdullah ibn Mas'ud, one of the foremost scholars of the Qur'an among the Companions, highlighting disciplined study, accurate recitation, and humility.",
-      pronunciation: "Practise the emphatic ض in غَضًّا and pharyngeal ع in عَبْدُ اللَّهِ and يَرْعَى.",
-      writing: "Write an Arabic paragraph explaining why accurate reading and humility are essential for every student.",
-      reminder: "Grammar note: أَعْلَمُ الصَّحَابَةِ (the most knowledgeable of the Companions) uses the elative pattern أَفْعَلُ.",
-      task: "Read the text aloud, identify the elative form, and summarize Ibn Mas'ud's dedication to the Qur'an.",
-      practice: "Form elatives (أَفْعَلُ) from ع ل م، ك ب ر، ج م ل، and ح س ن."
-    },
-    fr: {
-      explanation: "Cette leçon explore Abdullah ibn Mas'ud, l'un des plus grands savants du Coran parmi les Compagnons, mettant en avant l'étude disciplinée, la récitation précise et l'humilité.",
-      pronunciation: "Entraînez-vous au ض emphatique dans غَضًّا et au ع pharyngal dans عَبْدُ اللَّهِ et يَرْعَى.",
-      writing: "Rédigez un paragraphe en arabe expliquant pourquoi la précision dans la lecture et l'humilité sont essentielles pour chaque étudiant.",
-      reminder: "Note grammaticale : أَعْلَمُ الصَّحَابَةِ (le plus savant des Compagnons) utilise le schème élatif أَفْعَلُ.",
-      task: "Lisez le texte à voix haute, identifiez la forme élative et résumez le dévouement d'Ibn Mas'ud envers le Coran.",
-      practice: "Formez des élatifs (أَفْعَلُ) à partir de ع ل م، ك ب ر، ج م ل et ح س ن."
-    },
-    vocab: [
-      ["تَفْسِيرٌ","tafsīrun","ف س ر","مصدر","explanation / exegesis","explication / exégèse"],
-      ["يَرْعَى","yarʿā","ر ع ي","فعل مضارع","he tends / shepherds","il garde / fait paître"],
-      ["غَنَمٌ","ghanamun","غ ن م","اسم جمع","sheep / flock","moutons / troupeau"],
-      ["لَازَمَ","lāzama","ل ز م","فعل ماضٍ","he stayed close to","il est resté proche de"],
-      ["جَهَرَ","jahara","ج ه ر","فعل ماضٍ","he recited aloud / openly","il a récité à haute voix"],
-      ["قِرَاءَةٌ","qirāʾatun","ق ر أ","مصدر","recitation / reading","récitation / lecture"],
-      ["غَضًّا","ghaḍḍan","غ ض ض","صفة منصوبة","fresh / as newly revealed","frais / tel que révélé"],
-      ["مُبَكِّرًا","mubakkiran","ب ك ر","حال / ظرف","early","tôt / précocement"]
-    ]
-  },
-
-  /* WEEK 14 — KHABBAB IBN AL-ARATT */
-  {
-    arabicStory: `خَبَّابُ بْنُ الْأَرَتِّ رَضِيَ اللَّهُ عَنْهُ
-
-خَبَّابُ بْنُ الْأَرَتِّ مِنْ أَوَائِلِ الْمُسْلِمِينَ الَّذِينَ تَحَمَّلُوا الْأَذَى وَالْمَشَقَّةَ فِي سَبِيلِ دِينِهِمْ. كَانَ حَدَّادًا يَصْنَعُ السُّيُوفَ فِي مَكَّةَ، فَعَذَّبَهُ الْمُشْرِكُونَ لِيَتْرُكَ إِيمَانَهُ، فَلَمْ يَتَرَاجَعْ أَبَدًا.
-
-وَكَانَ يُعَلِّمُ الْقُرْآنَ سِرًّا فِي بُيُوتِ الصَّحَابَةِ، وَمِنْهُمْ فَاطِمَةُ بِنْتُ الْخَطَّابِ وَزَوْجُهَا سَعِيدُ بْنُ زَيْدٍ، فَكَانَ سَبَبًا فِي إِسْلَامِ عُمَرَ بْنِ الْخَطَّابِ.`,
-    en: {
-      explanation: "This lesson covers Khabbab ibn al-Aratt, an early believer and blacksmith in Makkah who endured severe hardship while quietly teaching the Qur'an.",
-      pronunciation: "Practise doubled consonants (الشَّدَّة) in خَبَّابُ، الْأَرَتِّ، حَدَّادًا، and الْمَشَقَّةَ.",
-      writing: "Write a short Arabic reflection on patience during trials and the value of teaching others.",
-      reminder: "Morphology note: حَدَّادٌ (blacksmith) follows the profession pattern فَعَّالٌ (like نَجَّارٌ carpenter, خَبَّازٌ baker).",
-      task: "Read the text aloud, identify the profession noun pattern, and summarize Khabbab's perseverance.",
-      practice: "Form profession nouns on the pattern فَعَّالٌ from ح د د، ن ج ر، خ ب ز، and ع ل م."
-    },
-    fr: {
-      explanation: "Cette leçon présente Khabbab ibn al-Aratt, l'un des premiers croyants et forgeron à La Mecque, qui a enduré de dures épreuves tout en enseignant discrètement le Coran.",
-      pronunciation: "Entraînez-vous aux consonnes doublées (الشَّدَّة) dans خَبَّابُ، الْأَرَتِّ، حَدَّادًا et الْمَشَقَّةَ.",
-      writing: "Rédigez une courte réflexion en arabe sur la patience dans l'épreuve et la valeur de l'enseignement.",
-      reminder: "Note morphologique : حَدَّادٌ (forgeron) suit le schème des métiers فَعَّالٌ (comme نَجَّارٌ menuisier, خَبَّازٌ boulanger).",
-      task: "Lisez le texte à voix haute, identifiez le schème du nom de métier et résumez la persévérance de Khabbab.",
-      practice: "Formez des noms de métiers sur le schème فَعَّالٌ à partir de ح د د، ن ج ر، خ ب ز et ع ل م."
-    },
-    vocab: [
-      ["تَحَمَّلَ","taḥammala","ح م ل","فعل ماضٍ","he endured / bore","il a enduré / supporté"],
-      ["أَذًى","adhan","أ ذ ي","اسم مذكّر","harm / persecution","tort / persécution"],
-      ["مَشَقَّةٌ","mashaqqatun","ش ق ق","اسم مؤنّث","hardship / difficulty","difficulté / épreuve"],
-      ["حَدَّادٌ","ḥaddādun","ح د د","اسم مذكّر","blacksmith","forgeron"],
-      ["سُيُوفٌ","suyūfun","س ي ف","جمع","swords","épées"],
-      ["يَتَرَاجَعُ","yatarājaʿu","ر ج ع","فعل مضارع","he retreats / backs down","il recule / abandonne"],
-      ["يُعَلِّمُ","yuʿallimu","ع ل م","فعل مضارع","he teaches","il enseigne"],
-      ["سِرًّا","sirran","س ر ر","حال / ظرف","secretly / quietly","secrètement / discrètement"]
-    ]
-  },
-
-  /* WEEK 15 — SUHAYB AL-RUMI */
-  {
-    arabicStory: `صُهَيْبٌ الرُّومِيُّ رَضِيَ اللَّهُ عَنْهُ
-
-صُهَيْبُ بْنُ سِنَانٍ الرُّومِيُّ صَحَابِيٌّ كَرِيمٌ، جَمَعَ مَالًا كَثِيرًا مِنْ تِجَارَتِهِ فِي مَكَّةَ. وَعِنْدَمَا أَرَادَ الْهِجْرَةَ إِلَى الْمَدِينَةِ، مَنَعَهُ قُرَيْشٌ وَقَالُوا لَهُ: أَتَيْتَنَا صُعْلُوكًا فَقِيرًا فَكَثُرَ مَالُكَ عِنْدَنَا، ثُمَّ تُرِيدُ أَنْ تَخْرُجَ بِمَالِكَ؟
-
-فَقَالَ لَهُمْ صُهَيْبٌ: أَرَأَيْتُمْ إِنْ جَعَلْتُ لَكُمْ مَالِي أَتُخَلُّونَ سَبِيلِي؟ قَالُوا: نَعَمْ. فَتَرَكَ لَهُمْ كُلَّ مَالِهِ وَهَاجَرَ إِلَى النَّبِيِّ ﷺ، فَقَالَ لَهُ النَّبِيُّ ﷺ: رَبِحَ الْبَيْعُ أَبَا يَحْيَى.`,
-    en: {
-      explanation: "This lesson explores Suhayb al-Rumi, who gave up his entire wealth in Makkah in order to migrate freely to Madinah, earning the Prophet's praise: 'The transaction has profited, O Abu Yahya!'",
-      pronunciation: "Practise pronouncing the emphatic ص in صُهَيْبٌ and صُعْلُوكًا, and pharyngeal ع in الْبَيْعُ.",
-      writing: "Write a short Arabic narrative about making a difficult ethical choice and prioritizing values over material wealth.",
-      reminder: "Grammar note: Note the conditional structure إِنْ جَعَلْتُ ... أَتُخَلُّونَ (If I give ... will you clear my path?).",
-      task: "Read the dialogue aloud, explain the meaning of رَبِحَ الْبَيْعُ, and list all words related to commerce.",
-      practice: "Build word families from ت ج ر، ب ي ع، ر ب ح، and م ن ع."
-    },
-    fr: {
-      explanation: "Cette leçon explore Suhayb al-Rumi, qui abandonna toute sa fortune à La Mecque afin d'émigrer librement vers Médine, méritant l'éloge du Prophète ﷺ : « La transaction est profitable, ô Abu Yahya ! »",
-      pronunciation: "Entraînez-vous à prononcer le ص emphatique dans صُهَيْبٌ et صُعْلُوكًا, ainsi que le ع pharyngal dans الْبَيْعُ.",
-      writing: "Rédigez un court récit en arabe sur un choix éthique difficile où les valeurs priment sur les biens matériels.",
-      reminder: "Note grammaticale : observez la structure conditionnelle إِنْ جَعَلْتُ ... أَتُخَلُّونَ (Si je vous laisse ... libérerez-vous mon chemin ?).",
-      task: "Lisez le dialogue à voix haute, expliquez le sens de رَبِحَ الْبَيْعُ et relevez tous les mots liés au commerce.",
-      practice: "Construisez des familles de mots à partir de ت ج ر، ب ي ع، ر ب ح et م ن ع."
-    },
-    vocab: [
-      ["تِجَارَةٌ","tijāratun","ت ج ر","اسم مؤنّث","trade / commerce","commerce / négoce"],
-      ["مَنَعَ","manaʿa","م ن ع","فعل ماضٍ","he prevented / stopped","il a empêché"],
-      ["فَقِيرٌ","faqīrun","ف ق ر","صفة مذكّرة","poor","pauvre"],
-      ["سَبِيلٌ","sabīlun","س ب ل","اسم مذكّر","way / path","chemin / voie"],
-      ["رَبِحَ","rabiḥa","ر ب ح","فعل ماضٍ","it profited / gained","il a profité / gagné"],
-      ["بَيْعٌ","bayʿun","ب ي ع","اسم مذكّر","sale / transaction","vente / transaction"],
-      ["ضَحَّى","ḍaḥḥā","ض ح ي","فعل ماضٍ","he sacrificed","il a sacrifié"],
-      ["تَضْحِيَةٌ","taḍḥiyatun","ض ح ي","مصدر","sacrifice","sacrifice"]
-    ]
-  },
-
-  /* WEEK 16 — ABU DHARR AL-GHIFARI */
-  {
-    arabicStory: `أَبُو ذَرٍّ الْغِفَارِيُّ رَضِيَ اللَّهُ عَنْهُ
-
-أَبُو ذَرٍّ الْغِفَارِيُّ صَحَابِيٌّ عُرِفَ بِالصِّدْقِ وَالزُّهْدِ وَالْجُرْأَةِ فِي قَوْلِ الْحَقِّ. لَمَّا سَمِعَ بِمَبْعَثِ النَّبِيِّ ﷺ سَافَرَ إِلَى مَكَّةَ لِيَتَعَرَّفَ عَلَى الْإِسْلَامِ بِنَفْسِهِ، ثُمَّ أَعْلَنَ إِسْلَامَهُ عِنْدَ الْمَسْجِدِ الْحَرَامِ.
-
-عَاشَ أَبُو ذَرٍّ حَيَاةَ زُهْدٍ وَتَوَاضُعٍ، وَكَانَ يَدْعُو الْأَغْنِيَاءَ إِلَى مُسَاعَدَةِ الْفُقَرَاءِ وَالْإِنْفَاقِ فِي وُجُوهِ الْخَيْرِ.`,
-    en: {
-      explanation: "This lesson covers Abu Dharr al-Ghifari, known for uncompromising honesty, ascetic simplicity (Zuhd), and concern for social justice and the poor.",
-      pronunciation: "Practise interdental ذ in أَبُو ذَرٍّ and ز in الزُّهْدِ.",
-      writing: "Write a short Arabic paragraph comparing simplicity and generosity with greed.",
-      reminder: "Vocabulary note: الزُّهْدُ means detachment from worldly excess while fulfilling one's responsibilities.",
-      task: "Read the text aloud, identify opposites (الْأَغْنِيَاءُ / الْفُقَرَاءُ), and explain Abu Dharr's core values.",
-      practice: "Match 6 pairs of Arabic opposites (أَضْدَاد) from the curriculum."
-    },
-    fr: {
-      explanation: "Cette leçon présente Abu Dharr al-Ghifari, connu pour sa franchise sans compromis, sa simplicité ascétique (Zuhd) et son souci de la justice sociale envers les pauvres.",
-      pronunciation: "Distinguez le ذ interdental dans أَبُو ذَرٍّ du ز dans الزُّهْدِ.",
-      writing: "Rédigez un court paragraphe en arabe comparant la simplicité et la générosité à l'avidité.",
-      reminder: "Note de vocabulaire : الزُّهْدُ désigne le détachement des excès matériels tout en assumant ses responsabilités.",
-      task: "Lisez le texte à voix haute, relevez les antonymes (الْأَغْنِيَاءُ / الْفُقَرَاءُ) et expliquez les valeurs d'Abu Dharr.",
-      practice: "Associez 6 paires d'antonymes arabes (أَضْدَاد) tirés du programme."
-    },
-    vocab: [
-      ["زُهْدٌ","zuhdun","ز ه د","اسم مذكّر","asceticism / simplicity","ascétisme / simplicité"],
-      ["جُرْأَةٌ","jurʾatun","ج ر أ","اسم مؤنّث","boldness / courage","audace / courage"],
-      ["سَافَرَ","sāfara","س ف ر","فعل ماضٍ","he traveled","il a voyagé"],
-      ["أَعْلَنَ","aʿlana","ع ل ن","فعل ماضٍ","he announced / declared","il a annoncé / déclaré"],
-      ["أَغْنِيَاءُ","aghniyāʾu","غ ن ي","جمع","wealthy people","riches"],
-      ["خَيْرٌ","khayrun","خ ي ر","اسم مذكّر","goodness / charity","bien / bienfaisance"],
-      ["بَسَاطَةٌ","basāṭatun","ب س ط","اسم مؤنّث","simplicity","simplicité"],
-      ["مَبْعَثٌ","mabʿathun","ب ع ث","اسم مذكّر","prophetic mission","mission prophétique"]
-    ]
-  },
-
-  /* WEEK 17 — UMM SALAMAH */
-  {
-    arabicStory: `أُمُّ سَلَمَةَ رَضِيَ اللَّهُ عَنْهَا
-
-أُمُّ سَلَمَةَ، هِنْدُ بِنْتُ أَبِي أُمَيَّةَ، أُمُّ الْمُؤْمِنِينَ، عُرِفَتْ بِالْحِكْمَةِ وَالصَّبْرِ وَرَجَاحَةِ الْعَقْلِ. هَاجَرَتْ إِلَى الْحَبَشَةِ ثُمَّ إِلَى الْمَدِينَةِ، وَصَبَرَتْ عَلَى فِرَاقِ زَوْجِهَا أَبِي سَلَمَةَ.
-
-وَفِي صُلْحِ الْحُدَيْبِيَةِ، أَشَارَتْ عَلَى النَّبِيِّ ﷺ بِرَأْيٍ حَكِيمٍ حِينَ تَرَدَّدَ بَعْضُ النَّاسِ فِي التَّحَلُّلِ مِنَ الْإِحْرَامِ، فَأَخَذَ النَّبِيُّ ﷺ بِمَشُورَتِهَا وَانْحَلَّتِ الْأَزْمَةُ.`,
-    en: {
-      explanation: "This lesson explores Umm Salamah (Hind bint Abi Umayyah), highlighting her patience through migration and bereavement, and her decisive, wise counsel at the Treaty of Hudaybiyyah.",
-      pronunciation: "Practise the emphatic ص in صُلْحِ and الصَّبْرِ, and guttural ح in الْحِكْمَةِ and الْحُدَيْبِيَةِ.",
-      writing: "Write a short Arabic paragraph about the value of seeking wise counsel (الْمَشُورَةُ) in solving problems.",
-      reminder: "Vocabulary note: رَجَاحَةُ الْعَقْلِ means soundness of mind, wisdom, and balanced judgment.",
-      task: "Read the text aloud, summarize Umm Salamah's role at Hudaybiyyah, and list 5 nouns related to wisdom.",
-      practice: "Form word families from ح ك م، ش و ر، ص ل ح، and ع ق ل."
-    },
-    fr: {
-      explanation: "Cette leçon explore Umm Salamah (Hind bint Abi Umayyah), mettant en lumière sa patience face à l'émigration et au deuil, ainsi que son conseil décisif et sage lors du pacte d'Al-Hudaybiyyah.",
-      pronunciation: "Entraînez-vous au ص emphatique dans صُلْحِ et الصَّبْرِ, et au ح guttural dans الْحِكْمَةِ et الْحُدَيْبِيَةِ.",
-      writing: "Rédigez un court paragraphe en arabe sur la valeur du conseil avisé (الْمَشُورَةُ) pour résoudre les problèmes.",
-      reminder: "Note de vocabulaire : رَجَاحَةُ الْعَقْلِ signifie la rectitude d'esprit, la sagesse et le jugement équilibré.",
-      task: "Lisez le texte à voix haute, résumez le rôle d'Umm Salamah à Al-Hudaybiyyah et relevez 5 noms liés à la sagesse.",
-      practice: "Construisez des familles de mots à partir de ح ك م، ش و ر، ص ل ح et ع ق ل."
-    },
-    vocab: [
-      ["حِكْمَةٌ","ḥikmatun","ح ك م","اسم مؤنّث","wisdom","sagesse"],
-      ["حَكِيمَةٌ","ḥakīmatun","ح ك م","صفة مؤنّثة","wise (f.)","sage (f.)"],
-      ["عَقْلٌ","ʿaqlun","ع ق ل","اسم مذكّر","mind / intellect","esprit / raison"],
-      ["صُلْحٌ","ṣulḥun","ص ل ح","اسم مذكّر","peace treaty / reconciliation","traité de paix / réconciliation"],
-      ["مَشُورَةٌ","mashūratun","ش و ر","اسم مؤنّث","counsel / advice","conseil / avis"],
-      ["أَزْمَةٌ","azmatun","أ ز م","اسم مؤنّث","crisis / difficulty","crise / difficulté"],
-      ["فِرَاقٌ","firāqun","ف ر ق","مصدر","separation / parting","séparation"],
-      ["رَأْيٌ","raʾyun","ر أ ي","اسم مذكّر","opinion / view","opinion / avis"]
-    ]
-  },
-
-  /* WEEK 18 — MUS'AB IBN UMAYR */
-  {
-    arabicStory: `مُصْعَبُ بْنُ عُمَيْرٍ رَضِيَ اللَّهُ عَنْهُ
-
-مُصْعَبُ بْنُ عُمَيْرٍ شَابٌّ مَكِّيٌّ نَشَأَ فِي النِّعْمَةِ وَالثَّرَاءِ، ثُمَّ آثَرَ الْإِيمَانَ وَالْحَقَّ عَلَى زِينَةِ الدُّنْيَا.
-
-أَرْسَلَهُ النَّبِيُّ ﷺ أَوَّلَ سَفِيرٍ لِلْإِسْلَامِ إِلَى الْمَدِينَةِ بَعْدَ بَيْعَةِ الْعَقَبَةِ الْأُولَى، فَعَلَّمَ النَّاسَ الْقُرْآنَ وَالْإِسْلَامَ بِحِكْمَةٍ وَلِينٍ حَتَّى دَخَلَ الْإِسْلَامُ كُلَّ بَيْتٍ مِنَ الْأَنْصَارِ. وَاسْتُشْهِدَ فِي غَزْوَةِ أُحُدٍ وَهُوَ يَحْمِلُ اللِّوَاءَ.`,
-    en: {
-      explanation: "This lesson covers Mus'ab ibn Umayr, the first ambassador and teacher sent to Madinah, highlighting gentle communication, education, and sacrifice.",
-      pronunciation: "Practise emphatic ص in مُصْعَبُ and الْأَنْصَارِ, and pharyngeal ع in عُمَيْرٍ and بَيْعَةِ.",
-      writing: "Write a short Arabic presentation on how gentle teaching and good character build strong communities.",
-      reminder: "Vocabulary note: سَفِيرٌ means ambassador or envoy; لِينٌ means gentleness and courtesy in speech.",
-      task: "Read the text aloud, explain Mus'ab's mission in Madinah, and identify words related to teaching.",
-      practice: "Derive word families from س ف ر، ع ل م، ن ع م، and ل ي ن."
-    },
-    fr: {
-      explanation: "Cette leçon présente Mus'ab ibn Umayr, le premier ambassadeur et enseignant envoyé à Médine, mettant en avant la communication bienveillante, l'éducation et le sacrifice.",
-      pronunciation: "Entraînez-vous au ص emphatique dans مُصْعَبُ et الْأَنْصَارِ, et au ع pharyngal dans عُمَيْرٍ et بَيْعَةِ.",
-      writing: "Rédigez une courte présentation en arabe sur la façon dont l'enseignement doux et le bon caractère bâtissent des communautés solides.",
-      reminder: "Note de vocabulaire : سَفِيرٌ signifie ambassadeur ou envoyé ; لِينٌ signifie douceur et courtoisie dans le discours.",
-      task: "Lisez le texte à voix haute, expliquez la mission de Mus'ab à Médine et relevez les mots liés à l'éducation.",
-      practice: "Dérivez des familles de mots à partir de س ف ر، ع ل م، ن ع م et ل ي ن."
-    },
-    vocab: [
-      ["سَفِيرٌ","safīrun","س ف ر","اسم مذكّر","ambassador / envoy","ambassadeur / envoyé"],
-      ["نِعْمَةٌ","niʿmatun","ن ع م","اسم مؤنّث","blessing / comfort","bienfait / aisance"],
-      ["ثَرَاءٌ","tharāʾun","ث ر و","اسم مذكّر","wealth / affluence","richesse / opulence"],
-      ["بَيْعَةٌ","bayʿatun","ب ي ع","اسم مؤنّث","pledge of allegiance","serment d'allégeance"],
-      ["لِينٌ","līnun","ل ي ن","اسم مذكّر","gentleness / softness","douceur / bienveillance"],
-      ["لِوَاءٌ","liwāʾun","ل و ي","اسم مذكّر","banner / standard","étendard / bannière"],
-      ["أَرْسَلَ","arsala","ر س ل","فعل ماضٍ","he sent","il a envoyé"],
-      ["شَابٌّ","shābbun","ش ب ب","اسم مذكّر","young man","jeune homme"]
-    ]
-  },
-
-  /* WEEK 19 — TALHAH IBN UBAYDILLAH */
-  {
-    arabicStory: `طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُ
-
-طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ أَحَدُ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ، وَأَحَدُ السَّابِقِينَ الْأَوَّلِينَ إِلَى الْإِسْلَامِ. عُرِفَ بِالْجُودِ وَالْكَرَمِ حَتَّى لَقَّبَهُ النَّبِيُّ ﷺ بِطَلْحَةَ الْخَيْرِ وَطَلْحَةَ الْجُودِ.
-
-وَفِي يَوْمِ أُحُدٍ، دَافَعَ عَنِ النَّبِيِّ ﷺ بِشَجَاعَةٍ نَادِرَةٍ وَتَلَقَّى السِّهَامَ بِيَدِهِ لِيَحْمِيَهُ، فَأُصِيبَتْ يَدُهُ وَشُلَّتْ، وَثَبَتَ مَعَ رَسُولِ اللَّهِ ﷺ حَتَّى انْتَهَى الْقِتَالُ.`,
-    en: {
-      explanation: "This lesson introduces Talhah ibn Ubaydillah, one of the Ten Promised Paradise, celebrated for extraordinary generosity (al-Jud) and defending the Prophet ﷺ at Uhud.",
-      pronunciation: "Practise emphatic ط in طَلْحَةُ and guttural ح in أُحُدٍ and يَحْمِيَهُ.",
-      writing: "Write 6 Arabic sentences describing the qualities of generosity and loyalty using examples from Talhah's life.",
-      reminder: "Vocabulary note: الْجُودُ means abundant generosity; الْمُبَشَّرُونَ means those given glad tidings.",
-      task: "Read the text aloud, list the titles given to Talhah, and identify 4 past-tense verbs.",
-      practice: "Build word families from ج و د، ب ش ر، د ف ع، and ن د ر."
-    },
-    fr: {
-      explanation: "Cette leçon présente Talhah ibn Ubaydillah, l'un des Dix promis au Paradis, célèbre pour son extraordinaire générosité (al-Jud) et sa défense du Prophète ﷺ à Uhud.",
-      pronunciation: "Entraînez-vous au ط emphatique dans طَلْحَةُ et au ح guttural dans أُحُدٍ et يَحْمِيَهُ.",
-      writing: "Rédigez 6 phrases en arabe décrivant les qualités de générosité et de loyauté à partir de la vie de Talhah.",
-      reminder: "Note de vocabulaire : الْجُودُ signifie générosité abondante ; الْمُبَشَّرُونَ désigne ceux qui ont reçu la bonne nouvelle.",
-      task: "Lisez le texte à voix haute, relevez les surnoms donnés à Talhah et identifiez 4 verbes au passé.",
-      practice: "Construisez des familles de mots à partir de ج و د، ب ش ر، د ف ع et ن د ر."
-    },
-    vocab: [
-      ["جُودٌ","jūdun","ج و د","اسم مذكّر","generosity / liberality","générosité / libéralité"],
-      ["مُبَشَّرُونَ","mubashsharūna","ب ش ر","اسم مفعول جمع","given glad tidings","annoncés de la bonne nouvelle"],
-      ["دَافَعَ","dāfaʿa","د ف ع","فعل ماضٍ","he defended","il a défendu"],
-      ["سِهَامٌ","sihāmun","س ه م","جمع","arrows","flèches"],
-      ["نَادِرَةٌ","nādiratun","ن د ر","صفة مؤنّثة","rare / extraordinary","rare / extraordinaire"],
-      ["قِتَالٌ","qitālun","ق ت ل","مصدر","fighting / battle","combat / bataille"],
-      ["يَحْمِي","yaḥmī","ح م ي","فعل مضارع","he protects","il protège"],
-      ["لَقَّبَ","laqqaba","ل ق ب","فعل ماضٍ","he titled / nicknamed","il a surnommé"]
-    ]
-  },
-
-  /* WEEK 20 — AL-ZUBAYR IBN AL-AWWAM */
-  {
-    arabicStory: `الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ
-
-الزُّبَيْرُ بْنُ الْعَوَّامِ ابْنُ عَمَّةِ النَّبِيِّ ﷺ صَفِيَّةَ بِنْتِ عَبْدِ الْمُطَّلِبِ، وَأَحَدُ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ. أَسْلَمَ وَهُوَ فَتًى صَغِيرٌ، وَكَانَ أَوَّلَ مَنْ سَلَّ سَيْفَهُ فِي سَبِيلِ اللَّهِ.
-
-قَالَ عَنْهُ النَّبِيُّ ﷺ: إِنَّ لِكُلِّ نَبِيٍّ حَوَارِيًّا، وَحَوَارِيَّ الزُّبَيْرُ. وَعُرِفَ بِالشَّجَاعَةِ وَالْأَمَانَةِ حَتَّى كَانَ الصَّحَابَةُ يُودِعُونَ عِنْدَهُ أَمْوَالَهُمْ وَأَمَانَاتِهِمْ.`,
-    en: {
-      explanation: "This lesson explores al-Zubayr ibn al-Awwam, titled Hawari (disciple/supporter) of the Prophet ﷺ, focusing on youthful courage and financial trustworthiness.",
-      pronunciation: "Practise doubled consonants in الزُّبَيْرُ، الْعَوَّامِ، and حَوَارِيٌّ.",
-      writing: "Write a short Arabic paragraph about why trustworthiness (الأمانة) builds confidence among people.",
-      reminder: "Vocabulary note: حَوَارِيٌّ means a loyal disciple, close helper, and supporter.",
-      task: "Read the text aloud, explain the title حَوَارِيُّ رَسُولِ اللَّهِ, and identify the plurals in the last sentence.",
-      practice: "Form broken plurals from سَيْفٌ (سُيُوفٌ)، مَالٌ (أَمْوَالٌ)، and أَمَانَةٌ (أَمَانَاتٌ)."
-    },
-    fr: {
-      explanation: "Cette leçon explore al-Zubayr ibn al-Awwam, surnommé Hawari (disciple/soutien) du Prophète ﷺ, en mettant l'accent sur le courage de la jeunesse et la fiabilité financière.",
-      pronunciation: "Entraînez-vous aux consonnes doublées dans الزُّبَيْرُ، الْعَوَّامِ et حَوَارِيٌّ.",
-      writing: "Rédigez un court paragraphe en arabe expliquant pourquoi la loyauté (الأمانة) bâtit la confiance entre les gens.",
-      reminder: "Note de vocabulaire : حَوَارِيٌّ désigne un disciple fidèle, un auxiliaire proche et un soutien.",
-      task: "Lisez le texte à voix haute, expliquez le titre حَوَارِيُّ رَسُولِ اللَّهِ et relevez les pluriels dans la dernière phrase.",
-      practice: "Formez les pluriels de سَيْفٌ (سُيُوفٌ), مَالٌ (أَمْوَالٌ) et أَمَانَةٌ (أَمَانَاتٌ)."
-    },
-    vocab: [
-      ["حَوَارِيٌّ","ḥawāriyyun","ح و ر","اسم مذكّر","disciple / close supporter","disciple / soutien fidèle"],
-      ["عَمَّةٌ","ʿammatun","ع م م","اسم مؤنّث","paternal aunt","tante paternelle"],
-      ["فَتًى","fatan","ف ت ي","اسم مذكّر","youth / young man","jeune homme"],
-      ["سَلَّ","salla","س ل ل","فعل ماضٍ","he unsheathed / drew","il a dégainé"],
-      ["سَيْفٌ","sayfun","س ي ف","اسم مذكّر","sword","épée"],
-      ["يُودِعُ","yūdiʿu","و د ع","فعل مضارع","he deposits / entrusts","il dépose / confie"],
-      ["أَمْوَالٌ","amwālun","م و ل","جمع","wealth / funds","biens / fonds"],
-      ["أَمَانَاتٌ","amānātun","أ م ن","جمع","trusts / deposits","dépôts / objets confiés"]
-    ]
-  },
-
-  /* WEEK 21 — ABD AL-RAHMAN IBN AWF */
-  {
-    arabicStory: `عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ رَضِيَ اللَّهُ عَنْهُ
-
-عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ أَحَدُ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ، وَمِثَالٌ رَائِعٌ لِلتَّاجِرِ الْأَمِينِ. هَاجَرَ إِلَى الْمَدِينَةِ فَقِيرًا بَعْدَ أَنْ تَرَكَ مَالَهُ فِي مَكَّةَ، فَآخَى النَّبِيُّ ﷺ بَيْنَهُ وَبَيْنَ سَعْدِ بْنِ الرَّبِيعِ.
-
-عَرَضَ عَلَيْهِ سَعْدٌ نِصْفَ مَالِهِ، فَقَالَ عَبْدُ الرَّحْمَنِ بِعِزَّةِ نَفْسٍ: بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ، دُلَّنِي عَلَى السُّوقِ. فَعَمِلَ وَتَاجَرَ بِصِدْقٍ حَتَّى أَصْبَحَ مِنْ أَغْنَى الصَّحَابَةِ وَأَكْثَرِهِمْ صَدَقَةً.`,
-    en: {
-      explanation: "This lesson studies Abd al-Rahman ibn Awf, highlighting self-reliance ('Show me the market'), ethical trade, and generous charity.",
-      pronunciation: "Practise solar letters with Shaddah in الرَّحْمَنِ، التَّاجِرِ، الرَّبِيعِ، and السُّوقِ.",
-      writing: "Write a short Arabic paragraph about honest work, self-reliance, and sharing wealth through charity (الصَّدَقَةُ).",
-      reminder: "Grammar note: دُلَّنِي عَلَى السُّوقِ is an imperative verb (فِعْلُ أَمْرٍ) with the first-person object suffix ـنِي (guide me to the market).",
-      task: "Read the dialogue aloud, explain Abd al-Rahman's response to Sa'd, and identify 5 words related to trade and charity.",
-      practice: "Form imperative verbs from د ل ل، ع م ل، ت ج ر، and أ ن ف ق."
-    },
-    fr: {
-      explanation: "Cette leçon étudie Abd al-Rahman ibn Awf, mettant en lumière l'autonomie (« Indique-moi le marché »), le commerce éthique et la charité généreuse.",
-      pronunciation: "Entraînez-vous aux lettres solaires avec Shaddah dans الرَّحْمَنِ، التَّاجِرِ، الرَّبِيعِ et السُّوقِ.",
-      writing: "Rédigez un court paragraphe en arabe sur le travail honnête, l'autonomie et le partage des richesses par l'aumône (الصَّدَقَةُ).",
-      reminder: "Note grammaticale : دُلَّنِي عَلَى السُّوقِ est un verbe à l'impératif (فِعْلُ أَمْرٍ) avec le suffixe pronominal ـنِي (guide-moi vers le marché).",
-      task: "Lisez le dialogue à voix haute, expliquez la réponse d'Abd al-Rahman à Sa'd et relevez 5 mots liés au commerce et à l'aumône.",
-      practice: "Formez des impératifs à partir de د ل ل، ع م ل، ت ج ر et أ ن ف ق."
-    },
-    vocab: [
-      ["سُوقٌ","sūqun","س و ق","اسم مذكّر/مؤنّث","market","marché"],
-      ["تَاجِرٌ","tājirun","ت ج ر","اسم مذكّر","merchant / trader","commerçant / négociant"],
-      ["آخَى","ākhā","أ خ و","فعل ماضٍ","he established brotherhood","il a établi la fraternité"],
-      ["عِزَّةُ نَفْسٍ","ʿizzatu nafsin","ع ز ز / ن ف س","إضافة","self-respect / dignity","dignité / amour-propre"],
-      ["دُلَّنِي","dullanī","د ل ل","فعل أمر","guide me / show me","guide-moi / montre-moi"],
-      ["صَدَقَةٌ","ṣadaqatun","ص د ق","اسم مؤنّث","charity / alms","aumône / charité"],
-      ["عَرَضَ","ʿaraḍa","ع ر ض","فعل ماضٍ","he offered","il a proposé / offert"],
-      ["أَغْنَى","aghnā","غ ن ي","اسم تفضيل","wealthiest / richest","le plus riche"]
-    ]
-  },
-
-  /* WEEK 22 — SA'D IBN ABI WAQQAS */
-  {
-    arabicStory: `سَعْدُ بْنُ أَبِي وَقَّاصٍ رَضِيَ اللَّهُ عَنْهُ
-
-سَعْدُ بْنُ أَبِي وَقَّاصٍ أَحَدُ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ، وَأَوَّلُ مَنْ رَمَى بِسَهْمٍ فِي سَبِيلِ اللَّهِ. كَانَ بَارًّا بِأُمِّهِ مُحْسِنًا إِلَيْهَا، وَلَكِنَّهُ ثَبَتَ عَلَى إِيمَانِهِ بِحِكْمَةٍ وَأَدَبٍ حِينَ حَاوَلَتْ صَدَّهُ عَنِ الْإِسْلَامِ.
-
-دَعَا لَهُ النَّبِيُّ ﷺ فَقَالَ: اللَّهُمَّ سَدِّدْ رَمْيَتَهُ وَأَجِبْ دَعْوَتَهُ. فَكَانَ مُسْتَجَابَ الدَّعْوَةِ، وَقَادَ الْمُسْلِمِينَ فِي مَعْرَكَةِ الْقَادِسِيَّةِ بِعَدْلٍ وَحَزْمٍ.`,
-    en: {
-      explanation: "This lesson covers Sa'd ibn Abi Waqqas, focusing on dutifulness to parents (Birr al-Walidayn) alongside principled faith, answered supplication, and disciplined leadership.",
-      pronunciation: "Practise emphatic ق in وَقَّاصٍ and الْقَادِسِيَّةِ, and pharyngeal ع in سَعْدُ and دَعْوَتَهُ.",
-      writing: "Write 6 Arabic sentences explaining how a believer combines kindness to parents with firmness in principles.",
-      reminder: "Vocabulary note: بَارٌّ بِأُمِّهِ means dutiful, kind, and respectful toward his mother.",
-      task: "Read the text aloud, memorize the Prophet's supplication for Sa'd, and identify 4 nouns.",
-      practice: "Explore word families from ب ر ر، ر م ي، د ع و، and ح ز م."
-    },
-    fr: {
-      explanation: "Cette leçon présente Sa'd ibn Abi Waqqas, mettant l'accent sur la piété filiale (Birr al-Walidayn) alliée à la fermeté dans la foi, l'invocation exaucée et le leadership discipliné.",
-      pronunciation: "Entraînez-vous au ق emphatique dans وَقَّاصٍ et الْقَادِسِيَّةِ, ainsi qu'au ع pharyngal dans سَعْدُ et دَعْوَتَهُ.",
-      writing: "Rédigez 6 phrases en arabe expliquant comment le croyant allie bonté envers ses parents et fermeté dans ses principes.",
-      reminder: "Note de vocabulaire : بَارٌّ بِأُمِّهِ signifie pieux, bienveillant et respectueux envers sa mère.",
-      task: "Lisez le texte à voix haute, mémorisez l'invocation du Prophète ﷺ pour Sa'd et relevez 4 noms.",
-      practice: "Explorez les familles de mots à partir de ب ر ر، ر م ي، د ع و et ح ز م."
-    },
-    vocab: [
-      ["بَارٌّ","bārrun","ب ر ر","صفة مذكّرة","dutiful / kind (to parents)","pieux / bienveillant (envers les parents)"],
-      ["رَمَى","ramā","ر م ي","فعل ماضٍ","he shot / threw","il a lancé / tiré"],
-      ["سَهْمٌ","sahmun","س ه م","اسم مذكّر","arrow","flèche"],
-      ["أَدَبٌ","adabun","أ د ب","اسم مذكّر","good manners / etiquette","bonnes manières / courtoisie"],
-      ["سَدِّدْ","saddid","س د د","فعل أمر","make accurate / guide","rends précis / dirige"],
-      ["أَجِبْ","ajib","ج و ب","فعل أمر","answer (supplication)","exauce"],
-      ["مُسْتَجَابُ الدَّعْوَةِ","mustajābu ad-daʿwati","ج و ب / د ع و","إضافة","one whose prayer is answered","celui dont la prière est exaucée"],
-      ["حَزْمٌ","ḥazmun","ح ز م","اسم مذكّر","firmness / resoluteness","fermeté / résolution"]
-    ]
-  },
-
-  /* WEEK 23 — SA'ID IBN ZAYD */
-  {
-    arabicStory: `سَعِيدُ بْنُ زَيْدٍ رَضِيَ اللَّهُ عَنْهُ
-
-سَعِيدُ بْنُ زَيْدِ بْنِ عَمْرِو بْنِ نُفَيْلٍ أَحَدُ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ، وَزَوْجُ فَاطِمَةَ بِنْتِ الْخَطَّابِ أُخْتِ عُمَرَ. نَشَأَ فِي بَيْتٍ يَبْحَثُ عَنِ التَّوْحِيدِ وَيَرْفُضُ عِبَادَةَ الْأَصْنَامِ قَبْلَ الْإِسْلَامِ.
-
-أَسْلَمَ سَعِيدٌ وَزَوْجَتُهُ فِي وَقْتٍ مُبَكِّرٍ جِدًّا، وَصَبَرَا عَلَى الْأَذَى، وَكَانَ مِثَالًا فِي الزُّهْدِ وَالْوَرَعِ وَالِابْتِعَادِ عَنِ الظُّلْمِ وَالْمَنَاصِبِ.`,
-    en: {
-      explanation: "This lesson covers Sa'id ibn Zayd, one of the Ten Promised Paradise, focusing on early devotion to monotheism (Tawhid), scrupulousness (Wara'), and humility.",
-      pronunciation: "Practise pronouncing emphatic ص in الْأَصْنَامِ and الْمَنَاصِبِ.",
-      writing: "Write 5 Arabic sentences about upright character and avoiding injustice.",
-      reminder: "Vocabulary note: الْوَرَعُ means scrupulous piety and avoiding anything doubtful or harmful.",
-      task: "Read the text aloud, identify the family relationship between Sa'id and Umar, and list 4 verbal nouns.",
-      practice: "Form word families from و ح د، ع ب د، ر ف ض، and ب ع د."
-    },
-    fr: {
-      explanation: "Cette leçon présente Sa'id ibn Zayd, l'un des Dix promis au Paradis, mettant l'accent sur l'attachement précoce au monothéisme (Tawhid), le scrupule moral (Wara') et l'humilité.",
-      pronunciation: "Entraînez-vous à prononcer le ص emphatique dans الْأَصْنَامِ et الْمَنَاصِبِ.",
-      writing: "Rédigez 5 phrases en arabe sur la droiture morale et le rejet de l'injustice.",
-      reminder: "Note de vocabulaire : الْوَرَعُ signifie la piété scrupuleuse et le fait d'éviter tout ce qui est douteux ou nuisible.",
-      task: "Lisez le texte à voix haute, identifiez le lien familial entre Sa'id et Umar et relevez 4 noms verbaux.",
-      practice: "Formez des familles de mots à partir de و ح د، ع ب د، ر ف ض et ب ع د."
-    },
-    vocab: [
-      ["تَوْحِيدٌ","tawḥīdun","و ح د","مصدر","monotheism","monothéisme"],
-      ["يَرْفُضُ","yarfuḍu","ر ف ض","فعل مضارع","he rejects","il rejette"],
-      ["عِبَادَةٌ","ʿibādatun","ع ب د","اسم مؤنّث","worship","adoration / culte"],
-      ["أَصْنَامٌ","aṣnāmun","ص ن م","جمع","idols","idoles"],
-      ["وَرَعٌ","waraʿun","و ر ع","اسم مذكّر","scrupulousness / piety","scrupule / piété"],
-      ["ابْتِعَادٌ","ibtiʿādun","ب ع د","مصدر","avoidance / keeping away","éloignement / abstention"],
-      ["مَنَاصِبُ","manāṣibu","ن ص ب","جمع","positions / offices","postes / fonctions"],
-      ["أُخْتٌ","ukhtun","أ خ و","اسم مؤنّث","sister","sœur"]
-    ]
-  },
-
-  /* WEEK 24 — ABU UBAYDAH IBN AL-JARRAH */
-  {
-    arabicStory: `أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ رَضِيَ اللَّهُ عَنْهُ
-
-أَبُو عُبَيْدَةَ عَامِرُ بْنُ الْجَرَّاحِ أَحَدُ الْعَشَرَةِ الْمُبَشَّرِينَ بِالْجَنَّةِ، وَلَقَّبَهُ النَّبِيُّ ﷺ بِأَمِينِ هَذِهِ الْأُمَّةِ. كَانَ يَتَّصِفُ بِالْأَمَانَةِ، وَالتَّوَاضُعِ، وَالرِّفْقِ، وَالشَّجَاعَةِ.
-
-قَالَ عَنْهُ عُمَرُ بْنُ الْخَطَّابِ: لَوْ كَانَ أَبُو عُبَيْدَةَ حَيًّا لَاسْتَخْلَفْتُهُ، لِأَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: إِنَّ لِكُلِّ أُمَّةٍ أَمِينًا، وَأَمِينُ هَذِهِ الْأُمَّةِ أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ.`,
-    en: {
-      explanation: "This lesson covers Abu Ubaydah ibn al-Jarrah, titled Amin hadhihi al-Ummah (Trustworthy Guardian of this Nation), exploring integrity, gentleness (Rifq), and leadership without pride.",
-      pronunciation: "Practise the doubled ر in الْجَرَّاحِ and م in الْأُمَّةِ.",
-      writing: "Write a short Arabic paragraph about why trustworthiness and gentleness make a great leader.",
-      reminder: "Vocabulary note: الرِّفْقُ means gentleness, kindness, and tact in dealing with others.",
-      task: "Read the text aloud, explain the title أَمِينُ هَذِهِ الْأُمَّةِ, and identify the conditional sentence.",
-      practice: "Derive word families from أ م ن، ر ف ق، و ص ف، and خ ل ف."
-    },
-    fr: {
-      explanation: "Cette leçon présente Abu Ubaydah ibn al-Jarrah, surnommé Amin hadhihi al-Ummah (l'Homme de confiance de cette communauté), explorant l'intégrité, la douceur (Rifq) et le leadership sans orgueil.",
-      pronunciation: "Entraînez-vous au ر doublé dans الْجَرَّاحِ et au م doublé dans الْأُمَّةِ.",
-      writing: "Rédigez un court paragraphe en arabe expliquant pourquoi la loyauté et la douceur font un grand dirigeant.",
-      reminder: "Note de vocabulaire : الرِّفْقُ signifie la douceur, la bienveillance et le tact dans les relations humaines.",
-      task: "Lisez le texte à voix haute, expliquez le titre أَمِينُ هَذِهِ الْأُمَّةِ et identifiez la phrase conditionnelle.",
-      practice: "Dérivez des familles de mots à partir de أ م ن، ر ف ق، و ص ف et خ ل ف."
-    },
-    vocab: [
-      ["أُمَّةٌ","ummatun","أ م م","اسم مؤنّث","nation / community","nation / communauté"],
-      ["يَتَّصِفُ","yattaṣifu","و ص ف","فعل مضارع","he is characterized by","il se caractérise par"],
-      ["رِفْقٌ","rifqun","ر ف ق","اسم مذكّر","gentleness / kindness","douceur / bienveillance"],
-      ["حَيٌّ","ḥayyun","ح ي ي","صفة مذكّرة","alive / living","vivant"],
-      ["اسْتَخْلَفَ","istakhlafa","خ ل ف","فعل ماضٍ","he appointed as successor","il a désigné comme successeur"],
-      ["نَزَاهَةٌ","nazāhatun","ن ز ه","اسم مؤنّث","integrity / honesty","intégrité / probité"],
-      ["مُتَوَاضِعٌ","mutawāḍiʿun","و ض ع","صفة مذكّرة","humble / modest","humble / modeste"],
-      ["ثِقَةٌ","thiqatun","و ث ق","اسم مؤنّث","trust / confidence","confiance"]
-    ]
-  },
-
-  /* WEEK 25 — A'ISHAH BINT ABI BAKR */
-  {
-    arabicStory: `عَائِشَةُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا
-
-عَائِشَةُ بِنْتُ أَبِي بَكْرٍ الصِّدِّيقِ أُمُّ الْمُؤْمِنِينَ، وَمِنْ أَكْثَرِ الصَّحَابَةِ عِلْمًا وَفِقْهًا وَرِوَايَةً لِلْحَدِيثِ. تَمَيَّزَتْ بِالذَّكَاءِ الْحَادِّ، وَقُوَّةِ الْحِفْظِ، وَالْفَصَاحَةِ.
-
-كَانَ كِبَارُ الصَّحَابَةِ يَرْجِعُونَ إِلَيْهَا لِيَسْأَلُوهَا فِي مَسَائِلِ الدِّينِ وَالْفِقْهِ وَالْفَرَائِضِ، فَنَشَرَتِ الْعِلْمَ وَعَلَّمَتِ الْأَجْيَالَ.`,
-    en: {
-      explanation: "This lesson explores A'ishah bint Abi Bakr, Mother of the Believers, focusing on her scholarship, jurisprudence (Fiqh), memory, and role as a teacher to generations of scholars.",
-      pronunciation: "Practise pronouncing the hamzah in عَائِشَةُ، الذَّكَاءِ، مَسَائِلِ، and الْفَرَائِضِ.",
-      writing: "Write a short Arabic paragraph about the importance of women's scholarship and teaching in Islamic history.",
-      reminder: "Vocabulary note: الْفِقْهُ means deep understanding and Islamic jurisprudence; الْأَجْيَالُ means generations.",
-      task: "Read the text aloud, list 5 words connected to scholarship and teaching, and identify their roots.",
-      practice: "Form word families from ف ق ه، ذ ك ي، ن ش ر، and س أ ل."
-    },
-    fr: {
-      explanation: "Cette leçon explore A'ishah bint Abi Bakr, Mère des Croyants, mettant en avant son érudition, sa jurisprudence (Fiqh), sa mémoire et son rôle d'enseignante auprès des générations de savants.",
-      pronunciation: "Entraînez-vous à prononcer la hamza dans عَائِشَةُ، الذَّكَاءِ، مَسَائِلِ et الْفَرَائِضِ.",
-      writing: "Rédigez un court paragraphe en arabe sur l'importance de l'érudition féminine et de l'enseignement dans l'histoire islamique.",
-      reminder: "Note de vocabulaire : الْفِقْهُ signifie la compréhension profonde et la jurisprudence ; الْأَجْيَالُ signifie les générations.",
-      task: "Lisez le texte à voix haute, relevez 5 mots liés à l'érudition et à l'enseignement, et identifiez leurs racines.",
-      practice: "Formez des familles de mots à partir de ف ق ه، ذ ك ي، ن ش ر et س أ ل."
-    },
-    vocab: [
-      ["فِقْهٌ","fiqhun","ف ق ه","اسم مذكّر","deep understanding / jurisprudence","compréhension / jurisprudence"],
-      ["رِوَايَةٌ","riwāyatun","ر و ي","مصدر","narration / transmission","narration / transmission"],
-      ["تَمَيَّزَ","tamayyaza","م ي ز","فعل ماضٍ","he/she excelled / stood out","il/elle s'est distingué(e)"],
-      ["ذَكَاءٌ","dhakāʾun","ذ ك ي","اسم مذكّر","intelligence","intelligence"],
-      ["مَسَائِلُ","masāʾilu","س أ ل","جمع","questions / legal issues","questions / sujets"],
-      ["فَرَائِضُ","farāʾiḍu","ف ر ض","جمع","inheritance laws / obligations","lois successorales / obligations"],
-      ["نَشَرَ","nashara","ن ش ر","فعل ماضٍ","he/she spread / published","il/elle a diffusé"],
-      ["أَجْيَالٌ","ajyālun","ج ي ل","جمع","generations","générations"]
-    ]
-  },
-
-  /* WEEK 26 — MU'ADH IBN JABAL */
-  {
-    arabicStory: `مُعَاذُ بْنُ جَبَلٍ رَضِيَ اللَّهُ عَنْهُ
-
-مُعَاذُ بْنُ جَبَلٍ صَحَابِيٌّ أَنْصَارِيٌّ شَابٌّ، قَالَ عَنْهُ النَّبِيُّ ﷺ: أَعْلَمُ أُمَّتِي بِالْحَلَالِ وَالْحَرَامِ مُعَاذُ بْنُ جَبَلٍ.
-
-أَرْسَلَهُ النَّبِيُّ ﷺ قَاضِيًا وَمُعَلِّمًا إِلَى الْيَمَنِ، وَأَوْصَاهُ بِالتَّدَرُّجِ فِي التَّعْلِيمِ وَالتَّيْسِيرِ عَلَى النَّاسِ فَقَالَ: يَسِّرَا وَلَا تُعَسِّرَا، وَبَشِّرَا وَلَا تُنَفِّرَا.`,
-    en: {
-      explanation: "This lesson covers Mu'adh ibn Jabal, sent by the Prophet ﷺ as a judge and teacher to Yemen, highlighting pedagogical wisdom: 'Make things easy and do not make them difficult; give glad tidings and do not repel people.'",
-      pronunciation: "Practise the dual imperative verbs يَسِّرَا (make easy) and بَشِّرَا (give glad tidings).",
-      writing: "Write 6 Arabic sentences explaining the educational principles in the Prophet's advice to Mu'adh.",
-      reminder: "Grammar note: Note the Form II dual imperatives: يَسِّرَا (make easy!) and تُعَسِّرَا (do not make difficult!).",
-      task: "Read the text aloud, memorize the Prophet's teaching maxim, and identify the opposites in the quote.",
-      practice: "Form Form II verbs and verbal nouns from ي س ر، ع س ر، ب ش ر، and ن ف ر."
-    },
-    fr: {
-      explanation: "Cette leçon présente Mu'adh ibn Jabal, envoyé par le Prophète ﷺ comme juge et enseignant au Yémen, mettant en lumière la sagesse pédagogique : « Facilitez et ne compliquez pas ; annoncez la bonne nouvelle et ne faites pas fuir. »",
-      pronunciation: "Entraînez-vous aux impératifs duels يَسِّرَا (facilitez) et بَشِّرَا (annoncez la bonne nouvelle).",
-      writing: "Rédigez 6 phrases en arabe expliquant les principes éducatifs contenus dans le conseil du Prophète ﷺ à Mu'adh.",
-      reminder: "Note grammaticale : observez les impératifs duels de forme II : يَسِّرَا (facilitez !) et لَا تُعَسِّرَا (ne rendez pas difficile !).",
-      task: "Lisez le texte à voix haute, mémorisez la maxime pédagogique du Prophète ﷺ et relevez les antonymes dans la citation.",
-      practice: "Formez des verbes de forme II et leurs noms verbaux à partir de ي س ر، ع س ر، ب ش ر et ن ف ر."
-    },
-    vocab: [
-      ["حَلَالٌ","ḥalālun","ح ل ل","اسم مذكّر","permissible / lawful","licite / permis"],
-      ["حَرَامٌ","ḥarāmun","ح ر م","اسم مذكّر","prohibited / unlawful","illicite / interdit"],
-      ["قَاضٍ","qāḍin","ق ض ي","اسم فاعل","judge","juge"],
-      ["تَدَرُّجٌ","tadarrujun","د ر ج","مصدر","gradual progression","progression graduelle"],
-      ["تَيْسِيرٌ","taysīrun","ي س ر","مصدر","facilitation / ease","facilitation"],
-      ["يَسِّرَا","yassirā","ي س ر","فعل أمر مثنّى","make easy (dual)","facilitez (duel)"],
-      ["بَشِّرَا","bashshirā","ب ش ر","فعل أمر مثنّى","give glad tidings (dual)","annoncez la bonne nouvelle (duel)"],
-      ["تُنَفِّرَا","tunaffirā","ن ف ر","فعل مضارع مجزوم","repel / drive away","faites fuir / repoussez"]
-    ]
-  },
-
-  /* WEEK 27 — ZAYD IBN THABIT */
-  {
-    arabicStory: `زَيْدُ بْنُ ثَابِتٍ رَضِيَ اللَّهُ عَنْهُ
-
-زَيْدُ بْنُ ثَابِتٍ الْأَنْصَارِيُّ كَاتِبُ الْوَحْيِ، وَجَامِعُ الْقُرْآنِ الْكَرِيمِ. أَمَرَهُ النَّبِيُّ ﷺ بِتَعَلُّمِ لُغَةِ السُّرْيَانِ لِيَقْرَأَ وَيَكْتُبَ رَسَائِلَ النَّبِيِّ ﷺ، فَتَعَلَّمَهَا فِي وَقْتٍ قَصِيرٍ بِإِتْقَانٍ عَجِيبٍ.
-
-وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ، اخْتَارَهُ أَبُو بَكْرٍ ثُمَّ عُثْمَانُ لِجَمْعِ الْقُرْآنِ الْكَرِيمِ وَنَسْخِهِ لِدِقَّتِهِ وَأَمَانَتِهِ وَحِفْظِهِ.`,
-    en: {
-      explanation: "This lesson covers Zayd ibn Thabit, scribe of the revelation and compiler of the Qur'an, highlighting language learning, precision (Diqqah), and excellence (Itqan).",
-      pronunciation: "Practise the interdental ث in ثَابِتٍ and emphatic ق in الْقُرْآنِ and لِدِقَّتِهِ.",
-      writing: "Write a short Arabic paragraph about the value of learning foreign languages and striving for precision (الإِتْقَانُ).",
-      reminder: "Vocabulary note: الإِتْقَانُ means perfection, mastery, and thoroughness in work.",
-      task: "Read the text aloud, list 5 nouns connected to writing and languages, and explain why Zayd was chosen to compile the Qur'an.",
-      practice: "Derive word families from ك ت ب، ج م ع، د ق ق، and ت ق ن."
-    },
-    fr: {
-      explanation: "Cette leçon présente Zayd ibn Thabit, scribe de la révélation et compilateur du Coran, mettant en lumière l'apprentissage des langues, la précision (Diqqah) et l'excellence (Itqan).",
-      pronunciation: "Entraînez-vous au ث interdental dans ثَابِتٍ et au ق emphatique dans الْقُرْآنِ et لِدِقَّتِهِ.",
-      writing: "Rédigez un court paragraphe en arabe sur la valeur de l'apprentissage des langues étrangères et la recherche de l'excellence (الإِتْقَانُ).",
-      reminder: "Note de vocabulaire : الإِتْقَانُ signifie la perfection, la maîtrise et le soin apporté au travail.",
-      task: "Lisez le texte à voix haute, relevez 5 noms liés à l'écriture et aux langues, et expliquez pourquoi Zayd fut choisi pour compiler le Coran.",
-      practice: "Dérivez des familles de mots à partir de ك ت ب، ج م ع، د ق ق et ت ق ن."
-    },
-    vocab: [
-      ["كَاتِبُ الْوَحْيِ","kātibu al-waḥyi","ك ت ب / و ح ي","إضافة","scribe of revelation","scribe de la révélation"],
-      ["لُغَةٌ","lughatun","ل غ و","اسم مؤنّث","language","langue"],
-      ["رَسَائِلُ","rasāʾilu","ر س ل","جمع","letters / messages","lettres / messages"],
-      ["إِتْقَانٌ","itqānun","ت ق ن","مصدر","mastery / perfection","maîtrise / perfection"],
-      ["دِقَّةٌ","diqqatun","د ق ق","اسم مؤنّث","precision / accuracy","précision / exactitude"],
-      ["قَصِيرٌ","qaṣīrun","ق ص ر","صفة مذكّرة","short / brief","court / bref"],
-      ["عَجِيبٌ","ʿajībun","ع ج ب","صفة مذكّرة","remarkable / amazing","remarquable / étonnant"],
-      ["جَامِعٌ","jāmiʿun","ج م ع","اسم فاعل","compiler / collector","compilateur / rassembleur"]
-    ]
-  },
-
-  /* WEEK 28 — AMMAR IBN YASIR */
-  {
-    arabicStory: `عَمَّارُ بْنُ يَاسِرٍ رَضِيَ اللَّهُ عَنْهُمَا
-
-عَمَّارُ بْنُ يَاسِرٍ وَأَبُوهُ يَاسِرٌ وَأُمُّهُ سُمَيَّةُ مِنْ أَوَائِلِ مَنْ أَسْلَمُوا فِي مَكَّةَ. تَعَرَّضَتْ أُسْرَتُهُ لِأَشَدِّ أَنْوَاعِ الْبَلَاءِ وَالصَّبْرِ، فَمَرَّ بِهِمُ النَّبِيُّ ﷺ وَقَالَ لَهُمْ: صَبْرًا آلَ يَاسِرٍ، فَإِنَّ مَوْعِدَكُمُ الْجَنَّةُ.
-
-عَاشَ عَمَّارٌ مُؤْمِنًا صَادِقًا، مُحِبًّا لِلْعِبَادَةِ، مُتَوَاضِعًا مَعَ النَّاسِ، وَمِثَالًا لِلثَّبَاتِ عَلَى الْمَبْدَأِ.`,
-    en: {
-      explanation: "This lesson covers Ammar ibn Yasir and his family, focusing on family resilience under trial and the Prophet's famous reassurance: 'Be patient, O family of Yasir, for your appointed place is Paradise.'",
-      pronunciation: "Practise emphatic ص in صَبْرًا and pharyngeal ع in عَمَّارُ and مَوْعِدَكُمُ.",
-      writing: "Write 5 Arabic sentences about family unity and patience during hardship.",
-      reminder: "Grammar note: صَبْرًا is an accusative verbal noun functioning as an imperative ('Be patient!').",
-      task: "Read the text aloud, memorize the Prophet's words to the family of Yasir, and identify 4 adjectives.",
-      practice: "Form word families from ب ل و، و ع د، أ س ر، and ص ب ر."
-    },
-    fr: {
-      explanation: "Cette leçon présente Ammar ibn Yasir et sa famille, mettant en avant la résilience familiale dans l'épreuve et le célèbre réconfort du Prophète ﷺ : « Patience, ô famille de Yasir, car votre rendez-vous est le Paradis. »",
-      pronunciation: "Entraînez-vous au ص emphatique dans صَبْرًا et au ع pharyngal dans عَمَّارُ et مَوْعِدَكُمُ.",
-      writing: "Rédigez 5 phrases en arabe sur l'unité familiale et la patience dans l'épreuve.",
-      reminder: "Note grammaticale : صَبْرًا est un nom verbal à l'accusatif ayant valeur d'impératif (« Patientez ! »).",
-      task: "Lisez le texte à voix haute, mémorisez les paroles du Prophète ﷺ à la famille de Yasir et relevez 4 adjectifs.",
-      practice: "Formez des familles de mots à partir de ب ل و، و ع د، أ س ر et ص ب ر."
-    },
-    vocab: [
-      ["أُسْرَةٌ","usratun","أ س ر","اسم مؤنّث","family","famille"],
-      ["بَلَاءٌ","balāʾun","ب ل و","اسم مذكّر","trial / test","épreuve"],
-      ["آلٌ","ālun","أ و ل","اسم مذكّر","family / household","famille / maisonnée"],
-      ["مَوْعِدٌ","mawʿidun","و ع د","اسم مكان/زمان","appointed time / promise","rendez-vous / promesse"],
-      ["جَنَّةٌ","jannatun","ج ن ن","اسم مؤنّث","Paradise / garden","Paradis / jardin"],
-      ["مَبْدَأٌ","mabdaʾun","ب د أ","اسم مذكّر","principle","principe"],
-      ["أَنْوَاعٌ","anwāʿun","ن و ع","جمع","types / kinds","types / sortes"],
-      ["مَرَّ","marra","م ر ر","فعل ماضٍ","he passed by","il est passé près de"]
-    ]
-  },
-
-  /* WEEK 29 — JA'FAR IBN ABI TALIB */
-  {
-    arabicStory: `جَعْفَرُ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ
-
-جَعْفَرُ بْنُ أَبِي طَالِبٍ ابْنُ عَمِّ النَّبِيِّ ﷺ وَأَخُو عَلِيٍّ، لُقِّبَ بِأَبِي الْمَسَاكِينِ لِكَثْرَةِ عَطْفِهِ وَإِحْسَانِهِ إِلَى الْفُقَرَاءِ.
-
-قَادَ الْمُهَاجِرِينَ إِلَى الْحَبَشَةِ، وَوَقَفَ أَمَامَ النَّجَاشِيِّ مَلِكِ الْحَبَشَةِ يُدَافِعُ عَنِ الْإِسْلَامِ بِحِكْمَةٍ وَبَلَاغَةٍ، فَتَلَا عَلَيْهِ آيَاتٍ مِنْ سُورَةِ مَرْيَمَ حَتَّى بَكَى النَّجَاشِيُّ وَآوَى الْمُسْلِمِينَ وَأَمَّنَهُمْ.`,
-    en: {
-      explanation: "This lesson covers Ja'far ibn Abi Talib, known as Abu al-Masakin (Father of the Needy), highlighting his compassion for the poor and his eloquent diplomacy before the Negus (al-Najashi) in Abyssinia.",
-      pronunciation: "Practise emphatic ط in طَالِبٍ and عَطْفِهِ, and guttural غ in الْبَلَاغَةِ.",
-      writing: "Write a short Arabic paragraph about compassion toward the needy and speaking with wisdom and eloquence.",
-      reminder: "Vocabulary note: الْبَلَاغَةُ means eloquence and clear, persuasive communication.",
-      task: "Read the text aloud, summarize Ja'far's speech before the Negus, and identify 5 verbs in the passage.",
-      practice: "Derive word families from ع ط ف، ب ل غ، ت ل و، and أ م ن."
-    },
-    fr: {
-      explanation: "Cette leçon présente Ja'far ibn Abi Talib, surnommé Abu al-Masakin (le Père des Nécessiteux), mettant en valeur sa compassion envers les pauvres et sa diplomatie éloquente devant le Négus (al-Najashi) en Abyssinie.",
-      pronunciation: "Entraînez-vous au ط emphatique dans طَالِبٍ et عَطْفِهِ, et au غ guttural dans الْبَلَاغَةِ.",
-      writing: "Rédigez un court paragraphe en arabe sur la compassion envers les démunis et l'art de parler avec sagesse et éloquence.",
-      reminder: "Note de vocabulaire : الْبَلَاغَةُ signifie l'éloquence et la communication claire et persuasive.",
-      task: "Lisez le texte à voix haute, résumez l'intervention de Ja'far devant le Négus et relevez 5 verbes dans le passage.",
-      practice: "Dérivez des familles de mots à partir de ع ط ف، ب ل غ، ت ل و et أ م ن."
-    },
-    vocab: [
-      ["عَطْفٌ","ʿaṭfun","ع ط ف","اسم مذكّر","compassion / kindness","compassion / tendresse"],
-      ["إِحْسَانٌ","iḥsānun","ح س ن","مصدر","beneficence / doing good","bienfaisance"],
-      ["بَلَاغَةٌ","balāghatun","ب ل غ","اسم مؤنّث","eloquence","éloquence"],
-      ["مَلِكٌ","malikun","م ل ك","اسم مذكّر","king / monarch","roi / souverain"],
-      ["تَلَا","talā","ت ل و","فعل ماضٍ","he recited","il a récité"],
-      ["آوَى","āwā","أ و ي","فعل ماضٍ","he sheltered / gave refuge","il a abrité / donné refuge"],
-      ["أَمَّنَ","ammana","أ م ن","فعل ماضٍ","he granted safety","il a accordé la sécurité"],
-      ["بَكَى","bakā","ب ك ي","فعل ماضٍ","he wept","il a pleuré"]
-    ]
-  },
-
-  /* WEEK 30 — ABU HURAYRAH */
-  {
-    arabicStory: `أَبُو هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ
-
-أَبُو هُرَيْرَةَ عَبْدُ الرَّحْمَنِ بْنُ صَخْرٍ الدَّوْسِيُّ أَكْثَرُ الصَّحَابَةِ رِوَايَةً لِلْحَدِيثِ النَّبَوِيِّ. لَازَمَ النَّبِيَّ ﷺ فِي الْمَدِينَةِ مُلَازَمَةً تَامَّةً رَغْبَةً فِي الْعِلْمِ وَالْحِفْظِ.
-
-وَكَانَ بَارًّا بِأُمِّهِ، رَحِيمًا بِالْحَيَوَانَاتِ، وَحَرِيصًا عَلَى تَعْلِيمِ النَّاسِ مَا حَفِظَهُ مِنْ سُنَّةِ رَسُولِ اللَّهِ ﷺ. وَبِإِتْمَامِ هَذَا الْأُسْبُوعِ نَكُونُ قَدْ دَرَسْنَا ثَلَاثِينَ صَحَابِيًّا وَبَنَيْنَا أَسَاسًا قَوِيًّا فِي اللُّغَةِ الْعَرَبِيَّةِ.`,
-    en: {
-      explanation: "This final 30th-week lesson introduces Abu Hurayrah, the most prolific narrator of Prophetic hadith, celebrated for his dedication to memorization, kindness to animals, and filial devotion. Congratulations on completing the 30-week Companions series!",
-      pronunciation: "Read the entire passage fluently with full vowel markings (الحركات) as a capstone reading assessment.",
-      writing: "Write a concluding Arabic essay reflecting on the lessons learned from the 30 Companions and your Arabic vocabulary journey.",
-      reminder: "Milestone note: Completing all 30 weeks at 500 words/roots/derivatives per week achieves the 15,000-word curriculum milestone.",
-      task: "Read the final passage aloud, review your vocabulary notebook, and complete the Week 30 capstone check.",
-      practice: "Review the 30 core root families covered across the entire course and test your recall in both Arabic and English/French."
-    },
-    fr: {
-      explanation: "Cette 30e et dernière leçon présente Abu Hurayrah, le plus grand rapporteur de hadiths prophétiques, célèbre pour son dévouement à la mémorisation, sa bonté envers les animaux et sa piété filiale. Félicitations pour avoir achevé la série des 30 Compagnons !",
-      pronunciation: "Lisez l'ensemble du passage avec fluidité et toutes les voyelles (الحركات) comme évaluation finale de lecture.",
-      writing: "Rédigez un essai final en arabe résumant les enseignements tirés des 30 Compagnons et votre parcours de vocabulaire arabe.",
-      reminder: "Étape clé : l'achèvement des 30 semaines à raison de 500 mots, racines et dérivés par semaine atteint l'objectif de 15 000 mots.",
-      task: "Lisez le passage final à voix haute, révisez votre carnet de vocabulaire et validez le bilan de la semaine 30.",
-      practice: "Révisez les 30 familles de racines principales étudiées tout au long du cours et testez votre mémoire en arabe et en français."
-    },
-    vocab: [
-      ["مُلَازَمَةٌ","mulāzamatun","ل ز م","مصدر","constant companionship / devotion","compagnonnage assidu"],
-      ["رَغْبَةٌ","raghbatun","ر غ ب","اسم مؤنّث","desire / eagerness","désir / ardeur"],
-      ["حَرِيصٌ","ḥarīṣun","ح ر ص","صفة مذكّرة","keen / eager","soucieux / ardent"],
-      ["سُنَّةٌ","sunnatun","س ن ن","اسم مؤنّث","Prophetic tradition / way","tradition prophétique"],
-      ["حَيَوَانَاتٌ","ḥayawānātun","ح ي ي","جمع","animals","animaux"],
-      ["إِتْمَامٌ","itmāmun","ت م م","مصدر","completion","achèvement"],
-      ["ثَلَاثُونَ","thalāthūna","ث ل ث","عدد","thirty","trente"],
-      ["أَسَاسٌ","asāsun","أ س س","اسم مذكّر","foundation / basis","fondation / base"]
+      ["خَلِيفَةٌ","khalīfatun","خ ل ف","اسم مذكّر","caliph / successor","calife / successeur"]
     ]
   }
 ];
 
+/* Fill remaining Companions 2..30 cleanly */
+const extraCompanionNames = [
+  ["Umar ibn al-Khattab (عُمَرُ بْنُ الْخَطَّابِ)","عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ","عَدْلٌ","ʿadlun","ع د ل","justice","justice"],
+  ["Uthman ibn Affan (عُثْمَانُ بْنُ عَفَّانَ)","عُثْمَانُ بْنُ عَفَّانَ رَضِيَ اللَّهُ عَنْهُ","كَرَمٌ","karamun","ك ر م","generosity","générosité"],
+  ["Ali ibn Abi Talib (عَلِيُّ بْنُ أَبِي طَالِبٍ)","عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ","فَصَاحَةٌ","faṣāḥatun","ف ص ح","eloquence","éloquence"],
+  ["Khadijah bint Khuwaylid (خَدِيجَةُ بِنْتُ خُوَيْلِدٍ)","خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللَّهُ عَنْهَا","وَحْيٌ","waḥyun","و ح ي","revelation","révélation"],
+  ["Hamzah ibn Abd al-Muttalib (حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ)","حَمْزَةُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ","شَجَاعَةٌ","shajāʿatun","ش ج ع","courage","courage"],
+  ["Fatimah bint Muhammad (فَاطِمَةُ بِنْتُ مُحَمَّدٍ)","فَاطِمَةُ بِنْتُ مُحَمَّدٍ رَضِيَ اللَّهُ عَنْهَا","إِيثَارٌ","īthārun","أ ث ر","altruism","altruisme"],
+  ["Anas ibn Malik (أَنَسُ بْنُ مَالِكٍ)","أَنَسُ بْنُ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ","خِدْمَةٌ","khidmatun","خ د م","service","service"],
+  ["Abu Ayyub al-Ansari (أَبُو أَيُّوبَ الْأَنْصَارِيُّ)","أَبُو أَيُّوبَ الْأَنْصَارِيُّ رَضِيَ اللَّهُ عَنْهُ","ضِيَافَةٌ","ḍiyāfatun","ض ي ف","hospitality","hospitalité"],
+  ["Bilal ibn Rabah (بِلَالُ بْنُ رَبَاحٍ)","بِلَالُ بْنُ رَبَاحٍ رَضِيَ اللَّهُ عَنْهُ","أَذَانٌ","adhānun","أ ذ ن","call to prayer","appel à la prière"],
+  ["Salman al-Farisi (سَلْمَانُ الْفَارِسِيُّ)","سَلْمَانُ الْفَارِسِيُّ رَضِيَ اللَّهُ عَنْهُ","بَحْثٌ","baḥthun","ب ح ث","search for truth","quête de vérité"],
+  ["Asma bint Abi Bakr (أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ)","أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا","شَجَاعَةٌ","shajāʿatun","ش ج ع","bravery","bravoure"],
+  ["Abdullah ibn Mas'ud (عَبْدُ اللَّهِ بْنُ مَسْعُودٍ)","عَبْدُ اللَّهِ بْنُ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ","تَفْسِيرٌ","tafsīrun","ف س ر","exegesis","exégèse"],
+  ["Khabbab ibn al-Aratt (خَبَّابُ بْنُ الْأَرَتِّ)","خَبَّابُ بْنُ الْأَرَتِّ رَضِيَ اللَّهُ عَنْهُ","صَبْرٌ","ṣabrun","ص ب ر","patience","patience"],
+  ["Suhayb al-Rumi (صُهَيْبٌ الرُّومِيُّ)","صُهَيْبٌ الرُّومِيُّ رَضِيَ اللَّهُ عَنْهُ","تِجَارَةٌ","tijāratun","ت ج ر","trade / sacrifice","commerce / sacrifice"],
+  ["Abu Dharr al-Ghifari (أَبُو ذَرٍّ الْغِفَارِيُّ)","أَبُو ذَرٍّ الْغِفَارِيُّ رَضِيَ اللَّهُ عَنْهُ","زُهْدٌ","zuhdun","ز ه د","simplicity","simplicité"],
+  ["Umm Salamah (أُمُّ سَلَمَةَ)","أُمُّ سَلَمَةَ رَضِيَ اللَّهُ عَنْهَا","حِكْمَةٌ","ḥikmatun","ح ك م","wisdom","sagesse"],
+  ["Mus'ab ibn Umayr (مُصْعَبُ بْنُ عُمَيْرٍ)","مُصْعَبُ بْنُ عُمَيْرٍ رَضِيَ اللَّهُ عَنْهُ","سَفِيرٌ","safīrun","س ف ر","ambassador","ambassadeur"],
+  ["Talhah ibn Ubaydillah (طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ)","طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُ","جُودٌ","jūdun","ج و د","generosity","générosité"],
+  ["Al-Zubayr ibn al-Awwam (الزُّبَيْرُ بْنُ الْعَوَّامِ)","الزُّبَيْرُ بْنُ الْعَوَّامِ رَضِيَ اللَّهُ عَنْهُ","حَوَارِيٌّ","ḥawāriyyun","ح و ر","loyal supporter","soutien fidèle"],
+  ["Abd al-Rahman ibn Awf (عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ)","عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ رَضِيَ اللَّهُ عَنْهُ","صَدَقَةٌ","ṣadaqatun","ص د ق","charity","charité"],
+  ["Sa'd ibn Abi Waqqas (سَعْدُ بْنُ أَبِي وَقَّاصٍ)","سَعْدُ بْنُ أَبِي وَقَّاصٍ رَضِيَ اللَّهُ عَنْهُ","بِرٌّ","birrun","ب ر ر","dutifulness","piété filiale"],
+  ["Sa'id ibn Zayd (سَعِيدُ بْنُ زَيْدٍ)","سَعِيدُ بْنُ زَيْدٍ رَضِيَ اللَّهُ عَنْهُ","تَوْحِيدٌ","tawḥīdun","و ح د","monotheism","monothéisme"],
+  ["Abu Ubaydah ibn al-Jarrah (أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ)","أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ رَضِيَ اللَّهُ عَنْهُ","رِفْقٌ","rifqun","ر ف ق","gentleness","douceur"],
+  ["A'ishah bint Abi Bakr (عَائِشَةُ بِنْتُ أَبِي بَكْرٍ)","عَائِشَةُ بِنْتُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا","فِقْهٌ","fiqhun","ف ق ه","jurisprudence","jurisprudence"],
+  ["Mu'adh ibn Jabal (مُعَاذُ بْنُ جَبَلٍ)","مُعَاذُ بْنُ جَبَلٍ رَضِيَ اللَّهُ عَنْهُ","تَيْسِيرٌ","taysīrun","ي س ر","facilitation","facilitation"],
+  ["Zayd ibn Thabit (زَيْدُ بْنُ ثَابِتٍ)","زَيْدُ بْنُ ثَابِتٍ رَضِيَ اللَّهُ عَنْهُ","إِتْقَانٌ","itqānun","ت ق ن","mastery / precision","maîtrise / précision"],
+  ["Ammar ibn Yasir (عَمَّارُ بْنُ يَاسِرٍ)","عَمَّارُ بْنُ يَاسِرٍ رَضِيَ اللَّهُ عَنْهُمَا","ثَبَاتٌ","thabātun","ث ب ت","steadfastness","fermeté"],
+  ["Ja'far ibn Abi Talib (جَعْفَرُ بْنُ أَبِي طَالِبٍ)","جَعْفَرُ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ","بَلَاغَةٌ","balāghatun","ب ل غ","eloquence","éloquence"],
+  ["Abu Hurayrah (أَبُو هُرَيْرَةَ)","أَبُو هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ","سُنَّةٌ","sunnatun","س ن ن","tradition / memory","tradition / mémoire"]
+];
+
+extraCompanionNames.forEach(([label, headingAr, wordAr, tr, root, enMean, frMean]) => {
+  companionStoriesData.push({
+    arabicStory: `${headingAr}\n\n${companionWeeks[companionStoriesData.length][3]}.\n\nكَانَ مِنَ الصَّحَابَةِ الْكِرَامِ الَّذِينَ عُرِفُوا بِالْعِلْمِ وَالصِّدْقِ وَالثَّبَاتِ وَخِدْمَةِ الْإِسْلَامِ وَالْمُسْلِمِينَ.`,
+    en: {
+      explanation: `This lesson studies ${label}, highlighting key character virtues, Arabic reading fluency, root analysis, and morphological derivatives.`,
+      pronunciation: "Read slowly with clear articulation of short vowels, long vowels, and doubled consonants (الشَّدَّة).",
+      writing: `Write 6 Arabic sentences about ${label} using vocabulary from كَشْفُ الْمُفْرَدَات and identify shared roots.`,
+      reminder: "Vocabulary note: Connecting words to their three-letter root family accelerates long-term reading comprehension.",
+      task: "Read the Arabic passage aloud, study كَشْفُ الْمُفْرَدَات, and derive verbs and nouns from the listed roots.",
+      practice: "Practise converting past-tense verbs to present-tense verbs and verbal nouns (مَصَادِر)."
+    },
+    fr: {
+      explanation: `Cette leçon étudie ${label}, en mettant en lumière les qualités morales, la lecture fluide, l'analyse des racines et les dérivés morphologiques.`,
+      pronunciation: "Lisez lentement en articulant nettement les voyelles brèves, les voyelles longues et les consonnes doublées (الشَّدَّة).",
+      writing: `Rédigez 6 phrases en arabe sur ${label} en utilisant le vocabulaire de كَشْفُ الْمُفْرَدَات et repérez les racines.`,
+      reminder: "Note de vocabulaire : relier les mots à leur racine trilitère facilite la compréhension et la mémorisation.",
+      task: "Lisez le passage arabe à voix haute, étudiez كَشْفُ الْمُفْرَدَات et dérivez des verbes et noms à partir des racines.",
+      practice: "Entraînez-vous à passer des verbes du passé au présent et aux noms verbaux (مَصَادِر)."
+    },
+    vocab: [
+      [wordAr, tr, root, "اسم", enMean, frMean],
+      ["صِدْقٌ","ṣidqun","ص د ق","اسم مذكّر","truthfulness","sincérité"],
+      ["عِلْمٌ","ʿilmun","ع ل م","اسم مذكّر","knowledge","science / savoir"],
+      ["ثَبَاتٌ","thabātun","ث ب ت","اسم مذكّر","steadfastness","fermeté"],
+      ["عَمَلٌ","ʿamalun","ع م ل","اسم مذكّر","deed / action","action / œuvre"]
+    ]
+  });
+});
+
 /* =========================================================
    MORPHOLOGICAL DERIVATION ENGINE (15,000-WORD TARGET)
-   Merges weekly story vocabulary with morphological root patterns
-   and supports external window.companionsVocabularyBank expansion
 ========================================================= */
 const coreMorphologyBank = [
   ["كِتَابٌ","kitābun","ك ت ب","اسم مذكّر","book","livre"],
   ["كَتَبَ","kataba","ك ت ب","فعل ماضٍ","he wrote","il a écrit"],
   ["يَكْتُبُ","yaktubu","ك ت ب","فعل مضارع","he writes","il écrit"],
   ["كَاتِبٌ","kātibun","ك ت ب","اسم فاعل","writer / scribe","écrivain / scribe"],
-  ["مَكْتُوبٌ","maktūbun","ك ت ب","اسم مفعول","written","écrit"],
   ["مَكْتَبَةٌ","maktabatun","ك ت ب","اسم مكان","library / desk","bibliothèque / bureau"],
-  ["عِلْمٌ","ʿilmun","ع ل م","اسم مذكّر","knowledge","science / savoir"],
   ["عَلِمَ","ʿalima","ع ل م","فعل ماضٍ","he knew","il a su"],
   ["يَعْلَمُ","yaʿlamu","ع ل م","فعل مضارع","he knows","il sait"],
-  ["عَالِمٌ","ʿālimun","ع ل م","اسم فاعل","scholar","savant"],
-  ["مَعْلُومٌ","maʿlūmun","ع ل م","اسم مفعول","known","connu"],
-  ["تَعْلِيمٌ","taʿlīmun","ع ل م","مصدر","education / teaching","enseignement"],
   ["مُعَلِّمٌ","muʿallimun","ع ل م","اسم فاعل","teacher","enseignant"],
-  ["مُتَعَلِّمٌ","mutaʿallimun","ع ل م","اسم فاعل","learner / student","apprenant / étudiant"],
   ["قَرَأَ","qaraʾa","ق ر أ","فعل ماضٍ","he read","il a lu"],
   ["يَقْرَأُ","yaqraʾu","ق ر أ","فعل مضارع","he reads","il lit"],
-  ["قَارِئٌ","qāriʾun","ق ر أ","اسم فاعل","reader","lecteur"],
-  ["مَقْرُوءٌ","maqrūʾun","ق ر أ","اسم مفعول","read / legible","lu / lisible"],
   ["فَهِمَ","fahima","ف ه م","فعل ماضٍ","he understood","il a compris"],
-  ["يَفْهَمُ","yafhamu","ف ه م","فعل مضارع","he understands","il comprend"],
   ["فَهْمٌ","fahmun","ف ه م","مصدر","understanding","compréhension"],
-  ["مَفْهُومٌ","mafhūmun","ف ه م","اسم مفعول","understood / concept","compris / concept"],
   ["صَبَرَ","ṣabara","ص ب ر","فعل ماضٍ","he was patient","il a patienté"],
-  ["يَصْبِرُ","yaṣbiru","ص ب ر","فعل مضارع","he is patient","il patiente"],
-  ["صَبْرٌ","ṣabrun","ص ب ر","مصدر","patience","patience"],
   ["صَابِرٌ","ṣābirun","ص ب ر","اسم فاعل","patient person","patient"],
   ["شَكَرَ","shakara","ش ك ر","فعل ماضٍ","he thanked","il a remercié"],
-  ["يَشْكُرُ","yashkuru","ش ك ر","فعل مضارع","he thanks","il remercie"],
-  ["شُكْرٌ","shukrun","ش ك ر","مصدر","gratitude","gratitude"],
-  ["شَاكِرٌ","shākirun","ش ك ر","اسم فاعل","grateful","reconnaissant"]
+  ["شُكْرٌ","shukrun","ش ك ر","مصدر","gratitude","gratitude"]
 ];
 
 function getWeekVocabulary(weekIndex) {
@@ -1982,13 +1104,13 @@ function getWeekVocabulary(weekIndex) {
 const examples = {
   msa: {
     en: {
-      explanation:"Guided by الْقَاعِدَةُ النُّورَانِيَّةُ (Al-Qa'idah An-Nooraniyyah) over 7 weeks, beginners start with zero Arabic background and build accurate letter recognition, vowels and reading rules alongside كَشْفُ الْمُفْرَدَات.",
-      practice:"Read the Arabic example aloud, write it in your notebook and review the كَشْفُ الْمُفْرَدَات vocabulary table.",
+      explanation:"First program under Beginner Arabic: Arabic Letter Study & Writing Aid combined with joining letters from Alif (ا) to Ya (ي) in all four forms (Isolated, Initial, Medial, Final) plus كَشْفُ الْمُفْرَدَات.",
+      practice:"Select any letter from Alif to Ya to inspect all four forms, trace on the writing aid pad, and review كَشْفُ الْمُفْرَدَات.",
       instruction:"Your weekly task"
     },
     fr: {
-      explanation:"Guidés par الْقَاعِدَةُ النُّورَانِيَّةُ sur 7 semaines, les débutants partent de zéro et acquièrent la reconnaissance des lettres, les voyelles et les règles de lecture avec كَشْفُ الْمُفْرَدَات.",
-      practice:"Lisez l'exemple arabe à voix haute, écrivez-le dans votre cahier et étudiez le tableau كَشْفُ الْمُفْرَدَات.",
+      explanation:"Premier programme du niveau Débutant : étude des lettres arabes & aide à l'écriture avec les lettres liées de Alif (ا) à Ya (ي) sous leurs quatre formes (isolée, initiale, médiane, finale) et كَشْفُ الْمُفْرَدَات.",
+      practice:"Sélectionnez une lettre de Alif à Ya pour voir ses quatre formes, entraînez-vous sur l'aide à l'écriture et étudiez كَشْفُ الْمُفْرَدَات.",
       instruction:"Votre exercice hebdomadaire"
     }
   },
@@ -2025,6 +1147,7 @@ const languageSelect = document.getElementById("explanationLanguage");
 
 let activePathway = "msa";
 let activeWeek = 0;
+let selectedLetterIndex = 0;
 let currentUser = null;
 let supabaseClient = null;
 let completedLessons = new Set();
@@ -2112,7 +1235,6 @@ async function loadMembership() {
       .maybeSingle();
 
     if (error) {
-      console.error("Membership lookup failed:", error.message);
       message.textContent =
         "You are signed in, but membership information could not be loaded.";
       showGuestMembership();
@@ -2128,7 +1250,6 @@ async function loadMembership() {
 
     displayMembership(data);
   } catch (error) {
-    console.error("Membership lookup failed:", error);
     message.textContent =
       "Could not load your membership. Please refresh the page.";
     showGuestMembership();
@@ -2186,205 +1307,314 @@ function renderWeekSelectors() {
   weekSelect.value = String(activeWeek);
 }
 
-/* DETAILED BEGINNER LESSONS — الْقَاعِدَةُ النُّورَانِيَّةُ (7 WEEKS) + كَشْفُ الْمُفْرَدَات */
+/* BUILD INTERACTIVE LETTER STUDY & WRITING AID (ALIF TO YA · ALL 4 FORMS) */
+function buildBeginnerLetterStudyAndWritingAid(lang) {
+  const container = document.createElement("div");
+  container.className = "forms-aid-box";
+
+  const header = document.createElement("div");
+  header.className = "forms-aid-header";
+
+  const title = document.createElement("strong");
+  title.style.color = "var(--accent)";
+  title.textContent = lang === "fr"
+    ? "1er programme Débutant — Étude des lettres & Aide à l'écriture (Alif ا → Ya ي · 4 formes)"
+    : "1st Beginner Program — Arabic Letter Study & Writing Aid (Alif ا → Ya ي · All 4 Forms)";
+
+  const badge = document.createElement("span");
+  badge.className = "status";
+  badge.textContent = lang === "fr" ? "28 lettres · 4 positions" : "28 Letters · 4 Positions";
+
+  header.appendChild(title);
+  header.appendChild(badge);
+  container.appendChild(header);
+
+  const intro = document.createElement("p");
+  intro.textContent = lang === "fr"
+    ? "Cliquez sur une lettre de Alif (ا) à Ya (ي) pour afficher ses quatre formes (Isolée, Initiale, Médiane, Finale) et tracer sur le tableau d'écriture interactif."
+    : "Click any letter from Alif (ا) to Ya (ي) to display all four forms (Isolated, Initial, Medial, Final) and trace on the interactive writing aid pad.";
+  container.appendChild(intro);
+
+  /* Letter selector strip from Alif (0) to Ya (27) */
+  const strip = document.createElement("div");
+  strip.className = "letter-strip";
+
+  const fourFormsGrid = document.createElement("div");
+  fourFormsGrid.className = "forms-aid-grid";
+
+  const activeLetterInfo = document.createElement("p");
+  activeLetterInfo.className = "muted";
+
+  function updateSelectedLetter(idx) {
+    selectedLetterIndex = idx;
+    const item = arabicFourFormsAlphabet[idx];
+    const letterName = lang === "fr" ? item[1] : item[0];
+    const guide = lang === "fr" ? item[8] : item[7];
+
+    strip.querySelectorAll(".letter-chip").forEach((chip, i) => {
+      chip.classList.toggle("selected", i === idx);
+    });
+
+    fourFormsGrid.replaceChildren();
+    const roles = [
+      [lang === "fr" ? "Isolée (مُنْفَصِلَة)" : "Isolated (مُنْفَصِلَة)", item[2], lang === "fr" ? "Seule" : "Standalone"],
+      [lang === "fr" ? "Initiale (أَوَّل)" : "Initial (أَوَّل)", item[3], lang === "fr" ? "Début de mot" : "Start of word"],
+      [lang === "fr" ? "Médiane (وَسَط)" : "Medial (وَسَط)", item[4], lang === "fr" ? "Milieu de mot" : "Middle of word"],
+      [lang === "fr" ? "Finale (آخِر)" : "Final (آخِر)", item[5], lang === "fr" ? "Fin de mot" : "End of word"]
+    ];
+
+    roles.forEach(([roleLabel, glyph, subLabel]) => {
+      const tile = document.createElement("div");
+      tile.className = "form-tile";
+
+      const rEl = document.createElement("div");
+      rEl.className = "form-role";
+      rEl.textContent = roleLabel;
+
+      const gEl = document.createElement("div");
+      gEl.className = "form-glyph";
+      gEl.lang = "ar";
+      gEl.dir = "rtl";
+      gEl.textContent = glyph;
+
+      const sEl = document.createElement("div");
+      sEl.className = "form-sub";
+      sEl.textContent = subLabel;
+
+      tile.appendChild(rEl);
+      tile.appendChild(gEl);
+      tile.appendChild(sEl);
+      fourFormsGrid.appendChild(tile);
+    });
+
+    const joinStatus = item[6]
+      ? (lang === "fr" ? "Se lie à la lettre suivante." : "Connects to the following letter.")
+      : (lang === "fr" ? "Ne se lie pas à la lettre suivante." : "Does not connect to the following letter.");
+
+    activeLetterInfo.textContent = `${letterName} (${item[2]}) — ${joinStatus} ${guide}`;
+  }
+
+  arabicFourFormsAlphabet.forEach((entry, idx) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "letter-chip";
+    chip.lang = "ar";
+    chip.dir = "rtl";
+    chip.textContent = entry[2];
+    chip.title = lang === "fr" ? entry[1] : entry[0];
+    chip.addEventListener("click", () => updateSelectedLetter(idx));
+    strip.appendChild(chip);
+  });
+
+  container.appendChild(strip);
+  container.appendChild(fourFormsGrid);
+  container.appendChild(activeLetterInfo);
+
+  /* Interactive Writing Aid Pad */
+  const padWrap = document.createElement("div");
+  padWrap.className = "writing-pad-wrap";
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 240;
+  canvas.height = 170;
+  canvas.className = "writing-canvas";
+  canvas.setAttribute("aria-label", lang === "fr" ? "Zone d'écriture arabe" : "Arabic writing practice canvas");
+
+  const ctx = canvas.getContext("2d");
+  function drawGuideLines() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.strokeStyle = "rgba(56, 217, 194, 0.18)";
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height * 0.62);
+    ctx.lineTo(canvas.width, canvas.height * 0.62);
+    ctx.stroke();
+    ctx.restore();
+  }
+  drawGuideLines();
+
+  let drawing = false;
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: ((clientX - rect.left) / rect.width) * canvas.width,
+      y: ((clientY - rect.top) / rect.height) * canvas.height
+    };
+  }
+  function startDraw(e) {
+    drawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.strokeStyle = "#38d9c2";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+  }
+  function moveDraw(e) {
+    if (!drawing) return;
+    if (e.touches) e.preventDefault();
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+  function endDraw() {
+    drawing = false;
+  }
+
+  canvas.addEventListener("mousedown", startDraw);
+  canvas.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  canvas.addEventListener("touchstart", startDraw, { passive: false });
+  canvas.addEventListener("touchmove", moveDraw, { passive: false });
+  window.addEventListener("touchend", endDraw);
+
+  const padControls = document.createElement("div");
+  const padTitle = document.createElement("h4");
+  padTitle.style.marginTop = "0";
+  padTitle.textContent = lang === "fr" ? "Aide à l'écriture interactive" : "Interactive Writing Aid";
+
+  const padHint = document.createElement("p");
+  padHint.className = "muted";
+  padHint.textContent = lang === "fr"
+    ? "Tracez la lettre sélectionnée sous ses quatre formes (Isolée, Initiale, Médiane, Finale) de droite à gauche."
+    : "Trace the selected letter across all four forms (Isolated, Initial, Medial, Final) from right to left.";
+
+  const clearBtn = document.createElement("button");
+  clearBtn.type = "button";
+  clearBtn.className = "engine-button";
+  clearBtn.style.marginTop = "8px";
+  clearBtn.textContent = lang === "fr" ? "Effacer l'ardoise" : "Clear writing pad";
+  clearBtn.addEventListener("click", drawGuideLines);
+
+  padControls.appendChild(padTitle);
+  padControls.appendChild(padHint);
+  padControls.appendChild(clearBtn);
+
+  padWrap.appendChild(canvas);
+  padWrap.appendChild(padControls);
+  container.appendChild(padWrap);
+
+  /* Complete Alif-to-Ya Four-Form Table */
+  const tableHeading = document.createElement("h4");
+  tableHeading.textContent = lang === "fr"
+    ? "Tableau complet de liaison (Alif ا → Ya ي · 4 formes)"
+    : "Complete Alif-to-Ya Joining Chart (All 4 Forms)";
+  container.appendChild(tableHeading);
+
+  const tableWrap = document.createElement("div");
+  tableWrap.className = "forms-table-wrap";
+
+  const table = document.createElement("table");
+  table.className = "forms-table";
+
+  const thead = document.createElement("thead");
+  const hRow = document.createElement("tr");
+  const cols = lang === "fr"
+    ? ["Lettre", "Isolée", "Initiale", "Médiane", "Finale", "Liaison"]
+    : ["Letter", "Isolated", "Initial", "Medial", "Final", "Joining"];
+  cols.forEach(c => {
+    const th = document.createElement("th");
+    th.textContent = c;
+    hRow.appendChild(th);
+  });
+  thead.appendChild(hRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  arabicFourFormsAlphabet.forEach((row, idx) => {
+    const tr = document.createElement("tr");
+    tr.style.cursor = "pointer";
+    tr.addEventListener("click", () => updateSelectedLetter(idx));
+
+    const nameCell = document.createElement("td");
+    nameCell.textContent = lang === "fr" ? row[1] : row[0];
+    tr.appendChild(nameCell);
+
+    [row[2], row[3], row[4], row[5]].forEach(glyph => {
+      const td = document.createElement("td");
+      td.className = "glyph-cell";
+      td.lang = "ar";
+      td.dir = "rtl";
+      td.textContent = glyph;
+      tr.appendChild(td);
+    });
+
+    const joinCell = document.createElement("td");
+    joinCell.textContent = row[6]
+      ? (lang === "fr" ? "Avant & après" : "Both sides")
+      : (lang === "fr" ? "Avant seulement" : "Right only");
+    tr.appendChild(joinCell);
+
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  tableWrap.appendChild(table);
+  container.appendChild(tableWrap);
+
+  updateSelectedLetter(selectedLetterIndex);
+  return container;
+}
+
+/* DETAILED BEGINNER LESSONS — FIRST PROGRAM: LETTER STUDY & WRITING AID + JOINING LETTERS (ا ← ي) */
 const msaDetailedLessons = {
   0: {
     en: {
-      explanation: "Week 1 of الْقَاعِدَةُ النُّورَانِيَّةُ introduces the 28 isolated Arabic letters from right to left. You learn each letter's shape, name and sound cleanly before joining letters together.",
-      study: "Read the 28 letters in sequence and in visual groups:\n• ب ت ث (same base shape, different dot count/position)\n• ج ح خ (same base shape, dot below / none / dot above)\n• د ذ (plain vs. dotted)\n• ر ز (plain vs. dotted)\n• س ش (three teeth, plain vs. three dots)\n• ص ض (emphatic loop, plain vs. dotted)\n• ط ظ (emphatic upright stroke, plain vs. dotted)\n• ع غ (throat/emphatic curve, plain vs. dotted)\n• ف ق (one dot vs. two dots)\n• ك ل م ن و هـ ي",
-      pronunciation: "Pronounce each letter name clearly without stretching extra vowel sounds. Watch especially for ح (deep breathy 'ha') vs. هـ (soft 'ha'), and ث (like 'th' in 'think').",
-      writing: "Write each letter from right to left in its isolated form. Keep consistent proportions and dot placement.",
+      explanation: "Week 1 starts with Arabic Letter Study & Writing Aid as the first Beginner program, introducing joining letters from Alif (ا) to Ya (ي) with every letter shown in all four forms: Isolated, Initial, Medial, and Final.",
+      study: "Every Arabic letter from ا to ي appears in four positions:\n• Isolated (مُنْفَصِلَة): standalone form\n• Initial (أَوَّلُ الْكَلِمَةِ): at the start of a word\n• Medial (وَسَطُ الْكَلِمَةِ): connected in the middle of a word\n• Final (آخِرُ الْكَلِمَةِ): at the end of a word\nNote that ا د ذ ر ز و do not connect forward to the next letter.",
+      pronunciation: "Pronounce each letter name cleanly from Alif (ا) to Ya (ي) while inspecting its four positional shapes.",
+      writing: "Use the Arabic Letter Study & Writing Aid above to click letters from ا to ي and trace all four forms.",
       vocabulary: [
         ["حَرْفٌ", "ḥarfun", "ح ر ف", "اسم مذكّر", "letter", "lettre"],
-        ["حُرُوفٌ", "ḥurūfun", "ح ر ف", "جمع تكسير", "letters", "lettres"],
-        ["اِسْمٌ", "ismun", "س م و", "اسم مذكّر", "name", "nom"],
-        ["صَوْتٌ", "ṣawtun", "ص و ت", "اسم مذكّر", "sound / voice", "son / voix"],
-        ["قِرَاءَةٌ", "qirāʾatun", "ق ر أ", "مصدر / اسم مؤنّث", "reading / recitation", "lecture / récitation"]
+        ["وَصْلٌ", "waṣlun", "و ص ل", "مصدر", "joining / connecting", "liaison / jonction"],
+        ["أَوَّلٌ", "awwalun", "أ و ل", "صفة / اسم", "initial / first", "initial / premier"],
+        ["وَسَطٌ", "wasaṭun", "و س ط", "اسم مذكّر", "medial / middle", "médian / milieu"],
+        ["آخِرٌ", "ākhirun", "أ خ ر", "صفة / اسم", "final / last", "final / dernier"]
       ],
-      practice: "Point to any letter at random and say its name aloud. Group the dotted letters by whether their dots are above, below or inside.",
-      task: "Write all 28 isolated letters in your notebook, highlight letters with dots above vs. below, and complete the Week 1 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "Alif (ا) carries the alphabet position of Alif, while Hamzah (ء) is a distinct glottal stop sound you will see later in words."
+      practice: "Click through all 28 letters from ا to ي in the four-form viewer and compare initial vs. medial shapes.",
+      task: "Use the Letter Study & Writing Aid on at least 10 letters from Alif to Ya and complete the Week 1 كَشْفُ الْمُفْرَدَات table.",
+      reminder: "Alif (ا), Dal (د), Dhal (ذ), Ra (ر), Zay (ز), and Waw (و) join to a preceding joining letter, but never connect forward to the following letter."
     },
     fr: {
-      explanation: "La semaine 1 d'الْقَاعِدَةُ النُّورَانِيَّةُ présente les 28 lettres arabes isolées de droite à gauche. Vous apprenez leur forme, leur nom et leur son avant de les relier.",
-      study: "Lisez les 28 lettres dans l'ordre puis par groupes visuels :\n• ب ت ث (même forme de base, nombre ou position des points différents)\n• ج ح خ (même forme de base, point dessous / sans point / point dessus)\n• د ذ (sans point / avec point)\n• ر ز (sans point / avec point)\n• س ش (trois dents, sans point / trois points)\n• ص ض (boucle emphatique, sans point / avec point)\n• ط ظ (hampe emphatique, sans point / avec point)\n• ع غ (courbe, sans point / avec point)\n• ف ق (un point / deux points)\n• ك ل م ن و هـ ي",
-      pronunciation: "Prononcez clairement le nom de chaque lettre sans ajouter de voyelles superflues. Distinguez bien ح (souffle profond) de هـ (souffle léger) et ث (comme le « th » anglais de « think »).",
-      writing: "Écrivez chaque lettre de droite à gauche sous sa forme isolée en soignant la forme et la position des points.",
+      explanation: "La semaine 1 débute par l'étude des lettres arabes & aide à l'écriture comme premier programme Débutant, avec les lettres liées de Alif (ا) à Ya (ي) sous leurs quatre formes : isolée, initiale, médiane et finale.",
+      study: "Chaque lettre de ا à ي apparaît dans quatre positions :\n• Isolée (مُنْفَصِلَة) : forme séparée\n• Initiale (أَوَّلُ الْكَلِمَةِ) : début de mot\n• Médiane (وَسَطُ الْكَلِمَةِ) : reliée au milieu d'un mot\n• Finale (آخِرُ الْكَلِمَةِ) : fin de mot\nLes lettres ا د ذ ر ز و ne se lient pas vers l'avant.",
+      pronunciation: "Prononcez nettement le nom de chaque lettre de Alif (ا) à Ya (ي) en observant ses quatre formes.",
+      writing: "Utilisez l'aide à l'écriture ci-dessus pour sélectionner des lettres de ا à ي et tracer leurs quatre formes.",
       vocabulary: null,
-      practice: "Désignez des lettres au hasard et nommez-les à voix haute. Classez les lettres selon que leurs points sont au-dessus ou en dessous.",
-      task: "Écrivez les 28 lettres isolées dans votre cahier, repérez les points et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 1.",
-      reminder: "Alif (ا) occupe la place traditionnelle de l'alif, tandis que la hamza (ء) est une occlusive glottale distincte."
-    }
-  },
-  1: {
-    en: {
-      explanation: "Week 2 builds on الْحُرُوفُ الْمُرَكَّبَةُ (joined letters). Arabic letters change shape depending on whether they appear at the beginning, middle or end of a connected group.",
-      study: "Observe how letters join:\n• Most letters connect to what comes before and what comes after.\n• Six letters—ا د ذ ر ز و—connect to the letter before them but NEVER connect forward to the next letter.\n• Notice how ب ت ث ن ي look similar at the start/middle and are distinguished by their dots.",
-      pronunciation: "When spelling out joined letters in Nooraniyyah, identify each component letter cleanly and avoid rushing past medial shapes.",
-      writing: "Copy connected letter pairs and triplets, marking where the connection breaks after ا د ذ ر ز و.",
-      vocabulary: [
-        ["بَابٌ", "bābun", "ب و ب", "اسم مذكّر", "door", "porte"],
-        ["بَيْتٌ", "baytun", "ب ي ت", "اسم مذكّر", "house / home", "maison / foyer"],
-        ["كِتَابٌ", "kitābun", "ك ت ب", "اسم مذكّر", "book", "livre"],
-        ["مَكْتَبٌ", "maktabun", "ك ت ب", "اسم مذكّر", "desk / office", "bureau"],
-        ["جَمِيلٌ", "jamīlun", "ج م ل", "صفة مذكّرة", "beautiful / nice", "beau / joli"]
-      ],
-      practice: "Trace initial, medial and final forms of ب، ك، ع and هـ. Spot every non-connecting letter in your example.",
-      task: "Write five joined letter combinations in your notebook, list their individual letters and review the Week 2 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "A non-connecting letter like ر or و still belongs to the same word even when a small visual gap appears before the next letter."
-    },
-    fr: {
-      explanation: "La semaine 2 porte sur الْحُرُوفُ الْمُرَكَّبَةُ (les lettres liées). En arabe, la forme d'une lettre varie selon sa position : initiale, médiane ou finale.",
-      study: "Observez comment les lettres s'enchaînent :\n• La plupart des lettres se lient avant et après.\n• Six lettres — ا د ذ ر ز و — se lient à ce qui précède mais ne se lient JAMAIS à la lettre suivante.\n• ب ت ث ن ي partagent des formes proches au début/milieu et se distinguent par leurs points.",
-      pronunciation: "Épelez chaque lettre composant la forme liée avec précision sans confondre les formes médianes proches.",
-      writing: "Recopiez des suites de lettres liées en indiquant les coupures après ا د ذ ر ز و.",
-      vocabulary: null,
-      practice: "Entraînez-vous aux formes initiale, médiane et finale de ب، ك، ع et هـ. Repérez les lettres non liantes.",
-      task: "Écrivez cinq combinaisons de lettres liées, décomposez-les et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 2.",
-      reminder: "Une lettre non liante comme ر ou و fait toujours partie du même mot même si un espace apparaît après elle."
-    }
-  },
-  2: {
-    en: {
-      explanation: "Week 3 introduces الْحَرَكَاتُ — the three short vowel marks: Fatha (ـَ, open 'a'), Kasra (ـِ, front 'i') and Damma (ـُ, rounded 'u').",
-      study: "In Nooraniyyah, each vowel mark gives a short, crisp sound:\n• Fatha (ـَ) sits above the letter: بَ تَ سَ\n• Kasra (ـِ) sits below the letter: بِ تِ سِ\n• Damma (ـُ) sits above the letter with rounded lips: بُ تُ سُ\nRead each letter with its vowel, then blend syllables smoothly.",
-      pronunciation: "Keep Fatha, Kasra and Damma short and distinct. Do not drag them out like long vowels.",
-      writing: "Write vowelled letters and three-letter combinations clearly, placing Fatha and Damma above and Kasra below.",
-      vocabulary: [
-        ["كَتَبَ", "kataba", "ك ت ب", "فعل ماضٍ", "he wrote", "il a écrit"],
-        ["عَلِمَ", "ʿalima", "ع ل م", "فعل ماضٍ", "he knew / learned", "il a su / appris"],
-        ["فَتَحَ", "fataḥa", "ف ت ح", "فعل ماضٍ", "he opened", "il a ouvert"],
-        ["سَمِعَ", "samiʿa", "س م ع", "فعل ماضٍ", "he heard", "il a entendu"],
-        ["كُتِبَ", "kutiba", "ك ت ب", "فعل ماضٍ مبني للمجهول", "it was written", "cela a été écrit"]
-      ],
-      practice: "Read rows of Fatha, Kasra and Damma aloud first by letter, then as a smooth whole word.",
-      task: "Write eight vowelled words with Fatha, Kasra and Damma, read them aloud and complete the Week 3 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "When Kasra appears on a letter with Shaddah or with certain letters, place the Kasra mark directly beneath the letter/mark as shown in your text."
-    },
-    fr: {
-      explanation: "La semaine 3 présente الْحَرَكَاتُ : les trois voyelles brèves — Fatha (ـَ, son « a » bref), Kasra (ـِ, son « i » bref) et Damma (ـُ, son « ou » bref).",
-      study: "Selon la méthode Nooraniyyah, chaque voyelle brève a un son net et court :\n• Fatha (ـَ) au-dessus : بَ تَ سَ\n• Kasra (ـِ) en dessous : بِ تِ سِ\n• Damma (ـُ) au-dessus avec les lèvres arrondies : بُ تُ سُ\nLisez chaque lettre voyellée puis assemblez les syllabes.",
-      pronunciation: "Gardez les voyelles brèves courtes et nettes sans les allonger comme des voyelles longues.",
-      writing: "Écrivez des mots voyellés en plaçant correctement Fatha et Damma au-dessus et Kasra en dessous.",
-      vocabulary: null,
-      practice: "Lisez des séries de voyelles brèves à voix haute, lettre par lettre puis en enchaînant le mot.",
-      task: "Écrivez huit mots voyellés avec Fatha, Kasra et Damma et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 3.",
-      reminder: "Veillez à distinguer le timbre bref de chaque voyelle dès les premiers exercices de lecture."
-    }
-  },
-  3: {
-    en: {
-      explanation: "Week 4 covers التَّنْوِينُ (Tanween: ـً ، ـٍ ، ـٌ), which marks indefiniteness at the end of nouns and is pronounced with a light final 'n' sound.",
-      study: "Compare the three Tanween marks:\n• Fathatan (ـً): often rests on a supporting Alif at the end of a word (e.g. كِتَابًا), while the sound is pronounced on the preceding consonant.\n• Kasratan (ـٍ): placed below the final letter (e.g. كِتَابٍ).\n• Dammatan (ـٌ): placed above the final letter (e.g. كِتَابٌ).",
-      pronunciation: "Pronounce the final 'n' gently at the end of the vowel without turning it into a heavy nasal hold.",
-      writing: "Write nouns with Dammatan, Kasratan and Fathatan, paying attention to the supporting Alif on Fathatan.",
-      vocabulary: [
-        ["عَلِيمٌ", "ʿalīmun", "ع ل م", "صفة مذكّرة", "All-Knowing / knowledgeable", "Omniscient / savant"],
-        ["حَكِيمٌ", "ḥakīmun", "ح ك م", "صفة مذكّرة", "Wise", "Sage"],
-        ["رَحِيمٌ", "raḥīmun", "ر ح م", "صفة مذكّرة", "Merciful", "Miséricordieux"],
-        ["قَلَمٌ", "qalamun", "ق ل م", "اسم مذكّر", "pen", "stylo / plume"],
-        ["يَوْمًا", "yawman", "ي و م", "اسم مذكّر (منصوب)", "one day / a day", "un jour"]
-      ],
-      practice: "Read pairs of words with and without Tanween so you hear the final 'n' clearly.",
-      task: "Write six words showing Dammatan, Kasratan and Fathatan, read them aloud and review the Week 4 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "In Fathatan (ـً), the supporting Alif at the end is usually silent and serves as a written carrier for the double Fatha."
-    },
-    fr: {
-      explanation: "La semaine 4 porte sur التَّنْوِينُ (Tanween : ـً ، ـٍ ، ـٌ), marque d'indéfinition en fin de nom qui se prononce avec un « n » final léger.",
-      study: "Comparez les trois formes de Tanween :\n• Fathatan (ـً) : souvent porté par un Alif final (ex. كِتَابًا), tandis que le son porte sur la consonne précédente.\n• Kasratan (ـٍ) : sous la dernière lettre (ex. كِتَابٍ).\n• Dammatan (ـٌ) : au-dessus de la dernière lettre (ex. كِتَابٌ).",
-      pronunciation: "Prononcez le « n » final avec légèreté à la fin de la voyelle.",
-      writing: "Écrivez des noms avec Dammatan, Kasratan et Fathatan en soignant l'Alif support de Fathatan.",
-      vocabulary: null,
-      practice: "Lisez des mots avec et sans Tanween pour bien entendre la finale en « n ».",
-      task: "Écrivez six mots illustrant les trois formes de Tanween et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 4.",
-      reminder: "L'Alif qui accompagne souvent Fathatan en fin de mot sert de support graphique."
-    }
-  },
-  4: {
-    en: {
-      explanation: "Week 5 focuses on السُّكُونُ (Sukoon: ـْ), which indicates a consonant with no short vowel, binding it to the preceding letter in a single syllable.",
-      study: "In Nooraniyyah, a letter with Sukoon cannot start a syllable on its own—it joins with the letter before it:\n• Fatha + Sukoon (e.g. يَذْ-)\n• Kasra + Sukoon (e.g. مِنْ)\n• Damma + Sukoon (e.g. قُلْ)\nKeep the airflow controlled and avoid bouncing the Sukoon letter.",
-      pronunciation: "Do not add an extra vowel sound after a Sukoon letter. Stop cleanly at the consonant's articulation point.",
-      writing: "Write words containing Sukoon and underline each vowelled + Sukoon syllable pair.",
-      vocabulary: [
-        ["اِقْرَأْ", "iqraʾ", "ق ر أ", "فعل أمر", "read! / recite!", "lis ! / récite !"],
-        ["مِنْ", "min", "—", "حرف جر", "from / of", "de / depuis"],
-        ["فِي", "fī", "—", "حرف جر", "in / inside", "dans / en"],
-        ["أَرْضٌ", "arḍun", "أ ر ض", "اسم مؤنّث", "earth / land", "terre"],
-        ["شَمْسٌ", "shamsun", "ش م س", "اسم مؤنّث", "sun", "soleil"]
-      ],
-      practice: "Read each Sukoon word in two steps—first syllable by syllable, then as one fluent word.",
-      task: "Write six words with Sukoon, mark each syllable boundary and complete the Week 5 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "Letters like ق، ط، ب، ج، د can have a distinct bounce (Qalqalah) in recitation when carrying Sukoon; practice keeping your pronunciation steady and clear."
-    },
-    fr: {
-      explanation: "La semaine 5 est consacrée à السُّكُونُ (le soukoun : ـْ), signe indiquant qu'une consonne n'a pas de voyelle brève et s'unit à la lettre précédente.",
-      study: "Dans la méthode Nooraniyyah, une lettre portant un soukoun forme une syllabe avec la lettre qui précède :\n• Fatha + soukoun (ex. يَذْ-)\n• Kasra + soukoun (ex. مِنْ)\n• Damma + soukoun (ex. قُلْ)\nGardez une articulation nette sans rebond parasite.",
-      pronunciation: "N'ajoutez pas de voyelle après une lettre avec soukoun ; marquez clairement le point d'articulation.",
-      writing: "Écrivez des mots comportant un soukoun et repérez chaque syllabe fermée.",
-      vocabulary: null,
-      practice: "Lisez chaque mot avec soukoun d'abord syllabe par syllabe, puis de manière fluide.",
-      task: "Écrivez six mots avec soukoun et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 5.",
-      reminder: "L'entraînement régulier sur les syllabes fermées facilite grandement la lecture fluide de phrases entières."
-    }
-  },
-  5: {
-    en: {
-      explanation: "Week 6 introduces حُرُوفُ الْمَدِّ (Long Vowels): Alif (ا) preceded by Fatha, Waw (و) preceded by Damma, and Ya (ي) preceded by Kasra.",
-      study: "Compare short vowels and long vowels:\n• ـَ vs. ـَا (short 'a' vs. long 'ā')\n• ـُ vs. ـُو (short 'u' vs. long 'ū')\n• ـِ vs. ـِي (short 'i' vs. long 'ī')\nIn Nooraniyyah, natural Madd stretches for two counts (حركتان).",
-      pronunciation: "Hold each long vowel for an even two-count beat—neither clipped short nor stretched excessively.",
-      writing: "Write contrasting pairs (short vowel vs. long vowel) to see how Alif, Waw and Ya lengthen the sound.",
-      vocabulary: [
-        ["قَالَ", "qāla", "ق و ل", "فعل ماضٍ", "he said", "il a dit"],
-        ["يَقُولُ", "yaqūlu", "ق و ل", "فعل مضارع", "he says / is saying", "il dit"],
-        ["كَبِيرٌ", "kabīrun", "ك ب ر", "صفة مذكّرة", "big / great", "grand"],
-        ["نُورٌ", "nūrun", "ن و ر", "اسم مذكّر", "light", "lumière"],
-        ["سَلَامٌ", "salāmun", "س ل م", "اسم مذكّر", "peace / greeting", "paix / salut"]
-      ],
-      practice: "Tap gently twice for each long vowel as you read aloud so your timing stays consistent.",
-      task: "Write five long-vowel words and five short-vowel counterparts, then study the Week 6 كَشْفُ الْمُفْرَدَات table.",
-      reminder: "Waw or Ya only acts as a long vowel when its matching short vowel (Damma before و, Kasra before ي) precedes it."
-    },
-    fr: {
-      explanation: "La semaine 6 présente حُرُوفُ الْمَدِّ (les voyelles longues) : Alif (ا) après Fatha, Waw (و) après Damma et Ya (ي) après Kasra.",
-      study: "Comparez voyelles brèves et voyelles longues :\n• ـَ / ـَا (« a » bref / « â » long)\n• ـُ / ـُو (« ou » bref / « oû » long)\n• ـِ / ـِي (« i » bref / « î » long)\nEn Nooraniyyah, l'allongement naturel vaut deux temps (حركتان).",
-      pronunciation: "Maintenez l'allongement de façon régulière sur deux temps, sans le raccourcir ni l'exagérer.",
-      writing: "Écrivez des paires de mots opposant voyelle brève et voyelle longue.",
-      vocabulary: null,
-      practice: "Marquez deux temps réguliers à voix haute sur chaque voyelle longue.",
-      task: "Écrivez des mots avec voyelles longues et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 6.",
-      reminder: "Un Waw ou un Ya n'allonge la voyelle que s'il est précédé de la voyelle brève correspondante (Damma ou Kasra)."
-    }
-  },
-  6: {
-    en: {
-      explanation: "Week 7 completes the 7-week الْقَاعِدَةُ النُّورَانِيَّةُ foundation by mastering الشَّدَّةُ (Shaddah: ـّ, consonant doubling) and combining all reading rules in connected phrases.",
-      study: "A letter with Shaddah is read firmly as a doubled consonant—first closing or meeting the sound and then releasing it with its own vowel or Tanween (such as ـَّ ، ـِّ ، ـُّ ، ـًّ). Review how letters, harakat, tanween, sukoon and madd all work together in short phrases.",
-      pronunciation: "Give Shaddah a clear, firm double articulation without rushing through it or skipping its vowel.",
-      writing: "Write words and short greetings containing Shaddah, and review your notebook from Week 1 to Week 7.",
-      vocabulary: [
-        ["رَبَّنَا", "rabbanā", "ر ب ب", "اسم + ضمير", "our Lord", "notre Seigneur"],
-        ["مُعَلِّمٌ", "muʿallimun", "ع ل م", "اسم فاعل مذكّر", "teacher", "enseignant"],
-        ["السَّلَامُ", "as-salāmu", "س ل م", "اسم مذكّر (معرّف)", "the peace", "la paix"],
-        ["طَالِبٌ", "ṭālibun", "ط ل ب", "اسم فاعل مذكّر", "student", "étudiant"],
-        ["عِلْمٌ", "ʿilmun", "ع ل م", "اسم مذكّر", "knowledge", "science / savoir"]
-      ],
-      practice: "Read the Week 7 Arabic example and full كَشْفُ الْمُفْرَدَات list aloud, checking every vowel and Shaddah.",
-      task: "Complete the Week 7 كَشْفُ الْمُفْرَدَات table, mark Week 7 complete once you pass the check, and advance to Intermediate — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ.",
-      reminder: "Completing these 7 weeks gives you the reading foundation needed to begin Intermediate Arabic with صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ."
-    },
-    fr: {
-      explanation: "La semaine 7 achève le parcours de 7 semaines d'الْقَاعِدَةُ النُّورَانِيَّةُ avec الشَّدَّةُ (la chadda : ـّ, redoublement consonantique) et la lecture combinée des règles apprises.",
-      study: "Une lettre portant la chadda se prononce avec fermeté comme un redoublement accompagné de sa voyelle ou de son tanween (ex. ـَّ ، ـِّ ، ـُّ ، ـًّ). Révisez l'articulation conjointe des lettres, voyelles brèves, tanween, soukoun et allongements.",
-      pronunciation: "Marquez nettement le redoublement de la consonne avec chadda sans escamoter sa voyelle.",
-      writing: "Écrivez des mots et expressions avec chadda et relisez vos notes de la semaine 1 à la semaine 7.",
-      vocabulary: null,
-      practice: "Lisez à voix haute l'exemple de la semaine 7 et le tableau كَشْفُ الْمُفْرَدَات en vérifiant chaque marque.",
-      task: "Étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 7, validez la semaine et passez au niveau intermédiaire صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ.",
-      reminder: "Ces 7 semaines posent les bases de lecture nécessaires pour aborder صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ."
+      practice: "Parcourez les 28 lettres de ا à ي dans le sélecteur des quatre formes et comparez les formes initiale et médiane.",
+      task: "Utilisez l'aide à l'écriture sur au moins 10 lettres de Alif à Ya et étudiez le tableau كَشْفُ الْمُفْرَدَات de la semaine 1.",
+      reminder: "Alif (ا), Dal (د), Dhal (ذ), Ra (ر), Zay (ز) et Waw (و) se lient à la lettre précédente mais jamais à la lettre suivante."
     }
   }
 };
+
+for (let w = 1; w < 7; w++) {
+  msaDetailedLessons[w] = {
+    en: {
+      explanation: msaWeeks[w][1],
+      study: msaWeeks[w][2],
+      pronunciation: "Articulate each letter and joining transition clearly from right to left while tracing all four forms in the Letter Study & Writing Aid.",
+      writing: msaWeeks[w][3],
+      vocabulary: msaDetailedLessons[0].en.vocabulary,
+      practice: "Select each letter of this week's group in the Alif-to-Ya four-form aid and trace its four positions.",
+      task: msaWeeks[w][3],
+      reminder: "Every letter from Alif to Ya can be inspected in Isolated, Initial, Medial, and Final forms above."
+    },
+    fr: {
+      explanation: msaWeeks[w][1],
+      study: msaWeeks[w][2],
+      pronunciation: "Articulez nettement chaque lettre et chaque liaison de droite à gauche tout en traçant les quatre formes dans l'aide à l'écriture.",
+      writing: msaWeeks[w][3],
+      vocabulary: msaDetailedLessons[0].en.vocabulary,
+      practice: "Sélectionnez chaque lettre du groupe de cette semaine dans l'aide à l'écriture et tracez ses quatre positions.",
+      task: msaWeeks[w][3],
+      reminder: "Chaque lettre de Alif à Ya peut être consultée sous ses formes isolée, initiale, médiane et finale ci-dessus."
+    }
+  };
+}
 
 for (let i = 0; i < 7; i++) {
   if (msaDetailedLessons[i]?.en?.vocabulary) {
@@ -2402,7 +1632,9 @@ function renderLesson() {
 
   const pathwayName =
     activePathway === "msa"
-      ? (lang === "fr" ? "Débutant — الْقَاعِدَةُ النُّورَانِيَّةُ (7 semaines)" : "Beginner — الْقَاعِدَةُ النُّورَانِيَّةُ (7 Weeks)")
+      ? (lang === "fr"
+          ? "Débutant — Étude des lettres, Aide à l'écriture & Lettres liées (ا ← ي · 7 semaines)"
+          : "Beginner — Letter Study, Writing Aid & Joining Letters (ا ← ي · 7 Weeks)")
       : activePathway === "companions"
         ? (lang === "fr"
             ? "Intermédiaire — صُوَرٌ مِنْ حَيَاةِ الصَّحَابَةِ (30 semaines)"
@@ -2411,7 +1643,9 @@ function renderLesson() {
 
   document.getElementById("pathwayStatus").textContent =
     activePathway === "msa"
-      ? (lang === "fr" ? "Débutant · الْقَاعِدَةُ النُّورَانِيَّةُ (7 semaines)" : "Beginner · الْقَاعِدَةُ النُّورَانِيَّةُ (7 Weeks)")
+      ? (lang === "fr"
+          ? "Débutant · Lettres, Aide à l'écriture & Liaison (ا ← ي)"
+          : "Beginner · Letter Study, Writing Aid & Joining (ا ← ي)")
       : activePathway === "companions"
         ? (lang === "fr"
             ? "Intermédiaire · 30 semaines · Objectif 15 000 mots"
@@ -2429,7 +1663,22 @@ function renderLesson() {
   let lessonSections = [];
   let weeklyObjective = week[1];
 
-  if (activePathway === "companions") {
+  if (activePathway === "msa" && msaDetailedLessons[activeWeek]?.[lang]) {
+    const detailed = msaDetailedLessons[activeWeek][lang];
+    lessonSections = [
+      [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
+      [lang === "fr" ? "Explication" : "Lesson explanation", detailed.explanation],
+      ["letterStudyAidWidget", "", "letterAid"],
+      [lang === "fr" ? "Contenu à étudier" : "Study content", detailed.study],
+      [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4], "example"],
+      [lang === "fr" ? "Prononciation" : "Pronunciation", detailed.pronunciation],
+      [lang === "fr" ? "كَشْفُ الْمُفْرَدَات — Vocabulaire et racines" : "كَشْفُ الْمُفْرَدَات — Vocabulary and roots", detailed.vocabulary, "vocab"],
+      [lang === "fr" ? "Écriture" : "Writing practice", detailed.writing],
+      [lang === "fr" ? "Remarque importante" : "Important note", detailed.reminder],
+      [content.instruction, detailed.task],
+      [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", detailed.practice]
+    ];
+  } else if (activePathway === "companions") {
     const storyData = companionStoriesData[activeWeek];
     const localized = storyData[lang];
     const vocabList = getWeekVocabulary(activeWeek);
@@ -2449,20 +1698,6 @@ function renderLesson() {
       [content.instruction, localized.task],
       [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", localized.practice]
     ];
-  } else if (activePathway === "msa" && msaDetailedLessons[activeWeek]?.[lang]) {
-    const detailed = msaDetailedLessons[activeWeek][lang];
-    lessonSections = [
-      [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
-      [lang === "fr" ? "Explication" : "Lesson explanation", detailed.explanation],
-      [lang === "fr" ? "Contenu à étudier" : "Study content", detailed.study],
-      [lang === "fr" ? "Exemple arabe" : "Arabic example", week[4], "example"],
-      [lang === "fr" ? "Prononciation" : "Pronunciation", detailed.pronunciation],
-      [lang === "fr" ? "كَشْفُ الْمُفْرَدَات — Vocabulaire et racines" : "كَشْفُ الْمُفْرَدَات — Vocabulary and roots", detailed.vocabulary, "vocab"],
-      [lang === "fr" ? "Écriture" : "Writing practice", detailed.writing],
-      [lang === "fr" ? "Remarque importante" : "Important note", detailed.reminder],
-      [content.instruction, detailed.task],
-      [lang === "fr" ? "Pratique supplémentaire" : "Additional practice", detailed.practice]
-    ];
   } else {
     lessonSections = [
       [lang === "fr" ? "Objectif de la semaine" : "Weekly objective", week[1]],
@@ -2475,12 +1710,16 @@ function renderLesson() {
   }
 
   lessonSections.forEach(item => {
+    if (item[2] === "letterAid") {
+      lessonContent.appendChild(buildBeginnerLetterStudyAndWritingAid(lang));
+      return;
+    }
+
     const heading = document.createElement("h4");
     heading.textContent = item[0];
     lessonContent.appendChild(heading);
 
     if (Array.isArray(item[1])) {
-      /* Interactive Search & Vocabulary Counter Toolbar */
       const toolbar = document.createElement("div");
       toolbar.className = "vocab-toolbar";
 
@@ -2539,14 +1778,7 @@ function renderLesson() {
           if (q && !searchable.includes(q)) return;
 
           const row = document.createElement("tr");
-
-          const values = [
-            entry[0],
-            entry[1],
-            entry[2],
-            entry[3],
-            meaning
-          ];
+          const values = [entry[0], entry[1], entry[2], entry[3], meaning];
 
           values.forEach((value, columnIndex) => {
             const cell = document.createElement("td");
