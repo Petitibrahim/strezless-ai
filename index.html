@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,64 +5,449 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="STREZLESS AI is a connected digital ecosystem for business AI, commerce, finance, travel and education.">
   <title>STREZLESS AI | One Connected Digital Ecosystem</title>
-
   <style>
-     {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
+    :root {
+      color-scheme: dark;
+      --strez-bg: #020a18;
+      --strez-panel: #0a1b30;
+      --strez-accent: #1be7e7;
+      --strez-accent-2: #38d9c2;
+      --strez-border: rgba(27, 231, 231, 0.28);
+      --strez-muted: #c2d4e8;
+    }
     body {
       margin: 0;
       width: 100%;
       max-width: 100%;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-      background: #07111f;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #020a18;
       color: #fff;
       line-height: 1.6;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(16, 152, 189, 0.22), transparent 55%),
+        radial-gradient(ellipse at 15% 60%, rgba(0, 180, 216, 0.12), transparent 45%),
+        radial-gradient(ellipse at 85% 40%, rgba(0, 212, 255, 0.12), transparent 45%),
+        linear-gradient(180deg, #020b1a 0%, #041326 50%, #020a18 100%);
     }
 
-    header {
-      padding: 18px 7%;
+    /* ============ TOP HEADER (MATCHING IMAGE) ============ */
+    .strez-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px clamp(16px, 4vw, 56px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0b192a;
-      border-bottom: 1px solid #1d3047;
+      gap: 16px;
+      background: rgba(2, 13, 28, 0.84);
+      border-bottom: 1px solid rgba(27, 231, 231, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       flex-wrap: wrap;
-      gap: 12px;
     }
-
-    .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: #38d9c2;
-    }
-
-    nav {
+    .strez-brand {
       display: flex;
-      gap: 20px;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .strez-s-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 900;
+      font-style: italic;
+      color: transparent;
+      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 55%, #0077b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 12px rgba(0, 245, 212, 0.55));
+      line-height: 1;
+    }
+    .strez-brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .strez-brand-text strong {
+      font-size: 21px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .strez-brand-text strong span { color: #1be7e7; }
+    .strez-brand-text small {
+      font-size: 10px;
+      color: #c2d4e8;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+    .strez-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 28px);
       flex-wrap: wrap;
     }
-
-    nav a {
-      color: #d5e1ef;
+    .strez-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #e8f2fc;
       text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+    .strez-nav a.active {
+      background: rgba(12, 54, 78, 0.85);
+      border: 1px solid rgba(27, 231, 231, 0.55);
+      color: #38f2e6;
+      box-shadow: 0 0 16px rgba(27, 231, 231, 0.22);
+    }
+    .strez-nav a:hover {
+      color: #38f2e6;
+      background: rgba(27, 231, 231, 0.1);
+    }
+    .strez-lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(9, 34, 58, 0.9);
+      border: 1px solid rgba(27, 231, 231, 0.45);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    nav a:hover { color: #38d9c2; }
-
-    .hero {
-      padding: 85px 7%;
+    /* ============ HERO SECTION (MATCHING IMAGE) ============ */
+    .strez-hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: clamp(560px, 78vh, 690px);
+      padding: clamp(54px, 7vw, 88px) clamp(16px, 5vw, 60px) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       text-align: center;
-      background: radial-gradient(circle at top, #153c51, #07111f 65%);
+      background:
+        radial-gradient(circle at 18% 45%, rgba(0, 212, 255, 0.22), transparent 36%),
+        radial-gradient(circle at 82% 45%, rgba(0, 245, 212, 0.22), transparent 38%),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 212, 255, 0.34), transparent 32%),
+        linear-gradient(180deg, #020c1c 0%, #03152c 55%, #021024 100%);
+    }
+    /* Subtle glowing network lines */
+    .strez-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(circle at 20% 25%, #1be7e7 2px, transparent 3px),
+        radial-gradient(circle at 35% 18%, #1be7e7 2px, transparent 3px),
+        radial-gradient(circle at 65% 22%, #1be7e7 2px, transparent 3px),
+        radial-gradient(circle at 80% 16%, #1be7e7 2px, transparent 3px),
+        linear-gradient(125deg, transparent 48%, rgba(27, 231, 231, 0.16) 50%, transparent 52%),
+        linear-gradient(55deg, transparent 48%, rgba(27, 231, 231, 0.14) 50%, transparent 52%);
+      background-size: 260px 220px, 310px 260px, 280px 240px, 300px 220px, 260px 260px, 240px 240px;
+    }
+    /* Bottom glowing planet horizon arc */
+    .strez-horizon {
+      position: absolute;
+      bottom: -240px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150%;
+      height: 290px;
+      border-radius: 50%;
+      border-top: 3px solid rgba(94, 245, 255, 0.9);
+      background: radial-gradient(ellipse at 50% 0%, rgba(0, 198, 255, 0.45), rgba(2, 16, 36, 0.95) 55%);
+      box-shadow: 0 -10px 50px rgba(0, 224, 255, 0.55);
+      z-index: 1;
+      pointer-events: none;
     }
 
+    /* Left AI Robot Mascot */
+    .strez-robot {
+      position: absolute;
+      left: clamp(-20px, 2vw, 35px);
+      bottom: 85px;
+      width: 240px;
+      height: 290px;
+      z-index: 2;
+      pointer-events: none;
+      animation: strezFloat 5.5s ease-in-out infinite;
+    }
+    .robot-head {
+      position: relative;
+      width: 138px;
+      height: 112px;
+      margin: 0 auto;
+      border-radius: 54px 54px 46px 46px;
+      background: linear-gradient(145deg, #f4fbff 0%, #bfd8ee 65%, #769ec4 100%);
+      box-shadow: inset -10px -8px 20px rgba(10, 42, 82, 0.45), 0 0 28px rgba(27, 231, 231, 0.32);
+      display: grid;
+      place-items: center;
+    }
+    .robot-ear {
+      position: absolute;
+      top: 34px;
+      width: 24px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #9dd7f7, #3a6ea5);
+      border: 2px solid #0e2e52;
+    }
+    .robot-ear.left { left: -12px; }
+    .robot-ear.right { right: -12px; }
+    .robot-visor {
+      width: 108px;
+      height: 74px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 50% 35%, #07224d, #010917 85%);
+      border: 3px solid #13355c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: inset 0 0 18px rgba(0, 224, 255, 0.35);
+    }
+    .robot-eyes { display: flex; gap: 18px; }
+    .robot-eye {
+      width: 22px;
+      height: 12px;
+      border-top: 5px solid #4bf6ff;
+      border-radius: 22px 22px 0 0;
+      filter: drop-shadow(0 0 8px #1be7e7);
+    }
+    .robot-smile {
+      width: 28px;
+      height: 10px;
+      border-bottom: 4px solid #4bf6ff;
+      border-radius: 0 0 20px 20px;
+      filter: drop-shadow(0 0 6px #1be7e7);
+    }
+    .robot-body {
+      position: relative;
+      width: 108px;
+      height: 120px;
+      margin: -6px auto 0;
+      border-radius: 34px 34px 44px 44px;
+      background: linear-gradient(155deg, #f4fbff 0%, #c1daf0 55%, #6a92b8 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: inset -8px -10px 18px rgba(10, 42, 82, 0.4), 0 0 25px rgba(27, 231, 231, 0.25);
+    }
+    .robot-chest-s {
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      color: #00e5ff;
+      text-shadow: 0 0 14px rgba(0, 229, 255, 0.8);
+    }
+    .robot-holo-chip {
+      position: absolute;
+      right: -34px;
+      top: 98px;
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      border: 2px solid #2ef8ff;
+      background: rgba(0, 175, 225, 0.22);
+      display: grid;
+      place-items: center;
+      color: #82ffff;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 28px rgba(27, 231, 231, 0.7), inset 0 0 16px rgba(27, 231, 231, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Right Digital Globe of Africa */
+    .strez-hero-globe {
+      position: absolute;
+      right: clamp(-70px, -1vw, 20px);
+      top: 50%;
+      transform: translateY(-54%);
+      width: clamp(270px, 32vw, 410px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(72, 239, 255, 0.35), rgba(6, 46, 86, 0.9) 58%, rgba(2, 14, 30, 0.98) 100%);
+      border: 2px solid rgba(56, 242, 230, 0.55);
+      box-shadow:
+        0 0 65px rgba(0, 212, 255, 0.45),
+        inset 0 0 55px rgba(27, 231, 231, 0.35);
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .strez-hero-globe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-image:
+        radial-gradient(rgba(110, 245, 255, 0.45) 1.2px, transparent 1.6px);
+      background-size: 14px 14px;
+      opacity: 0.45;
+    }
+    .strez-hero-globe-africa {
+      position: absolute;
+      left: 34%;
+      top: 24%;
+      width: 34%;
+      height: 55%;
+      background: linear-gradient(155deg, rgba(64, 249, 255, 0.65), rgba(0, 179, 214, 0.35));
+      clip-path: polygon(28% 0, 62% 4%, 76% 18%, 94% 26%, 80% 42%, 77% 58%, 62% 76%, 52% 100%, 40% 82%, 34% 64%, 20% 52%, 14% 34%, 2% 24%, 14% 12%);
+      filter: drop-shadow(0 0 14px rgba(56, 242, 230, 0.85));
+      opacity: 0.9;
+    }
+
+    /* Center Hero Copy */
+    .strez-hero-center {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .strez-hero-title {
+      font-size: clamp(46px, 7.2vw, 82px);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 4px 28px rgba(0, 224, 255, 0.35);
+    }
+    .strez-hero-title span {
+      color: #1be7e7;
+      text-shadow: 0 0 28px rgba(27, 231, 231, 0.6);
+    }
+    .strez-hero-subtitle {
+      font-size: clamp(20px, 2.7vw, 31px);
+      font-weight: 600;
+      color: #f3f9ff;
+      line-height: 1.3;
+      margin-top: 18px;
+    }
+    .strez-hero-tagline {
+      margin-top: 18px;
+      font-size: clamp(14px, 1.5vw, 17px);
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: #d8e9fa;
+    }
+    .strez-hero-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .strez-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00f0e0, #16d9e3);
+      color: #021226;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 28px rgba(27, 231, 231, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .strez-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(27, 231, 231, 0.7);
+    }
+    .strez-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: rgba(6, 26, 48, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .strez-btn-secondary:hover {
+      border-color: #1be7e7;
+      background: rgba(27, 231, 231, 0.14);
+      transform: translateY(-2px);
+    }
+
+    /* Bottom 5-Column Glass Dock */
+    .strez-dock {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 900px;
+      margin: 46px auto 26px;
+      padding: 16px 12px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: rgba(5, 25, 48, 0.78);
+      border: 1px solid rgba(76, 200, 235, 0.35);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(27, 231, 231, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .strez-dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      text-decoration: none;
+      color: #fff;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .strez-dock-item:last-child { border-right: none; }
+    .strez-dock-item:hover { transform: translateY(-3px); color: #1be7e7; }
+    .strez-dock-icon {
+      font-size: 26px;
+      line-height: 1.1;
+      filter: drop-shadow(0 0 10px rgba(27, 231, 231, 0.7));
+    }
+    .strez-dock-item strong { font-size: 14px; font-weight: 700; }
+    .strez-dock-item small { font-size: 11px; color: #b9cfe6; }
+
+    @keyframes strezFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ============ EXISTING SECTIONS & DASHBOARD ============ */
+    section { width: 100%; max-width: 100%; padding: 65px 7%; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading h2 { line-height: 1.2; color: #38d9c2; }
+    .section-heading p { color: #bdcbd9; margin-top: 10px; }
+    h1 span, h2, h3 { color: #38d9c2; }
     .tag {
       display: inline-block;
       padding: 7px 15px;
@@ -73,63 +457,29 @@
       font-size: 13px;
       margin-bottom: 20px;
     }
-
-    h1 {
-      font-size: clamp(36px, 6vw, 60px);
-      line-height: 1.15;
-    }
-
-    h1 span, h2, h3 { color: #38d9c2; }
-
-    .hero p {
-      max-width: 650px;
-      margin: 20px auto;
-      color: #bdcbd9;
-    }
-
-    section {
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      padding: 65px 7%;
-    }
-
-    .section-heading p {
-      color: #bdcbd9;
-      margin-top: 10px;
-    }
-
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 18px;
       width: 100%;
-      box-sizing: border-box;
     }
-
     .feature-card, .panel {
       width: 100%;
       min-width: 0;
       max-width: 100%;
-      box-sizing: border-box;
       background: #102239;
       border: 1px solid #203b56;
       padding: 22px;
       border-radius: 13px;
       overflow-wrap: anywhere;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-
     .feature-card h3 { margin: 10px 0; }
-
-    .feature-card p, .muted {
-      color: #bdcbd9;
-      font-size: 14px;
-    }
-
+    .feature-card p, .muted { color: #bdcbd9; font-size: 14px; }
     .button, button {
       display: inline-block;
       max-width: 100%;
-      box-sizing: border-box;
       background: #38d9c2;
       color: #07111f;
       padding: 12px 20px;
@@ -140,21 +490,16 @@
       cursor: pointer;
       margin: 6px 3px;
       overflow-wrap: anywhere;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
     }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button:not(:disabled):hover, .button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(56, 217, 194, 0.2);
     }
-
-    .button.secondary {
-      background: transparent;
-      border: 1px solid #38d9c2;
-      color: #38d9c2;
-    }
-
-    .auth-area { background: #0b192a; }
-
+    .button.secondary { background: transparent; border: 1px solid #38d9c2; color: #38d9c2; }
+    .auth-area { background: #071529; }
     .auth-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -162,55 +507,27 @@
       width: 100%;
       max-width: 900px;
       margin: auto;
-      box-sizing: border-box;
     }
-
-    label {
-      display: block;
-      margin: 12px 0 5px;
-      color: #d5e1ef;
-    }
-
+    label { display: block; margin: 12px 0 5px; color: #d5e1ef; }
     input, textarea, select {
       width: 100%;
       max-width: 100%;
-      box-sizing: border-box;
       padding: 12px;
       border-radius: 7px;
       border: 1px solid #35516d;
       background: #07111f;
-      color: white;
+      color: #fff;
       font-size: 16px;
       font-family: inherit;
     }
-
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      outline: 2px solid #38d9c2;
-      border-color: #38d9c2;
-    }
-
-    input[type="checkbox"] {
-      width: auto;
-      accent-color: #38d9c2;
-    }
-
+    textarea { resize: vertical; min-height: 100px; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid #38d9c2; border-color: #38d9c2; }
+    input[type="checkbox"] { width: auto; accent-color: #38d9c2; }
+    form button[type="submit"] { min-height: 44px; }
     .panel h2 { margin-bottom: 12px; }
-
-    .message {
-      margin-top: 12px;
-      color: #38d9c2;
-      overflow-wrap: anywhere;
-    }
-
+    .message { margin-top: 12px; color: #38d9c2; overflow-wrap: anywhere; }
     .error { color: #ff9b9b; }
-
     #dashboard { display: none; }
-
     .business-item {
       padding: 14px;
       margin-top: 10px;
@@ -219,19 +536,9 @@
       border-radius: 8px;
       overflow-wrap: anywhere;
     }
-
-    #workspaceEditor {
-      display: none;
-      margin-top: 25px;
-    }
-
-    #chatbotSection {
-      display: none;
-      margin-top: 25px;
-      padding-top: 20px;
-      border-top: 1px solid #35516d;
-    }
-
+    .business-item button { margin-top: 10px; }
+    #workspaceEditor { display: none; margin-top: 25px; }
+    #chatbotSection { display: none; margin-top: 25px; padding-top: 20px; border-top: 1px solid #35516d; }
     .chatbot-status {
       display: inline-block;
       padding: 5px 10px;
@@ -241,762 +548,562 @@
       font-size: 13px;
       margin: 8px 0;
     }
-
+    .historical-summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .historical-summary-cards .summary-card {
+      min-width: 0;
+      padding: 18px;
+      background: #0b192a;
+      border: 1px solid #1d3047;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+    .historical-summary-cards .summary-card h4 { font-size: 14px; margin-top: 0; }
+    .historical-summary-cards .summary-card p { font-size: 24px; font-weight: bold; color: #38d9c2; }
+    .responsive-chart {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 300px;
+      margin: 20px 0;
+      padding: 15px;
+      background: #0b192a;
+      border: 1px solid #1d3047;
+      border-radius: 12px;
+    }
+    .responsive-chart canvas { display: block; width: 100% !important; max-width: 100%; }
+    .ecosystem-section { background: linear-gradient(180deg, #031226 0%, #07111f 100%); }
+    .ecosystem-intro { max-width: 760px; margin-bottom: 28px; }
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 18px; }
+    .ecosystem-card {
+      min-width: 0;
+      padding: 23px;
+      border-radius: 15px;
+      background: #102239;
+      border: 1px solid #294761;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover, .ecosystem-card:hover, .summary-card:hover {
+      transform: translateY(-6px);
+      border-color: #38d9c2;
+      box-shadow: 0 15px 35px rgba(56, 217, 194, 0.14);
+    }
+    .ecosystem-card p { color: #bdcbd9; font-size: 14px; }
+    .ecosystem-card .module-status {
+      align-self: flex-start;
+      display: inline-block;
+      border: 1px solid #35516d;
+      border-radius: 30px;
+      padding: 4px 10px;
+      color: #b9c9d9;
+      font-size: 12px;
+    }
+    .ecosystem-card .module-status.current { border-color: #38d9c2; color: #38d9c2; }
+    .ecosystem-card .module-link { margin-top: auto; padding-top: 5px; }
+    .ecosystem-note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-left: 3px solid #38d9c2;
+      background: #0b192a;
+      color: #bdcbd9;
+      border-radius: 8px;
+      line-height: 1.7;
+    }
     footer {
       padding: 25px 7%;
       text-align: center;
-      background: #0b192a;
+      background: #030c1a;
       color: #91a3b7;
       font-size: 13px;
+      border-top: 1px solid rgba(56, 217, 194, 0.2);
     }
-
-/* RESPONSIVE HISTORICAL SUMMARY CARDS */
-
-.historical-summary-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  margin: 20px 0;
-}
-
-.historical-summary-cards .summary-card {
-  min-width: 0;
-  padding: 18px;
-  background: #0b192a;
-  border: 1px solid #1d3047;
-  border-radius: 12px;
-  overflow-wrap: anywhere;
-}
-
-.historical-summary-cards .summary-card h4 {
-  font-size: 14px;
-  margin-top: 0;
-}
-
-.historical-summary-cards .summary-card p {
-  font-size: 24px;
-  font-weight: bold;
-  color: #38d9c2;
-}
-
-/* RESPONSIVE ANALYTICS CHARTS */
-
-.responsive-chart {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  height: 300px;
-  margin: 20px 0;
-  padding: 15px;
-  background: #0b192a;
-  border: 1px solid #1d3047;
-  border-radius: 12px;
-  box-sizing: border-box;
-}
-
-.responsive-chart canvas {
-  max-width: 100%;
-}
-
-@media (max-width: 650px) {
-
-  header {
-    padding: 16px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  nav {
-    width: 100%;
-    gap: 14px;
-  }
-
-  nav a {
-    font-size: 14px;
-  }
-
-  .hero {
-    padding: 55px 5%;
-  }
-
-  section {
-    padding: 40px 5%;
-  }
-
-  .responsive-chart {
-    height: 260px;
-    padding: 10px;
-  }
-
-  .historical-summary-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .historical-summary-cards .summary-card {
-    padding: 12px;
-  }
-
-  .historical-summary-cards .summary-card h4 {
-    font-size: 12px;
-  }
-
-  .historical-summary-cards .summary-card p {
-    font-size: 21px;
-  }
-
-}
-
-#petitibraheemEnquiries {
-  display: block !important;
-  visibility: visible !important;
-}
-
-/* STREZLESS AI ECOSYSTEM LAYER */
-
-.ecosystem-section {
-  background: linear-gradient(180deg, #0a1929 0%, #07111f 100%);
-}
-
-.ecosystem-intro {
-  max-width: 760px;
-  margin-bottom: 28px;
-}
-
-.ecosystem-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-  gap: 18px;
-}
-
-.ecosystem-card {
-  min-width: 0;
-  padding: 23px;
-  border-radius: 15px;
-  background: #102239;
-  border: 1px solid #294761;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.ecosystem-card p {
-  color: #bdcbd9;
-  font-size: 14px;
-}
-
-.ecosystem-card .module-status {
-  align-self: flex-start;
-  display: inline-block;
-  border: 1px solid #35516d;
-  border-radius: 30px;
-  padding: 4px 10px;
-  color: #b9c9d9;
-  font-size: 12px;
-}
-
-.ecosystem-card .module-status.current {
-  border-color: #38d9c2;
-  color: #38d9c2;
-}
-
-.ecosystem-card .module-link {
-  margin-top: auto;
-  padding-top: 5px;
-}
-
-.ecosystem-note {
-  margin-top: 22px;
-  padding: 16px 18px;
-  border-left: 3px solid #38d9c2;
-  background: #0b192a;
-  color: #bdcbd9;
-  border-radius: 8px;
-}
-
-@media (max-width: 650px) {
-  nav { flex-wrap: wrap; }
-  .ecosystem-card { padding: 18px; }
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 8px;
-  z-index: 1000;
-  padding: 10px 14px;
-  background: #38d9c2;
-  color: #07111f;
-  border-radius: 6px;
-  font-weight: bold;
-}
-
-.skip-link:focus { left: 8px; }
-
-:root {
-  color-scheme: dark;
-  --strez-bg: #07111f;
-  --strez-panel: #102239;
-  --strez-accent: #38d9c2;
-  --strez-border: #294761;
-  --strez-muted: #bdcbd9;
-}
-
-body { min-height: 100vh; }
-
-a, button, input, select, textarea {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:focus-visible, a:focus-visible, input:focus-visible,
-select:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--strez-accent);
-  outline-offset: 3px;
-}
-
-button:hover, .button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
-
-button, .button {
-  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
-}
-
-.section-heading { margin-bottom: 22px; }
-.section-heading h2 { line-height: 1.2; }
-
-.feature-card, .panel, .ecosystem-card, .business-item {
-  box-shadow: 0 10px 28px rgba(0,0,0,.14);
-}
-
-.panel { overflow: hidden; }
-.responsive-chart { min-width: 0; }
-.responsive-chart canvas { display: block; width: 100% !important; }
-.business-item button { margin-top: 10px; }
-#aiChatMessages { overflow-wrap: anywhere; }
-#aiChatMessages p, #aiChatMessages li { line-height: 1.6; }
-form button[type="submit"] { min-height: 44px; }
-.ecosystem-note { line-height: 1.7; }
-
-@media (max-width: 650px) {
-  header { position: relative; }
-  nav { row-gap: 10px; }
-  nav a { padding: 5px 2px; }
-  .hero h1 { font-size: clamp(32px, 10vw, 46px); }
-  .auth-grid { grid-template-columns: minmax(0, 1fr); }
-  .historical-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .responsive-chart { height: 250px; }
-  .panel { padding: 16px; }
-  .button, button { min-height: 42px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
-}
-
-/* STREZLESS — HOMEPAGE ANIMATION EXPERIENCE */
-
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      padding: 10px 14px;
+      background: #38d9c2;
+      color: #07111f;
+      border-radius: 6px;
       font-weight: bold;
     }
     .skip-link:focus { left: 8px; }
 
-    :root {
-      color-scheme: dark;
-      --strez-bg: #07111f;
-      --strez-panel: #102239;
-      --strez-accent: #38d9c2;
-      --strez-border: #294761;
-      --strez-muted: #bdcbd9;
+    @media (max-width: 980px) {
+      .strez-robot, .strez-hero-globe { opacity: 0.28; }
+      .strez-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .strez-dock-item { border-right: none; }
     }
-
-    body { min-height: 100vh; }
-    a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible, input:focus-visible,
-    select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--strez-accent);
-      outline-offset: 3px;
-    }
-    button:hover, .button:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-    button, .button { transition: transform .18s ease, filter .18s ease, opacity .18s ease; }
-    .section-heading { margin-bottom: 22px; }
-    .section-heading h2 { line-height: 1.2; }
-    .feature-card, .panel, .ecosystem-card, .business-item {
-      box-shadow: 0 10px 28px rgba(0,0,0,.14);
-    }
-    .panel { overflow: hidden; }
-    .responsive-chart { min-width: 0; }
-    .responsive-chart canvas { display: block; width: 100% !important; }
-    .business-item button { margin-top: 10px; }
-    #aiChatMessages { overflow-wrap: anywhere; }
-    #aiChatMessages p, #aiChatMessages li { line-height: 1.6; }
-    form button[type="submit"] { min-height: 44px; }
-    .ecosystem-note { line-height: 1.7; }
-
     @media (max-width: 650px) {
-      header { position: relative; }
-      nav { row-gap: 10px; }
-      nav a { padding: 5px 2px; }
-      .hero h1 { font-size: clamp(32px, 10vw, 46px); }
+      .strez-header { justify-content: center; }
+      .strez-nav { justify-content: center; gap: 6px; }
+      .strez-nav a { font-size: 13px; padding: 6px 10px; }
+      .strez-robot, .strez-hero-globe { display: none; }
+      .strez-dock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      section { padding: 40px 5%; }
       .auth-grid { grid-template-columns: minmax(0, 1fr); }
-      .historical-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .responsive-chart { height: 250px; }
+      .responsive-chart { height: 250px; padding: 10px; }
+      .historical-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .panel { padding: 16px; }
-      .button, button { min-height: 42px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+  </style>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-/* =========================================
-   STREZLESS — HOMEPAGE ANIMATION EXPERIENCE
-   Lightweight, responsive and mobile-friendly
-========================================= */
+  <header class="strez-header">
+    <a class="strez-brand" href="#home">
+      <div class="strez-s-mark">S</div>
+      <div class="strez-brand-text">
+        <strong>STREZ<span>LESS</span></strong>
+        <small>Innovate • Learn • Grow</small>
+      </div>
+    </a>
 
-/* Animated hero background */
-.hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
+    <nav class="strez-nav">
+      <a href="#home" class="active">🏠 Home</a>
+      <a href="#features">★ Features</a>
+      <a href="marketplace.html">🛒 Marketplace</a>
+      <a href="#account">👤 Account</a>
+      <a href="#about">ⓘ About</a>
+    </nav>
 
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  border-radius: 50%;
-  z-index: -1;
-}
+    <button type="button" class="strez-lang-pill">🌐 EN ⌄</button>
+  </header>
 
-.hero::before {
-  width: 320px;
-  height: 320px;
-  top: -100px;
-  left: -100px;
-  background: radial-gradient(
-    circle,
-    rgba(56, 217, 194, 0.23),
-    transparent 70%
-  );
-  animation: strezGlow 9s ease-in-out infinite alternate;
-}
+  <main id="main-content">
+    <section class="strez-hero" id="home">
+      <!-- Left AI Robot Mascot -->
+      <div class="strez-robot" aria-hidden="true">
+        <div class="robot-head">
+          <div class="robot-ear left"></div>
+          <div class="robot-ear right"></div>
+          <div class="robot-visor">
+            <div class="robot-eyes">
+              <div class="robot-eye"></div>
+              <div class="robot-eye"></div>
+            </div>
+            <div class="robot-smile"></div>
+          </div>
+        </div>
+        <div class="robot-body">
+          <div class="robot-chest-s">S</div>
+        </div>
+        <div class="robot-holo-chip">AI</div>
+      </div>
 
-.hero::after {
-  width: 380px;
-  height: 380px;
-  bottom: -180px;
-  right: -100px;
-  background: radial-gradient(
-    circle,
-    rgba(35, 112, 150, 0.25),
-    transparent 70%
-  );
-  animation: strezGlow 11s ease-in-out infinite alternate-reverse;
-}
+      <!-- Center Headline & CTAs -->
+      <div class="strez-hero-center">
+        <h1 class="strez-hero-title">STREZ<span>LESS</span></h1>
+        <p class="strez-hero-subtitle">Technology, AI &amp; Digital Solutions<br>for Africa</p>
+        <p class="strez-hero-tagline">Learn &nbsp;•&nbsp; Build &nbsp;•&nbsp; Grow &nbsp;•&nbsp; Without Borders</p>
+        <div class="strez-hero-buttons">
+          <a href="#account" class="strez-btn-primary">🚀 Get Started ›</a>
+          <a href="#ecosystem" class="strez-btn-secondary">▶ Watch Demo</a>
+        </div>
+      </div>
 
-.hero > * {
-  position: relative;
-  z-index: 1;
-}
+      <!-- Right Digital Globe of Africa -->
+      <div class="strez-hero-globe" aria-hidden="true">
+        <div class="strez-hero-globe-africa"></div>
+      </div>
 
-@keyframes strezGlow {
-  from {
-    transform: translate(0, 0) scale(0.9);
-  }
-  to {
-    transform: translate(45px, 30px) scale(1.2);
-  }
-}
+      <!-- Bottom 5-Column Glass Dock -->
+      <div class="strez-dock">
+        <a href="education.html" class="strez-dock-item">
+          <span class="strez-dock-icon">🎓</span>
+          <strong>Education</strong>
+          <small>Learn Arabic</small>
+        </a>
+        <a href="marketplace.html" class="strez-dock-item">
+          <span class="strez-dock-icon">🛒</span>
+          <strong>Marketplace</strong>
+          <small>Shop Africa</small>
+        </a>
+        <a href="#account" class="strez-dock-item">
+          <span class="strez-dock-icon">🤖</span>
+          <strong>AI Assistants</strong>
+          <small>Automate More</small>
+        </a>
+        <a href="#features" class="strez-dock-item">
+          <span class="strez-dock-icon">📊</span>
+          <strong>Business Tools</strong>
+          <small>Grow Faster</small>
+        </a>
+        <a href="#ecosystem" class="strez-dock-item">
+          <span class="strez-dock-icon">🌐</span>
+          <strong>More Soon</strong>
+          <small>Finance • Travel</small>
+        </a>
+      </div>
 
-/* Hero text entrance */
-.hero .tag {
-  animation: strezFadeDown 0.8s ease both;
-}
+      <div class="strez-horizon" aria-hidden="true"></div>
+    </section>
 
-.hero h1 {
-  animation: strezFadeUp 0.9s ease 0.15s both;
-}
+    <section id="ecosystem" class="ecosystem-section">
+      <div class="section-heading ecosystem-intro">
+        <div class="tag">ONE ACCOUNT • CONNECTED SERVICES</div>
+        <h2>One Ecosystem. Six Connected Possibilities.</h2>
+        <p>STREZLESS AI is being developed as one connected digital platform for people, entrepreneurs and businesses in Africa and around the world. Start with the services available today and explore the modules planned for the wider ecosystem.</p>
+      </div>
 
-.hero p {
-  animation: strezFadeUp 0.9s ease 0.3s both;
-}
+      <div class="ecosystem-grid">
+        <article class="ecosystem-card">
+          <span class="module-status current">Core foundation</span>
+          <h3>🌐 STREZLESS Core</h3>
+          <p>Your central entry point for account access, business workspaces and the platform experience. The existing account and dashboard are the starting foundation for a unified ecosystem.</p>
+          <div class="module-link"><a class="button" href="#account">Open Account</a></div>
+        </article>
+        <article class="ecosystem-card">
+          <span class="module-status current">Marketplace page available</span>
+          <h3>🛍️ STREZLESS Marketplace</h3>
+          <p>Explore the STREZLESS Marketplace to discover products, connect with sellers, submit orders and manage marketplace activity.</p>
+          <div class="module-link"><a class="button" href="marketplace.html">Open Marketplace</a></div>
+        </article>
+        <article class="ecosystem-card">
+          <span class="module-status current">Existing features to expand</span>
+          <h3>🤖 STREZLESS Business AI</h3>
+          <p>Build business chatbots, organize customer enquiries and use the existing business dashboard and intelligence tools. More automation and integrations can be added in stages.</p>
+          <div class="module-link"><a class="button" href="#account">Go to Business AI</a></div>
+        </article>
+        <article class="ecosystem-card">
+          <span class="module-status">Expansion planned</span>
+          <h3>💳 STREZLESS Finance</h3>
+          <p>A planned finance area for payment connections, transaction history, currency tools and wallet services. Secure financial features will require verified providers and server-side controls.</p>
+          <div class="module-link"><a class="button secondary" href="finance.html">Explore the Vision</a></div>
+        </article>
+        <article class="ecosystem-card">
+          <span class="module-status">Expansion planned</span>
+          <h3>✈️ STREZLESS Travel</h3>
+          <p>A planned travel hub for discovering travel services, flight options, transport and useful destination or visa information through trusted providers.</p>
+          <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
+        </article>
+        <article class="ecosystem-card">
+          <span class="module-status">Expansion planned</span>
+          <h3>🎓 STREZLESS Education</h3>
+          <p>A planned learning space for digital skills, courses, practical resources and opportunities that help people develop their knowledge and careers.</p>
+          <div class="module-link"><a class="button secondary" href="education.html">Explore the Vision</a></div>
+        </article>
+      </div>
 
-.hero .button {
-  animation: strezFadeUp 0.9s ease 0.45s both;
-}
+      <div class="ecosystem-note">
+        <strong>Development transparency:</strong> Core account and Business AI capabilities are present in this codebase. Marketplace, Finance, Travel and Education are currently roadmap modules, not completed services. Payment processing, wallets, bookings, courses and other transactional features must be implemented and security-tested before launch.
+      </div>
+    </section>
 
-@keyframes strezFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+    <section id="features">
+      <div class="section-heading">
+        <h2>One Platform. More Possibilities.</h2>
+        <p>Tools designed to help businesses grow.</p>
+      </div>
+      <div class="features">
+        <div class="feature-card"><h3>🤖 Intelligent AI</h3><p>Build assistants for business questions and general conversations.</p></div>
+        <div class="feature-card"><h3>⚡ Automation</h3><p>Simplify repetitive tasks and customer conversations.</p></div>
+        <div class="feature-card"><h3>💬 Messaging</h3><p>Organize customer conversations in one place.</p></div>
+        <div class="feature-card"><h3>📊 Business Dashboard</h3><p>Manage your business workspaces and activity.</p></div>
+        <div class="feature-card"><h3>👥 Customer Management</h3><p>Keep customer information organized.</p></div>
+        <div class="feature-card"><h3>🌍 Multi-Business Platform</h3><p>Manage separate businesses under your account.</p></div>
+      </div>
+    </section>
 
-@keyframes strezFadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+    <section class="auth-area" id="account">
+      <div class="section-heading">
+        <h2>Your STREZLESS AI Account</h2>
+        <p>Create an account or sign in to access your business workspace.</p>
+      </div>
 
-/* Scroll reveal — activated by JavaScript */
-.strez-reveal {
-  opacity: 1;
-  transform: none;
-}
+      <div id="authForms" class="auth-grid">
+        <div class="panel">
+          <h2>Create Account</h2>
+          <form id="signupForm">
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" autocomplete="name" required>
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email" autocomplete="email" required>
+            <label for="signupPassword">Password (at least 8 characters)</label>
+            <input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
+            <button type="submit">Register</button>
+          </form>
+          <p id="signupMessage" class="message" aria-live="polite"></p>
+        </div>
 
-.strez-motion-ready .strez-reveal:not(.strez-visible) {
-  opacity: 0;
-  transform: translateY(28px);
-}
+        <div class="panel">
+          <h2>Login</h2>
+          <form id="loginForm">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email" autocomplete="email" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+            <button type="submit">Login</button>
+          </form>
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+        </div>
+      </div>
 
-.strez-motion-ready .strez-reveal.strez-visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.75s ease,
-    transform 0.75s ease;
-}
+      <div id="dashboard" class="panel" style="max-width:900px;margin:auto;">
+        <h2>Your Business Dashboard</h2>
+        <p id="welcomeMessage"></p>
+        <button id="logoutButton" type="button">Logout</button>
+        <hr style="border-color:#35516d;margin:20px 0;">
 
-/* Animated cards */
-.feature-card,
-.ecosystem-card,
-.panel,
-.summary-card,
-.responsive-chart {
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
+        <h2>Register a Business</h2>
+        <form id="businessForm">
+          <label for="businessName">Business name</label>
+          <input id="businessName" type="text" maxlength="120" required>
+          <button type="submit">Add Business</button>
+        </form>
+        <p id="businessMessage" class="message" aria-live="polite"></p>
 
-.feature-card:hover,
-.ecosystem-card:hover,
-.summary-card:hover {
-  transform: translateY(-7px);
-  border-color: #38d9c2;
-  box-shadow: 0 15px 35px rgba(56, 217, 194, 0.12);
-}
+        <h2 style="margin-top:25px;">Your Businesses</h2>
+        <div id="businessList">Loading your businesses...</div>
+        <p class="muted">Monitor your business enquiries, customer activity and performance across all your registered businesses.</p>
+        <button id="loadBusinessIntelligence" type="button">Load Business Intelligence</button>
+        <p id="businessIntelligenceMessage"></p>
 
-.panel:hover,
-.responsive-chart:hover {
-  border-color: rgba(56, 217, 194, 0.5);
-}
+        <div style="margin-top:20px;">
+          <label for="businessDateRange">Filter Enquiries by Date</label>
+          <select id="businessDateRange" style="width:100%;padding:12px;margin-top:8px;">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="7">Last 7 Days</option>
+            <option value="30">Last 30 Days</option>
+          </select>
+        </div>
+        <div id="businessIntelligenceContent">Your business intelligence report will appear here.</div>
 
-/* Buttons */
-.button,
-button {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    filter 0.25s ease;
-}
+        <div id="businessIntelligenceCharts" style="margin-top:30px;">
+          <hr style="border-color:#35516d;margin:20px 0;">
+          <h3>Business Intelligence Analytics</h3>
+          <div class="responsive-chart">
+            <h4>Enquiries by Status</h4>
+            <canvas id="businessStatusChart"></canvas>
+          </div>
+          <div class="responsive-chart">
+            <h4>Business Performance</h4>
+            <canvas id="businessPerformanceChart"></canvas>
+          </div>
+          <div class="responsive-chart">
+            <h4>Enquiry Trends</h4>
+            <select id="businessTrendPeriod" style="width:100%;padding:12px;margin-bottom:15px;">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <canvas id="businessTrendChart"></canvas>
+          </div>
+        </div>
 
-.button:hover,
-button:not(:disabled):hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(56, 217, 194, 0.2);
-}
+        <section id="businessIntelligenceInsights" style="margin-top:40px;padding:0;">
+          <hr style="border-color:#35516d;margin:20px 0;">
+          <h2>STREZLESS AI Intelligence Insights</h2>
+          <p class="muted">Get AI-powered analysis of your business enquiries, performance and customer activity.</p>
+          <button id="generateBusinessInsights" type="button">Generate AI Insights</button>
+          <p id="businessInsightsMessage"></p>
+          <div id="businessInsightsContent" style="margin-top:20px;">Your AI business insights will appear here.</div>
+        </section>
 
-/* Navigation */
-nav a {
-  position: relative;
-  transition: color 0.25s ease;
-}
+        <div id="historicalEnquiries" style="margin-top:30px;">
+          <hr style="border-color:#35516d;margin:20px 0;">
+          <h2>Historical Customer Enquiries</h2>
+          <p class="muted">View customer enquiries preserved from businesses that have been permanently deleted.</p>
+          <button id="loadHistoricalEnquiries" type="button">Load Historical Enquiries</button>
+          <p id="historicalEnquiriesMessage"></p>
+          <div id="historicalEnquiriesList">Your historical enquiries will appear here.</div>
 
-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -5px;
-  width: 0;
-  height: 2px;
-  background: #38d9c2;
-  transition: width 0.25s ease;
-}
+          <div id="historicalEnquirySummary" style="margin-top:25px;">
+            <h3>Enquiry Summary</h3>
+            <div class="historical-summary-cards">
+              <div class="summary-card"><h4>Total Historical Enquiries</h4><p id="historicalTotal">0</p></div>
+              <div class="summary-card"><h4>New</h4><p id="historicalNew">0</p></div>
+              <div class="summary-card"><h4>Contacted</h4><p id="historicalContacted">0</p></div>
+              <div class="summary-card"><h4>In Progress</h4><p id="historicalInProgress">0</p></div>
+              <div class="summary-card"><h4>Completed</h4><p id="historicalCompleted">0</p></div>
+            </div>
+            <h3>Enquiries by Business</h3>
+            <div id="historicalBusinessSummary">Business summaries will appear here.</div>
+            <h3>Enquiry Analytics</h3>
+            <div class="responsive-chart">
+              <h4>Enquiries by Status</h4>
+              <canvas id="historicalStatusChart"></canvas>
+            </div>
+            <div class="responsive-chart">
+              <h4>Enquiry Trends Over Time</h4>
+              <select id="historicalTrendPeriod" style="width:100%;padding:12px;margin-bottom:15px;">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+              <canvas id="historicalTrendChart"></canvas>
+            </div>
+            <div class="responsive-chart">
+              <h4>Enquiries by Business</h4>
+              <canvas id="historicalBusinessChart"></canvas>
+            </div>
+          </div>
+        </div>
 
-nav a:hover::after {
-  width: 100%;
-}
+        <div id="workspaceEditor">
+          <hr style="border-color:#35516d;margin:20px 0;">
+          <h2>Edit Business Workspace</h2>
+          <p class="muted">Update the information belonging to the selected business.</p>
+          <form id="workspaceForm">
+            <label for="editBusinessName">Business Name</label>
+            <input id="editBusinessName" type="text" maxlength="120" required>
+            <label for="editDescription">Business Description</label>
+            <textarea id="editDescription" rows="4" maxlength="2000"></textarea>
+            <label for="editPhone">Phone Number</label>
+            <input id="editPhone" type="tel">
+            <label for="editEmail">Business Email</label>
+            <input id="editEmail" type="email">
+            <label for="editWebsite">Website</label>
+            <input id="editWebsite" type="url" placeholder="https://example.com">
+            <button type="submit" id="saveWorkspaceButton">Save Business Changes</button>
+            <button type="button" id="cancelWorkspace" class="button secondary">Cancel</button>
+            <hr style="margin:25px 0;border-color:#35516d;">
+            <h3>Business Account Management</h3>
+            <p class="muted">Temporarily deactivate or reactivate this business. Deactivation does not delete your business information.</p>
+            <p id="businessAccountStatus"></p>
+            <button type="button" id="toggleBusinessStatus" class="button secondary">Deactivate Business</button>
+            <button type="button" id="deleteBusiness" class="button secondary" style="background:#b91c1c;color:#fff;border-color:#b91c1c;margin-top:12px;">Permanently Delete Business</button>
+          </form>
+          <p id="workspaceMessage" class="message" aria-live="polite"></p>
 
-/* Animated section headings */
-.section-heading h2,
-.section-heading .tag {
-  transition: color 0.3s ease;
-}
+          <div id="chatbotSection">
+            <hr style="border-color:#35516d;margin:25px 0;">
+            <h2>🤖 Your Business AI Chatbot</h2>
+            <p class="muted">Create and customize the assistant for this business. Each business has its own chatbot.</p>
+            <p id="chatbotStatus" class="chatbot-status">Chatbot settings not loaded</p>
+            <form id="chatbotForm">
+              <label for="botName">Chatbot Name</label>
+              <input id="botName" type="text" maxlength="100" placeholder="Example: STREZLESS Travel Assistant" required>
+              <label for="botWelcome">Welcome Message</label>
+              <textarea id="botWelcome" rows="3" maxlength="1000" placeholder="Hello! How can I help you today?"></textarea>
+              <label for="botInformation">Business Knowledge</label>
+              <textarea id="botInformation" rows="7" maxlength="10000" placeholder="Describe your business, products, services, prices, opening hours and other important information."></textarea>
+              <label for="botInstructions">Advanced AI Instructions</label>
+              <textarea id="botInstructions" rows="7" maxlength="10000" placeholder="Describe how your assistant should behave, its personality, responsibilities, rules and how it should communicate with customers."></textarea>
+              <label style="display:flex;align-items:center;gap:10px;">
+                <input id="botActive" type="checkbox" checked> Activate this chatbot
+              </label>
+              <button type="submit" id="saveChatbotButton">Save Chatbot</button>
+            </form>
+            <p id="chatbotMessage" class="message" aria-live="polite"></p>
 
-.section-heading:hover h2 {
-  text-shadow: 0 0 18px rgba(56, 217, 194, 0.2);
-}
+            <div id="aiChatPanel" style="margin-top:24px;padding:16px;border:1px solid #294761;border-radius:12px;background:#0b192a;">
+              <h3>Test Your AI Chatbot</h3>
+              <button type="button" id="newAIChatButton" style="background:#1d4ed8;color:#fff;padding:10px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:12px;">+ New Chat</button>
+              <p class="muted">Send a message to test your business AI assistant.</p>
+              <div id="aiChatMessages" aria-live="polite" style="min-height:120px;max-height:300px;overflow-y:auto;padding:10px;background:#07111f;border:1px solid #203b56;border-radius:8px;margin-bottom:12px;">
+                <p>Save and activate your chatbot to begin testing.</p>
+              </div>
+              <form id="aiChatForm">
+                <label for="aiChatInput">Your message</label>
+                <textarea id="aiChatInput" rows="3" maxlength="4000" placeholder="Type a message..." required></textarea>
+                <button type="submit" id="aiChatSendButton">Send Message</button>
+              </form>
+              <p id="aiChatStatus" class="message" aria-live="polite"></p>
+            </div>
+          </div>
 
-/* Ecosystem cards */
-.ecosystem-card {
-  position: relative;
-  overflow: hidden;
-}
+          <div id="businessCustomerEnquiries" style="margin-top:30px;">
+            <hr style="border-color:#35516d;margin:25px 0;">
+            <h2>Customer Enquiries</h2>
+            <p class="muted">View and manage enquiries submitted to this business.</p>
+            <button type="button" id="loadBusinessEnquiries">Load Customer Enquiries</button>
+            <p id="businessEnquiriesMessage" class="message" aria-live="polite"></p>
+            <div id="businessEnquiriesList">Select a business workspace to view its enquiries.</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-.ecosystem-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 70%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #38d9c2,
-    transparent
-  );
-  transition: left 0.6s ease;
-}
+    <section id="about">
+      <div class="section-heading">
+        <h2>Our Vision</h2>
+        <p>We are building a connected digital ecosystem for businesses and individuals in Cameroon, across Africa and beyond — bringing business AI together with future marketplace, finance, travel and education services.</p>
+      </div>
+    </section>
 
-.ecosystem-card:hover::before {
-  left: 130%;
-}
+    <section id="contact-business">
+      <div class="section-heading">
+        <h2>Contact a Business</h2>
+        <p>Discover businesses using STREZLESS AI and send them your enquiry directly.</p>
+      </div>
+      <form id="businessEnquiryForm">
+        <label for="publicBusinessSelect">Choose a Business *</label>
+        <select id="publicBusinessSelect" required>
+          <option value="">Loading businesses...</option>
+        </select>
+        <label for="publicCustomerName">Full Name *</label>
+        <input type="text" id="publicCustomerName" maxlength="100" required placeholder="Enter your full name">
+        <label for="publicCustomerContact">WhatsApp Number or Email *</label>
+        <input type="text" id="publicCustomerContact" maxlength="200" required placeholder="Enter your contact details">
+        <label for="publicServiceRequested">Service Needed *</label>
+        <input type="text" id="publicServiceRequested" maxlength="150" required placeholder="What service do you need?">
+        <label for="publicProjectDescription">Describe Your Request *</label>
+        <textarea id="publicProjectDescription" rows="5" maxlength="3000" required placeholder="Explain what you need..."></textarea>
+        <label for="publicProjectBudget">Your Budget (Optional)</label>
+        <input type="text" id="publicProjectBudget" maxlength="100" placeholder="Enter your estimated budget">
+        <label style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" id="publicEnquiryConsent" required> I agree to share my information with the selected business.
+        </label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGM1M0164QW-fsbR"></div>
+        <button type="submit" id="publicEnquirySubmit">Send Enquiry</button>
+        <p id="publicEnquiryMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
 
-/* Gentle footer entrance */
-footer {
-  border-top: 1px solid rgba(56, 217, 194, 0.2);
-}
+    <section id="customer-enquiry">
+      <div class="section-heading">
+        <h2>Tell Us About Your Project</h2>
+        <p>Looking for AI solutions, website development or digital services? Send us your enquiry and our team will get back to you.</p>
+      </div>
+      <form id="customerEnquiryForm">
+        <label for="customerName">Full Name *</label>
+        <input type="text" id="customerName" name="customer_name" maxlength="100" required placeholder="Enter your full name">
+        <label for="customerContact">WhatsApp Number or Email *</label>
+        <input type="text" id="customerContact" name="customer_contact" maxlength="200" required placeholder="Enter your WhatsApp number or email">
+        <label for="serviceRequested">Service Needed *</label>
+        <select id="serviceRequested" name="service_requested" required>
+          <option value="">Select a service</option>
+          <option value="AI Solutions">AI Solutions</option>
+          <option value="Website Development">Website Development</option>
+          <option value="App Development">App Development</option>
+          <option value="Digital Services">Digital Services</option>
+          <option value="Other">Other</option>
+        </select>
+        <label for="projectDescription">Tell Us About Your Project *</label>
+        <textarea id="projectDescription" name="project_description" maxlength="3000" rows="5" required placeholder="Describe what you need..."></textarea>
+        <label for="projectBudget">Estimated Budget (Optional)</label>
+        <input type="text" id="projectBudget" name="project_budget" maxlength="100" placeholder="Your estimated budget">
+        <label style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" id="enquiryConsent" required> I agree that Petitibraheem may use my details to respond to this enquiry.
+        </label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGM1M0164QW-fsbR"></div>
+        <button type="submit">Submit Enquiry</button>
+        <p id="enquiryMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
 
-/* Mobile performance */
-@media (max-width: 650px) {
-  .hero::before {
-    width: 220px;
-    height: 220px;
-  }
-
-  .hero::after {
-    width: 240px;
-    height: 240px;
-  }
-
-  .feature-card:hover,
-  .ecosystem-card:hover,
-  .summary-card:hover {
-    transform: translateY(-3px);
-  }
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .strez-motion-ready .strez-reveal:not(.strez-visible) {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* =========================================
-   STREZLESS — ADVANCED ANIMATED BACKGROUND
-========================================= */
-
-body {
-  background-image:
-    linear-gradient(rgba(56, 217, 194, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 217, 194, 0.025) 1px, transparent 1px),
-    radial-gradient(ellipse at 15% 15%, rgba(0, 160, 180, 0.17), transparent 42%),
-    radial-gradient(ellipse at 85% 35%, rgba(40, 80, 180, 0.16), transparent 45%),
-    radial-gradient(ellipse at 50% 90%, rgba(56, 217, 194, 0.10), transparent 45%);
-
-  background-size:
-    55px 55px,
-    55px 55px,
-    160% 160%,
-    180% 180%,
-    160% 160%;
-
-  background-position:
-    0 0,
-    0 0,
-    0% 0%,
-    100% 0%,
-    50% 100%;
-
-  background-attachment: fixed;
-  animation: strezBackgroundFlow 25s ease-in-out infinite alternate;
-}
-
-@keyframes strezBackgroundFlow {
-  0% {
-    background-position:
-      0 0,
-      0 0,
-      0% 0%,
-      100% 0%,
-      50% 100%;
-  }
-
-  50% {
-    background-position:
-      25px 20px,
-      20px 25px,
-      100% 50%,
-      0% 70%,
-      30% 20%;
-  }
-
-  100% {
-    background-position:
-      0 0,
-      0 0,
-      30% 100%,
-      70% 0%,
-      100% 50%;
-  }
-}
-
-/* Extra ambient light around the hero */
-.hero {
-  background: transparent;
-}
-
-/* Keep animations comfortable on smaller devices */
-@media (max-width: 650px) {
-  body {
-    background-attachment: scroll;
-    animation-duration: 35s;
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none !important;
-  }
-}
-
-/* =========================================
-   STREZLESS FUTURE-FACING HOMEPAGE DESIGN
-   Added without removing the existing page styles
-========================================= */
-.strez-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  min-height: 76px;
-  padding: 14px clamp(20px, 6vw, 88px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  background: rgba(7, 17, 31, .88);
-  border-bottom: 1px solid rgba(56, 217, 194, .22);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-.strez-logo { text-decoration: none; letter-spacing: .08em; white-space: nowrap; }
-.strez-logo span { color: #fff; }
-.strez-navigation { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.7vw, 25px); }
-.strez-navigation a { color: #d5e1ef; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.strez-navigation a:hover { color: #38d9c2; }
-.strez-menu-toggle { display: none; }
-
-.strez-hero {
-  min-height: min(790px, calc(100vh - 76px));
-  padding: clamp(65px, 8vw, 110px) clamp(22px, 7vw, 110px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
-  align-items: center;
-  gap: clamp(20px, 4vw, 70px);
-  text-align: left;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 72% 48%, rgba(18, 113, 132, .22), transparent 38%),
-    radial-gradient(ellipse at 12% 12%, rgba(56, 217, 194, .13), transparent 34%),
-    linear-gradient(135deg, #07111f 0%, #0a1b2c 54%, #07111f 100%);
-}
-.strez-hero::before, .strez-hero::after { z-index: -1; }
-.strez-hero-grid {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .32;
-  background-image: linear-gradient(rgba(56,217,194,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56,217,194,.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
-}
-.strez-orbit { position: absolute; z-index: -1; width: 540px; height: 540px; border: 1px solid rgba(56,217,194,.13); border-radius: 50%; pointer-events: none; }
-.strez-orbit-one { right: 4%; top: 5%; animation: strezOrbit 34s linear infinite; }
-.strez-orbit-two { right: 1%; top: 9%; width: 460px; height: 460px; border-style: dashed; animation: strezOrbit 48s linear infinite reverse; }
-.strez-hero-content { position: relative; z-index: 3; max-width: 690px; }
-.strez-hero-tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 25px; background: rgba(56,217,194,.06); letter-spacing: .08em; }
-.strez-live-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #38d9c2; box-shadow: 0 0 14px #38d9c2; animation: strezPulse 1.8s ease-in-out infinite; }
-.strez-hero h1 { max-width: 700px; font-size: clamp(42px, 6.1vw, 76px); line-height: 1.04; letter-spacing: -.045em; }
-.strez-hero h1 span { color: #38d9c2; text-shadow: 0 0 28px rgba(56,217,194,.24); }
-.strez-hero-content > p { max-width: 590px; margin: 25px 0 26px; color: #b9c9d9; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.8; }
-.strez-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.strez-primary-button { padding: 14px 23px; box-shadow: 0 8px 28px rgba(56,217,194,.2); }
-.strez-secondary-button { padding: 13px 22px; }
-.strez-contact-link { display: inline-block; margin-top: 17px; color: #c7d7e5; text-decoration: none; font-size: 14px; }
-.strez-contact-link span { color: #38d9c2; padding-left: 5px; }
-.strez-hero-stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 48px); margin-top: 42px; padding-top: 22px; border-top: 1px solid rgba(155,190,210,.17); }
-.strez-hero-stats div { display: flex; flex-direction: column; gap: 2px; }
-.strez-hero-stats strong { color: #38d9c2; font-size: 23px; line-height: 1.2; }
-.strez-hero-stats span { color: #8fa5b9; font-size: 12px; }
-
-.strez-visual { position: relative; z-index: 2; min-height: 480px; display: grid; place-items: center; }
-.strez-globe { position: relative; width: min(34vw, 410px); min-width: 270px; aspect-ratio: 1; padding: 13px; border-radius: 50%; background: linear-gradient(145deg, rgba(56,217,194,.55), rgba(23,75,113,.08) 42%, rgba(56,217,194,.3)); box-shadow: 0 0 55px rgba(56,217,194,.18), inset 0 0 35px rgba(56,217,194,.18); animation: strezFloat 7s ease-in-out infinite; }
-.strez-globe-inner { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; border: 1px solid rgba(132,238,224,.42); background: radial-gradient(circle at 35% 30%, rgba(40,135,151,.45), rgba(6,24,43,.96) 68%); box-shadow: inset -28px -12px 55px rgba(0,0,0,.55), inset 10px 8px 35px rgba(56,217,194,.16); }
-.strez-globe-inner::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background-image: radial-gradient(rgba(112,235,221,.8) 1px, transparent 1.7px); background-size: 17px 17px; opacity: .32; }
-.strez-globe-latitude, .strez-globe-longitude { position: absolute; inset: 17% 3%; border: 1px solid rgba(56,217,194,.35); border-radius: 50%; }
-.strez-globe-latitude { transform: rotate(-22deg) scaleY(.48); }
-.strez-globe-longitude { inset: 3% 25%; transform: rotate(24deg) scaleX(.7); }
-.strez-africa { position: absolute; left: 39%; top: 25%; width: 29%; height: 52%; display: grid; place-items: center; color: rgba(56,217,194,.95); font-size: clamp(9px, 1vw, 13px); font-weight: 800; letter-spacing: .08em; background: linear-gradient(145deg, rgba(56,217,194,.32), rgba(26,116,130,.12)); clip-path: polygon(34% 0,65% 5%,77% 20%,92% 28%,78% 43%,75% 58%,62% 74%,53% 100%,42% 84%,34% 67%,23% 55%,17% 38%,4% 26%,18% 14%); filter: drop-shadow(0 0 10px rgba(56,217,194,.6)); }
-.strez-globe-glow { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(110deg, transparent 35%, rgba(95,239,221,.16) 48%, transparent 62%); animation: strezSweep 6s ease-in-out infinite; }
-.strez-ai-core { position: absolute; top: 40%; left: 43%; width: 105px; height: 105px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, rgba(56,217,194,.2), rgba(7,17,31,.88) 68%); border: 1px solid rgba(56,217,194,.65); box-shadow: 0 0 38px rgba(56,217,194,.3); }
-.strez-ai-ring { position: absolute; inset: -13px; border: 1px dashed rgba(56,217,194,.65); border-radius: 50%; animation: strezOrbit 12s linear infinite; }
-.strez-ai-symbol { color: #7ff9e7; font-size: 52px; text-shadow: 0 0 22px #38d9c2; }
-
-.strez-floating-card {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 190px;
-  padding: 12px 15px;
-  border: 1px solid rgba(91,226,210,.3);
-  border-radius: 13px;
-  background: rgba(8,27,44,.82);
-  box-shadow: 0 12px 35px rgba(0,0,0,.3), 0 0 22px rgba(56,217,194,.08);
-  backdrop-filter: blur(12px);
-  animation: strezFloat 6s ease-in-out infinite;
-}
-.strez-floating-card > span { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: rgba(56,217,194,.12); color: #38d9c2; font-size: 21px; }
-.strez-floating-card strong, .strez-floating-card small { display: block; }
-.strez-floating-card strong { color: #effffc; font-size: 12px; }
-.strez-floating-card small { color: #9db2c4; font-size: 10px; }
-<footer>
-  <p>© <span id="year"></span> STREZLESS AI. All rights reserved.</p>
-  <p>Building smarter business experiences.</p>
-</footer>
+  <footer>
+    <p>© <span id="year"></span> STREZLESS AI. All rights reserved.</p>
+    <p>Building smarter business experiences.</p>
+  </footer>
 
 <script type="module">
 
@@ -1010,7 +1117,7 @@ body {
   // Add your Supabase public Publishable/anon key here when ready.
   // Never place a service-role or secret key in this browser file.
   const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+    "XXXX";
 
 
   const supabase = SUPABASE_PUBLISHABLE_KEY
