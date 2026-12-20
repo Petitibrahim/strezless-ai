@@ -671,6 +671,138 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .strez-motion-ready .strez-reveal:not(.strez-visible) { opacity: 1; transform: none; }
     }
+
+
+/* ABOUT STREZLESS */
+.about-section {
+  padding: 90px 20px;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(56,217,194,.10), transparent 35%),
+    linear-gradient(145deg, #07111f, #0b1929);
+  color: #eaf7f7;
+  scroll-margin-top: 90px;
+}
+
+.about-section .container {
+  width: min(1100px, 100%);
+  margin: auto;
+}
+
+.about-section .section-heading {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 55px;
+}
+
+.about-section .eyebrow {
+  color: #38d9c2;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.about-section .section-heading h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 15px 0;
+}
+
+.about-section .section-heading p {
+  color: #38d9c2;
+  font-size: 17px;
+}
+
+.about-content {
+  padding: 30px;
+  margin-bottom: 24px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(56,217,194,.17);
+  border-radius: 18px;
+  line-height: 1.9;
+}
+
+.about-content h3 {
+  color: #38d9c2;
+  font-size: 23px;
+  margin: 0 0 16px;
+}
+
+.about-content p,
+.about-content li {
+  color: #c5d5df;
+  font-size: 15px;
+}
+
+.about-content ul {
+  padding-left: 22px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.about-card {
+  padding: 24px;
+  background: rgba(56,217,194,.055);
+  border: 1px solid rgba(56,217,194,.22);
+  border-radius: 15px;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  border-color: #38d9c2;
+}
+
+.about-card h4 {
+  color: #38d9c2;
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.about-card p {
+  color: #c5d5df;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.about-note {
+  padding: 15px;
+  border-left: 3px solid #38d9c2;
+  background: rgba(56,217,194,.06);
+  border-radius: 5px;
+}
+
+.about-closing {
+  text-align: center;
+  border-color: rgba(56,217,194,.4);
+}
+
+.about-back-top {
+  display: inline-block;
+  margin-top: 20px;
+  color: #38d9c2;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.about-back-top:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 65px 16px;
+  }
+
+  .about-content {
+    padding: 22px;
+  }
+}
+
+
   </style>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -1044,12 +1176,144 @@
       </div>
     </section>
 
-    <section id="about">
-      <div class="section-heading">
-        <h2>Our Vision</h2>
-        <p>We are building a connected digital ecosystem for businesses and individuals in Cameroon, across Africa and beyond — bringing business AI together with future marketplace, finance, travel and education services.</p>
+   
+<section id="about" class="about-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">WHO WE ARE</span>
+      <h2>About STREZLESS AI</h2>
+      <p>Building Technology. Connecting Opportunities. Empowering People.</p>
+    </div>
+
+    <div class="about-content">
+      <h3>Building a Connected Digital Future</h3>
+
+      <p>
+        STREZLESS AI is a technology initiative founded in Cameroon
+        with a vision to build a connected digital ecosystem serving
+        Africa and the wider world.
+      </p>
+
+      <p>
+        We believe technology should do more than provide information.
+        It should help people learn, solve problems, develop businesses,
+        access opportunities and improve the way they work and live.
+      </p>
+
+      <p>
+        STREZLESS is being developed to bring different digital
+        solutions together in one environment, making technology
+        more accessible, practical and useful.
+      </p>
+    </div>
+
+    <div class="about-content">
+      <h3>Our Purpose</h3>
+      <p>
+        Our purpose is to help reduce the gap between people and the
+        opportunities created by digital technology.
+      </p>
+      <p>
+        Across Africa, individuals, entrepreneurs, students and
+        businesses have ideas and ambitions but may face challenges
+        accessing useful digital tools, knowledge and services.
+        STREZLESS aims to contribute to changing that.
+      </p>
+    </div>
+
+    <div class="about-content">
+      <h3>Our Digital Ecosystem</h3>
+      <p>STREZLESS is being developed around six interconnected areas:</p>
+
+      <div class="about-grid">
+
+        <article class="about-card">
+          <h4>01. AI & Business Solutions</h4>
+          <p>AI assistance, business tools, chatbots and automation designed to support productivity and customer communication.</p>
+        </article>
+
+        <article class="about-card">
+          <h4>02. Technology</h4>
+          <p>Website development, application development, digital automation and practical technology solutions.</p>
+        </article>
+
+        <article class="about-card">
+          <h4>03. Education</h4>
+          <p>An educational environment designed to support learning, language development and access to knowledge across borders.</p>
+        </article>
+
+        <article class="about-card">
+          <h4>04. Marketplace</h4>
+          <p>A developing digital commerce environment intended to connect sellers, customers and products across African markets.</p>
+        </article>
+
+        <article class="about-card">
+          <h4>05. Finance</h4>
+          <p>A developing initiative focused on accessible digital payment experiences and financial connectivity.</p>
+        </article>
+
+        <article class="about-card">
+          <h4>06. Travel</h4>
+          <p>A planned digital service area exploring ways to make travel information and related services easier to access.</p>
+        </article>
+
       </div>
-    </section>
+
+      <p class="about-note">
+        These areas form part of our long-term vision. Their availability
+        depends on development, testing and integration.
+      </p>
+    </div>
+
+    <div class="about-content">
+      <h3>Who We Serve</h3>
+      <ul>
+        <li>Individuals seeking useful digital tools.</li>
+        <li>Entrepreneurs and business owners.</li>
+        <li>Startups and growing organisations.</li>
+        <li>Students and lifelong learners.</li>
+        <li>Professionals and creators.</li>
+        <li>Businesses seeking practical AI and automation solutions.</li>
+      </ul>
+      <p>Our starting point is Cameroon, but our ambitions extend throughout Africa and internationally.</p>
+    </div>
+
+    <div class="about-content">
+      <h3>Our Values</h3>
+      <p><strong>Accessibility:</strong> Technology should be easier for people to access and use.</p>
+      <p><strong>Innovation:</strong> We continuously explore better ways to solve practical problems.</p>
+      <p><strong>Practicality:</strong> We focus on solutions that can create real value.</p>
+      <p><strong>Transparency:</strong> We communicate honestly about our capabilities, progress and future plans.</p>
+      <p><strong>Growth:</strong> Meaningful innovation is built progressively through learning, testing and improvement.</p>
+    </div>
+
+    <div class="about-content">
+      <h3>Our Vision</h3>
+      <p>
+        Our vision is to build STREZLESS into a connected digital
+        ecosystem where people can access intelligent tools,
+        education, business solutions, commerce and digital
+        opportunities through one evolving platform.
+      </p>
+      <p>We are building towards that vision, one solution at a time.</p>
+    </div>
+
+    <div class="about-content about-closing">
+      <h3>Our Commitment</h3>
+      <p>
+        From Cameroon to Africa and beyond, our ambition is to help
+        more people participate in the opportunities of the digital world.
+      </p>
+      <h3>STREZLESS AI</h3>
+      <p><em>Think globally. Empower Africa. Help humanity.</em></p>
+    </div>
+
+    <a href="#home" class="about-back-top">Back to Top ↑</a>
+
+  </div>
+</section>
+
 
     <section id="contact-business">
       <div class="section-heading">
