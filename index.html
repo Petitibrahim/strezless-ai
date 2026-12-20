@@ -1,3 +1,6 @@
+**Part 1 of the complete code** — copy this first. I’ll send the remaining parts in order. Keep them together in the same `index.html` file.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,16 +19,16 @@
     html { scroll-behavior: smooth; }
 
     body {
-  margin: 0;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-  background: #07111f;
-  color: #fff;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      background: #07111f;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
     header {
       padding: 18px 7%;
@@ -85,12 +88,13 @@
       margin: 20px auto;
       color: #bdcbd9;
     }
-section {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 65px 7%;
-}
+
+    section {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 65px 7%;
+    }
 
     .section-heading p {
       color: #bdcbd9;
@@ -98,24 +102,25 @@ section {
     }
 
     .features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 18px;
-  width: 100%;
-  box-sizing: border-box;
-}
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 18px;
+      width: 100%;
+      box-sizing: border-box;
+    }
 
     .feature-card, .panel {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-  background: #102239;
-  border: 1px solid #203b56;
-  padding: 22px;
-  border-radius: 13px;
-  overflow-wrap: anywhere;
-}
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      background: #102239;
+      border: 1px solid #203b56;
+      padding: 22px;
+      border-radius: 13px;
+      overflow-wrap: anywhere;
+    }
+
     .feature-card h3 { margin: 10px 0; }
 
     .feature-card p, .muted {
@@ -124,20 +129,20 @@ section {
     }
 
     .button, button {
-  display: inline-block;
-  max-width: 100%;
-  box-sizing: border-box;
-  background: #38d9c2;
-  color: #07111f;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 6px 3px;
-  overflow-wrap: anywhere;
-}
+      display: inline-block;
+      max-width: 100%;
+      box-sizing: border-box;
+      background: #38d9c2;
+      color: #07111f;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 6px 3px;
+      overflow-wrap: anywhere;
+    }
 
     button:disabled {
       opacity: 0.6;
@@ -152,15 +157,15 @@ section {
 
     .auth-area { background: #0b192a; }
 
-.auth-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 20px;
-  width: 100%;
-  max-width: 900px;
-  margin: auto;
-  box-sizing: border-box;
-}
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      box-sizing: border-box;
+    }
 
     label {
       display: block;
@@ -169,17 +174,17 @@ section {
     }
 
     input, textarea, select {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  border-radius: 7px;
-  border: 1px solid #35516d;
-  background: #07111f;
-  color: white;
-  font-size: 16px;
-  font-family: inherit;
-}
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 7px;
+      border: 1px solid #35516d;
+      background: #07111f;
+      color: white;
+      font-size: 16px;
+      font-family: inherit;
+    }
 
     textarea {
       resize: vertical;
@@ -216,6 +221,7 @@ section {
       border-radius: 8px;
       overflow-wrap: anywhere;
     }
+
     #workspaceEditor {
       display: none;
       margin-top: 25px;
@@ -274,6 +280,7 @@ section {
   font-weight: bold;
   color: #38d9c2;
 }
+
 /* RESPONSIVE ANALYTICS CHARTS */
 
 .responsive-chart {
@@ -295,8 +302,6 @@ section {
 
 @media (max-width: 650px) {
 
-  /* MOBILE NAVIGATION */
-
   header {
     padding: 16px 5%;
     flex-direction: column;
@@ -316,8 +321,6 @@ section {
     font-size: 14px;
   }
 
-  /* MOBILE SECTIONS */
-
   .hero {
     padding: 55px 5%;
   }
@@ -326,14 +329,10 @@ section {
     padding: 40px 5%;
   }
 
-  /* MOBILE ANALYTICS CHARTS */
-
   .responsive-chart {
     height: 260px;
     padding: 10px;
   }
-
-  /* MOBILE SUMMARY CARDS */
 
   .historical-summary-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -359,17 +358,23 @@ section {
   visibility: visible !important;
 }
 
-
 /* STREZLESS AI ECOSYSTEM LAYER */
+
 .ecosystem-section {
   background: linear-gradient(180deg, #0a1929 0%, #07111f 100%);
 }
-.ecosystem-intro { max-width: 760px; margin-bottom: 28px; }
+
+.ecosystem-intro {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+
 .ecosystem-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
   gap: 18px;
 }
+
 .ecosystem-card {
   min-width: 0;
   padding: 23px;
@@ -380,7 +385,12 @@ section {
   flex-direction: column;
   gap: 11px;
 }
-.ecosystem-card p { color: #bdcbd9; font-size: 14px; }
+
+.ecosystem-card p {
+  color: #bdcbd9;
+  font-size: 14px;
+}
+
 .ecosystem-card .module-status {
   align-self: flex-start;
   display: inline-block;
@@ -390,11 +400,17 @@ section {
   color: #b9c9d9;
   font-size: 12px;
 }
+
 .ecosystem-card .module-status.current {
   border-color: #38d9c2;
   color: #38d9c2;
 }
-.ecosystem-card .module-link { margin-top: auto; padding-top: 5px; }
+
+.ecosystem-card .module-link {
+  margin-top: auto;
+  padding-top: 5px;
+}
+
 .ecosystem-note {
   margin-top: 22px;
   padding: 16px 18px;
@@ -403,21 +419,91 @@ section {
   color: #bdcbd9;
   border-radius: 8px;
 }
+
 @media (max-width: 650px) {
   nav { flex-wrap: wrap; }
   .ecosystem-card { padding: 18px; }
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  background: #38d9c2;
+  color: #07111f;
+  border-radius: 6px;
+  font-weight: bold;
+}
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 8px;
-      z-index: 1000;
-      padding: 10px 14px;
-      background: #38d9c2;
-      color: #07111f;
-      border-radius: 6px;
+.skip-link:focus { left: 8px; }
+
+:root {
+  color-scheme: dark;
+  --strez-bg: #07111f;
+  --strez-panel: #102239;
+  --strez-accent: #38d9c2;
+  --strez-border: #294761;
+  --strez-muted: #bdcbd9;
+}
+
+body { min-height: 100vh; }
+
+a, button, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--strez-accent);
+  outline-offset: 3px;
+}
+
+button:hover, .button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+button, .button {
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+}
+
+.section-heading { margin-bottom: 22px; }
+.section-heading h2 { line-height: 1.2; }
+
+.feature-card, .panel, .ecosystem-card, .business-item {
+  box-shadow: 0 10px 28px rgba(0,0,0,.14);
+}
+
+.panel { overflow: hidden; }
+.responsive-chart { min-width: 0; }
+.responsive-chart canvas { display: block; width: 100% !important; }
+.business-item button { margin-top: 10px; }
+#aiChatMessages { overflow-wrap: anywhere; }
+#aiChatMessages p, #aiChatMessages li { line-height: 1.6; }
+form button[type="submit"] { min-height: 44px; }
+.ecosystem-note { line-height: 1.7; }
+
+@media (max-width: 650px) {
+  header { position: relative; }
+  nav { row-gap: 10px; }
+  nav a { padding: 5px 2px; }
+  .hero h1 { font-size: clamp(32px, 10vw, 46px); }
+  .auth-grid { grid-template-columns: minmax(0, 1fr); }
+  .historical-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .responsive-chart { height: 250px; }
+  .panel { padding: 16px; }
+  .button, button { min-height: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* STREZLESS — HOMEPAGE ANIMATION EXPERIENCE */
+
       font-weight: bold;
     }
     .skip-link:focus { left: 8px; }
@@ -473,7 +559,6 @@ section {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
-
 
 /* =========================================
    STREZLESS — HOMEPAGE ANIMATION EXPERIENCE
@@ -810,807 +895,106 @@ body {
   }
 }
 
-
-  </style>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-
-<body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-
-<header>
-  <div class="logo">STREZLESS AI</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#ecosystem">Ecosystem</a>
-    <a href="#features">Features</a>
-    <a href="marketplace.html">Marketplace</a>
-    <a href="#account">My Account</a>
-    <a href="#contact-business">Discover Businesses</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
-
-<main id="main-content">
-
-  <section class="hero" id="home">
-    <div class="tag">THE FUTURE OF BUSINESS INTELLIGENCE</div>
-
-    <h1>Make Your Business <span>Smarter</span> With AI</h1>
-
-    <p>
-      Build intelligent business assistants, manage customer
-      conversations and simplify everyday tasks with STREZLESS AI.
-    </p>
-
-    <a href="#account" class="button">Create Your Account</a>
-    <a href="#features" class="button secondary">Explore Features</a>
-
-<a href="#contact-business" class="button secondary">Contact a Business</a>
-</section>
-
-  <!-- STREZLESS AI CONNECTED ECOSYSTEM HUB -->
-  <section id="ecosystem" class="ecosystem-section">
-    <div class="section-heading ecosystem-intro">
-      <div class="tag">ONE ACCOUNT • CONNECTED SERVICES</div>
-      <h2>One Ecosystem. Six Connected Possibilities.</h2>
-      <p>STREZLESS AI is being developed as one connected digital platform for people, entrepreneurs and businesses in Africa and around the world. Start with the services available today and explore the modules planned for the wider ecosystem.</p>
-    </div>
-
-    <div class="ecosystem-grid">
-      <article class="ecosystem-card">
-        <span class="module-status current">Core foundation</span>
-        <h3>🌐 STREZLESS Core</h3>
-        <p>Your central entry point for account access, business workspaces and the platform experience. The existing account and dashboard are the starting foundation for a unified ecosystem.</p>
-        <div class="module-link"><a class="button" href="#account">Open Account</a></div>
-      </article>
-
-      <article class="ecosystem-card">
-        <span class="module-status current">Marketplace page available</span>
-        <h3>🛍️ STREZLESS Marketplace</h3>
-        <p>Explore the STREZLESS Marketplace to discover products, connect with sellers, submit orders and manage marketplace activity.</p>
-        <div class="module-link"><a class="button" href="marketplace.html">Open Marketplace</a></div>
-      </article>
-
-      <article class="ecosystem-card">
-        <span class="module-status current">Existing features to expand</span>
-        <h3>🤖 STREZLESS Business AI</h3>
-        <p>Build business chatbots, organize customer enquiries and use the existing business dashboard and intelligence tools. More automation and integrations can be added in stages.</p>
-        <div class="module-link"><a class="button" href="#account">Go to Business AI</a></div>
-      </article>
-
-      <article class="ecosystem-card">
-        <span class="module-status">Expansion planned</span>
-        <h3>💳 STREZLESS Finance</h3>
-        <p>A planned finance area for payment connections, transaction history, currency tools and wallet services. Secure financial features will require verified providers and server-side controls.</p>
-        <div class="module-link"><a class="button secondary" href="finance.html">Explore the Vision</a></div>
-      </article>
-
-      <article class="ecosystem-card">
-        <span class="module-status">Expansion planned</span>
-        <h3>✈️ STREZLESS Travel</h3>
-        <p>A planned travel hub for discovering travel services, flight options, transport and useful destination or visa information through trusted providers.</p>
-        <div class="module-link"><a class="button secondary" href="#about">Explore the Vision</a></div>
-      </article>
-
-      <article class="ecosystem-card">
-        <span class="module-status">Expansion planned</span>
-        <h3>🎓 STREZLESS Education</h3>
-        <p>A planned learning space for digital skills, courses, practical resources and opportunities that help people develop their knowledge and careers.</p>
-        <div class="module-link"><a class="button secondary" href="education.html">Explore the Vision</a></div>
-      </article>
-    </div>
-
-    <div class="ecosystem-note">
-      <strong>Development transparency:</strong> Core account and Business AI capabilities are present in this codebase. Marketplace, Finance, Travel and Education are currently roadmap modules, not completed services. Payment processing, wallets, bookings, courses and other transactional features must be implemented and security-tested before launch.
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="section-heading">
-      <h2>One Platform. More Possibilities.</h2>
-      <p>Tools designed to help businesses grow.</p>
-    </div>
-
-    <div class="features">
-      <div class="feature-card">
-        <h3>🤖 Intelligent AI</h3>
-        <p>Build assistants for business questions and general conversations.</p>
-      </div>
-
-      <div class="feature-card">
-        <h3>⚡ Automation</h3>
-        <p>Simplify repetitive tasks and customer conversations.</p>
-      </div>
-
-      <div class="feature-card">
-        <h3>💬 Messaging</h3>
-        <p>Organize customer conversations in one place.</p>
-      </div>
-
-      <div class="feature-card">
-        <h3>📊 Business Dashboard</h3>
-        <p>Manage your business workspaces and activity.</p>
-      </div>
-
-      <div class="feature-card">
-        <h3>👥 Customer Management</h3>
-        <p>Keep customer information organized.</p>
-      </div>
-
-      <div class="feature-card">
-        <h3>🌍 Multi-Business Platform</h3>
-        <p>Manage separate businesses under your account.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="auth-area" id="account">
-
-    <div class="section-heading">
-      <h2>Your STREZLESS AI Account</h2>
-      <p>Create an account or sign in to access your business workspace.</p>
-    </div>
-
-    <div id="authForms" class="auth-grid">
-
-      <div class="panel">
-        <h2>Create Account</h2>
-
-        <form id="signupForm">
-          <label for="fullName">Full name</label>
-          <input id="fullName" type="text" autocomplete="name" required>
-
-          <label for="signupEmail">Email address</label>
-          <input id="signupEmail" type="email" autocomplete="email" required>
-
-          <label for="signupPassword">Password (at least 8 characters)</label>
-          <input
-            id="signupPassword"
-            type="password"
-            minlength="8"
-            autocomplete="new-password"
-            required
-          >
-
-          <button type="submit">Register</button>
-        </form>
-
-        <p id="signupMessage" class="message" aria-live="polite"></p>
-      </div>
-
-      <div class="panel">
-        <h2>Login</h2>
-
-        <form id="loginForm">
-          <label for="loginEmail">Email address</label>
-          <input id="loginEmail" type="email" autocomplete="email" required>
-
-          <label for="loginPassword">Password</label>
-          <input
-            id="loginPassword"
-            type="password"
-            autocomplete="current-password"
-            required
-          >
-
-          <button type="submit">Login</button>
-        </form>
-
-        <p id="loginMessage" class="message" aria-live="polite"></p>
-      </div>
-
-    </div>
-
-    <div id="dashboard" class="panel" style="max-width:900px;margin:auto;">
-
-      <h2>Your Business Dashboard</h2>
-      <p id="welcomeMessage"></p>
-
-      <button id="logoutButton" type="button">Logout</button>
-
-      <hr style="border-color:#35516d;margin:20px 0;">
-
-      <h2>Register a Business</h2>
-
-      <form id="businessForm">
-        <label for="businessName">Business name</label>
-        <input
-          id="businessName"
-          type="text"
-          maxlength="120"
-          required
-        >
-
-        <button type="submit">Add Business</button>
-      </form>
-
-      <p id="businessMessage" class="message" aria-live="polite"></p>
-
-      <h2 style="margin-top:25px;">Your Businesses</h2>
-      <div id="businessList">Loading your businesses...</div>
-
-  <p class="muted">
-    Monitor your business enquiries, customer activity and performance
-    across all your registered businesses.
-  </p>
-
-  <button id="loadBusinessIntelligence" type="button">
-    Load Business Intelligence
-  </button>
-
-  <p id="businessIntelligenceMessage"></p>
-
-<!-- BUSINESS INTELLIGENCE DATE FILTER -->
-
-<div style="margin-top:20px;">
-
-  <label for="businessDateRange">
-    Filter Enquiries by Date
-  </label>
-
-  <select
-    id="businessDateRange"
-    style="width:100%;padding:12px;margin-top:8px;"
-  >
-    <option value="all">All Time</option>
-    <option value="today">Today</option>
-    <option value="7">Last 7 Days</option>
-    <option value="30">Last 30 Days</option>
-  </select>
-
-</div>
-
-
-  <div id="businessIntelligenceContent">
-    Your business intelligence report will appear here.
-  </div>
-
-  <!-- BUSINESS INTELLIGENCE CHARTS -->
-
-  <div id="businessIntelligenceCharts" style="margin-top:30px;">
-
-    <hr style="border-color:#35516d;margin:20px 0;">
-
-    <h3>Business Intelligence Analytics</h3>
-
-    <div class="responsive-chart">
-      <h4>Enquiries by Status</h4>
-      <canvas id="businessStatusChart"></canvas>
-    </div>
-
-<div class="responsive-chart">
-      <h4>Business Performance</h4>
-      <canvas id="businessPerformanceChart"></canvas>
-    </div>
-
-    <div class="responsive-chart">
-      <h4>Enquiry Trends</h4>
-
-      <select
-        id="businessTrendPeriod"
-        style="width:100%;padding:12px;margin-bottom:15px;"
-      >
-        <option value="daily">Daily</option>
-        <option value="weekly">Weekly</option>
-        <option value="monthly">Monthly</option>
-      </select>
-
-      <canvas id="businessTrendChart"></canvas>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- STREZLESS AI INTELLIGENCE INSIGHTS -->
-
-<section id="businessIntelligenceInsights" style="margin-top:40px;">
-
-  <hr style="border-color:#35516d;margin:20px 0;">
-
-  <h2>STREZLESS AI Intelligence Insights</h2>
-
-  <p class="muted">
-    Get AI-powered analysis of your business enquiries,
-    performance and customer activity.
-  </p>
-
-  <button id="generateBusinessInsights" type="button">
-    Generate AI Insights
-  </button>
-
-  <p id="businessInsightsMessage"></p>
-
-  <div
-    id="businessInsightsContent"
-    style="margin-top:20px;"
-  >
-    Your AI business insights will appear here.
-  </div>
-
-</section>
-
-<!-- HISTORICAL CUSTOMER ENQUIRIES -->
-
-<div id="historicalEnquiries" style="margin-top:30px;">
-
-  <hr style="border-color:#35516d;margin:20px 0;">
-
-  <h2>Historical Customer Enquiries</h2>
-
-  <p class="muted">
-    View customer enquiries preserved from businesses that have been permanently deleted.
-  </p>
-
-  <button
-    id="loadHistoricalEnquiries"
-    type="button"
-  >
-    Load Historical Enquiries
-  </button>
-
-  <p id="historicalEnquiriesMessage"></p>
-
-  <div id="historicalEnquiriesList">
-    Your historical enquiries will appear here.
-</div>
-<!-- HISTORICAL ENQUIRY SUMMARY -->
-
-<div id="historicalEnquirySummary" style="margin-top:25px;">
-
-  <h3>Enquiry Summary</h3>
-
-<div class="historical-summary-cards">
-
-  <div class="summary-card">
-    <h4>Total Historical Enquiries</h4>
-    <p id="historicalTotal">0</p>
-  </div>
-
-  <div class="summary-card">
-    <h4>New</h4>
-    <p id="historicalNew">0</p>
-  </div>
-
-  <div class="summary-card">
-    <h4>Contacted</h4>
-    <p id="historicalContacted">0</p>
-  </div>
-
-  <div class="summary-card">
-    <h4>In Progress</h4>
-    <p id="historicalInProgress">0</p>
-  </div>
-
-  <div class="summary-card">
-    <h4>Completed</h4>
-    <p id="historicalCompleted">0</p>
-  </div>
-
-</div>
-
-  <h3>Enquiries by Business</h3>
-
-  <div id="historicalBusinessSummary">
-    Business summaries will appear here.
-  </div>
-<!-- HISTORICAL ENQUIRY ANALYTICS -->
-
-<h3>Enquiry Analytics</h3>
-
-<div class="responsive-chart">
-  <h4>Enquiries by Status</h4>
-  <canvas id="historicalStatusChart"></canvas>
-</div>
-
-<div class="responsive-chart">
-  <h4>Enquiry Trends Over Time</h4>
-
-<select id="historicalTrendPeriod" style="width:100%;padding:12px;margin-bottom:15px;">
-  <option value="daily">Daily</option>
-  <option value="weekly">Weekly</option>
-  <option value="monthly">Monthly</option>
-</select>
-
-<canvas id="historicalTrendChart"></canvas>
-</div>
-<div class="responsive-chart">
-  <h4>Enquiries by Business</h4>
-  <canvas id="historicalBusinessChart"></canvas>
-</div>
-</div>
-  </div>
-
-</div>
-      <div id="workspaceEditor">
-
-        <hr style="border-color:#35516d;margin:20px 0;">
-
-        <h2>Edit Business Workspace</h2>
-
-        <p class="muted">
-          Update the information belonging to the selected business.
-        </p>
-
-        <form id="workspaceForm">
-
-          <label for="editBusinessName">Business Name</label>
-          <input
-            id="editBusinessName"
-            type="text"
-            maxlength="120"
-            required
-          >
-
-          <label for="editDescription">Business Description</label>
-          <textarea
-            id="editDescription"
-            rows="4"
-            maxlength="2000"
-          ></textarea>
-
-          <label for="editPhone">Phone Number</label>
-          <input id="editPhone" type="tel">
-
-          <label for="editEmail">Business Email</label>
-          <input id="editEmail" type="email">
-
-          <label for="editWebsite">Website</label>
-          <input
-            id="editWebsite"
-            type="url"
-            placeholder="https://example.com"
-          >
-
-          <button type="submit" id="saveWorkspaceButton">
-            Save Business Changes
-          </button>
-
-          <button
-            type="button"
-            id="cancelWorkspace"
-            class="button secondary"
-          >
-            Cancel
-          </button>
-<hr style="margin:25px 0;border-color:#35516d;">
-
-<h3>Business Account Management</h3>
-
-<p class="muted">
-  Temporarily deactivate or reactivate this business.
-  Deactivation does not delete your business information.
-</p>
-
-<p id="businessAccountStatus"></p>
-
-<button
-  type="button"
-  id="toggleBusinessStatus"
-  class="button secondary"
->
-  Deactivate Business
-</button>
-<button
-  type="button"
-  id="deleteBusiness"
-  class="button secondary"
-  style="background:#b91c1c;color:white;margin-top:12px;"
->
-  Permanently Delete Business
-</button>
-        </form>
-
-        <p id="workspaceMessage" class="message" aria-live="polite"></p>
-
-        <!-- BUSINESS CHATBOT MANAGER -->
-
-        <div id="chatbotSection">
-
-          <hr style="border-color:#35516d;margin:25px 0;">
-
-          <h2>🤖 Your Business AI Chatbot</h2>
-
-          <p class="muted">
-            Create and customize the assistant for this business.
-            Each business has its own chatbot.
-          </p>
-
-          <p id="chatbotStatus" class="chatbot-status">
-            Chatbot settings not loaded
-          </p>
-
-          <form id="chatbotForm">
-
-            <label for="botName">Chatbot Name</label>
-            <input
-              id="botName"
-              type="text"
-              maxlength="100"
-              placeholder="Example: STREZLESS Travel Assistant"
-              required
-            >
-
-            <label for="botWelcome">Welcome Message</label>
-            <textarea
-              id="botWelcome"
-              rows="3"
-              maxlength="1000"
-              placeholder="Hello! How can I help you today?"
-            ></textarea>
-
-            <label for="botInformation">Business Knowledge</label>
-            <textarea
-              id="botInformation"
-              rows="7"
-              maxlength="10000"
-              placeholder="Describe your business, products, services, prices, opening hours and other important information."
-            ></textarea>
-
-<label for="botInstructions">Advanced AI Instructions</label>
-<textarea id="botInstructions" rows="7" maxlength="10000"
-  placeholder="Describe how your assistant should behave, its personality, responsibilities, rules and how it should communicate with customers."></textarea>
-
-            <label style="display:flex;align-items:center;gap:10px;">
-              <input
-                id="botActive"
-                type="checkbox"
-                checked
-              >
-              Activate this chatbot
-            </label>
-
-            <button type="submit" id="saveChatbotButton">
-              Save Chatbot
-            </button>
-
-          </form>
-
-          <p id="chatbotMessage" class="message" aria-live="polite"></p>
-
-
-<div id="aiChatPanel" style="margin-top:24px;padding:16px;border:1px solid #ccc;border-radius:12px;">
-  <h3>Test Your AI Chatbot</h3>
-
-<button type="button" id="newAIChatButton" style="background:#1d4ed8;color:white;padding:10px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:12px;">
-  + New Chat
-</button>
-
-  <p class="muted">Send a message to test your business AI assistant.</p>
-
-  <div id="aiChatMessages" aria-live="polite" style="min-height:120px;max-height:300px;overflow-y:auto;padding:10px;background:#f5f5f5;border-radius:8px;margin-bottom:12px;">
-    <p>Save and activate your chatbot to begin testing.</p>
-  </div>
-
-  <form id="aiChatForm">
-    <label for="aiChatInput">Your message</label>
-    <textarea id="aiChatInput" rows="3" maxlength="4000" placeholder="Type a message..." required></textarea>
-    <button type="submit" id="aiChatSendButton">Send Message</button>
-  </form>
-
-  <p id="aiChatStatus" class="message" aria-live="polite"></p>
-</div>
-
-        </div>
-<!-- UNIVERSAL BUSINESS CUSTOMER ENQUIRIES -->
-
-<div id="businessCustomerEnquiries" style="margin-top:30px;">
-
-  <hr style="border-color:#35516d;margin:25px 0;">
-
-  <h2>Customer Enquiries</h2>
-
-  <p class="muted">
-    View and manage enquiries submitted to this business.
-  </p>
-
-  <button type="button" id="loadBusinessEnquiries">
-    Load Customer Enquiries
-  </button>
-
-  <p id="businessEnquiriesMessage" class="message" aria-live="polite"></p>
-
-  <div id="businessEnquiriesList">
-    Select a business workspace to view its enquiries.
-  </div>
-
-</div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <section id="about">
-    <div class="section-heading">
-      <h2>Our Vision</h2>
-
-      <p>
-        We are building a connected digital ecosystem for businesses and individuals in Cameroon, across Africa and beyond — bringing business AI together with future marketplace, finance, travel and education services.
-      </p>
-    </div>
-  </section>
-<!-- PUBLIC CONTACT A BUSINESS SECTION -->
-
-<section id="contact-business">
-
-  <div class="section-heading">
-    <h2>Contact a Business</h2>
-
-    <p>
-      Discover businesses using STREZLESS AI and send them
-      your enquiry directly.
-    </p>
-  </div>
-
-  <form id="businessEnquiryForm">
-
-    <label for="publicBusinessSelect">Choose a Business *</label>
-
-    <select id="publicBusinessSelect" required>
-      <option value="">Loading businesses...</option>
-    </select>
-
-    <label for="publicCustomerName">Full Name *</label>
-
-    <input
-      type="text"
-      id="publicCustomerName"
-      maxlength="100"
-      required
-      placeholder="Enter your full name"
-    >
-
-    <label for="publicCustomerContact">WhatsApp Number or Email *</label>
-
-    <input
-      type="text"
-      id="publicCustomerContact"
-      maxlength="200"
-      required
-      placeholder="Enter your contact details"
-    >
-
-    <label for="publicServiceRequested">Service Needed *</label>
-
-    <input
-      type="text"
-      id="publicServiceRequested"
-      maxlength="150"
-      required
-      placeholder="What service do you need?"
-    >
-
-    <label for="publicProjectDescription">Describe Your Request *</label>
-
-    <textarea
-      id="publicProjectDescription"
-      rows="5"
-      maxlength="3000"
-      required
-      placeholder="Explain what you need..."
-    ></textarea>
-
-    <label for="publicProjectBudget">Your Budget (Optional)</label>
-
-    <input
-      type="text"
-      id="publicProjectBudget"
-      maxlength="100"
-      placeholder="Enter your estimated budget"
-    >
-
-    <label style="display:flex;align-items:center;gap:10px;">
-      <input
-        type="checkbox"
-        id="publicEnquiryConsent"
-        required
-      >
-      I agree to share my information with the selected business.
-    </label>
-
-    <div
-      class="cf-turnstile"
-      data-sitekey="0x4AAAAAAGM1M0164QW-fsbR"
-    ></div>
-
-    <button type="submit" id="publicEnquirySubmit">
-      Send Enquiry
-    </button>
-
-    <p
-      id="publicEnquiryMessage"
-      class="message"
-      aria-live="polite"
-    ></p>
-
-  </form>
-
-</section>
-<section id="customer-enquiry">
-  <div class="section-heading">
-    <h2>Tell Us About Your Project</h2>
-    <p>
-      Looking for AI solutions, website development or digital services?
-      Send us your enquiry and our team will get back to you.
-    </p>
-
-<form id="customerEnquiryForm">
-
-  <label for="customerName">Full Name *</label>
-  <input
-    type="text"
-    id="customerName"
-
-    name="customer_name"
-    maxlength="100"
-    required
-    placeholder="Enter your full name"
-  >
-
-  <label for="customerContact">WhatsApp Number or Email *</label>
-  <input
-    type="text"
-    id="customerContact"
-    name="customer_contact"
-    maxlength="200"
-    required
-    placeholder="Enter your WhatsApp number or email"
-  >
-
-  <label for="serviceRequested">Service Needed *</label>
-  <select id="serviceRequested" name="service_requested" required>
-    <option value="">Select a service</option>
-    <option value="AI Solutions">AI Solutions</option>
-    <option value="Website Development">Website Development</option>
-    <option value="App Development">App Development</option>
-    <option value="Digital Services">Digital Services</option>
-    <option value="Other">Other</option>
-  </select>
-
-  <label for="projectDescription">Tell Us About Your Project *</label>
-  <textarea
-    id="projectDescription"
-    name="project_description"
-    maxlength="3000"
-    rows="5"
-    required
-    placeholder="Describe what you need..."
-  ></textarea>
-
-  <label for="projectBudget">Estimated Budget (Optional)</label>
-  <input
-    type="text"
-    id="projectBudget"
-    name="project_budget"
-    maxlength="100"
-    placeholder="Your estimated budget"
-  >
-
-  <label>
-    <input type="checkbox" id="enquiryConsent" required>
-    I agree that Petitibraheem may use my details to respond to this enquiry.
-  </label>
-
-  <div
-    class="cf-turnstile"
-    data-sitekey="0x4AAAAAAGM1M0164QW-fsbR">
-  </div>
-
-  <button type="submit">Submit Enquiry</button>
-
-  <p id="enquiryMessage" aria-live="polite"></p>
-
-</form>
-  </div>
-</section>
-</main>
-
+/* =========================================
+   STREZLESS FUTURE-FACING HOMEPAGE DESIGN
+   Added without removing the existing page styles
+========================================= */
+.strez-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 76px;
+  padding: 14px clamp(20px, 6vw, 88px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(7, 17, 31, .88);
+  border-bottom: 1px solid rgba(56, 217, 194, .22);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.strez-logo { text-decoration: none; letter-spacing: .08em; white-space: nowrap; }
+.strez-logo span { color: #fff; }
+.strez-navigation { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 1.7vw, 25px); }
+.strez-navigation a { color: #d5e1ef; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.strez-navigation a:hover { color: #38d9c2; }
+.strez-menu-toggle { display: none; }
+
+.strez-hero {
+  min-height: min(790px, calc(100vh - 76px));
+  padding: clamp(65px, 8vw, 110px) clamp(22px, 7vw, 110px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 70px);
+  text-align: left;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(18, 113, 132, .22), transparent 38%),
+    radial-gradient(ellipse at 12% 12%, rgba(56, 217, 194, .13), transparent 34%),
+    linear-gradient(135deg, #07111f 0%, #0a1b2c 54%, #07111f 100%);
+}
+.strez-hero::before, .strez-hero::after { z-index: -1; }
+.strez-hero-grid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .32;
+  background-image: linear-gradient(rgba(56,217,194,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56,217,194,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
+}
+.strez-orbit { position: absolute; z-index: -1; width: 540px; height: 540px; border: 1px solid rgba(56,217,194,.13); border-radius: 50%; pointer-events: none; }
+.strez-orbit-one { right: 4%; top: 5%; animation: strezOrbit 34s linear infinite; }
+.strez-orbit-two { right: 1%; top: 9%; width: 460px; height: 460px; border-style: dashed; animation: strezOrbit 48s linear infinite reverse; }
+.strez-hero-content { position: relative; z-index: 3; max-width: 690px; }
+.strez-hero-tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 25px; background: rgba(56,217,194,.06); letter-spacing: .08em; }
+.strez-live-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #38d9c2; box-shadow: 0 0 14px #38d9c2; animation: strezPulse 1.8s ease-in-out infinite; }
+.strez-hero h1 { max-width: 700px; font-size: clamp(42px, 6.1vw, 76px); line-height: 1.04; letter-spacing: -.045em; }
+.strez-hero h1 span { color: #38d9c2; text-shadow: 0 0 28px rgba(56,217,194,.24); }
+.strez-hero-content > p { max-width: 590px; margin: 25px 0 26px; color: #b9c9d9; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.8; }
+.strez-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.strez-primary-button { padding: 14px 23px; box-shadow: 0 8px 28px rgba(56,217,194,.2); }
+.strez-secondary-button { padding: 13px 22px; }
+.strez-contact-link { display: inline-block; margin-top: 17px; color: #c7d7e5; text-decoration: none; font-size: 14px; }
+.strez-contact-link span { color: #38d9c2; padding-left: 5px; }
+.strez-hero-stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 48px); margin-top: 42px; padding-top: 22px; border-top: 1px solid rgba(155,190,210,.17); }
+.strez-hero-stats div { display: flex; flex-direction: column; gap: 2px; }
+.strez-hero-stats strong { color: #38d9c2; font-size: 23px; line-height: 1.2; }
+.strez-hero-stats span { color: #8fa5b9; font-size: 12px; }
+
+.strez-visual { position: relative; z-index: 2; min-height: 480px; display: grid; place-items: center; }
+.strez-globe { position: relative; width: min(34vw, 410px); min-width: 270px; aspect-ratio: 1; padding: 13px; border-radius: 50%; background: linear-gradient(145deg, rgba(56,217,194,.55), rgba(23,75,113,.08) 42%, rgba(56,217,194,.3)); box-shadow: 0 0 55px rgba(56,217,194,.18), inset 0 0 35px rgba(56,217,194,.18); animation: strezFloat 7s ease-in-out infinite; }
+.strez-globe-inner { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; border: 1px solid rgba(132,238,224,.42); background: radial-gradient(circle at 35% 30%, rgba(40,135,151,.45), rgba(6,24,43,.96) 68%); box-shadow: inset -28px -12px 55px rgba(0,0,0,.55), inset 10px 8px 35px rgba(56,217,194,.16); }
+.strez-globe-inner::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background-image: radial-gradient(rgba(112,235,221,.8) 1px, transparent 1.7px); background-size: 17px 17px; opacity: .32; }
+.strez-globe-latitude, .strez-globe-longitude { position: absolute; inset: 17% 3%; border: 1px solid rgba(56,217,194,.35); border-radius: 50%; }
+.strez-globe-latitude { transform: rotate(-22deg) scaleY(.48); }
+.strez-globe-longitude { inset: 3% 25%; transform: rotate(24deg) scaleX(.7); }
+.strez-africa { position: absolute; left: 39%; top: 25%; width: 29%; height: 52%; display: grid; place-items: center; color: rgba(56,217,194,.95); font-size: clamp(9px, 1vw, 13px); font-weight: 800; letter-spacing: .08em; background: linear-gradient(145deg, rgba(56,217,194,.32), rgba(26,116,130,.12)); clip-path: polygon(34% 0,65% 5%,77% 20%,92% 28%,78% 43%,75% 58%,62% 74%,53% 100%,42% 84%,34% 67%,23% 55%,17% 38%,4% 26%,18% 14%); filter: drop-shadow(0 0 10px rgba(56,217,194,.6)); }
+.strez-globe-glow { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(110deg, transparent 35%, rgba(95,239,221,.16) 48%, transparent 62%); animation: strezSweep 6s ease-in-out infinite; }
+.strez-ai-core { position: absolute; top: 40%; left: 43%; width: 105px; height: 105px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, rgba(56,217,194,.2), rgba(7,17,31,.88) 68%); border: 1px solid rgba(56,217,194,.65); box-shadow: 0 0 38px rgba(56,217,194,.3); }
+.strez-ai-ring { position: absolute; inset: -13px; border: 1px dashed rgba(56,217,194,.65); border-radius: 50%; animation: strezOrbit 12s linear infinite; }
+.strez-ai-symbol { color: #7ff9e7; font-size: 52px; text-shadow: 0 0 22px #38d9c2; }
+
+.strez-floating-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+  padding: 12px 15px;
+  border: 1px solid rgba(91,226,210,.3);
+  border-radius: 13px;
+  background: rgba(8,27,44,.82);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3), 0 0 22px rgba(56,217,194,.08);
+  backdrop-filter: blur(12px);
+  animation: strezFloat 6s ease-in-out infinite;
+}
+.strez-floating-card > span { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: rgba(56,217,194,.12); color: #38d9c2; font-size: 21px; }
+.strez-floating-card strong, .strez-floating-card small { display: block; }
+.strez-floating-card strong { color: #effffc; font-size: 12px; }
+.strez-floating-card small { color: #9db2c4; font-size: 10px; }
 <footer>
   <p>© <span id="year"></span> STREZLESS AI. All rights reserved.</p>
   <p>Building smarter business experiences.</p>
