@@ -731,6 +731,85 @@ footer {
   }
 }
 
+/* =========================================
+   STREZLESS — ADVANCED ANIMATED BACKGROUND
+========================================= */
+
+body {
+  background-image:
+    linear-gradient(rgba(56, 217, 194, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 217, 194, 0.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 15% 15%, rgba(0, 160, 180, 0.17), transparent 42%),
+    radial-gradient(ellipse at 85% 35%, rgba(40, 80, 180, 0.16), transparent 45%),
+    radial-gradient(ellipse at 50% 90%, rgba(56, 217, 194, 0.10), transparent 45%);
+
+  background-size:
+    55px 55px,
+    55px 55px,
+    160% 160%,
+    180% 180%,
+    160% 160%;
+
+  background-position:
+    0 0,
+    0 0,
+    0% 0%,
+    100% 0%,
+    50% 100%;
+
+  background-attachment: fixed;
+  animation: strezBackgroundFlow 25s ease-in-out infinite alternate;
+}
+
+@keyframes strezBackgroundFlow {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0% 0%,
+      100% 0%,
+      50% 100%;
+  }
+
+  50% {
+    background-position:
+      25px 20px,
+      20px 25px,
+      100% 50%,
+      0% 70%,
+      30% 20%;
+  }
+
+  100% {
+    background-position:
+      0 0,
+      0 0,
+      30% 100%,
+      70% 0%,
+      100% 50%;
+  }
+}
+
+/* Extra ambient light around the hero */
+.hero {
+  background: transparent;
+}
+
+/* Keep animations comfortable on smaller devices */
+@media (max-width: 650px) {
+  body {
+    background-attachment: scroll;
+    animation-duration: 35s;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none !important;
+  }
+}
+
 
   </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -4242,5 +4321,125 @@ if (generateBusinessInsightsButton) {
   });
 })();
 </script>
+
+<script>
+/* =========================================
+   STREZLESS — FLOATING DIGITAL PARTICLES
+========================================= */
+(function () {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.id = "strezless-particles";
+
+  Object.assign(canvas.style, {
+    position: "fixed",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none",
+    zIndex: "0",
+    opacity: "0.55"
+  });
+
+  document.body.prepend(canvas);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+
+  let width, height, particles = [];
+  let animationFrame;
+  let running = true;
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const count = Math.min(
+      65,
+      Math.max(25, Math.floor(width / 18))
+    );
+
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.8 + 0.5,
+      speed: Math.random() * 0.35 + 0.12,
+      drift: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random() * 0.55 + 0.2
+    }));
+  }
+
+  function draw() {
+    if (!running) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p, i) => {
+      p.y -= p.speed;
+      p.x += p.drift;
+
+      if (p.y < -10) {
+        p.y = height + 10;
+        p.x = Math.random() * width;
+      }
+
+      if (p.x < -10) p.x = width + 10;
+      if (p.x > width + 10) p.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(56, 217, 194, ${p.alpha})`;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const other = particles[j];
+        const dx = p.x - other.x;
+        const dy = p.y - other.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 105) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(other.x, other.y);
+          ctx.strokeStyle =
+            `rgba(56, 217, 194, ${0.10 * (1 - distance / 105)})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    });
+
+    animationFrame = requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+
+  window.addEventListener("resize", resize);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      running = false;
+      cancelAnimationFrame(animationFrame);
+    } else if (!running) {
+      running = true;
+      draw();
+    }
+  });
+})();
+</script>
+
+
 </body>
 </html>
