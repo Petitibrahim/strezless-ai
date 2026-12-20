@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="STREZLESS Finance — A planned platform connecting users and businesses to supported banks, mobile-money operators and trusted payment providers across Africa." />
+  <meta name="theme-color" content="#07111f" />
+  <title>STREZLESS Finance — Your Payments, Connected</title>
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #121e2e;
+      --surface-2: #18283a;
+      --text: #f3f6fc;
+      --muted: #a8b3c7;
+      --accent: #38d9c2;
+      --accent-2: #38d9c2;
+      --border: rgba(255, 255, 255, 0.1);
+      --badge-bg: rgba(250, 204, 21, 0.14);
+      --badge-text: #fde047;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(7, 17, 31, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+    }
+
+    .brand a {
+      text-decoration: none;
+    }
+
+    .brand a:hover {
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 72ch;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 217, 194, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .flow-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .phases {
+      display: grid;
+      gap: 14px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .phase-tag {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .phase h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .phase p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .notice {
+      background: rgba(56, 217, 194, 0.07);
+      border: 1px solid rgba(56, 217, 194, 0.3);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .notice strong {
+      color: var(--text);
+    }
+
+    .notice p + p {
+      margin-top: 10px;
+    }
+
+    .closing {
+      padding-bottom: 48px;
+    }
+
+    .closing h2 {
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .phase {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .flow {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .flow-step {
+        text-align: center;
+      }
+
+      .flow-arrow {
+        text-align: center;
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html">STREZLESS Finance</a>
+      </div>
+
+      <span class="badge" aria-label="Status: Expansion Planned">
+        Expansion Planned
+      </span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+
+        <span class="badge">Expansion Planned</span>
+
+        <h1>STREZLESS Finance — Your Payments, Connected.</h1>
+
+        <p>
+          STREZLESS Finance is a planned payment-integration platform
+          designed to connect users and businesses to supported banks,
+          mobile-money operators, and trusted payment providers.
+
+          Our goal is to make digital payments, business transactions,
+          and financial access simpler across Africa.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CONNECTIONS -->
+    <section aria-labelledby="connections-heading">
+      <div class="container">
+
+        <h2 id="connections-heading">
+          What We Plan to Connect
+        </h2>
+
+        <div class="grid" id="connections-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section aria-labelledby="how-it-works-heading">
+      <div class="container">
+
+        <h2 id="how-it-works-heading">
+          How It Works
+        </h2>
+
+        <div class="flow" role="list">
+
+          <div class="flow-step" role="listitem">
+            STREZLESS Platform
+          </div>
+
+          <span class="flow-arrow" aria-hidden="true">→</span>
+
+          <div class="flow-step" role="listitem">
+            User Chooses Payment Method
+          </div>
+
+          <span class="flow-arrow" aria-hidden="true">→</span>
+
+          <div class="flow-step" role="listitem">
+            Licensed Payment Provider
+          </div>
+
+          <span class="flow-arrow" aria-hidden="true">→</span>
+
+          <div class="flow-step" role="listitem">
+            Mobile Money / Banks / Cards
+          </div>
+
+        </div>
+
+        <p class="section-description">
+          STREZLESS is not a bank and does not intend to hold customer
+          bank deposits or independently provide regulated payment
+          services. Licensed and approved providers will handle
+          payment processing and settlement, while STREZLESS supplies
+          the user interface and integrations.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section aria-labelledby="phases-heading">
+      <div class="container">
+
+        <h2 id="phases-heading">
+          Payment Integration Roadmap
+        </h2>
+
+        <div class="phases" id="phases-list"></div>
+
+      </div>
+    </section>
+
+    <!-- DISCLOSURE -->
+    <section aria-labelledby="disclosure-heading">
+      <div class="container">
+
+        <div class="notice">
+
+          <strong id="disclosure-heading">
+            Important Disclosure
+          </strong>
+
+          <p>
+            Provider availability, API access, fees, regulatory
+            requirements, and country coverage must be verified
+            before any integration is launched.
+          </p>
+
+          <p>
+            STREZLESS Finance does not currently offer payment
+            processing, deposits, withdrawals, bank accounts,
+            or stored-value wallets.
+          </p>
+
+          <p>
+            Do not submit payment credentials or transfer money
+            through this page. Finance remains labelled
+            <strong>Expansion Planned</strong> until integrations
+            are implemented, secured, and tested.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+      <div class="container">
+
+        <h2>One Platform. Connected Possibilities.</h2>
+
+        <p class="section-description">
+          Our ambition is to make it easier for African users and
+          businesses to access the payment services they already
+          trust, through one connected digital ecosystem.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <strong>Our Guiding Principle</strong>
+
+      <p>
+        STREZLESS won't become a bank. It will connect people
+        and businesses to the financial services they already use.
+      </p>
+
+      <p style="margin-top: 12px;">
+        <a href="index.html" style="color: var(--accent); text-decoration: none;">
+          ← Back to STREZLESS
+        </a>
+      </p>
+
+      <p style="margin-top: 12px;">
+        © <span id="current-year"></span> STREZLESS.
+        All rights reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    const connections = [
+      {
+        title: "Mobile Money",
+        desc: "Explore connections to MTN MoMo, Orange Money, and other supported mobile-money operators."
+      },
+      {
+        title: "Banking Connections",
+        desc: "Payment connections through participating banks and licensed providers, subject to available services and approved integrations."
+      },
+      {
+        title: "Card Payments",
+        desc: "Explore Visa and Mastercard payment acceptance through licensed payment gateways."
+      },
+      {
+        title: "International Payments",
+        desc: "Explore supported cross-border payment providers to simplify transactions between countries."
+      },
+      {
+        title: "Currency Tools",
+        desc: "Access currency information and conversion tools to help users understand different currencies."
+      },
+      {
+        title: "Transaction Records",
+        desc: "A unified view of supported transactions made through STREZLESS integrations."
+      }
+    ];
+
+    const phases = [
+      {
+        tag: "Phase 1",
+        title: "Cameroon",
+        desc: "Research and explore MTN Mobile Money and Orange Money integrations through suitable licensed payment providers."
+      },
+      {
+        tag: "Phase 2",
+        title: "Business Payments",
+        desc: "Enable supported payment options for STREZLESS businesses, service providers, and marketplace sellers."
+      },
+      {
+        tag: "Phase 3",
+        title: "Banking and Card Connections",
+        desc: "Explore participating banks, card payments, and approved financial-service integrations."
+      },
+      {
+        tag: "Phase 4",
+        title: "African Expansion",
+        desc: "Extend supported payment connections to other African countries based on provider availability and regulatory requirements."
+      }
+    ];
+
+    const gridEl = document.getElementById("connections-grid");
+
+    connections.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = item.desc;
+
+      card.appendChild(heading);
+      card.appendChild(paragraph);
+      gridEl.appendChild(card);
+    });
+
+    const phasesEl = document.getElementById("phases-list");
+
+    phases.forEach((phase) => {
+      const row = document.createElement("article");
+      row.className = "phase";
+
+      const tag = document.createElement("div");
+      tag.className = "phase-tag";
+      tag.textContent = phase.tag;
+
+      const content = document.createElement("div");
+
+      const heading = document.createElement("h3");
+      heading.textContent = phase.title;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = phase.desc;
+
+      content.appendChild(heading);
+      content.appendChild(paragraph);
+
+      row.appendChild(tag);
+      row.appendChild(content);
+
+      phasesEl.appendChild(row);
+    });
+
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
