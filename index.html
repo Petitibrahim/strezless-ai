@@ -146,7 +146,6 @@
         radial-gradient(ellipse at 50% 100%, rgba(0, 212, 255, 0.34), transparent 32%),
         linear-gradient(180deg, #020c1c 0%, #03152c 55%, #021024 100%);
     }
-    /* Subtle glowing network lines */
     .strez-hero::before {
       content: "";
       position: absolute;
@@ -163,7 +162,6 @@
         linear-gradient(55deg, transparent 48%, rgba(27, 231, 231, 0.14) 50%, transparent 52%);
       background-size: 260px 220px, 310px 260px, 280px 240px, 300px 220px, 260px 260px, 240px 240px;
     }
-    /* Bottom glowing planet horizon arc */
     .strez-horizon {
       position: absolute;
       bottom: -240px;
@@ -442,8 +440,20 @@
       50% { transform: translateY(-10px); }
     }
 
+    /* Scroll Reveal */
+    .strez-reveal { opacity: 1; transform: none; }
+    .strez-motion-ready .strez-reveal:not(.strez-visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .strez-motion-ready .strez-reveal.strez-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
     /* ============ EXISTING SECTIONS & DASHBOARD ============ */
-    section { width: 100%; max-width: 100%; padding: 65px 7%; }
+    section { width: 100%; max-width: 100%; padding: 65px 7%; position: relative; z-index: 3; }
     .section-heading { margin-bottom: 22px; }
     .section-heading h2 { line-height: 1.2; color: #38d9c2; }
     .section-heading p { color: #bdcbd9; margin-top: 10px; }
@@ -618,6 +628,8 @@
       line-height: 1.7;
     }
     footer {
+      position: relative;
+      z-index: 3;
       padding: 25px 7%;
       text-align: center;
       background: #030c1a;
@@ -657,6 +669,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .strez-motion-ready .strez-reveal:not(.strez-visible) { opacity: 1; transform: none; }
     }
   </style>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -674,7 +687,7 @@
       </div>
     </a>
 
-    <nav class="strez-nav">
+    <nav class="strez-nav" aria-label="Primary navigation">
       <a href="#home" class="active">🏠 Home</a>
       <a href="#features">★ Features</a>
       <a href="marketplace.html">🛒 Marketplace</a>
@@ -682,7 +695,7 @@
       <a href="#about">ⓘ About</a>
     </nav>
 
-    <button type="button" class="strez-lang-pill">🌐 EN ⌄</button>
+    <button type="button" id="langToggle" class="strez-lang-pill" aria-label="Switch language">🌐 EN ⌄</button>
   </header>
 
   <main id="main-content">
@@ -709,11 +722,11 @@
       <!-- Center Headline & CTAs -->
       <div class="strez-hero-center">
         <h1 class="strez-hero-title">STREZ<span>LESS</span></h1>
-        <p class="strez-hero-subtitle">Technology, AI &amp; Digital Solutions<br>for Africa</p>
-        <p class="strez-hero-tagline">Learn &nbsp;•&nbsp; Build &nbsp;•&nbsp; Grow &nbsp;•&nbsp; Without Borders</p>
+        <p id="heroSubtitle" class="strez-hero-subtitle">Technology, AI &amp; Digital Solutions<br>for Africa</p>
+        <p id="heroTagline" class="strez-hero-tagline">Learn &nbsp;•&nbsp; Build &nbsp;•&nbsp; Grow &nbsp;•&nbsp; Without Borders</p>
         <div class="strez-hero-buttons">
-          <a href="#account" class="strez-btn-primary">🚀 Get Started ›</a>
-          <a href="#ecosystem" class="strez-btn-secondary">▶ Watch Demo</a>
+          <a href="#account" id="heroPrimaryCta" class="strez-btn-primary">🚀 Get Started ›</a>
+          <a href="#ecosystem" id="heroSecondaryCta" class="strez-btn-secondary">▶ Watch Demo</a>
         </div>
       </div>
 
@@ -1106,19 +1119,14 @@
   </footer>
 
 <script type="module">
-
   import { createClient } from
     "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
   // SUPABASE PROJECT SETTINGS
-  const SUPABASE_URL =
-    "https://irmeakzndaszehoowecf.supabase.co";
-
+  const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
   // Add your Supabase public Publishable/anon key here when ready.
   // Never place a service-role or secret key in this browser file.
-  const SUPABASE_PUBLISHABLE_KEY =
-    "XXXX";
-
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 
   const supabase = SUPABASE_PUBLISHABLE_KEY
     ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
@@ -1152,39 +1160,30 @@
 
   function showDashboard(user) {
     currentUser = user;
-
     $("authForms").style.display = "none";
     $("dashboard").style.display = "block";
-
-    $("welcomeMessage").textContent =
-      "Signed in as: " + user.email;
-
+    $("welcomeMessage").textContent = "Signed in as: " + user.email;
     loadBusinesses();
   }
 
   function showAuthForms() {
     currentUser = null;
     selectedBusinessId = null;
-
     $("authForms").style.display = "grid";
     $("dashboard").style.display = "none";
-
     $("businessList").textContent = "";
     $("workspaceEditor").style.display = "none";
     $("chatbotSection").style.display = "none";
-
     $("workspaceForm").reset();
     $("chatbotForm").reset();
   }
 
   // CREATE ACCOUNT
-
   $("signupForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!requireSupabase("signupMessage")) return;
 
     showMessage("signupMessage", "Creating your account...");
-
     const fullName = $("fullName").value.trim();
     const email = $("signupEmail").value.trim();
     const password = $("signupPassword").value;
@@ -1204,72 +1203,52 @@
     }
 
     if (data.session) {
-      showMessage(
-        "signupMessage",
-        "Account created. You are signed in."
-      );
-
+      showMessage("signupMessage", "Account created. You are signed in.");
       showDashboard(data.user);
     } else {
-      showMessage(
-        "signupMessage",
-        "Registration received. Check your email and click the verification link before logging in."
-      );
+      showMessage("signupMessage", "Registration received. Check your email and click the verification link before logging in.");
     }
-
     $("signupForm").reset();
   });
 
   // LOGIN
-
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!requireSupabase("loginMessage")) return;
 
     showMessage("loginMessage", "Signing in...");
-
     const email = $("loginEmail").value.trim();
     const password = $("loginPassword").value;
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
-
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       showMessage("loginMessage", error.message, true);
       return;
     }
 
     showMessage("loginMessage", "Login successful.");
-
     showDashboard(data.user);
     $("loginForm").reset();
   });
 
   // LOGOUT
-
   $("logoutButton").addEventListener("click", async () => {
     if (!requireSupabase("businessMessage")) return;
     const { error } = await supabase.auth.signOut();
-
     if (error) {
       showMessage("businessMessage", error.message, true);
       return;
     }
-
     showAuthForms();
     showMessage("loginMessage", "You have logged out.");
   });
 
   // LOAD BUSINESSES
-
   async function loadBusinesses() {
     if (!requireSupabase("businessMessage")) return;
     if (!currentUser) return;
 
-    $("businessList").textContent =
-      "Loading your businesses...";
+    $("businessList").textContent = "Loading your businesses...";
 
     const { data, error } = await supabase
       .from("businesses")
@@ -1278,16 +1257,14 @@
       .order("created_at", { ascending: false });
 
     if (error) {
-      $("businessList").textContent =
-        "Could not load businesses: " + error.message;
+      $("businessList").textContent = "Could not load businesses: " + error.message;
       return;
     }
 
     $("businessList").replaceChildren();
 
     if (!data || data.length === 0) {
-      $("businessList").textContent =
-        "You have not registered a business yet.";
+      $("businessList").textContent = "You have not registered a business yet.";
       return;
     }
 
@@ -1297,985 +1274,595 @@
 
       const name = document.createElement("strong");
       name.textContent = business.business_name;
-const businessStatus = document.createElement("p");
 
-businessStatus.textContent =
-  business.is_active ? "Status: Active" : "Status: Deactivated";
+      const businessStatus = document.createElement("p");
+      businessStatus.textContent = business.is_active ? "Status: Active" : "Status: Deactivated";
+
       const openButton = document.createElement("button");
       openButton.type = "button";
       openButton.textContent = "Open Workspace";
 
       openButton.addEventListener("click", async () => {
         selectedBusinessId = business.id;
-
-        $("editBusinessName").value =
-          business.business_name || "";
-
-        $("editDescription").value =
-          business.description || "";
-
-        $("editPhone").value =
-          business.phone || "";
-
-        $("editEmail").value =
-          business.email || "";
-
-        $("editWebsite").value =
-          business.website || "";
+        $("editBusinessName").value = business.business_name || "";
+        $("editDescription").value = business.description || "";
+        $("editPhone").value = business.phone || "";
+        $("editEmail").value = business.email || "";
+        $("editWebsite").value = business.website || "";
 
         $("workspaceEditor").style.display = "block";
         $("chatbotSection").style.display = "block";
 
-        showMessage(
-          "workspaceMessage",
-          "Editing: " + business.business_name
-        );
+        showMessage("workspaceMessage", "Editing: " + business.business_name);
+        $("workspaceEditor").scrollIntoView({ behavior: "smooth", block: "start" });
 
-        $("workspaceEditor").scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-$("businessAccountStatus").textContent =
-  business.is_active
-    ? "Business is currently active."
-    : "Business is currently deactivated.";
+        $("businessAccountStatus").textContent = business.is_active
+          ? "Business is currently active."
+          : "Business is currently deactivated.";
 
-$("toggleBusinessStatus").textContent =
-  business.is_active
-    ? "Deactivate Business"
-    : "Reactivate Business";
+        $("toggleBusinessStatus").textContent = business.is_active
+          ? "Deactivate Business"
+          : "Reactivate Business";
+
         await loadChatbot(business);
       });
 
       item.appendChild(name);
-item.appendChild(businessStatus);
-item.appendChild(document.createElement("br"));
-item.appendChild(openButton);
-
+      item.appendChild(businessStatus);
+      item.appendChild(openButton);
       $("businessList").appendChild(item);
     });
   }
-// DEACTIVATE OR REACTIVATE BUSINESS
 
-$("toggleBusinessStatus").addEventListener("click", async () => {
-  if (!requireSupabase("workspaceMessage")) return;
-
-  if (!selectedBusinessId || !currentUser) {
-    showMessage("workspaceMessage", "Please select a business.", true);
-    return;
-  }
-
-  const button = $("toggleBusinessStatus");
-  const newStatus = button.textContent.trim() === "Deactivate Business"
-    ? false
-    : true;
-
-  button.disabled = true;
-  button.textContent = "Updating...";
-
-  try {
-    const { data, error } = await supabase
-      .from("businesses")
-      .update({ is_active: newStatus })
-      .eq("id", selectedBusinessId)
-      .eq("owner_id", currentUser.id)
-      .select("id, is_active")
-      .maybeSingle();
-
-    if (error) {
-      showMessage("workspaceMessage", error.message, true);
+  // DEACTIVATE OR REACTIVATE BUSINESS
+  $("toggleBusinessStatus").addEventListener("click", async () => {
+    if (!requireSupabase("workspaceMessage")) return;
+    if (!selectedBusinessId || !currentUser) {
+      showMessage("workspaceMessage", "Please select a business.", true);
       return;
     }
 
-    if (!data) {
-      showMessage("workspaceMessage", "Business status was not updated.", true);
+    const button = $("toggleBusinessStatus");
+    const newStatus = button.textContent.trim() !== "Deactivate Business";
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+      const { data, error } = await supabase
+        .from("businesses")
+        .update({ is_active: newStatus })
+        .eq("id", selectedBusinessId)
+        .eq("owner_id", currentUser.id)
+        .select("id, is_active")
+        .maybeSingle();
+
+      if (error) {
+        showMessage("workspaceMessage", error.message, true);
+        return;
+      }
+      if (!data) {
+        showMessage("workspaceMessage", "Business status was not updated.", true);
+        return;
+      }
+
+      $("businessAccountStatus").textContent = data.is_active
+        ? "Business is currently active."
+        : "Business is currently deactivated.";
+
+      button.textContent = data.is_active ? "Deactivate Business" : "Reactivate Business";
+      showMessage("workspaceMessage", data.is_active ? "Business reactivated successfully!" : "Business deactivated successfully!");
+      await loadBusinesses();
+    } catch (error) {
+      showMessage("workspaceMessage", "Unexpected error: " + error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // PERMANENTLY DELETE BUSINESS
+  $("deleteBusiness").addEventListener("click", async () => {
+    if (!requireSupabase("workspaceMessage")) return;
+    if (!selectedBusinessId || !currentUser) {
+      showMessage("workspaceMessage", "Please select a business first.", true);
       return;
     }
 
-    $("businessAccountStatus").textContent = data.is_active
-      ? "Business is currently active."
-      : "Business is currently deactivated.";
-
-    button.textContent = data.is_active
-      ? "Deactivate Business"
-      : "Reactivate Business";
-
-    showMessage(
-      "workspaceMessage",
-
-      data.is_active
-        ? "Business reactivated successfully!"
-        : "Business deactivated successfully!"
+    const confirmed = window.confirm(
+      "WARNING: You are about to permanently delete this business.\n\n" +
+      "Its chatbot will also be deleted.\n\n" +
+      "Existing customer enquiries will be preserved, but disconnected from this business.\n\n" +
+      "This action cannot be undone.\n\n" +
+      "Do you really want to continue?"
     );
+    if (!confirmed) return;
 
-    await loadBusinesses();
+    const button = $("deleteBusiness");
+    button.disabled = true;
+    button.textContent = "Deleting Business...";
 
-  } catch (error) {
-    showMessage(
-      "workspaceMessage",
-      "Unexpected error: " + error.message,
-      true
-    );
-  } finally {
-    button.disabled = false;
-  }
-});
-// PERMANENTLY DELETE BUSINESS
-
-$("deleteBusiness").addEventListener("click", async () => {
-  if (!requireSupabase("workspaceMessage")) return;
-
-  if (!selectedBusinessId || !currentUser) {
-    showMessage("workspaceMessage", "Please select a business first.", true);
-    return;
-  }
-
-  const confirmed = window.confirm(
-    "WARNING: You are about to permanently delete this business.\n\n" +
-    "Its chatbot will also be deleted.\n\n" +
-    "Existing customer enquiries will be preserved, but disconnected from this business.\n\n" +
-    "This action cannot be undone.\n\n" +
-    "Do you really want to continue?"
-  );
-
-  if (!confirmed) return;
-
-  const button = $("deleteBusiness");
-
-  button.disabled = true;
-  button.textContent = "Deleting Business...";
-
-  try {
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
-
-    if (sessionError || !sessionData.session) {
-      throw new Error("Your login session has expired. Please log in again.");
-    }
-
-    const response = await fetch("/api/delete-business", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${sessionData.session.access_token}`
-      },
-      body: JSON.stringify({
-        business_id: selectedBusinessId
-      })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Business deletion failed.");
-    }
-
-    selectedBusinessId = null;
-
-    $("workspaceEditor").style.display = "none";
-    $("chatbotSection").style.display = "none";
-
-    $("workspaceForm").reset();
-    $("chatbotForm").reset();
-
-    $("businessAccountStatus").textContent = "";
-
-    showMessage(
-      "businessMessage",
-      "Business permanently deleted successfully!"
-    );
-
-    await loadBusinesses();
-
-    showMessage(
-      "businessMessage",
-      "Business permanently deleted. Its historical customer enquiries were preserved."
-    );
-
-  } catch (error) {
-    showMessage(
-      "workspaceMessage",
-      error.message || "Something went wrong while deleting the business.",
-      true
-    );
-  } finally {
-    button.disabled = false;
-    button.textContent = "Permanently Delete Business";
-  }
-});
-
-// LOAD HISTORICAL CUSTOMER ENQUIRIES
-
-$("loadHistoricalEnquiries").addEventListener("click", async function () {
-  const button = $("loadHistoricalEnquiries");
-  const message = $("historicalEnquiriesMessage");
-  const list = $("historicalEnquiriesList");
-
-  if (!requireSupabase("historicalEnquiriesMessage")) return;
-
-  button.disabled = true;
-  button.textContent = "Loading Historical Enquiries...";
-  message.textContent = "";
-  list.textContent = "";
-
-  try {
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
-
-    if (sessionError || !sessionData.session) {
-      throw new Error("Your login session has expired. Please log in again.");
-    }
-
-    const response = await fetch("/api/get-historical-enquiries", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${sessionData.session.access_token}`
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        throw new Error("Your login session has expired. Please log in again.");
       }
-    });
 
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Could not load historical enquiries.");
-    }
-
-    const enquiries = result.enquiries || [];
-
-
-
-// UPDATE HISTORICAL ENQUIRY SUMMARY
-
-const total = enquiries.length;
-
-const newCount = enquiries.filter(
-  item => item.enquiry_status === "new"
-).length;
-
-const contactedCount = enquiries.filter(
-  item => item.enquiry_status === "contacted"
-).length;
-
-const inProgressCount = enquiries.filter(
-  item => item.enquiry_status === "in_progress"
-).length;
-
-const completedCount = enquiries.filter(
-  item => item.enquiry_status === "completed"
-).length;
-
-$("historicalTotal").textContent = total;
-$("historicalNew").textContent = newCount;
-$("historicalContacted").textContent = contactedCount;
-$("historicalInProgress").textContent = inProgressCount;
-$("historicalCompleted").textContent = completedCount;
-
-// PREPARE HISTORICAL ENQUIRY TREND DATA
-
-const dailyCounts = {};
-const weeklyCounts = {};
-const monthlyCounts = {};
-
-enquiries.forEach(function (item) {
-  if (!item.created_at) return;
-
-  const date = new Date(item.created_at);
-
-  if (isNaN(date.getTime())) return;
-
-  const dailyKey =
-  date.getFullYear() + "-" +
-  String(date.getMonth() + 1).padStart(2, "0") + "-" +
-  String(date.getDate()).padStart(2, "0");
-
-  const monthlyKey =
-    date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0");
-
-  const weekDate = new Date(date);
-  weekDate.setHours(0, 0, 0, 0);
-
-  const day = weekDate.getDay();
-  weekDate.setDate(
-    weekDate.getDate() - ((day + 6) % 7)
-  );
-
-  const weeklyKey =
-  weekDate.getFullYear() + "-" +
-  String(weekDate.getMonth() + 1).padStart(2, "0") + "-" +
-  String(weekDate.getDate()).padStart(2, "0");
-
-  dailyCounts[dailyKey] = (dailyCounts[dailyKey] || 0) + 1;
-  weeklyCounts[weeklyKey] = (weeklyCounts[weeklyKey] || 0) + 1;
-  monthlyCounts[monthlyKey] = (monthlyCounts[monthlyKey] || 0) + 1;
-});
-
-// HISTORICAL STATUS CHART
-
-if (window.historicalStatusChart instanceof Chart) {
-  window.historicalStatusChart.destroy();
-}
-
-const statusCanvas = $("historicalStatusChart");
-
-window.historicalStatusChart = new Chart(statusCanvas, {
-  type: "doughnut",
-  data: {
-    labels: ["New", "Contacted", "In Progress", "Completed"],
-    datasets: [{
-
-      data: [
-        newCount,
-        contactedCount,
-        inProgressCount,
-        completedCount
-      ]
-    }]
-  },
-  options: {
-    responsive: true,
-maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: "bottom"
-      }
-    }
-  }
-});
-
-// SUMMARY BY BUSINESS
-
-const businessSummary = $("historicalBusinessSummary");
-businessSummary.replaceChildren();
-
-const businessCounts = {};
-
-enquiries.forEach(function (item) {
-  const name = item.business_name || "Unknown Business";
-
-  businessCounts[name] = (businessCounts[name] || 0) + 1;
-});
-
-Object.entries(businessCounts).forEach(function ([name, count]) {
-  const paragraph = document.createElement("p");
-  paragraph.textContent = name + ": " + count + " enquiries";
-  businessSummary.appendChild(paragraph);
-});
-// HISTORICAL BUSINESS CHART
-
-if (window.historicalBusinessChart instanceof Chart) {
-  window.historicalBusinessChart.destroy();
-}
-
-const businessCanvas = $("historicalBusinessChart");
-
-window.historicalBusinessChart = new Chart(businessCanvas, {
-  type: "bar",
-  data: {
-    labels: Object.keys(businessCounts),
-    datasets: [{
-      label: "Historical Enquiries",
-      data: Object.values(businessCounts)
-    }]
-  },
-  options: {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-      legend: {
-        display: false
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        ticks: {
-          precision: 0
-        }
-      }
-    }
-  }
-});
-
-// HISTORICAL ENQUIRY TREND CHART
-
-const trendPeriod = $("historicalTrendPeriod");
-
-function renderTrendChart() {
-  if (window.historicalTrendChart instanceof Chart) {
-    window.historicalTrendChart.destroy();
-  }
-
-  let selectedCounts = dailyCounts;
-  let chartTitle = "Daily Enquiries";
-
-  if (trendPeriod.value === "weekly") {
-    selectedCounts = weeklyCounts;
-    chartTitle = "Weekly Enquiries";
-  }
-
-  if (trendPeriod.value === "monthly") {
-    selectedCounts = monthlyCounts;
-    chartTitle = "Monthly Enquiries";
-  }
-
-  const sortedDates = Object.keys(selectedCounts).sort();
-
-  window.historicalTrendChart = new Chart(
-    $("historicalTrendChart"),
-    {
-      type: "line",
-      data: {
-        labels: sortedDates,
-        datasets: [{
-          label: chartTitle,
-          data: sortedDates.map(
-            date => selectedCounts[date]
-          ),
-          tension: 0.3,
-          fill: false
-        }]
-      },
-      options: {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-          legend: {
-            position: "bottom"
-          }
+      const response = await fetch("/api/delete-business", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`
         },
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: {
-              precision: 0
-            }
-          }
-        }
+        body: JSON.stringify({ business_id: selectedBusinessId })
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Business deletion failed.");
       }
+
+      selectedBusinessId = null;
+      $("workspaceEditor").style.display = "none";
+      $("chatbotSection").style.display = "none";
+      $("workspaceForm").reset();
+      $("chatbotForm").reset();
+      $("businessAccountStatus").textContent = "";
+
+      await loadBusinesses();
+      showMessage("businessMessage", "Business permanently deleted. Its historical customer enquiries were preserved.");
+    } catch (error) {
+      showMessage("workspaceMessage", error.message || "Something went wrong while deleting the business.", true);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Permanently Delete Business";
     }
-  );
-}
-
-renderTrendChart();
-
-trendPeriod.onchange = renderTrendChart;
-
-if (Object.keys(businessCounts).length === 0) {
-  businessSummary.textContent = "No historical enquiries available.";
-}
-list.replaceChildren();
-
-// SEARCH AND FILTER CONTROLS
-
-const controls = document.createElement("div");
-controls.style.marginBottom = "20px";
-
-const searchInput = document.createElement("input");
-searchInput.type = "search";
-searchInput.placeholder = "Search customer name or contact...";
-searchInput.style.width = "100%";
-searchInput.style.padding = "12px";
-searchInput.style.marginBottom = "10px";
-
-const businessFilter = document.createElement("select");
-businessFilter.style.width = "100%";
-businessFilter.style.padding = "12px";
-businessFilter.style.marginBottom = "10px";
-
-const allBusinessesOption = document.createElement("option");
-allBusinessesOption.value = "";
-allBusinessesOption.textContent = "All Businesses";
-businessFilter.appendChild(allBusinessesOption);
-
-const businessNames = [
-  ...new Set(
-    enquiries
-      .map(item => item.business_name)
-      .filter(Boolean)
-  )
-].sort();
-
-businessNames.forEach(function (name) {
-  const option = document.createElement("option");
-  option.value = name;
-  option.textContent = name;
-  businessFilter.appendChild(option);
-});
-
-const statusFilter = document.createElement("select");
-statusFilter.style.width = "100%";
-statusFilter.style.padding = "12px";
-statusFilter.style.marginBottom = "10px";
-
-const statusFilters = [
-  { value: "", label: "All Statuses" },
-  { value: "new", label: "New" },
-  { value: "contacted", label: "Contacted" },
-  { value: "in_progress", label: "In Progress" },
-  { value: "completed", label: "Completed" }
-];
-
-statusFilters.forEach(function (item) {
-  const option = document.createElement("option");
-  option.value = item.value;
-  option.textContent = item.label;
-  statusFilter.appendChild(option);
-});
-
-const countMessage = document.createElement("p");
-const filterFeedback = document.createElement("p");
-
-controls.appendChild(searchInput);
-controls.appendChild(businessFilter);
-controls.appendChild(statusFilter);
-controls.appendChild(countMessage);
-controls.appendChild(filterFeedback);
-
-list.appendChild(controls);
-
-const resultsContainer = document.createElement("div");
-list.appendChild(resultsContainer);
-
-// DISPLAY MATCHING ENQUIRIES
-
-function renderEnquiries() {
-  resultsContainer.replaceChildren();
-
-  const searchTerm = searchInput.value.trim().toLowerCase();
-  const selectedBusiness = businessFilter.value;
-
-  const selectedStatus = statusFilter.value;
-
-  const filteredEnquiries = enquiries.filter(function (enquiry) {
-    const customerName =
-      (enquiry.customer_name || "").toLowerCase();
-
-    const customerContact =
-      (enquiry.customer_contact || "").toLowerCase();
-
-    const matchesSearch =
-      customerName.includes(searchTerm) ||
-      customerContact.includes(searchTerm);
-
-    const matchesBusiness =
-      !selectedBusiness ||
-      enquiry.business_name === selectedBusiness;
-
-    const matchesStatus =
-      !selectedStatus ||
-      enquiry.enquiry_status === selectedStatus;
-
-    return matchesSearch && matchesBusiness && matchesStatus;
   });
 
-  countMessage.textContent =
-    "Showing " + filteredEnquiries.length +
-    " of " + enquiries.length + " historical enquiries.";
+  // LOAD HISTORICAL CUSTOMER ENQUIRIES
+  $("loadHistoricalEnquiries").addEventListener("click", async function () {
+    const button = $("loadHistoricalEnquiries");
+    const message = $("historicalEnquiriesMessage");
+    const list = $("historicalEnquiriesList");
 
-  if (filteredEnquiries.length === 0) {
-    resultsContainer.textContent =
-      "No matching historical enquiries found.";
-    return;
-  }
+    if (!requireSupabase("historicalEnquiriesMessage")) return;
 
-  filteredEnquiries.forEach(function (enquiry) {
-    const card = document.createElement("div");
-    card.style.border = "1px solid #35516d";
-    card.style.padding = "15px";
-    card.style.marginBottom = "15px";
-    card.style.borderRadius = "8px";
-
-    function addDetail(label, value) {
-      const paragraph = document.createElement("p");
-      const strong = document.createElement("strong");
-
-      strong.textContent = label + ": ";
-      paragraph.appendChild(strong);
-      paragraph.appendChild(
-        document.createTextNode(value || "Not provided")
-      );
-
-      card.appendChild(paragraph);
-    }
-
-    addDetail("Business", enquiry.business_name);
-    addDetail("Customer", enquiry.customer_name);
-    addDetail("Contact", enquiry.customer_contact);
-    addDetail("Service", enquiry.service_requested);
-    addDetail("Description", enquiry.project_description);
-    addDetail("Budget", enquiry.project_budget);
-
-    // STATUS MANAGEMENT
-
-    const statusLabel = document.createElement("label");
-    statusLabel.textContent = "Update Status: ";
-
-    const statusSelect = document.createElement("select");
-    statusSelect.style.padding = "10px";
-    statusSelect.style.margin = "8px";
-    statusSelect.style.borderRadius = "6px";
-    statusSelect.style.maxWidth = "100%";
-
-    const statuses = [
-      { value: "new", label: "New" },
-      { value: "contacted", label: "Contacted" },
-      { value: "in_progress", label: "In Progress" },
-      { value: "completed", label: "Completed" }
-    ];
-
-    statuses.forEach(function (status) {
-      const option = document.createElement("option");
-      option.value = status.value;
-      option.textContent = status.label;
-      statusSelect.appendChild(option);
-    });
-
-    statusSelect.value = enquiry.enquiry_status || "new";
-
-    statusLabel.appendChild(statusSelect);
-    card.appendChild(statusLabel);
-
-    const updateButton = document.createElement("button");
-    updateButton.type = "button";
-    updateButton.textContent = "Update Status";
-
-    const statusMessage = document.createElement("p");
-
-    updateButton.addEventListener("click", async function () {
-      updateButton.disabled = true;
-      updateButton.textContent = "Updating...";
-
-let updateSucceeded = false;
-      try {
-        const { data: sessionData, error: sessionError } =
-          await supabase.auth.getSession();
-
-        if (sessionError || !sessionData.session) {
-          throw new Error("Please log in again.");
-        }
-
-        const response = await fetch(
-          "/api/update-historical-enquiry",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + sessionData.session.access_token
-            },
-            body: JSON.stringify({
-              id: enquiry.id,
-              enquiry_status: statusSelect.value
-            })
-          }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error(
-            result.error || "Could not update status."
-          );
-        }
-
-    enquiry.enquiry_status = statusSelect.value;
-
-filterFeedback.textContent =
-  "Status updated successfully!";
-
-updateSucceeded = true;
-
-      } catch (error) {
-        statusMessage.textContent =
-          error.message || "Something went wrong.";
-
-
-} finally {
-  updateButton.disabled = false;
-  updateButton.textContent = "Update Status";
-
-  if (updateSucceeded) {
-    renderEnquiries();
-  }
-}
-    });
-
-    card.appendChild(document.createElement("br"));
-    card.appendChild(updateButton);
-    card.appendChild(statusMessage);
-
-    addDetail(
-      "Date",
-      enquiry.created_at
-        ? new Date(enquiry.created_at).toLocaleString()
-        : "Not available"
-    );
-
-    resultsContainer.appendChild(card);
-  });
-}
-
-// UPDATE RESULTS WHEN FILTERS CHANGE
-
-searchInput.addEventListener("input", renderEnquiries);
-businessFilter.addEventListener("change", renderEnquiries);
-statusFilter.addEventListener("change", renderEnquiries);
-
-renderEnquiries();
-
-message.textContent =
-  "Historical enquiries loaded successfully: " + enquiries.length;
-
-  } catch (error) {
+    button.disabled = true;
+    button.textContent = "Loading Historical Enquiries...";
+    message.textContent = "";
     list.textContent = "";
-    message.textContent =
-      error.message || "Something went wrong.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Load Historical Enquiries";
-  }
-});
+
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        throw new Error("Your login session has expired. Please log in again.");
+      }
+
+      const response = await fetch("/api/get-historical-enquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`
+        }
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Could not load historical enquiries.");
+      }
+
+      const enquiries = result.enquiries || [];
+      const total = enquiries.length;
+      const newCount = enquiries.filter(item => item.enquiry_status === "new").length;
+      const contactedCount = enquiries.filter(item => item.enquiry_status === "contacted").length;
+      const inProgressCount = enquiries.filter(item => item.enquiry_status === "in_progress").length;
+      const completedCount = enquiries.filter(item => item.enquiry_status === "completed").length;
+
+      $("historicalTotal").textContent = total;
+      $("historicalNew").textContent = newCount;
+      $("historicalContacted").textContent = contactedCount;
+      $("historicalInProgress").textContent = inProgressCount;
+      $("historicalCompleted").textContent = completedCount;
+
+      const dailyCounts = {};
+      const weeklyCounts = {};
+      const monthlyCounts = {};
+
+      enquiries.forEach(function (item) {
+        if (!item.created_at) return;
+        const date = new Date(item.created_at);
+        if (isNaN(date.getTime())) return;
+
+        const dailyKey = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+        const monthlyKey = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+
+        const weekDate = new Date(date);
+        weekDate.setHours(0, 0, 0, 0);
+        const day = weekDate.getDay();
+        weekDate.setDate(weekDate.getDate() - ((day + 6) % 7));
+        const weeklyKey = weekDate.getFullYear() + "-" + String(weekDate.getMonth() + 1).padStart(2, "0") + "-" + String(weekDate.getDate()).padStart(2, "0");
+
+        dailyCounts[dailyKey] = (dailyCounts[dailyKey] || 0) + 1;
+        weeklyCounts[weeklyKey] = (weeklyCounts[weeklyKey] || 0) + 1;
+        monthlyCounts[monthlyKey] = (monthlyCounts[monthlyKey] || 0) + 1;
+      });
+
+      if (window.historicalStatusChart instanceof Chart) window.historicalStatusChart.destroy();
+      window.historicalStatusChart = new Chart($("historicalStatusChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["New", "Contacted", "In Progress", "Completed"],
+          datasets: [{ data: [newCount, contactedCount, inProgressCount, completedCount] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+
+      const businessSummary = $("historicalBusinessSummary");
+      businessSummary.replaceChildren();
+      const businessCounts = {};
+      enquiries.forEach(function (item) {
+        const name = item.business_name || "Unknown Business";
+        businessCounts[name] = (businessCounts[name] || 0) + 1;
+      });
+
+      Object.entries(businessCounts).forEach(function ([name, count]) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = name + ": " + count + " enquiries";
+        businessSummary.appendChild(paragraph);
+      });
+
+      if (window.historicalBusinessChart instanceof Chart) window.historicalBusinessChart.destroy();
+      window.historicalBusinessChart = new Chart($("historicalBusinessChart"), {
+        type: "bar",
+        data: {
+          labels: Object.keys(businessCounts),
+          datasets: [{ label: "Historical Enquiries", data: Object.values(businessCounts) }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+
+      const trendPeriod = $("historicalTrendPeriod");
+      function renderTrendChart() {
+        if (window.historicalTrendChart instanceof Chart) window.historicalTrendChart.destroy();
+        let selectedCounts = dailyCounts;
+        let chartTitle = "Daily Enquiries";
+        if (trendPeriod.value === "weekly") { selectedCounts = weeklyCounts; chartTitle = "Weekly Enquiries"; }
+        if (trendPeriod.value === "monthly") { selectedCounts = monthlyCounts; chartTitle = "Monthly Enquiries"; }
+        const sortedDates = Object.keys(selectedCounts).sort();
+
+        window.historicalTrendChart = new Chart($("historicalTrendChart"), {
+          type: "line",
+          data: {
+            labels: sortedDates,
+            datasets: [{ label: chartTitle, data: sortedDates.map(d => selectedCounts[d]), tension: 0.3, fill: false }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+          }
+        });
+      }
+      renderTrendChart();
+      trendPeriod.onchange = renderTrendChart;
+
+      if (Object.keys(businessCounts).length === 0) {
+        businessSummary.textContent = "No historical enquiries available.";
+      }
+
+      list.replaceChildren();
+
+      const controls = document.createElement("div");
+      controls.style.marginBottom = "20px";
+
+      const searchInput = document.createElement("input");
+      searchInput.type = "search";
+      searchInput.placeholder = "Search customer name or contact...";
+      searchInput.style.width = "100%";
+      searchInput.style.padding = "12px";
+      searchInput.style.marginBottom = "10px";
+
+      const businessFilter = document.createElement("select");
+      businessFilter.style.width = "100%";
+      businessFilter.style.padding = "12px";
+      businessFilter.style.marginBottom = "10px";
+      const allBusinessesOption = document.createElement("option");
+      allBusinessesOption.value = "";
+      allBusinessesOption.textContent = "All Businesses";
+      businessFilter.appendChild(allBusinessesOption);
+
+      const businessNames = [...new Set(enquiries.map(item => item.business_name).filter(Boolean))].sort();
+      businessNames.forEach(function (name) {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        businessFilter.appendChild(option);
+      });
+
+      const statusFilter = document.createElement("select");
+      statusFilter.style.width = "100%";
+      statusFilter.style.padding = "12px";
+      statusFilter.style.marginBottom = "10px";
+      [
+        { value: "", label: "All Statuses" },
+        { value: "new", label: "New" },
+        { value: "contacted", label: "Contacted" },
+        { value: "in_progress", label: "In Progress" },
+        { value: "completed", label: "Completed" }
+      ].forEach(function (item) {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        statusFilter.appendChild(option);
+      });
+
+      const countMessage = document.createElement("p");
+      const filterFeedback = document.createElement("p");
+
+      controls.append(searchInput, businessFilter, statusFilter, countMessage, filterFeedback);
+      list.appendChild(controls);
+
+      const resultsContainer = document.createElement("div");
+      list.appendChild(resultsContainer);
+
+      function renderEnquiries() {
+        resultsContainer.replaceChildren();
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const selectedBusiness = businessFilter.value;
+        const selectedStatus = statusFilter.value;
+
+        const filteredEnquiries = enquiries.filter(function (enquiry) {
+          const customerName = (enquiry.customer_name || "").toLowerCase();
+          const customerContact = (enquiry.customer_contact || "").toLowerCase();
+          return (
+            (customerName.includes(searchTerm) || customerContact.includes(searchTerm)) &&
+            (!selectedBusiness || enquiry.business_name === selectedBusiness) &&
+            (!selectedStatus || enquiry.enquiry_status === selectedStatus)
+          );
+        });
+
+        countMessage.textContent = "Showing " + filteredEnquiries.length + " of " + enquiries.length + " historical enquiries.";
+        if (filteredEnquiries.length === 0) {
+          resultsContainer.textContent = "No matching historical enquiries found.";
+          return;
+        }
+
+        filteredEnquiries.forEach(function (enquiry) {
+          const card = document.createElement("div");
+          card.style.cssText = "border:1px solid #35516d;padding:15px;margin-bottom:15px;border-radius:8px;";
+
+          function addDetail(label, value) {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = label + ": ";
+            p.append(strong, document.createTextNode(value || "Not provided"));
+            card.appendChild(p);
+          }
+
+          addDetail("Business", enquiry.business_name);
+          addDetail("Customer", enquiry.customer_name);
+          addDetail("Contact", enquiry.customer_contact);
+          addDetail("Service", enquiry.service_requested);
+          addDetail("Description", enquiry.project_description);
+          addDetail("Budget", enquiry.project_budget);
+
+          const statusLabel = document.createElement("label");
+          statusLabel.textContent = "Update Status: ";
+          const statusSelect = document.createElement("select");
+          statusSelect.style.cssText = "padding:10px;margin:8px;border-radius:6px;max-width:100%;";
+          [
+            { value: "new", label: "New" },
+            { value: "contacted", label: "Contacted" },
+            { value: "in_progress", label: "In Progress" },
+            { value: "completed", label: "Completed" }
+          ].forEach(function (status) {
+            const option = document.createElement("option");
+            option.value = status.value;
+            option.textContent = status.label;
+            statusSelect.appendChild(option);
+          });
+          statusSelect.value = enquiry.enquiry_status || "new";
+          statusLabel.appendChild(statusSelect);
+          card.appendChild(statusLabel);
+
+          const updateButton = document.createElement("button");
+          updateButton.type = "button";
+          updateButton.textContent = "Update Status";
+          const statusMessage = document.createElement("p");
+
+          updateButton.addEventListener("click", async function () {
+            updateButton.disabled = true;
+            updateButton.textContent = "Updating...";
+            let updateSucceeded = false;
+            try {
+              const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+              if (sessionError || !sessionData.session) throw new Error("Please log in again.");
+
+              const response = await fetch("/api/update-historical-enquiry", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + sessionData.session.access_token
+                },
+                body: JSON.stringify({ id: enquiry.id, enquiry_status: statusSelect.value })
+              });
+              const result = await response.json();
+              if (!response.ok || !result.success) throw new Error(result.error || "Could not update status.");
+
+              enquiry.enquiry_status = statusSelect.value;
+              filterFeedback.textContent = "Status updated successfully!";
+              updateSucceeded = true;
+            } catch (error) {
+              statusMessage.textContent = error.message || "Something went wrong.";
+            } finally {
+              updateButton.disabled = false;
+              updateButton.textContent = "Update Status";
+              if (updateSucceeded) renderEnquiries();
+            }
+          });
+
+          card.append(document.createElement("br"), updateButton, statusMessage);
+          addDetail("Date", enquiry.created_at ? new Date(enquiry.created_at).toLocaleString() : "Not available");
+          resultsContainer.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", renderEnquiries);
+      businessFilter.addEventListener("change", renderEnquiries);
+      statusFilter.addEventListener("change", renderEnquiries);
+      renderEnquiries();
+
+      message.textContent = "Historical enquiries loaded successfully: " + enquiries.length;
+    } catch (error) {
+      list.textContent = "";
+      message.textContent = error.message || "Something went wrong.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Load Historical Enquiries";
+    }
+  });
 
   // LOAD UNIVERSAL BUSINESS CUSTOMER ENQUIRIES
-
   async function loadBusinessEnquiries() {
     if (!requireSupabase("businessEnquiriesMessage")) return;
-
     if (!currentUser || !selectedBusinessId) {
-      showMessage(
-        "businessEnquiriesMessage",
-        "Please open a business workspace first.",
-        true
-      );
+      showMessage("businessEnquiriesMessage", "Please open a business workspace first.", true);
       return;
     }
 
     const button = $("loadBusinessEnquiries");
     const list = $("businessEnquiriesList");
-
     button.disabled = true;
     button.textContent = "Loading...";
-
     list.textContent = "Loading customer enquiries...";
 
     try {
-      const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) throw new Error("Please log in again.");
 
-      if (sessionError || !sessionData.session) {
-        throw new Error("Please log in again.");
-
-      }
-
-      const response = await fetch(
-        "/api/get-customer-enquiries",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization":
-              "Bearer " + sessionData.session.access_token
-          },
-          body: JSON.stringify({
-            business_id: selectedBusinessId
-          })
-        }
-      );
+      const response = await fetch("/api/get-customer-enquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + sessionData.session.access_token
+        },
+        body: JSON.stringify({ business_id: selectedBusinessId })
+      });
 
       const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.error || "Could not load enquiries."
-        );
-      }
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not load enquiries.");
 
       list.replaceChildren();
-
       if (!result.enquiries || result.enquiries.length === 0) {
-        list.textContent =
-          "No customer enquiries have been received yet.";
-
-        showMessage(
-          "businessEnquiriesMessage",
-          "Enquiries loaded successfully: 0"
-        );
-
+        list.textContent = "No customer enquiries have been received yet.";
+        showMessage("businessEnquiriesMessage", "Enquiries loaded successfully: 0");
         return;
       }
 
       result.enquiries.forEach((enquiry) => {
-  const card = document.createElement("div");
+        const card = document.createElement("div");
+        card.style.cssText = "padding:15px;margin:12px 0;border:1px solid #35516d;border-radius:10px;";
 
-  card.style.cssText =
-    "padding:15px;margin:12px 0;border:1px solid #35516d;border-radius:10px;";
+        const name = document.createElement("h3");
+        name.textContent = enquiry.customer_name || "Customer";
+        const contact = document.createElement("p");
+        contact.textContent = "Contact: " + (enquiry.customer_contact || "Not provided");
+        const service = document.createElement("p");
+        service.textContent = "Service: " + (enquiry.service_requested || "Not specified");
+        const description = document.createElement("p");
+        description.textContent = "Project: " + (enquiry.project_description || "Not provided");
+        const budget = document.createElement("p");
+        budget.textContent = "Budget: " + (enquiry.project_budget || "Not specified");
 
-  const name = document.createElement("h3");
-  name.textContent = enquiry.customer_name || "Customer";
+        const statusLabel = document.createElement("label");
+        statusLabel.textContent = "Enquiry Status: ";
+        const statusSelect = document.createElement("select");
+        [
+          { value: "new", label: "New" },
+          { value: "contacted", label: "Contacted" },
+          { value: "in_progress", label: "In Progress" },
+          { value: "completed", label: "Completed" }
+        ].forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item.value;
+          option.textContent = item.label;
+          statusSelect.appendChild(option);
+        });
+        statusSelect.value = enquiry.enquiry_status || "new";
+        statusLabel.appendChild(statusSelect);
 
-  const contact = document.createElement("p");
-  contact.textContent =
-    "Contact: " + (enquiry.customer_contact || "Not provided");
+        const updateButton = document.createElement("button");
+        updateButton.type = "button";
+        updateButton.textContent = "Update Status";
+        const statusMessage = document.createElement("p");
 
-  const service = document.createElement("p");
-  service.textContent =
-    "Service: " + (enquiry.service_requested || "Not specified");
+        updateButton.addEventListener("click", async () => {
+          updateButton.disabled = true;
+          updateButton.textContent = "Updating...";
+          statusMessage.textContent = "";
+          try {
+            const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+            if (sessionError || !sessionData.session) throw new Error("Please log in again.");
 
-  const description = document.createElement("p");
-  description.textContent =
-    "Project: " + (enquiry.project_description || "Not provided");
+            const updateResponse = await fetch("/api/update-customer-enquiry", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + sessionData.session.access_token
+              },
+              body: JSON.stringify({
+                business_id: selectedBusinessId,
+                id: enquiry.id,
+                enquiry_status: statusSelect.value
+              })
+            });
+            const updateResult = await updateResponse.json();
+            if (!updateResponse.ok || !updateResult.success) throw new Error(updateResult.error || "Could not update status.");
+            statusMessage.textContent = "Status updated successfully.";
+          } catch (error) {
+            statusMessage.textContent = error.message || "Something went wrong.";
+          } finally {
+            updateButton.disabled = false;
+            updateButton.textContent = "Update Status";
+          }
+        });
 
-  const budget = document.createElement("p");
-  budget.textContent =
-    "Budget: " + (enquiry.project_budget || "Not specified");
+        const date = document.createElement("p");
+        date.textContent = "Received: " + (enquiry.created_at ? new Date(enquiry.created_at).toLocaleString() : "Unknown");
 
-  const statusLabel = document.createElement("label");
-  statusLabel.textContent = "Enquiry Status: ";
+        card.append(name, contact, service, description, budget, statusLabel, updateButton, statusMessage, date);
+        list.appendChild(card);
+      });
 
-  const statusSelect = document.createElement("select");
-
-  const statuses = [
-    { value: "new", label: "New" },
-    { value: "contacted", label: "Contacted" },
-    { value: "in_progress", label: "In Progress" },
-    { value: "completed", label: "Completed" }
-  ];
-
-  statuses.forEach((item) => {
-    const option = document.createElement("option");
-    option.value = item.value;
-    option.textContent = item.label;
-    statusSelect.appendChild(option);
-  });
-
-  statusSelect.value = enquiry.enquiry_status || "new";
-
-  statusLabel.appendChild(statusSelect);
-
-  const updateButton = document.createElement("button");
-  updateButton.type = "button";
-  updateButton.textContent = "Update Status";
-
-  const statusMessage = document.createElement("p");
-
-  updateButton.addEventListener("click", async () => {
-    updateButton.disabled = true;
-    updateButton.textContent = "Updating...";
-    statusMessage.textContent = "";
-
-    try {
-      const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
-
-      if (sessionError || !sessionData.session) {
-        throw new Error("Please log in again.");
-      }
-
-      const updateResponse = await fetch(
-        "/api/update-customer-enquiry",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization":
-              "Bearer " + sessionData.session.access_token
-          },
-          body: JSON.stringify({
-            business_id: selectedBusinessId,
-            id: enquiry.id,
-            enquiry_status: statusSelect.value
-          })
-        }
-      );
-
-      const updateResult = await updateResponse.json();
-
-      if (!updateResponse.ok || !updateResult.success) {
-        throw new Error(
-          updateResult.error || "Could not update status."
-        );
-      }
-
-      statusMessage.textContent = "Status updated successfully.";
-
-    } catch (error) {
-      statusMessage.textContent =
-        error.message || "Something went wrong.";
-
-    } finally {
-      updateButton.disabled = false;
-      updateButton.textContent = "Update Status";
-    }
-  });
-
-  const date = document.createElement("p");
-  date.textContent =
-    "Received: " +
-    (enquiry.created_at
-      ? new Date(enquiry.created_at).toLocaleString()
-      : "Unknown");
-
-  card.append(
-    name,
-    contact,
-    service,
-    description,
-    budget,
-    statusLabel,
-    updateButton,
-    statusMessage,
-    date
-  );
-
-  list.appendChild(card);
-});
-
-      showMessage(
-        "businessEnquiriesMessage",
-        "Enquiries loaded successfully: " +
-          result.enquiries.length
-      );
-
+      showMessage("businessEnquiriesMessage", "Enquiries loaded successfully: " + result.enquiries.length);
     } catch (error) {
       list.textContent = "Unable to load enquiries.";
-
-      showMessage(
-        "businessEnquiriesMessage",
-        error.message,
-        true
-      );
-
+      showMessage("businessEnquiriesMessage", error.message, true);
     } finally {
       button.disabled = false;
       button.textContent = "Load Customer Enquiries";
     }
   }
 
-  $("loadBusinessEnquiries").addEventListener(
-    "click",
-    loadBusinessEnquiries
-  );
-  // SAVE BUSINESS WORKSPACE CHANGES
+  $("loadBusinessEnquiries").addEventListener("click", loadBusinessEnquiries);
 
+  // SAVE BUSINESS WORKSPACE CHANGES
   $("workspaceForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!requireSupabase("workspaceMessage")) return;
-
     if (!selectedBusinessId) {
-      showMessage(
-        "workspaceMessage",
-        "Please select a business.",
-        true
-      );
+      showMessage("workspaceMessage", "Please select a business.", true);
       return;
     }
 
     const saveButton = $("saveWorkspaceButton");
-
     saveButton.disabled = true;
     saveButton.textContent = "Saving...";
-
     showMessage("workspaceMessage", "Saving changes...");
 
     const updates = {
@@ -2295,34 +1882,13 @@ message.textContent =
         .select("id")
         .maybeSingle();
 
-      if (error) {
-        showMessage("workspaceMessage", error.message, true);
-        return;
-      }
+      if (error) { showMessage("workspaceMessage", error.message, true); return; }
+      if (!data) { showMessage("workspaceMessage", "No business was updated. Check your permissions.", true); return; }
 
-      if (!data) {
-        showMessage(
-          "workspaceMessage",
-          "No business was updated. Check your permissions.",
-          true
-        );
-        return;
-      }
-
-      showMessage(
-        "workspaceMessage",
-        "Business profile saved successfully!"
-      );
-
+      showMessage("workspaceMessage", "Business profile saved successfully!");
       await loadBusinesses();
-
     } catch (error) {
-      showMessage(
-        "workspaceMessage",
-        "An unexpected error occurred: " + error.message,
-        true
-      );
-
+      showMessage("workspaceMessage", "An unexpected error occurred: " + error.message, true);
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = "Save Business Changes";
@@ -2330,131 +1896,82 @@ message.textContent =
   });
 
   // CANCEL WORKSPACE EDITING
-
   $("cancelWorkspace").addEventListener("click", () => {
     selectedBusinessId = null;
-
     $("workspaceEditor").style.display = "none";
     $("chatbotSection").style.display = "none";
-
     $("workspaceForm").reset();
     $("chatbotForm").reset();
-
     showMessage("workspaceMessage", "");
     showMessage("chatbotMessage", "");
   });
 
   // LOAD CHATBOT FOR THE SELECTED BUSINESS
-
   async function loadChatbot(business) {
     if (!requireSupabase("chatbotMessage")) return;
     if (!selectedBusinessId) return;
 
-    $("chatbotStatus").textContent =
-      "Loading chatbot settings...";
-
+    $("chatbotStatus").textContent = "Loading chatbot settings...";
     showMessage("chatbotMessage", "");
-
     $("chatbotForm").reset();
 
     const { data, error } = await supabase
       .from("chatbots")
-
-.select(
-  "id, business_id, bot_name, welcome_message, business_information, custom_instructions, is_active"
-)
+      .select("id, business_id, bot_name, welcome_message, business_information, custom_instructions, is_active")
       .eq("business_id", selectedBusinessId)
       .maybeSingle();
 
     if (error) {
-      $("chatbotStatus").textContent =
-        "Could not load chatbot settings.";
-
-      showMessage(
-        "chatbotMessage",
-        "Chatbot loading error: " + error.message,
-        true
-      );
+      $("chatbotStatus").textContent = "Could not load chatbot settings.";
+      showMessage("chatbotMessage", "Chatbot loading error: " + error.message, true);
       return;
     }
 
     if (data) {
       $("botName").value = data.bot_name || "";
-      $("botWelcome").value =
-        data.welcome_message || "";
-
-      $("botInformation").value =
-        data.business_information || "";
-
-$("botInstructions").value =
-  data.custom_instructions || "";
-
+      $("botWelcome").value = data.welcome_message || "";
+      $("botInformation").value = data.business_information || "";
+      $("botInstructions").value = data.custom_instructions || "";
       $("botActive").checked = data.is_active === true;
-
-      $("chatbotStatus").textContent =
-        data.is_active
-          ? "Chatbot settings loaded — Active"
-          : "Chatbot settings loaded — Inactive";
-
+      $("chatbotStatus").textContent = data.is_active
+        ? "Chatbot settings loaded — Active"
+        : "Chatbot settings loaded — Inactive";
     } else {
-      $("botName").value =
-        business.business_name + " Assistant";
-
-      $("botWelcome").value =
-        "Hello! Welcome to " + business.business_name +
-        ". How can I help you today?";
-
-      $("botInformation").value =
-        business.description || "";
-
-$("botInstructions").value = "";
-
+      $("botName").value = business.business_name + " Assistant";
+      $("botWelcome").value = "Hello! Welcome to " + business.business_name + ". How can I help you today?";
+      $("botInformation").value = business.description || "";
+      $("botInstructions").value = "";
       $("botActive").checked = true;
-
-      $("chatbotStatus").textContent =
-        "New chatbot — Not saved yet";
+      $("chatbotStatus").textContent = "New chatbot — Not saved yet";
     }
   }
 
   // CREATE OR UPDATE CHATBOT
-
   $("chatbotForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!requireSupabase("chatbotMessage")) return;
-
     if (!selectedBusinessId) {
-      showMessage(
-        "chatbotMessage",
-        "Please open a business workspace first.",
-        true
-      );
+      showMessage("chatbotMessage", "Please open a business workspace first.", true);
       return;
     }
 
     const saveButton = $("saveChatbotButton");
-
     saveButton.disabled = true;
     saveButton.textContent = "Saving chatbot...";
-
     showMessage("chatbotMessage", "Saving chatbot settings...");
 
     const chatbotData = {
-  business_id: selectedBusinessId,
-  bot_name: $("botName").value.trim(),
-  welcome_message: $("botWelcome").value.trim(),
-  business_information: $("botInformation").value.trim(),
-  custom_instructions: $("botInstructions").value.trim(),
-  is_active: $("botActive").checked,
-  updated_at: new Date().toISOString()
-};
+      business_id: selectedBusinessId,
+      bot_name: $("botName").value.trim(),
+      welcome_message: $("botWelcome").value.trim(),
+      business_information: $("botInformation").value.trim(),
+      custom_instructions: $("botInstructions").value.trim(),
+      is_active: $("botActive").checked,
+      updated_at: new Date().toISOString()
+    };
 
     if (!chatbotData.bot_name) {
-      showMessage(
-        "chatbotMessage",
-        "Please enter a chatbot name.",
-        true
-      );
-
+      showMessage("chatbotMessage", "Please enter a chatbot name.", true);
       saveButton.disabled = false;
       saveButton.textContent = "Save Chatbot";
       return;
@@ -2463,71 +1980,39 @@ $("botInstructions").value = "";
     try {
       const { data, error } = await supabase
         .from("chatbots")
-        .upsert(chatbotData, {
-          onConflict: "business_id"
-        })
+        .upsert(chatbotData, { onConflict: "business_id" })
         .select()
         .single();
 
       if (error) {
-        showMessage(
-          "chatbotMessage",
-          "Could not save chatbot: " + error.message,
-          true
-        );
+        showMessage("chatbotMessage", "Could not save chatbot: " + error.message, true);
         return;
       }
 
-      $("chatbotStatus").textContent =
-        data.is_active
-          ? "Chatbot settings saved — Active"
-          : "Chatbot settings saved — Inactive";
-
-      showMessage(
-        "chatbotMessage",
-        "Your chatbot settings have been saved successfully!"
-      );
-
+      $("chatbotStatus").textContent = data.is_active
+        ? "Chatbot settings saved — Active"
+        : "Chatbot settings saved — Inactive";
+      showMessage("chatbotMessage", "Your chatbot settings have been saved successfully!");
     } catch (error) {
-      showMessage(
-        "chatbotMessage",
-        "Unexpected error: " + error.message,
-        true
-      );
-
+      showMessage("chatbotMessage", "Unexpected error: " + error.message, true);
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = "Save Chatbot";
     }
   });
 
-  // ==========================================
   // STREZLESS AI CHAT TEST
-  // ==========================================
-
   let aiChatHistory = [];
-
   let aiChatHistoryBusinessId = null;
-
-  // START A NEW CONVERSATION
 
   $("newAIChatButton").addEventListener("click", () => {
     aiChatHistory = [];
     aiChatHistoryBusinessId = selectedBusinessId;
-
-    $("aiChatMessages").innerHTML = `
-      <p style="color:#172033;">
-        New conversation started. How can I help you?
-      </p>
-    `;
-
+    $("aiChatMessages").innerHTML = '<p style="color:#172033;">New conversation started. How can I help you?</p>';
     $("aiChatInput").value = "";
     $("aiChatStatus").textContent = "";
-
     hideAITyping();
   });
-
-  // SAFELY ESCAPE HTML
 
   function escapeAIHTML(text) {
     return String(text)
@@ -2538,13 +2023,10 @@ $("botInstructions").value = "";
       .replace(/'/g, "&#39;");
   }
 
-  // FORMAT AI RESPONSES
-
   function formatAIMessage(message) {
     const escaped = escapeAIHTML(message);
     const lines = escaped.split("\n");
     const output = [];
-
     let inList = false;
     let listType = "";
 
@@ -2557,67 +2039,30 @@ $("botInstructions").value = "";
     }
 
     for (const line of lines) {
-
       const trimmed = line.trim();
-
-      if (!trimmed) {
-        closeList();
-        continue;
-      }
-
-      if (/^---+$/.test(trimmed)) {
-        closeList();
-        output.push("<hr>");
-        continue;
-      }
+      if (!trimmed) { closeList(); continue; }
+      if (/^---+$/.test(trimmed)) { closeList(); output.push("<hr>"); continue; }
 
       const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
-
-      if (heading) {
-        closeList();
-
-        const level = heading[1].length;
-
-        output.push(
-          `<h${level}>${heading[2]}</h${level}>`
-        );
-
-        continue;
-      }
+      if (heading) { closeList(); output.push(`<h${heading[1].length}>${heading[2]}</h${heading[1].length}>`); continue; }
 
       const bullet = trimmed.match(/^[-*]\s+(.+)$/);
-
       if (bullet) {
-        if (!inList || listType !== "ul") {
-          closeList();
-          output.push("<ul>");
-          inList = true;
-          listType = "ul";
-        }
-
+        if (!inList || listType !== "ul") { closeList(); output.push("<ul>"); inList = true; listType = "ul"; }
         output.push(`<li>${bullet[1]}</li>`);
         continue;
       }
 
       const numbered = trimmed.match(/^\d+\.\s+(.+)$/);
-
       if (numbered) {
-        if (!inList || listType !== "ol") {
-          closeList();
-          output.push("<ol>");
-          inList = true;
-          listType = "ol";
-        }
-
+        if (!inList || listType !== "ol") { closeList(); output.push("<ol>"); inList = true; listType = "ol"; }
         output.push(`<li>${numbered[1]}</li>`);
         continue;
       }
 
       closeList();
-
       output.push(`<p>${trimmed}</p>`);
     }
-
     closeList();
 
     return output.join("")
@@ -2625,58 +2070,26 @@ $("botInstructions").value = "";
       .replace(/\*(.+?)\*/g, "<em>$1</em>");
   }
 
-  // ADD A MESSAGE TO THE CHAT
-
   function addAIChatMessage(role, message) {
     const container = $("aiChatMessages");
-
     const item = document.createElement("div");
-
-    item.style.padding = "14px";
-    item.style.margin = "10px 0";
-    item.style.borderRadius = "10px";
-    item.style.fontSize = "16px";
-    item.style.lineHeight = "1.7";
-    item.style.color = "#172033";
-    item.style.overflowWrap = "anywhere";
-    item.style.fontWeight = "400";
-
-    item.style.background =
-      role === "user" ? "#dceeff" : "#e8f5e9";
+    item.style.cssText = `padding:14px;margin:10px 0;border-radius:10px;font-size:16px;line-height:1.7;color:#172033;overflow-wrap:anywhere;font-weight:400;background:${role === "user" ? "#dceeff" : "#e8f5e9"};`;
 
     const label = document.createElement("strong");
-
-    label.textContent =
-      role === "user" ? "You:" : "STREZLESS AI:";
-
-    label.style.display = "block";
-    label.style.color = "#102a43";
-    label.style.fontWeight = "700";
-    label.style.marginBottom = "6px";
+    label.textContent = role === "user" ? "You:" : "STREZLESS AI:";
+    label.style.cssText = "display:block;color:#102a43;font-weight:700;margin-bottom:6px;";
 
     const content = document.createElement("div");
-
     content.innerHTML = formatAIMessage(message);
     content.style.color = "#172033";
 
-    item.appendChild(label);
-    item.appendChild(content);
-
-    // ADD COPY BUTTON TO AI RESPONSES
+    item.append(label, content);
 
     if (role === "assistant") {
       const copyButton = document.createElement("button");
-
       copyButton.type = "button";
       copyButton.textContent = "📋 Copy";
-      copyButton.style.display = "inline-block";
-      copyButton.style.marginTop = "12px";
-      copyButton.style.padding = "8px 14px";
-      copyButton.style.border = "1px solid #2563eb";
-      copyButton.style.borderRadius = "7px";
-      copyButton.style.background = "#ffffff";
-      copyButton.style.color = "#1d4ed8";
-      copyButton.style.cursor = "pointer";
+      copyButton.style.cssText = "display:inline-block;margin-top:12px;padding:8px 14px;border:1px solid #2563eb;border-radius:7px;background:#fff;color:#1d4ed8;cursor:pointer;";
 
       copyButton.addEventListener("click", async () => {
         try {
@@ -2684,75 +2097,42 @@ $("botInstructions").value = "";
             await navigator.clipboard.writeText(message);
           } else {
             const temp = document.createElement("textarea");
-
             temp.value = message;
-            temp.style.position = "fixed";
-            temp.style.opacity = "0";
-
+            temp.style.cssText = "position:fixed;opacity:0;";
             document.body.appendChild(temp);
             temp.select();
-
-            const copied = document.execCommand("copy");
-
+            if (!document.execCommand("copy")) throw new Error("Copy failed");
             temp.remove();
-
-            if (!copied) {
-              throw new Error("Copy failed");
-            }
           }
-
           copyButton.textContent = "✓ Copied!";
-
-        } catch (error) {
+        } catch {
           copyButton.textContent = "Copy unavailable";
         }
       });
-
       item.appendChild(copyButton);
     }
 
     container.appendChild(item);
-
     container.style.background = "#f5f5f5";
     container.style.color = "#172033";
-
     container.scrollTop = container.scrollHeight;
   }
-
-  // SHOW AI TYPING INDICATOR
 
   function showAITyping() {
     const container = $("aiChatMessages");
-
     hideAITyping();
-
     const typing = document.createElement("p");
-
-
     typing.id = "aiTypingIndicator";
     typing.textContent = "STREZLESS AI is typing...";
-    typing.style.color = "#263b50";
-    typing.style.fontSize = "15px";
-    typing.style.fontStyle = "italic";
-    typing.style.padding = "10px";
-    typing.style.margin = "8px 0";
-
+    typing.style.cssText = "color:#263b50;font-size:15px;font-style:italic;padding:10px;margin:8px 0;";
     container.appendChild(typing);
-
     container.scrollTop = container.scrollHeight;
   }
 
-  // REMOVE AI TYPING INDICATOR
-
   function hideAITyping() {
     const typing = $("aiTypingIndicator");
-
-    if (typing) {
-      typing.remove();
-    }
+    if (typing) typing.remove();
   }
-
-  // SEND MESSAGE TO STREZLESS AI
 
   $("aiChatForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -2760,237 +2140,141 @@ $("botInstructions").value = "";
 
     const input = $("aiChatInput");
     const sendButton = $("aiChatSendButton");
-
     const message = input.value.trim();
-
     if (!message) return;
 
     if (!selectedBusinessId) {
-      showMessage(
-        "aiChatStatus",
-        "Please open a business workspace first.",
-        true
-      );
-
+      showMessage("aiChatStatus", "Please open a business workspace first.", true);
       return;
     }
-
-    // RESET HISTORY WHEN BUSINESS CHANGES
 
     if (aiChatHistoryBusinessId !== selectedBusinessId) {
       aiChatHistory = [];
       aiChatHistoryBusinessId = selectedBusinessId;
-
       $("aiChatMessages").innerHTML = "";
     }
 
-    // CHECK LOGIN SESSION
-
-    const {
-      data: sessionData,
-      error: sessionError
-    } = await supabase.auth.getSession();
-
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
     if (sessionError || !sessionData.session) {
-      showMessage(
-        "aiChatStatus",
-        "Please log in again.",
-        true
-      );
-
+      showMessage("aiChatStatus", "Please log in again.", true);
       return;
     }
 
-    // DISPLAY USER MESSAGE
-
     addAIChatMessage("user", message);
-
-    aiChatHistory.push({
-      role: "user",
-      content: message
-    });
-
+    aiChatHistory.push({ role: "user", content: message });
     input.value = "";
-
     sendButton.disabled = true;
     sendButton.textContent = "Thinking...";
-
     showAITyping();
-
-    showMessage(
-      "aiChatStatus",
-      "STREZLESS AI is thinking..."
-    );
+    showMessage("aiChatStatus", "STREZLESS AI is thinking...");
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
-
-          "Authorization":
-            "Bearer " + sessionData.session.access_token
+          Authorization: "Bearer " + sessionData.session.access_token
         },
-
         body: JSON.stringify({
           business_id: selectedBusinessId,
-          message: message,
+          message,
           history: aiChatHistory.slice(0, -1)
         })
       });
 
       const responseText = await response.text();
-
       let result;
-
       try {
         result = JSON.parse(responseText);
-
       } catch {
-        throw new Error(
-          "Server returned HTML instead of JSON. HTTP status: " +
-          response.status +
-          ". Response: " +
-          responseText.slice(0, 250)
-        );
+        throw new Error("Server returned HTML instead of JSON. HTTP status: " + response.status + ". Response: " + responseText.slice(0, 250));
       }
 
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.error || "The AI request failed."
-        );
-      }
-
-      if (!result.reply) {
-        throw new Error("The AI returned an empty response.");
-      }
-
-      // DISPLAY AI RESPONSE
+      if (!response.ok || !result.success) throw new Error(result.error || "The AI request failed.");
+      if (!result.reply) throw new Error("The AI returned an empty response.");
 
       addAIChatMessage("assistant", result.reply);
-
-      aiChatHistory.push({
-        role: "assistant",
-        content: result.reply
-      });
-
-      showMessage(
-        "aiChatStatus",
-        "Reply received successfully."
-      );
-
+      aiChatHistory.push({ role: "assistant", content: result.reply });
+      showMessage("aiChatStatus", "Reply received successfully.");
     } catch (error) {
-      showMessage(
-        "aiChatStatus",
-        error.message || "Something went wrong.",
-        true
-      );
-
+      showMessage("aiChatStatus", error.message || "Something went wrong.", true);
     } finally {
       hideAITyping();
-
       sendButton.disabled = false;
       sendButton.textContent = "Send Message";
-
       input.focus();
     }
   });
 
-  // ==========================================
-  // END STREZLESS AI CHAT TEST
-  // ==========================================
-
-
   // REGISTER A BUSINESS
-
   $("businessForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!requireSupabase("businessMessage")) return;
 
-    showMessage(
-      "businessMessage",
-      "Registering your business..."
-    );
-
+    showMessage("businessMessage", "Registering your business...");
     const businessName = $("businessName").value.trim();
+    if (!businessName) { showMessage("businessMessage", "Enter a business name.", true); return; }
 
-    if (!businessName) {
-      showMessage(
-        "businessMessage",
-        "Enter a business name.",
-        true
-      );
-      return;
-    }
-
-    const { data: userData, error: userError } =
-      await supabase.auth.getUser();
-
+    const { data: userData, error: userError } = await supabase.auth.getUser();
     if (userError || !userData.user) {
-      showMessage(
-        "businessMessage",
-        "Please log in again.",
-        true
-      );
-
+      showMessage("businessMessage", "Please log in again.", true);
       showAuthForms();
       return;
     }
 
-    const { error } = await supabase
-      .from("businesses")
-      .insert({
-        business_name: businessName,
-        owner_id: userData.user.id
-      });
+    const { error } = await supabase.from("businesses").insert({
+      business_name: businessName,
+      owner_id: userData.user.id
+    });
 
-    if (error) {
-      showMessage("businessMessage", error.message, true);
-      return;
-    }
+    if (error) { showMessage("businessMessage", error.message, true); return; }
 
     $("businessForm").reset();
-
-    showMessage(
-      "businessMessage",
-      "Business registered successfully."
-    );
-
+    showMessage("businessMessage", "Business registered successfully.");
     await loadBusinesses();
   });
 
   // RESTORE EXISTING LOGIN SESSION
-
   if (supabase) {
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
-
-    if (sessionError) {
-      showMessage("loginMessage", sessionError.message, true);
-    }
-
-    if (sessionData?.session) {
-      showDashboard(sessionData.session.user);
-    } else {
-      showAuthForms();
-    }
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) showMessage("loginMessage", sessionError.message, true);
+    if (sessionData?.session) showDashboard(sessionData.session.user);
+    else showAuthForms();
   } else {
     showAuthForms();
-    showMessage(
-      "loginMessage",
-      "Supabase setup is incomplete. Public website sections are available, but account features are disabled until you add the public key.",
-      true
-    );
+    showMessage("loginMessage", "Supabase setup is incomplete. Public website sections are available, but account features are disabled until you add the public key.", true);
   }
-
-  // Login and logout handlers update the page directly; no duplicate auth watcher.
-
-  // Customer-enquiry loading and status management are handled by the single listener below.
-
 </script>
 
 <script>
+// LANGUAGE TOGGLE & ACTIVE NAV
+(function () {
+  const langToggle = document.getElementById("langToggle");
+  let isFrench = false;
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      isFrench = !isFrench;
+      langToggle.textContent = isFrench ? "🌐 FR ⌄" : "🌐 EN ⌄";
+      document.getElementById("heroSubtitle").innerHTML = isFrench
+        ? "Technologie, IA &amp; Solutions Numériques<br>pour l'Afrique"
+        : "Technology, AI &amp; Digital Solutions<br>for Africa";
+      document.getElementById("heroTagline").innerHTML = isFrench
+        ? "Apprendre &nbsp;•&nbsp; Construire &nbsp;•&nbsp; Grandir &nbsp;•&nbsp; Sans Frontières"
+        : "Learn &nbsp;•&nbsp; Build &nbsp;•&nbsp; Grow &nbsp;•&nbsp; Without Borders";
+      document.getElementById("heroPrimaryCta").textContent = isFrench ? "🚀 Commencer ›" : "🚀 Get Started ›";
+      document.getElementById("heroSecondaryCta").textContent = isFrench ? "▶ Voir la Démo" : "▶ Watch Demo";
+    });
+  }
+
+  const navLinks = document.querySelectorAll('.strez-nav a[href^="#"]');
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.forEach((item) => item.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
+})();
+
 // PUBLIC CUSTOMER ENQUIRY FORM
 const customerEnquiryForm = document.getElementById("customerEnquiryForm");
 customerEnquiryForm.addEventListener("submit", async function (event) {
@@ -3001,14 +2285,8 @@ customerEnquiryForm.addEventListener("submit", async function (event) {
   const submitButton = form.querySelector('button[type="submit"]');
   const turnstileToken = form.querySelector('[name="cf-turnstile-response"]')?.value;
 
-  if (!turnstileToken) {
-    message.textContent = "Please complete the security verification.";
-    return;
-  }
-  if (!document.getElementById("enquiryConsent").checked) {
-    message.textContent = "Please confirm consent before submitting.";
-    return;
-  }
+  if (!turnstileToken) { message.textContent = "Please complete the security verification."; return; }
+  if (!document.getElementById("enquiryConsent").checked) { message.textContent = "Please confirm consent before submitting."; return; }
 
   const data = {
     customer_name: document.getElementById("customerName").value.trim(),
@@ -3041,118 +2319,60 @@ customerEnquiryForm.addEventListener("submit", async function (event) {
   } catch (error) {
     message.textContent = error.message || "Something went wrong. Please try again.";
   } finally {
-    if (window.turnstile) {
-      try { window.turnstile.reset(); } catch (_) {}
-    }
+    if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
     submitButton.disabled = false;
     submitButton.textContent = "Submit Enquiry";
   }
 });
 
 // UNIVERSAL PUBLIC BUSINESS ENQUIRY SYSTEM
-
-const publicBusinessSelect =
-  document.getElementById("publicBusinessSelect");
-
-const businessEnquiryForm =
-  document.getElementById("businessEnquiryForm");
-
-const publicEnquiryMessage =
-  document.getElementById("publicEnquiryMessage");
-
-// LOAD BUSINESSES FOR CUSTOMERS
+const publicBusinessSelect = document.getElementById("publicBusinessSelect");
+const businessEnquiryForm = document.getElementById("businessEnquiryForm");
+const publicEnquiryMessage = document.getElementById("publicEnquiryMessage");
 
 async function loadPublicBusinesses() {
   try {
-    publicBusinessSelect.innerHTML =
-      '<option value="">Loading businesses...</option>';
-
+    publicBusinessSelect.innerHTML = '<option value="">Loading businesses...</option>';
     const response = await fetch("/api/get-public-businesses");
-
     const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Could not load businesses.");
 
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.error || "Could not load businesses."
-      );
-    }
-
-    publicBusinessSelect.innerHTML =
-      '<option value="">Choose a business</option>';
-
+    publicBusinessSelect.innerHTML = '<option value="">Choose a business</option>';
     if (!result.businesses || result.businesses.length === 0) {
-      publicBusinessSelect.innerHTML =
-        '<option value="">No businesses available yet</option>';
+      publicBusinessSelect.innerHTML = '<option value="">No businesses available yet</option>';
       return;
     }
 
     result.businesses.forEach((business) => {
       const option = document.createElement("option");
-
       option.value = business.id;
       option.textContent = business.business_name;
-
       publicBusinessSelect.appendChild(option);
     });
-
   } catch (error) {
-    publicBusinessSelect.innerHTML =
-      '<option value="">Could not load businesses</option>';
-
+    publicBusinessSelect.innerHTML = '<option value="">Could not load businesses</option>';
     publicEnquiryMessage.textContent = error.message;
   }
 }
 
-// SUBMIT CUSTOMER ENQUIRY
-
-businessEnquiryForm.addEventListener("submit", async function(event) {
+businessEnquiryForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
-  const submitButton =
-    document.getElementById("publicEnquirySubmit");
+  const submitButton = document.getElementById("publicEnquirySubmit");
+  const turnstileToken = this.querySelector('[name="cf-turnstile-response"]')?.value;
 
-  const turnstileToken =
-    this.querySelector('[name="cf-turnstile-response"]')?.value;
-
-  if (!publicBusinessSelect.value) {
-    publicEnquiryMessage.textContent =
-      "Please choose a business.";
-    return;
-  }
-
-  if (!document.getElementById("publicEnquiryConsent").checked) {
-    publicEnquiryMessage.textContent =
-      "Please confirm your consent.";
-    return;
-  }
-
-  if (!turnstileToken) {
-    publicEnquiryMessage.textContent =
-      "Please complete the security verification.";
-    return;
-  }
+  if (!publicBusinessSelect.value) { publicEnquiryMessage.textContent = "Please choose a business."; return; }
+  if (!document.getElementById("publicEnquiryConsent").checked) { publicEnquiryMessage.textContent = "Please confirm your consent."; return; }
+  if (!turnstileToken) { publicEnquiryMessage.textContent = "Please complete the security verification."; return; }
 
   const data = {
     business_id: publicBusinessSelect.value,
-
-    customer_name:
-      document.getElementById("publicCustomerName").value.trim(),
-
-    customer_contact:
-      document.getElementById("publicCustomerContact").value.trim(),
-
-    service_requested:
-      document.getElementById("publicServiceRequested").value.trim(),
-
-    project_description:
-      document.getElementById("publicProjectDescription").value.trim(),
-
-    project_budget:
-      document.getElementById("publicProjectBudget").value.trim(),
-
-    consent_given:
-      document.getElementById("publicEnquiryConsent").checked,
-
+    customer_name: document.getElementById("publicCustomerName").value.trim(),
+    customer_contact: document.getElementById("publicCustomerContact").value.trim(),
+    service_requested: document.getElementById("publicServiceRequested").value.trim(),
+    project_description: document.getElementById("publicProjectDescription").value.trim(),
+    project_budget: document.getElementById("publicProjectBudget").value.trim(),
+    consent_given: document.getElementById("publicEnquiryConsent").checked,
     turnstile_token: turnstileToken
   };
 
@@ -3163,157 +2383,81 @@ businessEnquiryForm.addEventListener("submit", async function(event) {
   try {
     const response = await fetch("/api/submit-enquiry", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
     });
-
     const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Your enquiry could not be submitted.");
 
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.error || "Your enquiry could not be submitted."
-      );
-    }
-
-    publicEnquiryMessage.textContent =
-      "Thank you! Your enquiry has been submitted successfully.";
-
+    publicEnquiryMessage.textContent = "Thank you! Your enquiry has been submitted successfully.";
     businessEnquiryForm.reset();
-
   } catch (error) {
-    publicEnquiryMessage.textContent =
-      error.message || "Something went wrong. Please try again.";
-
+    publicEnquiryMessage.textContent = error.message || "Something went wrong. Please try again.";
   } finally {
-    if (window.turnstile) {
-      try { window.turnstile.reset(); } catch (_) {}
-    }
+    if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
     submitButton.disabled = false;
     submitButton.textContent = "Send Enquiry";
   }
 });
 
-// LOAD BUSINESS LIST WHEN PAGE OPENS
-
 loadPublicBusinesses();
 
 // STREZLESS AI BUSINESS INTELLIGENCE DASHBOARD
-
-const businessIntelligenceButton =
-  document.getElementById("loadBusinessIntelligence");
+const businessIntelligenceButton = document.getElementById("loadBusinessIntelligence");
 
 if (businessIntelligenceButton) {
   businessIntelligenceButton.addEventListener("click", async () => {
-
     if (!window.requireSupabase("businessIntelligenceMessage")) return;
-
     const client = window.supabaseClient;
-
     if (!client) {
-      document.getElementById("businessIntelligenceMessage").textContent =
-        "Supabase is not available. Please refresh the page.";
+      document.getElementById("businessIntelligenceMessage").textContent = "Supabase is not available. Please refresh the page.";
       return;
     }
 
     businessIntelligenceButton.disabled = true;
     businessIntelligenceButton.textContent = "Loading Report...";
-
-    document.getElementById("businessIntelligenceMessage").textContent =
-      "Collecting your business enquiry data...";
-
-    document.getElementById("businessIntelligenceContent").textContent =
-      "Please wait while your report is prepared.";
+    document.getElementById("businessIntelligenceMessage").textContent = "Collecting your business enquiry data...";
+    document.getElementById("businessIntelligenceContent").textContent = "Please wait while your report is prepared.";
 
     try {
-      const { data: sessionData, error: sessionError } =
-        await client.auth.getSession();
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) throw new Error("Your session has expired. Please log in again.");
 
-      if (sessionError || !sessionData.session) {
-        throw new Error("Your session has expired. Please log in again.");
-      }
-
-      const response = await fetch(
-        "/api/get-business-intelligence",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization:
-              `Bearer ${sessionData.session.access_token}`
-          },
-          body: JSON.stringify({})
-        }
-      );
-
+      const response = await fetch("/api/get-business-intelligence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session.access_token}` },
+        body: JSON.stringify({})
+      });
       const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not load business intelligence.");
 
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.error || "Could not load business intelligence."
-        );
-      }
-
-      const content =
-        document.getElementById("businessIntelligenceContent");
-
+      const content = document.getElementById("businessIntelligenceContent");
       content.replaceChildren();
 
       const enquiries = result.enquiries || [];
-
-      // BUSINESS INTELLIGENCE DATE FILTER
-
       const dateRange = document.getElementById("businessDateRange");
-
-      const selectedRange = dateRange
-        ? dateRange.value
-        : "all";
-
+      const selectedRange = dateRange ? dateRange.value : "all";
       const now = new Date();
-
       let filteredEnquiries = enquiries;
 
       if (selectedRange === "today") {
         filteredEnquiries = enquiries.filter(item => {
           const date = new Date(item.created_at);
-
-          return (
-            !isNaN(date.getTime()) &&
-            date.getFullYear() === now.getFullYear() &&
-            date.getMonth() === now.getMonth() &&
-            date.getDate() === now.getDate()
-          );
+          return !isNaN(date.getTime()) && date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
         });
       }
-
       if (selectedRange === "7" || selectedRange === "30") {
         const days = Number(selectedRange);
-
         const startDate = new Date(now);
         startDate.setDate(startDate.getDate() - (days - 1));
         startDate.setHours(0, 0, 0, 0);
-
         filteredEnquiries = enquiries.filter(item => {
           const date = new Date(item.created_at);
-
-          return (
-            !isNaN(date.getTime()) &&
-            date >= startDate &&
-            date <= now
-          );
+          return !isNaN(date.getTime()) && date >= startDate && date <= now;
         });
       }
 
-      // PREPARE BUSINESS INTELLIGENCE CHART DATA
-
-      const statusLabels = [
-        "New",
-        "Contacted",
-        "In Progress",
-        "Completed"
-      ];
-
+      const statusLabels = ["New", "Contacted", "In Progress", "Completed"];
       const statusValues = [
         filteredEnquiries.filter(item => item.enquiry_status === "new").length,
         filteredEnquiries.filter(item => item.enquiry_status === "contacted").length,
@@ -3322,544 +2466,258 @@ if (businessIntelligenceButton) {
       ];
 
       const businessChartCounts = {};
-
       filteredEnquiries.forEach(item => {
         const name = item.business_name || "Unknown Business";
-        businessChartCounts[name] =
-          (businessChartCounts[name] || 0) + 1;
+        businessChartCounts[name] = (businessChartCounts[name] || 0) + 1;
       });
 
-      // PREPARE ENQUIRY TREND DATA
-
-      const dailyTrend = {};
-      const weeklyTrend = {};
-      const monthlyTrend = {};
-
+      const dailyTrend = {}, weeklyTrend = {}, monthlyTrend = {};
       filteredEnquiries.forEach(item => {
         if (!item.created_at) return;
-
         const date = new Date(item.created_at);
-
         if (isNaN(date.getTime())) return;
-
-        const dailyKey =
-          date.getFullYear() + "-" +
-          String(date.getMonth() + 1).padStart(2, "0") + "-" +
-          String(date.getDate()).padStart(2, "0");
-
-        const monthlyKey =
-          date.getFullYear() + "-" +
-          String(date.getMonth() + 1).padStart(2, "0");
-
+        const dailyKey = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+        const monthlyKey = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
         const weekDate = new Date(date);
         weekDate.setHours(0, 0, 0, 0);
-
         const day = weekDate.getDay();
-
-        weekDate.setDate(
-          weekDate.getDate() - ((day + 6) % 7)
-        );
-
-        const weeklyKey =
-          weekDate.getFullYear() + "-" +
-          String(weekDate.getMonth() + 1).padStart(2, "0") + "-" +
-          String(weekDate.getDate()).padStart(2, "0");
+        weekDate.setDate(weekDate.getDate() - ((day + 6) % 7));
+        const weeklyKey = weekDate.getFullYear() + "-" + String(weekDate.getMonth() + 1).padStart(2, "0") + "-" + String(weekDate.getDate()).padStart(2, "0");
 
         dailyTrend[dailyKey] = (dailyTrend[dailyKey] || 0) + 1;
         weeklyTrend[weeklyKey] = (weeklyTrend[weeklyKey] || 0) + 1;
         monthlyTrend[monthlyKey] = (monthlyTrend[monthlyKey] || 0) + 1;
       });
 
-      const sources = result.sources || {};
-
-      // CALCULATE DATE-FILTERED ENQUIRY SOURCES
-
       const filteredSources = {
-        petitibraheem: filteredEnquiries.filter(
-          item => item.source === "petitibraheem"
-        ).length,
-
-        current_businesses: filteredEnquiries.filter(
-          item => item.source === "current_business"
-        ).length,
-
-        historical_businesses: filteredEnquiries.filter(
-          item => item.source === "historical_business"
-        ).length
+        petitibraheem: filteredEnquiries.filter(item => item.source === "petitibraheem").length,
+        current_businesses: filteredEnquiries.filter(item => item.source === "current_business").length,
+        historical_businesses: filteredEnquiries.filter(item => item.source === "historical_business").length
       };
 
       const total = filteredEnquiries.length;
-
-      const countStatus = status =>
-        filteredEnquiries.filter(
-          item => item.enquiry_status === status
-        ).length;
-
+      const countStatus = status => filteredEnquiries.filter(item => item.enquiry_status === status).length;
       const newCount = countStatus("new");
       const contactedCount = countStatus("contacted");
       const inProgressCount = countStatus("in_progress");
       const completedCount = countStatus("completed");
-
-      const completionRate = total > 0
-        ? ((completedCount / total) * 100).toFixed(1)
-        : "0.0";
-
-      // SUMMARY CARDS
+      const completionRate = total > 0 ? ((completedCount / total) * 100).toFixed(1) : "0.0";
 
       const summary = document.createElement("div");
-
-      summary.style.display = "grid";
-      summary.style.gridTemplateColumns =
-        "repeat(auto-fit,minmax(140px,1fr))";
-      summary.style.gap = "12px";
-      summary.style.marginTop = "20px";
-
-      const cards = [
+      summary.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px;";
+      [
         ["Total Enquiries", total],
         ["New", newCount],
         ["Contacted", contactedCount],
         ["In Progress", inProgressCount],
         ["Completed", completedCount],
         ["Completion Rate", completionRate + "%"]
-      ];
-
-      cards.forEach(([label, value]) => {
+      ].forEach(([label, value]) => {
         const card = document.createElement("div");
-
-        card.style.padding = "16px";
-        card.style.border = "1px solid #35516d";
-        card.style.borderRadius = "10px";
-
+        card.style.cssText = "padding:16px;border:1px solid #35516d;border-radius:10px;";
         const heading = document.createElement("h4");
         heading.textContent = label;
-
         const number = document.createElement("p");
         number.textContent = value;
-        number.style.fontSize = "24px";
-        number.style.fontWeight = "bold";
-
-        card.appendChild(heading);
-        card.appendChild(number);
+        number.style.cssText = "font-size:24px;font-weight:bold;";
+        card.append(heading, number);
         summary.appendChild(card);
       });
-
       content.appendChild(summary);
 
+      if (window.businessStatusChart instanceof Chart) window.businessStatusChart.destroy();
+      window.businessStatusChart = new Chart(document.getElementById("businessStatusChart"), {
+        type: "doughnut",
+        data: { labels: statusLabels, datasets: [{ data: statusValues }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
 
-// BUSINESS INTELLIGENCE STATUS CHART
+      if (window.businessPerformanceChart instanceof Chart) window.businessPerformanceChart.destroy();
+      window.businessPerformanceChart = new Chart(document.getElementById("businessPerformanceChart"), {
+        type: "bar",
+        data: { labels: Object.keys(businessChartCounts), datasets: [{ label: "Total Enquiries", data: Object.values(businessChartCounts) }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
 
-// CHECK BUSINESS INTELLIGENCE CHART ELEMENTS
+      const trendSelector = document.getElementById("businessTrendPeriod");
+      function renderBusinessTrendChart() {
+        if (window.businessTrendChart instanceof Chart) window.businessTrendChart.destroy();
+        let selectedTrend = dailyTrend, trendTitle = "Daily Enquiries";
+        if (trendSelector.value === "weekly") { selectedTrend = weeklyTrend; trendTitle = "Weekly Enquiries"; }
+        if (trendSelector.value === "monthly") { selectedTrend = monthlyTrend; trendTitle = "Monthly Enquiries"; }
+        const sortedDates = Object.keys(selectedTrend).sort();
 
-if (window.businessStatusChart instanceof Chart) {
-  window.businessStatusChart.destroy();
-}
-
-window.businessStatusChart = new Chart(
-  document.getElementById("businessStatusChart"),
-  {
-    type: "doughnut",
-    data: {
-      labels: statusLabels,
-      datasets: [{
-        data: statusValues
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          position: "bottom"
-        }
+        window.businessTrendChart = new Chart(document.getElementById("businessTrendChart"), {
+          type: "line",
+          data: { labels: sortedDates, datasets: [{ label: trendTitle, data: sortedDates.map(d => selectedTrend[d]), tension: 0.3, fill: false }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
       }
-    }
-  }
-);
+      renderBusinessTrendChart();
+      if (trendSelector) trendSelector.onchange = renderBusinessTrendChart;
 
-// BUSINESS PERFORMANCE CHART
+      const sourceHeading = document.createElement("h3");
+      sourceHeading.textContent = "Enquiries by Source";
+      sourceHeading.style.marginTop = "25px";
+      content.appendChild(sourceHeading);
 
-if (window.businessPerformanceChart instanceof Chart) {
-  window.businessPerformanceChart.destroy();
-}
+      const sourceList = document.createElement("ul");
+      [
+        ["Petitibraheem Direct", filteredSources.petitibraheem],
+        ["Current Businesses", filteredSources.current_businesses],
+        ["Historical Businesses", filteredSources.historical_businesses]
+      ].forEach(([label, value]) => {
+        const item = document.createElement("li");
+        item.textContent = label + ": " + value;
+        sourceList.appendChild(item);
+      });
+      content.appendChild(sourceList);
 
-window.businessPerformanceChart = new Chart(
-  document.getElementById("businessPerformanceChart"),
-  {
-    type: "bar",
-    data: {
-      labels: Object.keys(businessChartCounts),
+      const businessHeading = document.createElement("h3");
+      businessHeading.textContent = "Business Performance";
+      businessHeading.style.marginTop = "25px";
+      content.appendChild(businessHeading);
 
-      datasets: [{
-        label: "Total Enquiries",
-        data: Object.values(businessChartCounts)
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          display: false
-        }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            precision: 0
-          }
-        }
+      const businessCounts = {};
+      filteredEnquiries.forEach(item => {
+        const name = item.business_name || "Unknown Business";
+        businessCounts[name] = (businessCounts[name] || 0) + 1;
+      });
+      Object.entries(businessCounts).forEach(([name, count]) => {
+        const p = document.createElement("p");
+        p.textContent = name + ": " + count + " enquiries";
+        content.appendChild(p);
+      });
+      if (Object.keys(businessCounts).length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No business enquiries available yet.";
+        content.appendChild(empty);
       }
+
+      document.getElementById("businessIntelligenceMessage").textContent = "Business intelligence report loaded successfully.";
+    } catch (error) {
+      document.getElementById("businessIntelligenceMessage").textContent = error.message || "Could not load your report.";
+      document.getElementById("businessIntelligenceContent").textContent = "Please try again.";
+    } finally {
+      businessIntelligenceButton.disabled = false;
+      businessIntelligenceButton.textContent = "Load Business Intelligence";
     }
-  }
-);
-
-// BUSINESS ENQUIRY TREND CHART
-
-const trendSelector =
-  document.getElementById("businessTrendPeriod");
-
-function renderBusinessTrendChart() {
-  if (window.businessTrendChart instanceof Chart) {
-    window.businessTrendChart.destroy();
-  }
-
-  let selectedTrend = dailyTrend;
-  let trendTitle = "Daily Enquiries";
-
-  if (trendSelector.value === "weekly") {
-    selectedTrend = weeklyTrend;
-    trendTitle = "Weekly Enquiries";
-  }
-
-  if (trendSelector.value === "monthly") {
-    selectedTrend = monthlyTrend;
-    trendTitle = "Monthly Enquiries";
-  }
-
-  const sortedDates = Object.keys(selectedTrend).sort();
-
-  window.businessTrendChart = new Chart(
-    document.getElementById("businessTrendChart"),
-    {
-      type: "line",
-      data: {
-        labels: sortedDates,
-        datasets: [{
-          label: trendTitle,
-          data: sortedDates.map(
-            date => selectedTrend[date]
-          ),
-          tension: 0.3,
-          fill: false
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: "bottom"
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: {
-              precision: 0
-            }
-          }
-        }
-      }
-    }
-  );
-}
-
-renderBusinessTrendChart();
-
-if (trendSelector) {
-  trendSelector.onchange = renderBusinessTrendChart;
-}
-
-// ENQUIRY SOURCE SUMMARY
-
-const sourceHeading = document.createElement("h3");
-sourceHeading.textContent = "Enquiries by Source";
-sourceHeading.style.marginTop = "25px";
-
-content.appendChild(sourceHeading);
-
-const sourceList = document.createElement("ul");
-
-[
-  ["Petitibraheem Direct", filteredSources.petitibraheem],
-  ["Current Businesses", filteredSources.current_businesses],
-  ["Historical Businesses", filteredSources.historical_businesses]
-].forEach(([label, value]) => {
-  const item = document.createElement("li");
-  item.textContent = label + ": " + value;
-  sourceList.appendChild(item);
-});
-
-content.appendChild(sourceList);
-
-// BUSINESS PERFORMANCE
-
-const businessHeading = document.createElement("h3");
-businessHeading.textContent = "Business Performance";
-businessHeading.style.marginTop = "25px";
-
-content.appendChild(businessHeading);
-
-const businessCounts = {};
-
-filteredEnquiries.forEach(item => {
-  const name = item.business_name || "Unknown Business";
-
-  businessCounts[name] =
-    (businessCounts[name] || 0) + 1;
-});
-
-Object.entries(businessCounts).forEach(([name, count]) => {
-  const paragraph = document.createElement("p");
-  paragraph.textContent = name + ": " + count + " enquiries";
-  content.appendChild(paragraph);
-});
-
-if (Object.keys(businessCounts).length === 0) {
-  const empty = document.createElement("p");
-  empty.textContent = "No business enquiries available yet.";
-  content.appendChild(empty);
-}
-
-document.getElementById("businessIntelligenceMessage").textContent =
-  "Business intelligence report loaded successfully.";
-
-} catch (error) {
-  document.getElementById("businessIntelligenceMessage").textContent =
-    error.message || "Could not load your report.";
-
-  document.getElementById("businessIntelligenceContent").textContent =
-    "Please try again.";
-
-} finally {
-  businessIntelligenceButton.disabled = false;
-  businessIntelligenceButton.textContent =
-    "Load Business Intelligence";
-}
   });
 }
 
-// RELOAD BUSINESS INTELLIGENCE WHEN DATE FILTER CHANGES
-
-const businessDateRange =
-  document.getElementById("businessDateRange");
-
+const businessDateRange = document.getElementById("businessDateRange");
 if (businessDateRange && businessIntelligenceButton) {
-  businessDateRange.addEventListener("change", () => {
-    businessIntelligenceButton.click();
-  });
+  businessDateRange.addEventListener("change", () => businessIntelligenceButton.click());
 }
-
 
 // STREZLESS AI - GENERATE BUSINESS INSIGHTS
-
-const generateBusinessInsightsButton =
-  document.getElementById("generateBusinessInsights");
-
+const generateBusinessInsightsButton = document.getElementById("generateBusinessInsights");
 if (generateBusinessInsightsButton) {
   generateBusinessInsightsButton.addEventListener("click", async () => {
-
     if (!window.requireSupabase("businessInsightsMessage")) return;
-
     const client = window.supabaseClient;
-
-    const message =
-      document.getElementById("businessInsightsMessage");
-
-    const content =
-      document.getElementById("businessInsightsContent");
-
-    const dateRange =
-      document.getElementById("businessDateRange");
-
-    const selectedRange = dateRange
-      ? dateRange.value
-      : "all";
+    const message = document.getElementById("businessInsightsMessage");
+    const content = document.getElementById("businessInsightsContent");
+    const dateRange = document.getElementById("businessDateRange");
+    const selectedRange = dateRange ? dateRange.value : "all";
 
     generateBusinessInsightsButton.disabled = true;
-    generateBusinessInsightsButton.textContent =
-      "Generating Insights...";
-
+    generateBusinessInsightsButton.textContent = "Generating Insights...";
     message.textContent = "Analysing your business data...";
     content.textContent = "Please wait...";
 
     try {
-      const { data: sessionData, error: sessionError } =
-        await client.auth.getSession();
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError || !sessionData.session) throw new Error("Please log in again.");
 
-      if (sessionError || !sessionData.session) {
-        throw new Error("Please log in again.");
-      }
-
-      const response = await fetch(
-        "/api/generate-business-insights",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization:
-              `Bearer ${sessionData.session.access_token}`
-          },
-          body: JSON.stringify({
-            date_range: selectedRange,
-            timezone_offset_minutes:
-              new Date().getTimezoneOffset()
-          })
-        }
-      );
+      const response = await fetch("/api/generate-business-insights", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session.access_token}` },
+        body: JSON.stringify({ date_range: selectedRange, timezone_offset_minutes: new Date().getTimezoneOffset() })
+      });
 
       const rawResponse = await response.text();
       let result;
-      try {
-        result = JSON.parse(rawResponse);
-      } catch {
-        throw new Error("The server returned an unexpected response. Please check the AI insights API deployment.");
-      }
+      try { result = JSON.parse(rawResponse); }
+      catch { throw new Error("The server returned an unexpected response. Please check the AI insights API deployment."); }
 
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.error || "Could not generate AI insights."
-        );
-      }
+      if (!response.ok || !result.success) throw new Error(result.error || "Could not generate AI insights.");
 
       content.textContent = result.insights;
-      message.textContent =
-        "AI business insights generated successfully.";
-
+      message.textContent = "AI business insights generated successfully.";
     } catch (error) {
-      message.textContent =
-        error.message || "Something went wrong.";
-
-      content.textContent =
-        "Please try again.";
+      message.textContent = error.message || "Something went wrong.";
+      content.textContent = "Please try again.";
     } finally {
       generateBusinessInsightsButton.disabled = false;
-      generateBusinessInsightsButton.textContent =
-        "Generate AI Insights";
+      generateBusinessInsightsButton.textContent = "Generate AI Insights";
     }
   });
 }
-
 </script>
-
 
 <script>
 /* STREZLESS SCROLL REVEAL ENGINE */
 (function () {
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (reduceMotion) return;
-
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!("IntersectionObserver" in window)) return;
 
   const selectors = [
-    ".ecosystem-intro",
-    ".ecosystem-card",
-    ".ecosystem-note",
-    ".section-heading",
-    ".feature-card",
-    ".panel",
-    ".historical-summary-cards .summary-card",
-    ".responsive-chart",
-    "#businessIntelligenceInsights",
-    "#historicalEnquiries"
+    ".ecosystem-intro", ".ecosystem-card", ".ecosystem-note",
+    ".section-heading", ".feature-card", ".panel",
+    ".historical-summary-cards .summary-card", ".responsive-chart",
+    "#businessIntelligenceInsights", "#historicalEnquiries"
   ];
-
-  const elements = document.querySelectorAll(
-    selectors.join(",")
-  );
-
+  const elements = document.querySelectorAll(selectors.join(","));
   if (!elements.length) return;
 
-  elements.forEach((element) => {
-    element.classList.add("strez-reveal");
-  });
-
+  elements.forEach((element) => element.classList.add("strez-reveal"));
   document.body.classList.add("strez-motion-ready");
 
-  const observer = new IntersectionObserver(
-    (entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("strez-visible");
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.08,
-      rootMargin: "0px 0px -35px 0px"
-    }
-  );
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("strez-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
 
-  elements.forEach((element) => {
-    observer.observe(element);
-  });
+  elements.forEach((element) => observer.observe(element));
 })();
-</script>
 
-<script>
-/* =========================================
-   STREZLESS — FLOATING DIGITAL PARTICLES
-========================================= */
+/* STREZLESS — FLOATING DIGITAL PARTICLES */
 (function () {
-  if (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const canvas = document.createElement("canvas");
   canvas.id = "strezless-particles";
-
   Object.assign(canvas.style, {
     position: "fixed",
     inset: "0",
     width: "100%",
     height: "100%",
-  pointerEvents: "none",
-zIndex: "2",
-opacity: "0.7",
-mixBlendMode: "screen"
+    pointerEvents: "none",
+    zIndex: "2",
+    opacity: "0.7",
+    mixBlendMode: "screen"
   });
-
   document.body.prepend(canvas);
 
   const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    canvas.remove();
-    return;
-  }
+  if (!ctx) { canvas.remove(); return; }
 
-  let width, height, particles = [];
-  let animationFrame;
-  let running = true;
+  let width, height, particles = [], animationFrame, running = true;
 
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
-
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const count = Math.min(
-      65,
-      Math.max(25, Math.floor(width / 18))
-    );
-
+    const count = Math.min(65, Math.max(25, Math.floor(width / 18)));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -3872,18 +2730,12 @@ mixBlendMode: "screen"
 
   function draw() {
     if (!running) return;
-
     ctx.clearRect(0, 0, width, height);
 
     particles.forEach((p, i) => {
       p.y -= p.speed;
       p.x += p.drift;
-
-      if (p.y < -10) {
-        p.y = height + 10;
-        p.x = Math.random() * width;
-      }
-
+      if (p.y < -10) p.y = height + 10;
       if (p.x < -10) p.x = width + 10;
       if (p.x > width + 10) p.x = -10;
 
@@ -3896,14 +2748,12 @@ mixBlendMode: "screen"
         const other = particles[j];
         const dx = p.x - other.x;
         const dy = p.y - other.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
+        const distance = Math.hypot(dx, dy);
         if (distance < 105) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(other.x, other.y);
-          ctx.strokeStyle =
-            `rgba(56, 217, 194, ${0.10 * (1 - distance / 105)})`;
+          ctx.strokeStyle = `rgba(56, 217, 194, ${0.10 * (1 - distance / 105)})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -3915,7 +2765,6 @@ mixBlendMode: "screen"
 
   resize();
   draw();
-
   window.addEventListener("resize", resize);
 
   document.addEventListener("visibilitychange", () => {
@@ -3929,7 +2778,5 @@ mixBlendMode: "screen"
   });
 })();
 </script>
-
-
 </body>
 </html>
