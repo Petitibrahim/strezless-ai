@@ -45,8 +45,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .auth-box{max-width:650px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 .hidden{display:none!important}
-
-/* Analytics dashboard */
+.offer-preview{background:#0b192a;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}
+.offer-preview strong{display:block;margin-bottom:5px}
+.offer-preview p{font-size:13px;color:#c0cede;line-height:1.5;margin:5px 0 10px}
+.offer-preview a{display:inline-block;color:#07111f;background:var(--accent);padding:9px 12px;border-radius:8px;text-decoration:none;font-weight:750;font-size:12px}
+.preview-section-title{font-size:12px;letter-spacing:1px;color:var(--accent);margin:22px 0 10px;font-weight:800}
+.disclosure-preview{font-size:11px;line-height:1.5;color:#9aacc2;margin-top:18px}
 .analytics-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .analytics-heading h2{margin:0 0 5px}
 .analytics-heading p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
@@ -67,13 +71,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 .analytics-muted{color:var(--muted);font-size:12px;line-height:1.6}
 .analytics-note{color:var(--muted);font-size:11px;line-height:1.6;margin:14px 0 0}
 .activity-date{color:var(--muted);font-size:11px;margin-top:4px}
-@media(max-width:760px){
-.layout{grid-template-columns:1fr}
-.preview{position:static;grid-row:1}
-.container{margin:22px auto}
-.panel{padding:17px}
-.analytics-grid{grid-template-columns:1fr}
-}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.container{margin:22px auto}.panel{padding:17px}.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:500px){.analytics-stats{grid-template-columns:1fr}.stat-card strong{font-size:22px}}
 @media(max-width:400px){.topbar{padding:14px 4%}.brand{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
@@ -155,7 +153,35 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
         </div>
 
         <div class="panel">
-          <h2>03. Save and publish</h2>
+          <h2>03. Featured offers</h2>
+          <p style="color:var(--muted);font-size:13px;line-height:1.6">
+            Highlight a product, service, promotion, course or special deal.
+            Offers appear separately from your regular links.
+          </p>
+          <label for="offerTitle">Offer title</label>
+          <input id="offerTitle" maxlength="80" placeholder="Example: Website design service">
+          <label for="offerDescription">Offer description</label>
+          <textarea id="offerDescription" maxlength="240" placeholder="Briefly explain what visitors get..."></textarea>
+          <label for="offerUrl">Offer destination URL</label>
+          <input id="offerUrl" type="url" placeholder="https://example.com/offer">
+          <div class="actions"><button id="addOffer" type="button">+ Add featured offer</button></div>
+          <p id="offerStatus" class="status" role="status" aria-live="polite"></p>
+          <div id="offerList"></div>
+        </div>
+
+        <div class="panel">
+          <h2>04. Affiliate disclosure</h2>
+          <p style="color:var(--muted);font-size:13px;line-height:1.6">
+            If you share affiliate links, explain that you may earn a commission.
+            Visitors will see this notice on your public profile.
+          </p>
+          <label for="affiliateDisclosure">Disclosure message</label>
+          <textarea id="affiliateDisclosure" maxlength="500">Some links on this page are affiliate links. I may earn a commission at no extra cost to you.</textarea>
+          <p class="analytics-note">You can edit this message or clear it if you do not use affiliate links. Only make claims that accurately describe your links.</p>
+        </div>
+
+        <div class="panel">
+          <h2>05. Save and publish</h2>
           <div class="actions">
             <button id="saveDraft" type="button" class="secondary">Save draft</button>
             <button id="publishProfile" type="button">Publish profile</button>
@@ -187,63 +213,33 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
           <div class="preview-links" id="previewLinks">
             <p style="color:#c0cede;font-size:13px">Your links will appear here.</p>
           </div>
+          <div id="previewOffers"></div>
+          <p id="previewDisclosure" class="disclosure-preview"></p>
           <div class="preview-footer">Made with STREZLESS Link Studio</div>
         </div>
       </aside>
     </div>
 
-    <!-- Private owner analytics dashboard -->
     <section class="panel" id="analyticsPanel">
       <div class="analytics-heading">
         <div>
-          <h2>04. Link analytics</h2>
+          <h2>06. Link analytics</h2>
           <p>Understand how people interact with your published profile.</p>
         </div>
         <button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button>
       </div>
-
       <p id="analyticsStatus" class="status" role="status" aria-live="polite"></p>
-
       <div class="analytics-stats">
-        <article class="stat-card">
-          <span>Total clicks</span>
-          <strong id="totalClicks">—</strong>
-          <small>All recorded clicks</small>
-        </article>
-        <article class="stat-card">
-          <span>Most-clicked link</span>
-          <strong id="topLinkClicks">—</strong>
-          <small id="topLinkName">No link data yet</small>
-        </article>
-        <article class="stat-card">
-          <span>Known traffic sources</span>
-          <strong id="sourceCount">—</strong>
-          <small>Referrer domains identified</small>
-        </article>
+        <article class="stat-card"><span>Total clicks</span><strong id="totalClicks">—</strong><small>All recorded clicks</small></article>
+        <article class="stat-card"><span>Most-clicked link</span><strong id="topLinkClicks">—</strong><small id="topLinkName">No link data yet</small></article>
+        <article class="stat-card"><span>Known traffic sources</span><strong id="sourceCount">—</strong><small>Referrer domains identified</small></article>
       </div>
-
       <div class="analytics-grid">
-        <div class="analytics-box">
-          <h3>Clicks by link</h3>
-          <div id="linkAnalytics" class="analytics-muted">Analytics will appear here.</div>
-        </div>
-        <div class="analytics-box">
-          <h3>Traffic sources</h3>
-          <div id="sourceAnalytics" class="analytics-muted">Analytics will appear here.</div>
-        </div>
+        <div class="analytics-box"><h3>Clicks by link</h3><div id="linkAnalytics" class="analytics-muted">Analytics will appear here.</div></div>
+        <div class="analytics-box"><h3>Traffic sources</h3><div id="sourceAnalytics" class="analytics-muted">Analytics will appear here.</div></div>
       </div>
-
-      <div class="analytics-box">
-        <h3>Recent activity</h3>
-        <div id="recentAnalytics" class="analytics-muted">Analytics will appear here.</div>
-      </div>
-
-      <p class="analytics-note">
-        The total click count is exact. Link breakdowns, traffic sources and
-        recent activity are calculated from the latest 1,000 click records.
-        Some visits may have no referrer information because of browser or
-        app privacy settings.
-      </p>
+      <div class="analytics-box"><h3>Recent activity</h3><div id="recentAnalytics" class="analytics-muted">Analytics will appear here.</div></div>
+      <p class="analytics-note">The total click count is exact. Link breakdowns, traffic sources and recent activity are calculated from the latest 1,000 click records. Some visits may have no referrer information because of browser or app privacy settings.</p>
     </section>
   </section>
 </main>
@@ -260,7 +256,9 @@ const $ = id => document.getElementById(id);
 const STORAGE_KEY = "strezless_link_studio_draft_v1";
 
 let links = [];
+let offers = [];
 let nextId = 1;
+let nextOfferId = 1;
 let currentUser = null;
 let profilePublished = false;
 
@@ -288,7 +286,13 @@ function getData(){
     avatarUrl:safeUrl($("avatarUrl").value.trim())||"",
     bio:$("bio").value.trim(),
     theme:$("theme").value,
-    links:links.map(item=>({title:item.title,url:item.url}))
+    links:links.map(item=>({title:item.title,url:item.url})),
+    offers:offers.map(item=>({
+      title:item.title,
+      description:item.description,
+      url:item.url
+    })),
+    affiliateDisclosure:$("affiliateDisclosure").value.trim()
   };
 }
 
@@ -305,6 +309,21 @@ function setData(data){
       item&&typeof item.title==="string"&&typeof item.url==="string"&&safeUrl(item.url)
     ).map(item=>({id:nextId++,title:item.title.slice(0,70),url:safeUrl(item.url)}))
     :[];
+
+  offers=Array.isArray(data.offers)
+    ?data.offers.slice(0,10).filter(item=>
+      item&&typeof item.title==="string"&&typeof item.url==="string"&&safeUrl(item.url)
+    ).map(item=>({
+      id:nextOfferId++,
+      title:item.title.slice(0,80),
+      description:String(item.description||"").slice(0,240),
+      url:safeUrl(item.url)
+    }))
+    :[];
+
+  if(typeof data.affiliateDisclosure==="string"){
+    $("affiliateDisclosure").value=data.affiliateDisclosure;
+  }
 
   render();
 }
@@ -338,7 +357,6 @@ function render(){
 
   const previewLinks=$("previewLinks");
   previewLinks.replaceChildren();
-
   if(!links.length) previewLinks.appendChild(makeText("p","Your links will appear here."));
 
   links.forEach(item=>{
@@ -351,6 +369,27 @@ function render(){
     previewLinks.appendChild(anchor);
   });
 
+  const previewOffers=$("previewOffers");
+  previewOffers.replaceChildren();
+  if(offers.length){
+    previewOffers.appendChild(makeText("div","FEATURED OFFERS","preview-section-title"));
+    offers.forEach(item=>{
+      const card=document.createElement("div");
+      card.className="offer-preview";
+      card.appendChild(makeText("strong",item.title));
+      if(item.description)card.appendChild(makeText("p",item.description));
+      const link=document.createElement("a");
+      link.href=item.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="View offer ↗";
+      card.appendChild(link);
+      previewOffers.appendChild(card);
+    });
+  }
+
+  $("previewDisclosure").textContent=data.affiliateDisclosure;
+
   const themes={
     ocean:["#102d43","#101a30","#38d9c2","#07111f","#edf5ff"],
     violet:["#30204b","#19152e","#c4a0ff","#211431","#f7efff"],
@@ -362,6 +401,7 @@ function render(){
   $("preview").style.color=theme[4];
   document.documentElement.style.setProperty("--accent",theme[2]);
   renderLinkEditor();
+  renderOfferEditor();
 }
 
 function renderLinkEditor(){
@@ -373,7 +413,6 @@ function renderLinkEditor(){
     card.className="link-editor";
     card.appendChild(makeText("strong",item.title));
     card.appendChild(makeText("p",item.url));
-
     const actions=document.createElement("div");
     actions.className="actions";
 
@@ -395,10 +434,49 @@ function renderLinkEditor(){
   });
 }
 
+function renderOfferEditor(){
+  const list=$("offerList");
+  list.replaceChildren();
+
+  offers.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="link-editor";
+    card.appendChild(makeText("strong",item.title));
+    if(item.description)card.appendChild(makeText("p",item.description));
+    card.appendChild(makeText("p",item.url));
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const up=makeText("button","↑ Move up");
+    up.type="button";up.className="secondary";up.disabled=index===0;
+    up.addEventListener("click",()=>moveOffer(index,-1));
+
+    const down=makeText("button","↓ Move down");
+    down.type="button";down.className="secondary";down.disabled=index===offers.length-1;
+    down.addEventListener("click",()=>moveOffer(index,1));
+
+    const remove=makeText("button","Delete");
+    remove.type="button";remove.className="danger";
+    remove.addEventListener("click",()=>{offers=offers.filter(offer=>offer.id!==item.id);render();});
+
+    actions.append(up,down,remove);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
 function moveLink(index,direction){
   const target=index+direction;
   if(target<0||target>=links.length)return;
   [links[index],links[target]]=[links[target],links[index]];
+  render();
+}
+
+function moveOffer(index,direction){
+  const target=index+direction;
+  if(target<0||target>=offers.length)return;
+  [offers[index],offers[target]]=[offers[target],offers[index]];
   render();
 }
 
@@ -423,7 +501,7 @@ async function loadProfile(){
   try{
     const {data,error}=await supabase
       .from("strezless_link_profiles")
-      .select("username,display_name,bio,avatar_url,theme,links,is_published")
+      .select("username,display_name,bio,avatar_url,theme,links,offers,affiliate_disclosure,is_published")
       .eq("owner_id",currentUser.id)
       .maybeSingle();
 
@@ -436,7 +514,9 @@ async function loadProfile(){
         avatarUrl:data.avatar_url||"",
         bio:data.bio||"",
         theme:data.theme||"ocean",
-        links:data.links||[]
+        links:data.links||[],
+        offers:data.offers||[],
+        affiliateDisclosure:data.affiliate_disclosure||""
       });
       profilePublished=data.is_published===true;
       updatePublicLink();
@@ -465,7 +545,10 @@ async function saveProfile(publish){
   }
   if(data.avatarUrl&&!safeUrl(data.avatarUrl)){status("saveStatus","Your profile image URL is invalid.",true);return;}
   if(data.links.length>50){status("saveStatus","You can add a maximum of 50 links.",true);return;}
-  if(publish&&data.links.length===0){status("saveStatus","Add at least one link before publishing.",true);return;}
+  if(data.offers.length>10){status("saveStatus","You can add a maximum of 10 featured offers.",true);return;}
+  if(publish&&data.links.length===0&&data.offers.length===0){
+    status("saveStatus","Add at least one link or featured offer before publishing.",true);return;
+  }
   if(!["ocean","violet","sunset","light"].includes(data.theme)){status("saveStatus","Please select a valid theme.",true);return;}
 
   const button=publish?$("publishProfile"):$("saveDraft");
@@ -481,6 +564,8 @@ async function saveProfile(publish){
       avatar_url:data.avatarUrl,
       theme:data.theme,
       links:data.links,
+      offers:data.offers,
+      affiliate_disclosure:data.affiliateDisclosure,
       is_published:publish,
       updated_at:new Date().toISOString()
     },{onConflict:"owner_id"});
@@ -515,7 +600,6 @@ function updatePublicLink(){
   }
 }
 
-/* Analytics helpers */
 function addAnalyticsMessage(container,message){
   container.replaceChildren(makeText("p",message,"analytics-muted"));
 }
@@ -523,46 +607,38 @@ function addAnalyticsMessage(container,message){
 function addAnalyticsBar(container,label,count,maximum){
   const row=document.createElement("div");
   row.className="analytics-row";
-
   const top=document.createElement("div");
   top.className="analytics-row-top";
   top.append(makeText("strong",label),makeText("span",String(count)));
-
   const track=document.createElement("div");
   track.className="bar-track";
   const fill=document.createElement("div");
   fill.className="bar-fill";
   fill.style.width=Math.max(0,Math.min(100,maximum?count/maximum*100:0))+"%";
   track.appendChild(fill);
-
   row.append(top,track);
   container.appendChild(row);
 }
 
 async function loadAnalytics(){
   if(!currentUser)return;
-
   const button=$("refreshAnalytics");
   button.disabled=true;
   status("analyticsStatus","Loading your click analytics...");
 
   try{
-    // Exact total count, independent of the 1,000-row detail limit.
     const countResult=await supabase
       .from("strezless_link_clicks")
       .select("*",{count:"exact",head:true})
       .eq("owner_id",currentUser.id);
-
     if(countResult.error)throw countResult.error;
 
-    // Explicit owner filter plus RLS protects private click records.
     const recordsResult=await supabase
       .from("strezless_link_clicks")
       .select("link_index,link_title,referrer_host,clicked_at")
       .eq("owner_id",currentUser.id)
       .order("clicked_at",{ascending:false})
       .limit(1000);
-
     if(recordsResult.error)throw recordsResult.error;
 
     const records=recordsResult.data||[];
@@ -571,12 +647,10 @@ async function loadAnalytics(){
 
     const linkMap=new Map();
     const sourceMap=new Map();
-
     records.forEach(record=>{
       const title=String(record.link_title||"Untitled link");
       const key=String(record.link_index)+":"+title;
       linkMap.set(key,(linkMap.get(key)||0)+1);
-
       const host=record.referrer_host||"Unknown / unavailable";
       sourceMap.set(host,(sourceMap.get(host)||0)+1);
     });
@@ -584,7 +658,6 @@ async function loadAnalytics(){
     const linkStats=[...linkMap.entries()]
       .map(([key,count])=>({title:key.slice(key.indexOf(":")+1),count}))
       .sort((a,b)=>b.count-a.count);
-
     const sourceStats=[...sourceMap.entries()]
       .map(([host,count])=>({host,count}))
       .sort((a,b)=>b.count-a.count);
@@ -597,45 +670,34 @@ async function loadAnalytics(){
       $("topLinkName").textContent="No link clicks recorded yet";
     }
 
-    const knownSources=sourceStats.filter(item=>item.host!=="Unknown / unavailable");
-    $("sourceCount").textContent=String(knownSources.length);
+    $("sourceCount").textContent=String(sourceStats.filter(item=>item.host!=="Unknown / unavailable").length);
 
     const linkContainer=$("linkAnalytics");
     linkContainer.replaceChildren();
-    if(!linkStats.length){
-      addAnalyticsMessage(linkContainer,"No clicks recorded yet. Clicks will appear here after visitors use your public profile links.");
-    }else{
-      linkStats.forEach(item=>addAnalyticsBar(linkContainer,item.title,item.count,linkStats[0].count));
-    }
+    if(!linkStats.length)addAnalyticsMessage(linkContainer,"No clicks recorded yet.");
+    else linkStats.forEach(item=>addAnalyticsBar(linkContainer,item.title,item.count,linkStats[0].count));
 
     const sourceContainer=$("sourceAnalytics");
     sourceContainer.replaceChildren();
-    if(!sourceStats.length){
-      addAnalyticsMessage(sourceContainer,"No traffic-source information is available yet.");
-    }else{
-      sourceStats.forEach(item=>addAnalyticsBar(sourceContainer,item.host,item.count,sourceStats[0].count));
-    }
+    if(!sourceStats.length)addAnalyticsMessage(sourceContainer,"No traffic-source information is available yet.");
+    else sourceStats.forEach(item=>addAnalyticsBar(sourceContainer,item.host,item.count,sourceStats[0].count));
 
     const recent=$("recentAnalytics");
     recent.replaceChildren();
-    if(!records.length){
-      addAnalyticsMessage(recent,"No recent activity yet. Your first recorded link click will appear here.");
-    }else{
-      records.slice(0,10).forEach(record=>{
-        const row=document.createElement("div");
-        row.className="analytics-row";
-        row.appendChild(makeText("strong",record.link_title||"Untitled link"));
-        row.appendChild(makeText("div","Source: "+(record.referrer_host||"Unknown / unavailable"),"analytics-muted"));
-
-        let dateText="Date unavailable";
-        if(record.clicked_at){
-          const date=new Date(record.clicked_at);
-          if(!Number.isNaN(date.getTime()))dateText=date.toLocaleString();
-        }
-        row.appendChild(makeText("div",dateText,"activity-date"));
-        recent.appendChild(row);
-      });
-    }
+    if(!records.length)addAnalyticsMessage(recent,"No recent activity yet.");
+    else records.slice(0,10).forEach(record=>{
+      const row=document.createElement("div");
+      row.className="analytics-row";
+      row.appendChild(makeText("strong",record.link_title||"Untitled link"));
+      row.appendChild(makeText("div","Source: "+(record.referrer_host||"Unknown / unavailable"),"analytics-muted"));
+      let dateText="Date unavailable";
+      if(record.clicked_at){
+        const date=new Date(record.clicked_at);
+        if(!Number.isNaN(date.getTime()))dateText=date.toLocaleString();
+      }
+      row.appendChild(makeText("div",dateText,"activity-date"));
+      recent.appendChild(row);
+    });
 
     status("analyticsStatus",`Analytics updated. ${records.length.toLocaleString()} detailed records loaded.`);
   }catch(error){
@@ -704,10 +766,26 @@ $("addLink").addEventListener("click",()=>{
   render();
 });
 
+$("addOffer").addEventListener("click",()=>{
+  const title=$("offerTitle").value.trim();
+  const description=$("offerDescription").value.trim();
+  const url=safeUrl($("offerUrl").value.trim());
+  if(!title){status("offerStatus","Please enter an offer title.",true);return;}
+  if(!url){status("offerStatus","Enter a valid HTTP or HTTPS offer URL.",true);return;}
+  if(offers.length>=10){status("offerStatus","You can add a maximum of 10 featured offers.",true);return;}
+  offers.push({id:nextOfferId++,title:title.slice(0,80),description:description.slice(0,240),url});
+  $("offerTitle").value="";
+  $("offerDescription").value="";
+  $("offerUrl").value="";
+  status("offerStatus","Featured offer added.");
+  render();
+});
+
 fields.forEach(field=>{
   $(field).addEventListener("input",render);
   $(field).addEventListener("change",render);
 });
+$("affiliateDisclosure").addEventListener("input",render);
 
 $("saveDraft").addEventListener("click",()=>saveProfile(false));
 $("publishProfile").addEventListener("click",()=>saveProfile(true));
@@ -747,8 +825,11 @@ $("reset").addEventListener("click",()=>{
   if(!confirm("Clear the current editor? This does not delete your cloud profile."))return;
   fields.forEach(field=>$(field).value="");
   $("theme").value="ocean";
+  $("affiliateDisclosure").value="Some links on this page are affiliate links. I may earn a commission at no extra cost to you.";
   links=[];
+  offers=[];
   nextId=1;
+  nextOfferId=1;
   profilePublished=false;
   localStorage.removeItem(STORAGE_KEY);
   updatePublicLink();
