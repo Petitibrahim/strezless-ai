@@ -30,7 +30,9 @@ function jsonResponse(message, status) {
 }
 
 export async function onRequestGet({ request, env, params }) {
-  const pathParts = new URL(request.url).pathname.split("/").filter(Boolean);
+  const requestUrl = new URL(request.url);
+  const pathParts = requestUrl.pathname.split("/").filter(Boolean);
+
   const rawUsername =
     params?.username || pathParts[pathParts.length - 1] || "";
 
@@ -51,6 +53,7 @@ export async function onRequestGet({ request, env, params }) {
   }
 
   const supabaseUrl = env.SUPABASE_URL.replace(/\/+$/, "");
+
   const endpoint = new URL(
     `${supabaseUrl}/rest/v1/strezless_link_profiles`
   );
@@ -93,14 +96,23 @@ export async function onRequestGet({ request, env, params }) {
 
   const displayName = String(profile.display_name || profile.username);
   const bio = String(profile.bio || "Discover my links on STREZLESS.");
-  const avatar = safeUrl(profile.avatar_url);
+
+  // Use the user's uploaded image or the official STREZLESS Link logo.
+  const uploadedAvatar = safeUrl(profile.avatar_url);
+
+  const defaultAvatar = new URL(
+    "/strezless-link-logo.webp",
+    requestUrl.origin
+  ).href;
+
+  const avatar = uploadedAvatar || defaultAvatar;
 
   const theme = ["ocean", "violet", "sunset", "light"].includes(profile.theme)
     ? profile.theme
     : "ocean";
 
   const pageUrl =
-    new URL(request.url).origin +
+    requestUrl.origin +
     "/p/" +
     encodeURIComponent(profile.username);
 
@@ -184,12 +196,13 @@ export async function onRequestGet({ request, env, params }) {
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(pageUrl)}">
-  ${avatar ? `<meta property="og:image" content="${escapeHtml(avatar)}">` : ""}
+  <meta property="og:image" content="${escapeHtml(avatar)}">
+  <meta property="og:image:alt" content="${escapeHtml(displayName)} profile image">
 
-  <meta name="twitter:card" content="${avatar ? "summary_large_image" : "summary"}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  ${avatar ? `<meta name="twitter:image" content="${escapeHtml(avatar)}">` : ""}
+  <meta name="twitter:image" content="${escapeHtml(avatar)}">
 
   <meta name="theme-color" content="#07111f">
 
@@ -229,19 +242,7 @@ export async function onRequestGet({ request, env, params }) {
       object-fit: cover;
       border: 3px solid #38d9c2;
       margin-bottom: 18px;
-    }
-
-    .avatar-fallback {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #123044;
-      color: #38d9c2;
-      font-size: 42px;
-      font-weight: bold;
+      background: #12283a;
     }
 
     h1 {
@@ -430,7 +431,6 @@ export async function onRequestGet({ request, env, params }) {
       color: #142536;
     }
     body.light footer { color: #65778a; }
-    body.light .avatar-fallback { background: #dceeea; }
     body.light .brand,
     body.light .username,
     body.light .section-title {
@@ -464,11 +464,12 @@ export async function onRequestGet({ request, env, params }) {
   <main class="profile">
     <div class="brand">STREZLESS</div>
 
-    ${
-      avatar
-        ? `<img class="avatar" src="${escapeHtml(avatar)}" alt="${escapeHtml(displayName)}">`
-        : `<div class="avatar-fallback">${escapeHtml(displayName.charAt(0).toUpperCase())}</div>`
-    }
+    <img
+      class="avatar"
+      src="${escapeHtml(avatar)}"
+      alt="${escapeHtml(displayName)}"
+      onerror="this.onerror=null;this.src='${escapeHtml(defaultAvatar)}';"
+    >
 
     <h1>${escapeHtml(displayName)}</h1>
     <div class="username">@${escapeHtml(profile.username)}</div>
