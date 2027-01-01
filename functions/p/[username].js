@@ -103,16 +103,19 @@ export async function onRequestGet({ request, env, params }) {
     "/p/" +
     encodeURIComponent(profile.username);
 
-  const links = Array.isArray(profile.links)
-    ? profile.links.slice(0, 50).map((link) => {
+    const links = Array.isArray(profile.links)
+    ? profile.links.slice(0, 50).map((link, index) => {
         const title = String(link?.title || "Visit link").slice(0, 100);
-        const url = safeUrl(link?.url);
+        const destination = safeUrl(link?.url);
 
-        if (!url) return "";
+        if (!destination) return "";
+
+        const trackingUrl =
+          `/go/${encodeURIComponent(profile.username)}/${index}`;
 
         return `
           <a class="profile-link"
-             href="${escapeHtml(url)}"
+             href="${escapeHtml(trackingUrl)}"
              target="_blank"
              rel="noopener noreferrer">
             ${escapeHtml(title)}
