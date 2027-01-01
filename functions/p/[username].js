@@ -23,7 +23,8 @@ function jsonResponse(message, status) {
     status,
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store"
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
     }
   });
 }
@@ -56,7 +57,7 @@ export async function onRequestGet({ request, env, params }) {
 
   endpoint.searchParams.set(
     "select",
-    "username,display_name,bio,avatar_url,theme,links,is_published"
+    "username,display_name,bio,avatar_url,theme,links,offers,affiliate_disclosure,is_published"
   );
   endpoint.searchParams.set("username", `eq.${username}`);
   endpoint.searchParams.set("is_published", "eq.true");
@@ -103,7 +104,8 @@ export async function onRequestGet({ request, env, params }) {
     "/p/" +
     encodeURIComponent(profile.username);
 
-    const links = Array.isArray(profile.links)
+  // Regular links retain their existing click-tracking route.
+  const links = Array.isArray(profile.links)
     ? profile.links.slice(0, 50).map((link, index) => {
         const title = String(link?.title || "Visit link").slice(0, 100);
         const destination = safeUrl(link?.url);
@@ -124,6 +126,46 @@ export async function onRequestGet({ request, env, params }) {
         `;
       }).filter(Boolean).join("")
     : "";
+
+  // Featured offers are separately displayed on the public profile.
+  const offers = Array.isArray(profile.offers)
+    ? profile.offers.slice(0, 10).map((offer) => {
+        const title = String(offer?.title || "Featured offer").slice(0, 80);
+        const description = String(offer?.description || "").slice(0, 240);
+        const destination = safeUrl(offer?.url);
+
+        if (!destination) return "";
+
+        return `
+          <article class="offer-card">
+            <h3>${escapeHtml(title)}</h3>
+            ${description
+              ? `<p>${escapeHtml(description)}</p>`
+              : ""}
+            <a class="offer-button"
+               href="${escapeHtml(destination)}"
+               target="_blank"
+               rel="noopener noreferrer">
+              View offer <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        `;
+      }).filter(Boolean).join("")
+    : "";
+
+  const offersSection = offers
+    ? `
+      <section class="offers-section" aria-label="Featured offers">
+        <h2 class="section-title">FEATURED OFFERS</h2>
+        <div class="offers-list">${offers}</div>
+      </section>
+    `
+    : "";
+
+  const disclosureText = String(
+    profile.affiliate_disclosure ||
+    "Some links on this page are affiliate links. I may earn a commission at no extra cost to you."
+  ).slice(0, 500);
 
   const title = `${displayName} | STREZLESS`;
   const description = bio.slice(0, 300);
@@ -243,6 +285,75 @@ export async function onRequestGet({ request, env, params }) {
       border-color: #38d9c2;
     }
 
+    .offers-section {
+      margin-top: 34px;
+      text-align: left;
+    }
+
+    .section-title {
+      color: #38d9c2;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-align: center;
+      margin: 0 0 15px;
+    }
+
+    .offers-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .offer-card {
+      background: #12283a;
+      border: 1px solid #315064;
+      border-radius: 14px;
+      padding: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .offer-card h3 {
+      margin: 0 0 9px;
+      font-size: 17px;
+    }
+
+    .offer-card p {
+      color: #c5d2df;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0 0 15px;
+      white-space: pre-wrap;
+    }
+
+    .offer-button {
+      display: inline-block;
+      padding: 11px 15px;
+      background: #38d9c2;
+      color: #07111f;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .affiliate-disclosure {
+      margin-top: 25px;
+      padding: 13px;
+      border: 1px solid #315064;
+      border-radius: 10px;
+      background: #0d2030;
+      color: #aebfce;
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .affiliate-disclosure strong {
+      display: block;
+      color: #38d9c2;
+      margin-bottom: 5px;
+    }
+
     .shares {
       display: flex;
       justify-content: center;
@@ -275,21 +386,77 @@ export async function onRequestGet({ request, env, params }) {
     footer strong { color: #38d9c2; }
 
     body.violet { background: #160f2b; }
-    body.violet .profile-link { background: #281b43; border-color: #49346d; }
+    body.violet .profile-link,
+    body.violet .offer-card {
+      background: #281b43;
+      border-color: #49346d;
+    }
     body.violet .avatar { border-color: #bd91ff; }
-    body.violet .brand, body.violet .username { color: #bd91ff; }
+    body.violet .brand,
+    body.violet .username,
+    body.violet .section-title {
+      color: #bd91ff;
+    }
+    body.violet .offer-button { background: #bd91ff; }
 
     body.sunset { background: #28140f; }
-    body.sunset .profile-link { background: #432319; border-color: #70402b; }
+    body.sunset .profile-link,
+    body.sunset .offer-card {
+      background: #432319;
+      border-color: #70402b;
+    }
     body.sunset .avatar { border-color: #ffad70; }
-    body.sunset .brand, body.sunset .username { color: #ffad70; }
+    body.sunset .brand,
+    body.sunset .username,
+    body.sunset .section-title {
+      color: #ffad70;
+    }
+    body.sunset .offer-button { background: #ffad70; }
 
     body.light { background: #f1f5f9; color: #142536; }
-    body.light .bio { color: #526477; }
-    body.light .profile-link { background: #fff; color: #142536; border-color: #d5e0e9; }
-    body.light .shares a, body.light .shares button { background: #fff; color: #142536; }
+    body.light .bio,
+    body.light .offer-card p {
+      color: #526477;
+    }
+    body.light .profile-link,
+    body.light .offer-card {
+      background: #fff;
+      color: #142536;
+      border-color: #d5e0e9;
+    }
+    body.light .shares a,
+    body.light .shares button {
+      background: #fff;
+      color: #142536;
+    }
     body.light footer { color: #65778a; }
     body.light .avatar-fallback { background: #dceeea; }
+    body.light .brand,
+    body.light .username,
+    body.light .section-title {
+      color: #087e80;
+    }
+    body.light .offer-button {
+      background: #087e80;
+      color: #fff;
+    }
+    body.light .affiliate-disclosure {
+      background: #fff;
+      color: #526477;
+      border-color: #d5e0e9;
+    }
+    body.light .affiliate-disclosure strong {
+      color: #087e80;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 30px 15px; }
+      .profile { max-width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
   </style>
 </head>
 
@@ -310,6 +477,13 @@ export async function onRequestGet({ request, env, params }) {
     <section aria-label="Profile links">
       ${links || "<p>No links have been added yet.</p>"}
     </section>
+
+    ${offersSection}
+
+    <div class="affiliate-disclosure">
+      <strong>Affiliate disclosure</strong>
+      ${escapeHtml(disclosureText)}
+    </div>
 
     <div class="shares">
       <a href="https://wa.me/?text=${encodeURIComponent(pageUrl)}"
