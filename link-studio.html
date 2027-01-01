@@ -11,11 +11,15 @@
 :root{--bg:#07111f;--panel:#101e30;--panel2:#14243a;--text:#edf5ff;--muted:#9aacc2;--accent:#38d9c2;--border:rgba(255,255,255,.1)}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 5%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(7,17,31,.96);z-index:10}
-.brand{font-size:18px;font-weight:850}.brand span{color:var(--accent)}
+.brand{font-size:18px;font-weight:850}
+.brand span{color:var(--accent)}
 .container{width:min(1150px,92%);margin:28px auto}
-.hero{margin-bottom:22px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.hero{margin-bottom:22px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}
+.hero p{color:var(--muted);line-height:1.6;margin:0}
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px;margin-bottom:18px}
 .panel h2{font-size:18px;margin:0 0 15px}
 label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}
@@ -71,6 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 .analytics-muted{color:var(--muted);font-size:12px;line-height:1.6}
 .analytics-note{color:var(--muted);font-size:11px;line-height:1.6;margin:14px 0 0}
 .activity-date{color:var(--muted);font-size:11px;margin-top:4px}
+.upload-help{color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.container{margin:22px auto}.panel{padding:17px}.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:500px){.analytics-stats{grid-template-columns:1fr}.stat-card strong{font-size:22px}}
 @media(max-width:400px){.topbar{padding:14px 4%}.brand{font-size:15px}}
@@ -136,15 +141,44 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
       <section>
         <div class="panel">
           <h2>01. Your profile</h2>
+
           <label for="displayName">Display name</label>
           <input id="displayName" maxlength="60" placeholder="Your name">
+
           <label for="username">Username</label>
           <input id="username" maxlength="30" placeholder="yourname">
-          <p style="color:var(--muted);font-size:12px">Use 3–30 lowercase letters, numbers, underscores or hyphens. Your public address will use this username.</p>
-          <label for="avatarUrl">Profile image URL (optional)</label>
+
+          <p style="color:var(--muted);font-size:12px">
+            Use 3–30 lowercase letters, numbers, underscores or hyphens.
+            Your public address will use this username.
+          </p>
+
+          <label for="avatarFile">Upload your profile image</label>
+          <input
+            id="avatarFile"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+          >
+
+          <p class="upload-help">
+            Choose a PNG, JPG or WEBP image from your phone or computer.
+            Maximum size: 2 MB. Your image will be uploaded to your account.
+          </p>
+
+          <p id="avatarUploadStatus" class="status" role="status" aria-live="polite"></p>
+
+          <div class="actions">
+            <button id="removeAvatar" type="button" class="secondary">
+              Use default STREZLESS logo
+            </button>
+          </div>
+
+          <label for="avatarUrl">Or use an image URL</label>
           <input id="avatarUrl" type="url" placeholder="https://example.com/photo.jpg">
+
           <label for="bio">Short biography</label>
           <textarea id="bio" maxlength="300" placeholder="Tell visitors who you are..."></textarea>
+
           <label for="theme">Choose a theme</label>
           <select id="theme">
             <option value="ocean">Ocean</option>
@@ -265,8 +299,12 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = "strezless_link_studio_draft_v1";
+
+const AVATAR_BUCKET = "strezless-link-avatars";
+const MAX_AVATAR_SIZE = 2 * 1024 * 1024;
 
 let links = [];
 let offers = [];
@@ -292,6 +330,97 @@ function safeUrl(value){
 function cleanUsername(value){return value.toLowerCase().trim();}
 function validateUsername(value){return /^[a-z0-9_-]{3,30}$/.test(value);}
 
+/* PROFILE IMAGE UPLOAD */
+
+async function uploadAvatar(file){
+  if(!currentUser){
+    status("avatarUploadStatus","Please sign in first.",true);
+    return;
+  }
+
+  if(!file)return;
+
+  const allowedTypes=[
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+    status(
+      "avatarUploadStatus",
+      "Please select a PNG, JPG or WEBP image.",
+      true
+    );
+    $("avatarFile").value="";
+    return;
+  }
+
+  if(file.size>MAX_AVATAR_SIZE){
+    status(
+      "avatarUploadStatus",
+      "Image is too large. Maximum allowed size is 2 MB.",
+      true
+    );
+    $("avatarFile").value="";
+    return;
+  }
+
+  const extension={
+    "image/png":"png",
+    "image/jpeg":"jpg",
+    "image/webp":"webp"
+  }[file.type];
+
+  const filePath=
+    currentUser.id+"/"+crypto.randomUUID()+"."+extension;
+
+  const input=$("avatarFile");
+  input.disabled=true;
+
+  status("avatarUploadStatus","Uploading your image...");
+
+  try{
+    const {data,error}=await supabase.storage
+      .from(AVATAR_BUCKET)
+      .upload(filePath,file,{
+        cacheControl:"3600",
+        upsert:false,
+        contentType:file.type
+      });
+
+    if(error)throw error;
+
+    const {data:publicData}=supabase.storage
+      .from(AVATAR_BUCKET)
+      .getPublicUrl(data.path);
+
+    if(!publicData?.publicUrl){
+      throw new Error("Could not obtain the public image URL.");
+    }
+
+    $("avatarUrl").value=publicData.publicUrl;
+
+    render();
+
+    status(
+      "avatarUploadStatus",
+      "Image uploaded successfully. Save your profile to keep the change."
+    );
+
+    $("avatarFile").value="";
+
+  }catch(error){
+    status(
+      "avatarUploadStatus",
+      "Image upload failed: "+(error.message||"Unknown error"),
+      true
+    );
+  }finally{
+    input.disabled=false;
+  }
+}
+
 function getData(){
   return {
     displayName:$("displayName").value.trim(),
@@ -311,11 +440,11 @@ function getData(){
 
 function setData(data){
   fields.forEach(field=>{
-    if(typeof data[field]==="string") $(field).value=data[field];
+    if(typeof data[field]==="string")$(field).value=data[field];
   });
 
   const allowedThemes=["ocean","violet","sunset","light"];
-  if(!allowedThemes.includes($("theme").value)) $("theme").value="ocean";
+  if(!allowedThemes.includes($("theme").value))$("theme").value="ocean";
 
   links=Array.isArray(data.links)
     ?data.links.slice(0,50).filter(item=>
@@ -344,12 +473,13 @@ function setData(data){
 function makeText(tag,value,className=""){
   const element=document.createElement(tag);
   element.textContent=value;
-  if(className) element.className=className;
+  if(className)element.className=className;
   return element;
 }
 
 function render(){
   const data=getData();
+
   $("previewName").textContent=data.displayName||"Your Name";
   $("previewUsername").textContent="@"+(data.username||"yourname");
   $("previewBio").textContent=data.bio||"Your biography will appear here.";
@@ -357,20 +487,24 @@ function render(){
   const avatar=$("previewAvatar");
   avatar.replaceChildren();
 
-  if(data.avatarUrl){
-    const img=document.createElement("img");
-    img.src=data.avatarUrl;
-    img.alt="Profile picture";
-    img.referrerPolicy="no-referrer";
-    img.onerror=()=>{avatar.textContent=(data.displayName||"S").charAt(0).toUpperCase();};
-    avatar.appendChild(img);
-  }else{
+  const img=document.createElement("img");
+  img.alt="Profile picture";
+  img.referrerPolicy="no-referrer";
+
+  img.onerror=()=>{
+    avatar.replaceChildren();
     avatar.textContent=(data.displayName||"S").charAt(0).toUpperCase();
-  }
+  };
+
+  img.src=data.avatarUrl||"/strezless-link-logo.webp";
+  avatar.appendChild(img);
 
   const previewLinks=$("previewLinks");
   previewLinks.replaceChildren();
-  if(!links.length) previewLinks.appendChild(makeText("p","Your links will appear here."));
+
+  if(!links.length){
+    previewLinks.appendChild(makeText("p","Your links will appear here."));
+  }
 
   links.forEach(item=>{
     const anchor=document.createElement("a");
@@ -384,18 +518,23 @@ function render(){
 
   const previewOffers=$("previewOffers");
   previewOffers.replaceChildren();
+
   if(offers.length){
     previewOffers.appendChild(makeText("div","FEATURED OFFERS","preview-section-title"));
+
     offers.forEach(item=>{
       const card=document.createElement("div");
       card.className="offer-preview";
       card.appendChild(makeText("strong",item.title));
+
       if(item.description)card.appendChild(makeText("p",item.description));
+
       const link=document.createElement("a");
       link.href=item.url;
       link.target="_blank";
       link.rel="noopener noreferrer";
       link.textContent="View offer ↗";
+
       card.appendChild(link);
       previewOffers.appendChild(card);
     });
@@ -409,10 +548,13 @@ function render(){
     sunset:["#512b34","#241b2a","#ffb36b","#40232d","#fff2e9"],
     light:["#e6f4f5","#f7fbff","#087e80","#ffffff","#142638"]
   };
+
   const theme=themes[data.theme]||themes.ocean;
+
   $("preview").style.background=`linear-gradient(145deg,${theme[0]},${theme[1]})`;
   $("preview").style.color=theme[4];
   document.documentElement.style.setProperty("--accent",theme[2]);
+
   renderLinkEditor();
   renderOfferEditor();
 }
@@ -426,20 +568,29 @@ function renderLinkEditor(){
     card.className="link-editor";
     card.appendChild(makeText("strong",item.title));
     card.appendChild(makeText("p",item.url));
+
     const actions=document.createElement("div");
     actions.className="actions";
 
     const up=makeText("button","↑ Move up");
-    up.type="button";up.className="secondary";up.disabled=index===0;
+    up.type="button";
+    up.className="secondary";
+    up.disabled=index===0;
     up.addEventListener("click",()=>moveLink(index,-1));
 
     const down=makeText("button","↓ Move down");
-    down.type="button";down.className="secondary";down.disabled=index===links.length-1;
+    down.type="button";
+    down.className="secondary";
+    down.disabled=index===links.length-1;
     down.addEventListener("click",()=>moveLink(index,1));
 
     const remove=makeText("button","Delete");
-    remove.type="button";remove.className="danger";
-    remove.addEventListener("click",()=>{links=links.filter(link=>link.id!==item.id);render();});
+    remove.type="button";
+    remove.className="danger";
+    remove.addEventListener("click",()=>{
+      links=links.filter(link=>link.id!==item.id);
+      render();
+    });
 
     actions.append(up,down,remove);
     card.appendChild(actions);
@@ -455,23 +606,33 @@ function renderOfferEditor(){
     const card=document.createElement("div");
     card.className="link-editor";
     card.appendChild(makeText("strong",item.title));
+
     if(item.description)card.appendChild(makeText("p",item.description));
+
     card.appendChild(makeText("p",item.url));
 
     const actions=document.createElement("div");
     actions.className="actions";
 
     const up=makeText("button","↑ Move up");
-    up.type="button";up.className="secondary";up.disabled=index===0;
+    up.type="button";
+    up.className="secondary";
+    up.disabled=index===0;
     up.addEventListener("click",()=>moveOffer(index,-1));
 
     const down=makeText("button","↓ Move down");
-    down.type="button";down.className="secondary";down.disabled=index===offers.length-1;
+    down.type="button";
+    down.className="secondary";
+    down.disabled=index===offers.length-1;
     down.addEventListener("click",()=>moveOffer(index,1));
 
     const remove=makeText("button","Delete");
-    remove.type="button";remove.className="danger";
-    remove.addEventListener("click",()=>{offers=offers.filter(offer=>offer.id!==item.id);render();});
+    remove.type="button";
+    remove.className="danger";
+    remove.addEventListener("click",()=>{
+      offers=offers.filter(offer=>offer.id!==item.id);
+      render();
+    });
 
     actions.append(up,down,remove);
     card.appendChild(actions);
@@ -509,6 +670,7 @@ function showLogin(){
 
 async function loadProfile(){
   if(!currentUser)return;
+
   status("saveStatus","Loading your cloud profile...");
 
   try{
@@ -531,14 +693,26 @@ async function loadProfile(){
         offers:data.offers||[],
         affiliateDisclosure:data.affiliate_disclosure||""
       });
+
       profilePublished=data.is_published===true;
       updatePublicLink();
-      status("saveStatus",profilePublished?"Your published profile has been loaded.":"Your saved draft has been loaded.");
+
+      status(
+        "saveStatus",
+        profilePublished
+          ?"Your published profile has been loaded."
+          :"Your saved draft has been loaded."
+      );
     }else{
       const saved=localStorage.getItem(STORAGE_KEY);
+
       if(saved){
-        try{setData(JSON.parse(saved));}catch{render();}
-      }else{render();}
+        try{setData(JSON.parse(saved));}
+        catch{render();}
+      }else{
+        render();
+      }
+
       status("saveStatus","Create your profile and save your first draft.");
     }
   }catch(error){
@@ -549,51 +723,95 @@ async function loadProfile(){
 }
 
 async function saveProfile(publish){
-  if(!currentUser){status("saveStatus","Please sign in again.",true);return;}
+  if(!currentUser){
+    status("saveStatus","Please sign in again.",true);
+    return;
+  }
 
   const data=getData();
-  if(!data.displayName){status("saveStatus","Please enter your display name.",true);return;}
+
+  if(!data.displayName){
+    status("saveStatus","Please enter your display name.",true);
+    return;
+  }
+
   if(!validateUsername(data.username)){
-    status("saveStatus","Username must contain 3–30 lowercase letters, numbers, underscores or hyphens.",true);return;
+    status("saveStatus","Username must contain 3–30 lowercase letters, numbers, underscores or hyphens.",true);
+    return;
   }
-  if(data.avatarUrl&&!safeUrl(data.avatarUrl)){status("saveStatus","Your profile image URL is invalid.",true);return;}
-  if(data.links.length>50){status("saveStatus","You can add a maximum of 50 links.",true);return;}
-  if(data.offers.length>10){status("saveStatus","You can add a maximum of 10 featured offers.",true);return;}
+
+  if(data.avatarUrl&&!safeUrl(data.avatarUrl)){
+    status("saveStatus","Your profile image URL is invalid.",true);
+    return;
+  }
+
+  if(data.links.length>50){
+    status("saveStatus","You can add a maximum of 50 links.",true);
+    return;
+  }
+
+  if(data.offers.length>10){
+    status("saveStatus","You can add a maximum of 10 featured offers.",true);
+    return;
+  }
+
   if(publish&&data.links.length===0&&data.offers.length===0){
-    status("saveStatus","Add at least one link or featured offer before publishing.",true);return;
+    status("saveStatus","Add at least one link or featured offer before publishing.",true);
+    return;
   }
-  if(!["ocean","violet","sunset","light"].includes(data.theme)){status("saveStatus","Please select a valid theme.",true);return;}
+
+  if(!["ocean","violet","sunset","light"].includes(data.theme)){
+    status("saveStatus","Please select a valid theme.",true);
+    return;
+  }
 
   const button=publish?$("publishProfile"):$("saveDraft");
   button.disabled=true;
-  status("saveStatus",publish?"Publishing your profile...":"Saving your draft...");
+
+  status(
+    "saveStatus",
+    publish?"Publishing your profile...":"Saving your draft..."
+  );
 
   try{
-    const {error}=await supabase.from("strezless_link_profiles").upsert({
-      owner_id:currentUser.id,
-      username:data.username,
-      display_name:data.displayName,
-      bio:data.bio,
-      avatar_url:data.avatarUrl,
-      theme:data.theme,
-      links:data.links,
-      offers:data.offers,
-      affiliate_disclosure:data.affiliateDisclosure,
-      is_published:publish,
-      updated_at:new Date().toISOString()
-    },{onConflict:"owner_id"});
+    const {error}=await supabase
+      .from("strezless_link_profiles")
+      .upsert({
+        owner_id:currentUser.id,
+        username:data.username,
+        display_name:data.displayName,
+        bio:data.bio,
+        avatar_url:data.avatarUrl,
+        theme:data.theme,
+        links:data.links,
+        offers:data.offers,
+        affiliate_disclosure:data.affiliateDisclosure,
+        is_published:publish,
+        updated_at:new Date().toISOString()
+      },{onConflict:"owner_id"});
 
     if(error)throw error;
 
     profilePublished=publish;
+
     localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
     updatePublicLink();
-    status("saveStatus",publish?"Your profile is published! Your public link is ready.":"Your draft has been saved securely to your account.");
+
+    status(
+      "saveStatus",
+      publish
+        ?"Your profile is published! Your public link is ready."
+        :"Your draft has been saved securely to your account."
+    );
   }catch(error){
     let message=error.message||"Unknown error";
-    if(message.toLowerCase().includes("duplicate")||message.toLowerCase().includes("unique")){
+
+    if(message.toLowerCase().includes("duplicate")||
+       message.toLowerCase().includes("unique")){
       message="That username is already taken. Please choose another.";
     }
+
     status("saveStatus","Save failed: "+message,true);
   }finally{
     button.disabled=false;
@@ -603,6 +821,7 @@ async function saveProfile(publish){
 function updatePublicLink(){
   const area=$("publishedArea");
   const username=getData().username;
+
   if(profilePublished&&username){
     const url=`${location.origin}/p/${encodeURIComponent(username)}`;
     $("publicProfileUrl").href=url;
@@ -620,14 +839,18 @@ function addAnalyticsMessage(container,message){
 function addAnalyticsBar(container,label,count,maximum){
   const row=document.createElement("div");
   row.className="analytics-row";
+
   const top=document.createElement("div");
   top.className="analytics-row-top";
   top.append(makeText("strong",label),makeText("span",String(count)));
+
   const track=document.createElement("div");
   track.className="bar-track";
+
   const fill=document.createElement("div");
   fill.className="bar-fill";
   fill.style.width=Math.max(0,Math.min(100,maximum?count/maximum*100:0))+"%";
+
   track.appendChild(fill);
   row.append(top,track);
   container.appendChild(row);
@@ -635,8 +858,10 @@ function addAnalyticsBar(container,label,count,maximum){
 
 async function loadAnalytics(){
   if(!currentUser)return;
+
   const button=$("refreshAnalytics");
   button.disabled=true;
+
   status("analyticsStatus","Loading your click analytics...");
 
   try{
@@ -644,6 +869,7 @@ async function loadAnalytics(){
       .from("strezless_link_clicks")
       .select("*",{count:"exact",head:true})
       .eq("owner_id",currentUser.id);
+
     if(countResult.error)throw countResult.error;
 
     const recordsResult=await supabase
@@ -652,25 +878,34 @@ async function loadAnalytics(){
       .eq("owner_id",currentUser.id)
       .order("clicked_at",{ascending:false})
       .limit(1000);
+
     if(recordsResult.error)throw recordsResult.error;
 
     const records=recordsResult.data||[];
     const total=countResult.count??0;
+
     $("totalClicks").textContent=total.toLocaleString();
 
     const linkMap=new Map();
     const sourceMap=new Map();
+
     records.forEach(record=>{
       const title=String(record.link_title||"Untitled link");
       const key=String(record.link_index)+":"+title;
+
       linkMap.set(key,(linkMap.get(key)||0)+1);
+
       const host=record.referrer_host||"Unknown / unavailable";
       sourceMap.set(host,(sourceMap.get(host)||0)+1);
     });
 
     const linkStats=[...linkMap.entries()]
-      .map(([key,count])=>({title:key.slice(key.indexOf(":")+1),count}))
+      .map(([key,count])=>({
+        title:key.slice(key.indexOf(":")+1),
+        count
+      }))
       .sort((a,b)=>b.count-a.count);
+
     const sourceStats=[...sourceMap.entries()]
       .map(([host,count])=>({host,count}))
       .sort((a,b)=>b.count-a.count);
@@ -683,45 +918,87 @@ async function loadAnalytics(){
       $("topLinkName").textContent="No link clicks recorded yet";
     }
 
-    $("sourceCount").textContent=String(sourceStats.filter(item=>item.host!=="Unknown / unavailable").length);
+    $("sourceCount").textContent=String(
+      sourceStats.filter(item=>item.host!=="Unknown / unavailable").length
+    );
 
     const linkContainer=$("linkAnalytics");
     linkContainer.replaceChildren();
-    if(!linkStats.length)addAnalyticsMessage(linkContainer,"No clicks recorded yet.");
-    else linkStats.forEach(item=>addAnalyticsBar(linkContainer,item.title,item.count,linkStats[0].count));
+
+    if(!linkStats.length){
+      addAnalyticsMessage(linkContainer,"No clicks recorded yet.");
+    }else{
+      linkStats.forEach(item=>
+        addAnalyticsBar(linkContainer,item.title,item.count,linkStats[0].count)
+      );
+    }
 
     const sourceContainer=$("sourceAnalytics");
     sourceContainer.replaceChildren();
-    if(!sourceStats.length)addAnalyticsMessage(sourceContainer,"No traffic-source information is available yet.");
-    else sourceStats.forEach(item=>addAnalyticsBar(sourceContainer,item.host,item.count,sourceStats[0].count));
+
+    if(!sourceStats.length){
+      addAnalyticsMessage(sourceContainer,"No traffic-source information is available yet.");
+    }else{
+      sourceStats.forEach(item=>
+        addAnalyticsBar(sourceContainer,item.host,item.count,sourceStats[0].count)
+      );
+    }
 
     const recent=$("recentAnalytics");
     recent.replaceChildren();
-    if(!records.length)addAnalyticsMessage(recent,"No recent activity yet.");
-    else records.slice(0,10).forEach(record=>{
-      const row=document.createElement("div");
-      row.className="analytics-row";
-      row.appendChild(makeText("strong",record.link_title||"Untitled link"));
-      row.appendChild(makeText("div","Source: "+(record.referrer_host||"Unknown / unavailable"),"analytics-muted"));
-      let dateText="Date unavailable";
-      if(record.clicked_at){
-        const date=new Date(record.clicked_at);
-        if(!Number.isNaN(date.getTime()))dateText=date.toLocaleString();
-      }
-      row.appendChild(makeText("div",dateText,"activity-date"));
-      recent.appendChild(row);
-    });
 
-    status("analyticsStatus",`Analytics updated. ${records.length.toLocaleString()} detailed records loaded.`);
+    if(!records.length){
+      addAnalyticsMessage(recent,"No recent activity yet.");
+    }else{
+      records.slice(0,10).forEach(record=>{
+        const row=document.createElement("div");
+        row.className="analytics-row";
+
+        row.appendChild(makeText("strong",record.link_title||"Untitled link"));
+
+        row.appendChild(
+          makeText(
+            "div",
+            "Source: "+(record.referrer_host||"Unknown / unavailable"),
+            "analytics-muted"
+          )
+        );
+
+        let dateText="Date unavailable";
+
+        if(record.clicked_at){
+          const date=new Date(record.clicked_at);
+
+          if(!Number.isNaN(date.getTime())){
+            dateText=date.toLocaleString();
+          }
+        }
+
+        row.appendChild(makeText("div",dateText,"activity-date"));
+        recent.appendChild(row);
+      });
+    }
+
+    status(
+      "analyticsStatus",
+      `Analytics updated. ${records.length.toLocaleString()} detailed records loaded.`
+    );
+
   }catch(error){
     $("totalClicks").textContent="—";
     $("topLinkClicks").textContent="—";
     $("topLinkName").textContent="Analytics unavailable";
     $("sourceCount").textContent="—";
+
     addAnalyticsMessage($("linkAnalytics"),"Could not load link statistics.");
     addAnalyticsMessage($("sourceAnalytics"),"Could not load traffic sources.");
     addAnalyticsMessage($("recentAnalytics"),"Could not load recent activity.");
-    status("analyticsStatus","Could not load analytics: "+(error.message||"Unknown error"),true);
+
+    status(
+      "analyticsStatus",
+      "Could not load analytics: "+(error.message||"Unknown error"),
+      true
+    );
   }finally{
     button.disabled=false;
   }
@@ -730,10 +1007,24 @@ async function loadAnalytics(){
 async function login(){
   const email=$("authEmail").value.trim();
   const password=$("authPassword").value;
-  if(!email||!password){status("authStatus","Enter your email and password.",true);return;}
+
+  if(!email||!password){
+    status("authStatus","Enter your email and password.",true);
+    return;
+  }
+
   status("authStatus","Signing in...");
-  const {data,error}=await supabase.auth.signInWithPassword({email,password});
-  if(error){status("authStatus",error.message,true);return;}
+
+  const {data,error}=await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    status("authStatus",error.message,true);
+    return;
+  }
+
   showStudio(data.user);
   await loadProfile();
 }
@@ -741,26 +1032,71 @@ async function login(){
 async function signup(){
   const email=$("authEmail").value.trim();
   const password=$("authPassword").value;
-  if(!email||!password){status("authStatus","Enter your email and password.",true);return;}
-  if(password.length<8){status("authStatus","Use a password with at least 8 characters.",true);return;}
+
+  if(!email||!password){
+    status("authStatus","Enter your email and password.",true);
+    return;
+  }
+
+  if(password.length<8){
+    status("authStatus","Use a password with at least 8 characters.",true);
+    return;
+  }
+
   status("authStatus","Creating your account...");
-  const {data,error}=await supabase.auth.signUp({email,password});
-  if(error){status("authStatus",error.message,true);return;}
+
+  const {data,error}=await supabase.auth.signUp({
+    email,
+    password
+  });
+
+  if(error){
+    status("authStatus",error.message,true);
+    return;
+  }
+
   if(data.session&&data.user){
     showStudio(data.user);
     await loadProfile();
   }else{
-    status("authStatus","Account created. Check your email to confirm your account, then sign in.");
+    status(
+      "authStatus",
+      "Account created. Check your email to confirm your account, then sign in."
+    );
   }
 }
+
+/* EVENT LISTENERS */
 
 $("loginButton").addEventListener("click",login);
 $("signupButton").addEventListener("click",signup);
 $("refreshAnalytics").addEventListener("click",loadAnalytics);
 
+$("avatarFile").addEventListener("change",async()=>{
+  const file=$("avatarFile").files?.[0];
+  if(file)await uploadAvatar(file);
+});
+
+$("removeAvatar").addEventListener("click",()=>{
+  $("avatarUrl").value="";
+  $("avatarFile").value="";
+
+  status(
+    "avatarUploadStatus",
+    "Default STREZLESS Link logo selected. Save your profile to apply it."
+  );
+
+  render();
+});
+
 $("logoutButton").addEventListener("click",async()=>{
   const {error}=await supabase.auth.signOut();
-  if(error){status("saveStatus",error.message,true);return;}
+
+  if(error){
+    status("saveStatus",error.message,true);
+    return;
+  }
+
   profilePublished=false;
   showLogin();
   status("authStatus","You have signed out.");
@@ -769,12 +1105,31 @@ $("logoutButton").addEventListener("click",async()=>{
 $("addLink").addEventListener("click",()=>{
   const title=$("linkTitle").value.trim();
   const url=safeUrl($("linkUrl").value.trim());
-  if(!title){status("linkStatus","Please enter a link title.",true);return;}
-  if(!url){status("linkStatus","Enter a valid HTTP or HTTPS URL.",true);return;}
-  if(links.length>=50){status("linkStatus","You can add up to 50 links.",true);return;}
-  links.push({id:nextId++,title:title.slice(0,70),url});
+
+  if(!title){
+    status("linkStatus","Please enter a link title.",true);
+    return;
+  }
+
+  if(!url){
+    status("linkStatus","Enter a valid HTTP or HTTPS URL.",true);
+    return;
+  }
+
+  if(links.length>=50){
+    status("linkStatus","You can add up to 50 links.",true);
+    return;
+  }
+
+  links.push({
+    id:nextId++,
+    title:title.slice(0,70),
+    url
+  });
+
   $("linkTitle").value="";
   $("linkUrl").value="";
+
   status("linkStatus","Link added.");
   render();
 });
@@ -783,13 +1138,33 @@ $("addOffer").addEventListener("click",()=>{
   const title=$("offerTitle").value.trim();
   const description=$("offerDescription").value.trim();
   const url=safeUrl($("offerUrl").value.trim());
-  if(!title){status("offerStatus","Please enter an offer title.",true);return;}
-  if(!url){status("offerStatus","Enter a valid HTTP or HTTPS offer URL.",true);return;}
-  if(offers.length>=10){status("offerStatus","You can add a maximum of 10 featured offers.",true);return;}
-  offers.push({id:nextOfferId++,title:title.slice(0,80),description:description.slice(0,240),url});
+
+  if(!title){
+    status("offerStatus","Please enter an offer title.",true);
+    return;
+  }
+
+  if(!url){
+    status("offerStatus","Enter a valid HTTP or HTTPS offer URL.",true);
+    return;
+  }
+
+  if(offers.length>=10){
+    status("offerStatus","You can add a maximum of 10 featured offers.",true);
+    return;
+  }
+
+  offers.push({
+    id:nextOfferId++,
+    title:title.slice(0,80),
+    description:description.slice(0,240),
+    url
+  });
+
   $("offerTitle").value="";
   $("offerDescription").value="";
   $("offerUrl").value="";
+
   status("offerStatus","Featured offer added.");
   render();
 });
@@ -798,6 +1173,7 @@ fields.forEach(field=>{
   $(field).addEventListener("input",render);
   $(field).addEventListener("change",render);
 });
+
 $("affiliateDisclosure").addEventListener("input",render);
 
 $("saveDraft").addEventListener("click",()=>saveProfile(false));
@@ -805,6 +1181,7 @@ $("publishProfile").addEventListener("click",()=>saveProfile(true));
 
 $("copyProfile").addEventListener("click",async()=>{
   const url=$("publicProfileUrl").href;
+
   try{
     await navigator.clipboard.writeText(url);
     status("saveStatus","Public profile link copied.");
@@ -814,49 +1191,85 @@ $("copyProfile").addEventListener("click",async()=>{
 });
 
 $("shareWhatsApp").addEventListener("click",()=>{
-  window.open("https://wa.me/?text="+encodeURIComponent($("publicProfileUrl").href),"_blank","noopener,noreferrer");
+  window.open(
+    "https://wa.me/?text="+encodeURIComponent($("publicProfileUrl").href),
+    "_blank",
+    "noopener,noreferrer"
+  );
 });
+
 $("shareFacebook").addEventListener("click",()=>{
-  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent($("publicProfileUrl").href),"_blank","noopener,noreferrer");
+  window.open(
+    "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent($("publicProfileUrl").href),
+    "_blank",
+    "noopener,noreferrer"
+  );
 });
+
 $("shareTelegram").addEventListener("click",()=>{
-  window.open("https://t.me/share/url?url="+encodeURIComponent($("publicProfileUrl").href),"_blank","noopener,noreferrer");
+  window.open(
+    "https://t.me/share/url?url="+encodeURIComponent($("publicProfileUrl").href),
+    "_blank",
+    "noopener,noreferrer"
+  );
 });
 
 $("exportJson").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify(getData(),null,2)],{type:"application/json"});
+  const blob=new Blob(
+    [JSON.stringify(getData(),null,2)],
+    {type:"application/json"}
+  );
+
   const url=URL.createObjectURL(blob);
   const anchor=document.createElement("a");
+
   anchor.href=url;
   anchor.download="strezless-link-studio-profile.json";
   anchor.click();
+
   URL.revokeObjectURL(url);
+
   status("saveStatus","Profile JSON exported.");
 });
 
 $("reset").addEventListener("click",()=>{
   if(!confirm("Clear the current editor? This does not delete your cloud profile."))return;
+
   fields.forEach(field=>$(field).value="");
+
+  $("avatarFile").value="";
   $("theme").value="ocean";
-  $("affiliateDisclosure").value="Some links on this page are affiliate links. I may earn a commission at no extra cost to you.";
+
+  $("affiliateDisclosure").value=
+    "Some links on this page are affiliate links. I may earn a commission at no extra cost to you.";
+
   links=[];
   offers=[];
   nextId=1;
   nextOfferId=1;
   profilePublished=false;
+
   localStorage.removeItem(STORAGE_KEY);
+
   updatePublicLink();
-  status("saveStatus","Editor cleared. Your cloud profile has not been deleted.");
+
+  status(
+    "saveStatus",
+    "Editor cleared. Your cloud profile has not been deleted."
+  );
+
   render();
 });
 
 async function initialise(){
   const {data,error}=await supabase.auth.getSession();
+
   if(error){
     showLogin();
     status("authStatus",error.message,true);
     return;
   }
+
   if(data.session?.user){
     showStudio(data.session.user);
     await loadProfile();
