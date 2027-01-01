@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#07111f">
 <meta name="description" content="Create and publish your personal link page with STREZLESS Link Studio.">
 <title>STREZLESS Link Studio</title>
+
 <style>
 :root{--bg:#07111f;--panel:#101e30;--panel2:#14243a;--text:#edf5ff;--muted:#9aacc2;--accent:#38d9c2;--border:rgba(255,255,255,.1)}
 *{box-sizing:border-box}
@@ -25,6 +26,7 @@ button{cursor:pointer}
 label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}
 input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#091626;color:var(--text);outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+input[type=file]{padding:10px}
 textarea{min-height:85px;resize:vertical}
 button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#07111f;font-weight:750}
 button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
@@ -33,8 +35,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
 .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:22px;align-items:start}
 .preview{background:linear-gradient(145deg,#102d43,#101a30);border:1px solid var(--border);border-radius:20px;padding:25px 19px;text-align:center;position:sticky;top:90px;min-height:420px}
-.avatar{width:85px;height:85px;border-radius:50%;background:var(--accent);color:#07111f;display:grid;place-items:center;font-size:30px;font-weight:850;margin:0 auto 13px;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar{width:85px;height:85px;border-radius:50%;background:var(--accent);color:#07111f;display:grid;place-items:center;font-size:30px;font-weight:850;margin:0 auto 13px;overflow:hidden;border:2px solid rgba(56,217,194,.5)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .preview h2{margin:7px 0 3px;overflow-wrap:anywhere}
 .username{color:var(--accent);font-size:13px}
 .bio{color:#c0cede;font-size:14px;line-height:1.6;margin:13px auto 20px;white-space:pre-wrap}
@@ -76,12 +78,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 .analytics-note{color:var(--muted);font-size:11px;line-height:1.6;margin:14px 0 0}
 .activity-date{color:var(--muted);font-size:11px;margin-top:4px}
 .upload-help{color:var(--muted);font-size:12px;line-height:1.6;margin-top:7px}
+.avatar-help{font-size:12px;color:var(--muted);line-height:1.5}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.container{margin:22px auto}.panel{padding:17px}.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:500px){.analytics-stats{grid-template-columns:1fr}.stat-card strong{font-size:22px}}
 @media(max-width:400px){.topbar{padding:14px 4%}.brand{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -119,14 +123,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
       Use the same STREZLESS account you use on the main website.
       New users can create an account here.
     </p>
+
     <label for="authEmail">Email address</label>
     <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+
     <label for="authPassword">Password</label>
     <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
+
     <div class="actions">
       <button id="loginButton" type="button">Sign in</button>
       <button id="signupButton" type="button" class="secondary">Create account</button>
     </div>
+
     <p id="authStatus" class="status" role="status" aria-live="polite"></p>
   </section>
 
@@ -139,6 +147,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
     <div class="layout">
       <section>
+
         <div class="panel">
           <h2>01. Your profile</h2>
 
@@ -153,7 +162,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
             Your public address will use this username.
           </p>
 
-          <label for="avatarFile">Upload your profile image</label>
+          <label for="avatarFile">Upload your profile image or logo</label>
           <input
             id="avatarFile"
             type="file"
@@ -176,6 +185,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
           <label for="avatarUrl">Or use an image URL</label>
           <input id="avatarUrl" type="url" placeholder="https://example.com/photo.jpg">
 
+          <p class="avatar-help">
+            Upload an image or provide an image URL. Your uploaded image will
+            replace the default STREZLESS logo on your public profile.
+          </p>
+
           <label for="bio">Short biography</label>
           <textarea id="bio" maxlength="300" placeholder="Tell visitors who you are..."></textarea>
 
@@ -190,53 +204,77 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
         <div class="panel">
           <h2>02. Add your links</h2>
+
           <label for="linkTitle">Link title</label>
           <input id="linkTitle" maxlength="70" placeholder="My YouTube channel">
+
           <label for="linkUrl">Destination URL</label>
           <input id="linkUrl" type="url" placeholder="https://example.com">
-          <div class="actions"><button id="addLink" type="button">+ Add link</button></div>
+
+          <div class="actions">
+            <button id="addLink" type="button">+ Add link</button>
+          </div>
+
           <p id="linkStatus" class="status" role="status" aria-live="polite"></p>
           <div id="linkList"></div>
         </div>
 
         <div class="panel">
           <h2>03. Featured offers</h2>
+
           <p style="color:var(--muted);font-size:13px;line-height:1.6">
             Highlight a product, service, promotion, course or special deal.
             Offers appear separately from your regular links.
           </p>
+
           <label for="offerTitle">Offer title</label>
           <input id="offerTitle" maxlength="80" placeholder="Example: Website design service">
+
           <label for="offerDescription">Offer description</label>
           <textarea id="offerDescription" maxlength="240" placeholder="Briefly explain what visitors get..."></textarea>
+
           <label for="offerUrl">Offer destination URL</label>
           <input id="offerUrl" type="url" placeholder="https://example.com/offer">
-          <div class="actions"><button id="addOffer" type="button">+ Add featured offer</button></div>
+
+          <div class="actions">
+            <button id="addOffer" type="button">+ Add featured offer</button>
+          </div>
+
           <p id="offerStatus" class="status" role="status" aria-live="polite"></p>
           <div id="offerList"></div>
         </div>
 
         <div class="panel">
           <h2>04. Affiliate disclosure</h2>
+
           <p style="color:var(--muted);font-size:13px;line-height:1.6">
             If you share affiliate links, explain that you may earn a commission.
             Visitors will see this notice on your public profile.
           </p>
+
           <label for="affiliateDisclosure">Disclosure message</label>
           <textarea id="affiliateDisclosure" maxlength="500">Some links on this page are affiliate links. I may earn a commission at no extra cost to you.</textarea>
-          <p class="analytics-note">You can edit this message or clear it if you do not use affiliate links. Only make claims that accurately describe your links.</p>
+
+          <p class="analytics-note">
+            You can edit this message or clear it if you do not use affiliate links.
+            Only make claims that accurately describe your links.
+          </p>
         </div>
 
         <div class="panel">
           <h2>05. Save and publish</h2>
+
           <div class="actions">
             <button id="saveDraft" type="button" class="secondary">Save draft</button>
             <button id="publishProfile" type="button">Publish profile</button>
           </div>
+
           <p id="saveStatus" class="status" role="status" aria-live="polite"></p>
+
           <div id="publishedArea" class="hidden">
             <strong>Your public profile link</strong>
             <a id="publicProfileUrl" class="public-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+
             <div class="actions">
               <button id="copyProfile" type="button" class="secondary">Copy link</button>
               <button id="shareWhatsApp" type="button" class="secondary">WhatsApp</button>
@@ -244,6 +282,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
               <button id="shareTelegram" type="button" class="secondary">Telegram</button>
             </div>
           </div>
+
           <div class="actions">
             <button id="exportJson" type="button" class="secondary">Export JSON</button>
             <button id="reset" type="button" class="danger">Reset editor</button>
@@ -253,13 +292,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
       <aside>
         <div class="preview" id="preview">
-          <div class="avatar" id="previewAvatar">S</div>
+          <div class="avatar" id="previewAvatar">
+            <img src="/strezless-link-logo.webp" alt="STREZLESS Link logo">
+          </div>
+
           <h2 id="previewName">Your Name</h2>
           <div class="username" id="previewUsername">@yourname</div>
           <p class="bio" id="previewBio">Your biography will appear here.</p>
+
           <div class="preview-links" id="previewLinks">
             <p style="color:#c0cede;font-size:13px">Your links will appear here.</p>
           </div>
+
           <div id="previewOffers"></div>
           <p id="previewDisclosure" class="disclosure-preview"></p>
           <div class="preview-footer">Made with STREZLESS Link Studio</div>
@@ -273,20 +317,56 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
           <h2>06. Link analytics</h2>
           <p>Understand how people interact with your published profile.</p>
         </div>
-        <button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button>
+
+        <button id="refreshAnalytics" class="secondary" type="button">
+          Refresh analytics
+        </button>
       </div>
+
       <p id="analyticsStatus" class="status" role="status" aria-live="polite"></p>
+
       <div class="analytics-stats">
-        <article class="stat-card"><span>Total clicks</span><strong id="totalClicks">—</strong><small>All recorded clicks</small></article>
-        <article class="stat-card"><span>Most-clicked link</span><strong id="topLinkClicks">—</strong><small id="topLinkName">No link data yet</small></article>
-        <article class="stat-card"><span>Known traffic sources</span><strong id="sourceCount">—</strong><small>Referrer domains identified</small></article>
+        <article class="stat-card">
+          <span>Total clicks</span>
+          <strong id="totalClicks">—</strong>
+          <small>All recorded clicks</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Most-clicked link</span>
+          <strong id="topLinkClicks">—</strong>
+          <small id="topLinkName">No link data yet</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Known traffic sources</span>
+          <strong id="sourceCount">—</strong>
+          <small>Referrer domains identified</small>
+        </article>
       </div>
+
       <div class="analytics-grid">
-        <div class="analytics-box"><h3>Clicks by link</h3><div id="linkAnalytics" class="analytics-muted">Analytics will appear here.</div></div>
-        <div class="analytics-box"><h3>Traffic sources</h3><div id="sourceAnalytics" class="analytics-muted">Analytics will appear here.</div></div>
+        <div class="analytics-box">
+          <h3>Clicks by link</h3>
+          <div id="linkAnalytics" class="analytics-muted">Analytics will appear here.</div>
+        </div>
+
+        <div class="analytics-box">
+          <h3>Traffic sources</h3>
+          <div id="sourceAnalytics" class="analytics-muted">Analytics will appear here.</div>
+        </div>
       </div>
-      <div class="analytics-box"><h3>Recent activity</h3><div id="recentAnalytics" class="analytics-muted">Analytics will appear here.</div></div>
-      <p class="analytics-note">The total click count is exact. Link breakdowns, traffic sources and recent activity are calculated from the latest 1,000 click records. Some visits may have no referrer information because of browser or app privacy settings.</p>
+
+      <div class="analytics-box">
+        <h3>Recent activity</h3>
+        <div id="recentAnalytics" class="analytics-muted">Analytics will appear here.</div>
+      </div>
+
+      <p class="analytics-note">
+        The total click count is exact. Link breakdowns, traffic sources and recent
+        activity are calculated from the latest 1,000 click records. Some visits may
+        have no referrer information because of browser or app privacy settings.
+      </p>
     </section>
   </section>
 </main>
@@ -298,13 +378,19 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 const $ = id => document.getElementById(id);
+
 const STORAGE_KEY = "strezless_link_studio_draft_v1";
 
 const AVATAR_BUCKET = "strezless-link-avatars";
 const MAX_AVATAR_SIZE = 2 * 1024 * 1024;
+const DEFAULT_AVATAR = "/strezless-link-logo.webp";
 
 let links = [];
 let offers = [];
@@ -313,668 +399,1084 @@ let nextOfferId = 1;
 let currentUser = null;
 let profilePublished = false;
 
-const fields = ["displayName","username","avatarUrl","bio","theme"];
+const fields = [
+  "displayName",
+  "username",
+  "avatarUrl",
+  "bio",
+  "theme"
+];
 
-function status(id,message,error=false){
-  $(id).textContent=message;
-  $(id).style.color=error?"#ff9da8":"#38d9c2";
+function status(id, message, error = false) {
+  $(id).textContent = message;
+  $(id).style.color = error ? "#ff9da8" : "#38d9c2";
 }
 
-function safeUrl(value){
-  try{
-    const url=new URL(value);
-    return ["https:","http:"].includes(url.protocol)?url.href:null;
-  }catch{return null;}
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
 }
 
-function cleanUsername(value){return value.toLowerCase().trim();}
-function validateUsername(value){return /^[a-z0-9_-]{3,30}$/.test(value);}
+function cleanUsername(value) {
+  return value.toLowerCase().trim();
+}
 
-/* PROFILE IMAGE UPLOAD */
+function validateUsername(value) {
+  return /^[a-z0-9_-]{3,30}$/.test(value);
+}
 
-async function uploadAvatar(file){
-  if(!currentUser){
-    status("avatarUploadStatus","Please sign in first.",true);
+/* =========================================
+   PROFILE IMAGE UPLOAD
+========================================= */
+
+async function uploadAvatar(file) {
+  if (!currentUser) {
+    status(
+      "avatarUploadStatus",
+      "Please sign in before uploading an image.",
+      true
+    );
     return;
   }
 
-  if(!file)return;
+  if (!file) return;
 
-  const allowedTypes=[
+  const allowedTypes = [
     "image/png",
     "image/jpeg",
     "image/webp"
   ];
 
-  if(!allowedTypes.includes(file.type)){
+  if (!allowedTypes.includes(file.type)) {
     status(
       "avatarUploadStatus",
-      "Please select a PNG, JPG or WEBP image.",
+      "Unsupported image. Please select PNG, JPG or WEBP.",
       true
     );
-    $("avatarFile").value="";
+
+    $("avatarFile").value = "";
     return;
   }
 
-  if(file.size>MAX_AVATAR_SIZE){
+  if (file.size > MAX_AVATAR_SIZE) {
     status(
       "avatarUploadStatus",
       "Image is too large. Maximum allowed size is 2 MB.",
       true
     );
-    $("avatarFile").value="";
+
+    $("avatarFile").value = "";
     return;
   }
 
-  const extension={
-    "image/png":"png",
-    "image/jpeg":"jpg",
-    "image/webp":"webp"
+  if (file.size === 0) {
+    status(
+      "avatarUploadStatus",
+      "The selected image is empty.",
+      true
+    );
+
+    $("avatarFile").value = "";
+    return;
+  }
+
+  const extension = {
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/webp": "webp"
   }[file.type];
 
-  const filePath=
-    currentUser.id+"/"+crypto.randomUUID()+"."+extension;
+  let uniqueId;
 
-  const input=$("avatarFile");
-  input.disabled=true;
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+    uniqueId = crypto.randomUUID();
+  } else {
+    uniqueId =
+      Date.now().toString(36) +
+      "-" +
+      Math.random().toString(36).slice(2);
+  }
 
-  status("avatarUploadStatus","Uploading your image...");
+  // Every user uploads into their own private folder path.
+  const filePath =
+    currentUser.id + "/" + uniqueId + "." + extension;
 
-  try{
-    const {data,error}=await supabase.storage
+  const input = $("avatarFile");
+  input.disabled = true;
+
+  status(
+    "avatarUploadStatus",
+    "Uploading your profile image..."
+  );
+
+  try {
+    const { data, error } = await supabase.storage
       .from(AVATAR_BUCKET)
-      .upload(filePath,file,{
-        cacheControl:"3600",
-        upsert:false,
-        contentType:file.type
+      .upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type
       });
 
-    if(error)throw error;
+    if (error) throw error;
 
-    const {data:publicData}=supabase.storage
+    const { data: publicData } = supabase.storage
       .from(AVATAR_BUCKET)
       .getPublicUrl(data.path);
 
-    if(!publicData?.publicUrl){
+    const publicUrl = safeUrl(publicData?.publicUrl);
+
+    if (!publicUrl) {
       throw new Error("Could not obtain the public image URL.");
     }
 
-    $("avatarUrl").value=publicData.publicUrl;
+    // Save the URL in the editor. It is persisted when the user saves
+    // or publishes their profile.
+    $("avatarUrl").value = publicUrl;
 
     render();
 
     status(
       "avatarUploadStatus",
-      "Image uploaded successfully. Save your profile to keep the change."
+      "Image uploaded successfully! Save your profile to apply it."
     );
 
-    $("avatarFile").value="";
+    $("avatarFile").value = "";
 
-  }catch(error){
+  } catch (error) {
     status(
       "avatarUploadStatus",
-      "Image upload failed: "+(error.message||"Unknown error"),
+      "Image upload failed: " +
+      (error.message || "Unknown error"),
       true
     );
-  }finally{
-    input.disabled=false;
+
+  } finally {
+    input.disabled = false;
   }
 }
 
-function getData(){
+/* =========================================
+   PROFILE DATA
+========================================= */
+
+function getData() {
   return {
-    displayName:$("displayName").value.trim(),
-    username:cleanUsername($("username").value),
-    avatarUrl:safeUrl($("avatarUrl").value.trim())||"",
-    bio:$("bio").value.trim(),
-    theme:$("theme").value,
-    links:links.map(item=>({title:item.title,url:item.url})),
-    offers:offers.map(item=>({
-      title:item.title,
-      description:item.description,
-      url:item.url
+    displayName: $("displayName").value.trim(),
+    username: cleanUsername($("username").value),
+    avatarUrl: safeUrl($("avatarUrl").value.trim()) || "",
+    bio: $("bio").value.trim(),
+    theme: $("theme").value,
+
+    links: links.map(item => ({
+      title: item.title,
+      url: item.url
     })),
-    affiliateDisclosure:$("affiliateDisclosure").value.trim()
+
+    offers: offers.map(item => ({
+      title: item.title,
+      description: item.description,
+      url: item.url
+    })),
+
+    affiliateDisclosure: $("affiliateDisclosure").value.trim()
   };
 }
 
-function setData(data){
-  fields.forEach(field=>{
-    if(typeof data[field]==="string")$(field).value=data[field];
+function setData(data) {
+  fields.forEach(field => {
+    if (typeof data[field] === "string") {
+      $(field).value = data[field];
+    }
   });
 
-  const allowedThemes=["ocean","violet","sunset","light"];
-  if(!allowedThemes.includes($("theme").value))$("theme").value="ocean";
+  const allowedThemes = [
+    "ocean",
+    "violet",
+    "sunset",
+    "light"
+  ];
 
-  links=Array.isArray(data.links)
-    ?data.links.slice(0,50).filter(item=>
-      item&&typeof item.title==="string"&&typeof item.url==="string"&&safeUrl(item.url)
-    ).map(item=>({id:nextId++,title:item.title.slice(0,70),url:safeUrl(item.url)}))
-    :[];
-
-  offers=Array.isArray(data.offers)
-    ?data.offers.slice(0,10).filter(item=>
-      item&&typeof item.title==="string"&&typeof item.url==="string"&&safeUrl(item.url)
-    ).map(item=>({
-      id:nextOfferId++,
-      title:item.title.slice(0,80),
-      description:String(item.description||"").slice(0,240),
-      url:safeUrl(item.url)
-    }))
-    :[];
-
-  if(typeof data.affiliateDisclosure==="string"){
-    $("affiliateDisclosure").value=data.affiliateDisclosure;
+  if (!allowedThemes.includes($("theme").value)) {
+    $("theme").value = "ocean";
   }
+
+  links = Array.isArray(data.links)
+    ? data.links.slice(0, 50).filter(item =>
+        item &&
+        typeof item.title === "string" &&
+        typeof item.url === "string" &&
+        safeUrl(item.url)
+      ).map(item => ({
+        id: nextId++,
+        title: item.title.slice(0, 70),
+        url: safeUrl(item.url)
+      }))
+    : [];
+
+  offers = Array.isArray(data.offers)
+    ? data.offers.slice(0, 10).filter(item =>
+        item &&
+        typeof item.title === "string" &&
+        typeof item.url === "string" &&
+        safeUrl(item.url)
+      ).map(item => ({
+        id: nextOfferId++,
+        title: item.title.slice(0, 80),
+        description: String(item.description || "").slice(0, 240),
+        url: safeUrl(item.url)
+      }))
+    : [];
+
+  if (typeof data.affiliateDisclosure === "string") {
+    $("affiliateDisclosure").value = data.affiliateDisclosure;
+  }
+
+  $("avatarFile").value = "";
 
   render();
 }
 
-function makeText(tag,value,className=""){
-  const element=document.createElement(tag);
-  element.textContent=value;
-  if(className)element.className=className;
+function makeText(tag, value, className = "") {
+  const element = document.createElement(tag);
+
+  element.textContent = value;
+
+  if (className) {
+    element.className = className;
+  }
+
   return element;
 }
 
-function render(){
-  const data=getData();
+/* =========================================
+   LIVE PROFILE PREVIEW
+========================================= */
 
-  $("previewName").textContent=data.displayName||"Your Name";
-  $("previewUsername").textContent="@"+(data.username||"yourname");
-  $("previewBio").textContent=data.bio||"Your biography will appear here.";
+function renderAvatar(data) {
+  const avatar = $("previewAvatar");
 
-  const avatar=$("previewAvatar");
   avatar.replaceChildren();
 
-  const img=document.createElement("img");
-  img.alt="Profile picture";
-  img.referrerPolicy="no-referrer";
+  const img = document.createElement("img");
 
-  img.onerror=()=>{
+  img.alt = data.avatarUrl
+    ? "Your profile picture"
+    : "STREZLESS Link logo";
+
+  img.referrerPolicy = "no-referrer";
+
+  // If the user's image cannot load, try the official brand logo.
+  img.onerror = () => {
+    if (img.dataset.fallbackUsed !== "true") {
+      img.dataset.fallbackUsed = "true";
+      img.src = DEFAULT_AVATAR;
+      return;
+    }
+
+    // Last-resort fallback if the logo itself is unavailable.
     avatar.replaceChildren();
-    avatar.textContent=(data.displayName||"S").charAt(0).toUpperCase();
+
+    avatar.textContent = (
+      data.displayName || "S"
+    ).charAt(0).toUpperCase();
   };
 
-  img.src=data.avatarUrl||"/strezless-link-logo.webp";
-  avatar.appendChild(img);
+  img.src = data.avatarUrl || DEFAULT_AVATAR;
 
-  const previewLinks=$("previewLinks");
+  avatar.appendChild(img);
+}
+
+function render() {
+  const data = getData();
+
+  $("previewName").textContent =
+    data.displayName || "Your Name";
+
+  $("previewUsername").textContent =
+    "@" + (data.username || "yourname");
+
+  $("previewBio").textContent =
+    data.bio || "Your biography will appear here.";
+
+  renderAvatar(data);
+
+  const previewLinks = $("previewLinks");
+
   previewLinks.replaceChildren();
 
-  if(!links.length){
-    previewLinks.appendChild(makeText("p","Your links will appear here."));
+  if (!links.length) {
+    previewLinks.appendChild(
+      makeText("p", "Your links will appear here.")
+    );
   }
 
-  links.forEach(item=>{
-    const anchor=document.createElement("a");
-    anchor.className="preview-link";
-    anchor.textContent=item.title;
-    anchor.href=item.url;
-    anchor.target="_blank";
-    anchor.rel="noopener noreferrer";
+  links.forEach(item => {
+    const anchor = document.createElement("a");
+
+    anchor.className = "preview-link";
+    anchor.textContent = item.title;
+    anchor.href = item.url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+
     previewLinks.appendChild(anchor);
   });
 
-  const previewOffers=$("previewOffers");
+  const previewOffers = $("previewOffers");
+
   previewOffers.replaceChildren();
 
-  if(offers.length){
-    previewOffers.appendChild(makeText("div","FEATURED OFFERS","preview-section-title"));
+  if (offers.length) {
+    previewOffers.appendChild(
+      makeText(
+        "div",
+        "FEATURED OFFERS",
+        "preview-section-title"
+      )
+    );
 
-    offers.forEach(item=>{
-      const card=document.createElement("div");
-      card.className="offer-preview";
-      card.appendChild(makeText("strong",item.title));
+    offers.forEach(item => {
+      const card = document.createElement("div");
 
-      if(item.description)card.appendChild(makeText("p",item.description));
+      card.className = "offer-preview";
 
-      const link=document.createElement("a");
-      link.href=item.url;
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-      link.textContent="View offer ↗";
+      card.appendChild(
+        makeText("strong", item.title)
+      );
+
+      if (item.description) {
+        card.appendChild(
+          makeText("p", item.description)
+        );
+      }
+
+      const link = document.createElement("a");
+
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View offer ↗";
 
       card.appendChild(link);
+
       previewOffers.appendChild(card);
     });
   }
 
-  $("previewDisclosure").textContent=data.affiliateDisclosure;
+  $("previewDisclosure").textContent =
+    data.affiliateDisclosure;
 
-  const themes={
-    ocean:["#102d43","#101a30","#38d9c2","#07111f","#edf5ff"],
-    violet:["#30204b","#19152e","#c4a0ff","#211431","#f7efff"],
-    sunset:["#512b34","#241b2a","#ffb36b","#40232d","#fff2e9"],
-    light:["#e6f4f5","#f7fbff","#087e80","#ffffff","#142638"]
+  const themes = {
+    ocean: [
+      "#102d43",
+      "#101a30",
+      "#38d9c2",
+      "#07111f",
+      "#edf5ff"
+    ],
+
+    violet: [
+      "#30204b",
+      "#19152e",
+      "#c4a0ff",
+      "#211431",
+      "#f7efff"
+    ],
+
+    sunset: [
+      "#512b34",
+      "#241b2a",
+      "#ffb36b",
+      "#40232d",
+      "#fff2e9"
+    ],
+
+    light: [
+      "#e6f4f5",
+      "#f7fbff",
+      "#087e80",
+      "#ffffff",
+      "#142638"
+    ]
   };
 
-  const theme=themes[data.theme]||themes.ocean;
+  const theme = themes[data.theme] || themes.ocean;
 
-  $("preview").style.background=`linear-gradient(145deg,${theme[0]},${theme[1]})`;
-  $("preview").style.color=theme[4];
-  document.documentElement.style.setProperty("--accent",theme[2]);
+  $("preview").style.background =
+    `linear-gradient(145deg,${theme[0]},${theme[1]})`;
+
+  $("preview").style.color = theme[4];
+
+  document.documentElement.style.setProperty(
+    "--accent",
+    theme[2]
+  );
 
   renderLinkEditor();
   renderOfferEditor();
 }
 
-function renderLinkEditor(){
-  const list=$("linkList");
+/* =========================================
+   LINK EDITOR
+========================================= */
+
+function renderLinkEditor() {
+  const list = $("linkList");
+
   list.replaceChildren();
 
-  links.forEach((item,index)=>{
-    const card=document.createElement("div");
-    card.className="link-editor";
-    card.appendChild(makeText("strong",item.title));
-    card.appendChild(makeText("p",item.url));
+  links.forEach((item, index) => {
+    const card = document.createElement("div");
 
-    const actions=document.createElement("div");
-    actions.className="actions";
+    card.className = "link-editor";
 
-    const up=makeText("button","↑ Move up");
-    up.type="button";
-    up.className="secondary";
-    up.disabled=index===0;
-    up.addEventListener("click",()=>moveLink(index,-1));
+    card.appendChild(
+      makeText("strong", item.title)
+    );
 
-    const down=makeText("button","↓ Move down");
-    down.type="button";
-    down.className="secondary";
-    down.disabled=index===links.length-1;
-    down.addEventListener("click",()=>moveLink(index,1));
+    card.appendChild(
+      makeText("p", item.url)
+    );
 
-    const remove=makeText("button","Delete");
-    remove.type="button";
-    remove.className="danger";
-    remove.addEventListener("click",()=>{
-      links=links.filter(link=>link.id!==item.id);
+    const actions = document.createElement("div");
+
+    actions.className = "actions";
+
+    const up = makeText("button", "↑ Move up");
+
+    up.type = "button";
+    up.className = "secondary";
+    up.disabled = index === 0;
+
+    up.addEventListener("click", () => {
+      moveLink(index, -1);
+    });
+
+    const down = makeText("button", "↓ Move down");
+
+    down.type = "button";
+    down.className = "secondary";
+    down.disabled = index === links.length - 1;
+
+    down.addEventListener("click", () => {
+      moveLink(index, 1);
+    });
+
+    const remove = makeText("button", "Delete");
+
+    remove.type = "button";
+    remove.className = "danger";
+
+    remove.addEventListener("click", () => {
+      links = links.filter(link => link.id !== item.id);
       render();
     });
 
-    actions.append(up,down,remove);
+    actions.append(up, down, remove);
+
     card.appendChild(actions);
     list.appendChild(card);
   });
 }
 
-function renderOfferEditor(){
-  const list=$("offerList");
+/* =========================================
+   OFFER EDITOR
+========================================= */
+
+function renderOfferEditor() {
+  const list = $("offerList");
+
   list.replaceChildren();
 
-  offers.forEach((item,index)=>{
-    const card=document.createElement("div");
-    card.className="link-editor";
-    card.appendChild(makeText("strong",item.title));
+  offers.forEach((item, index) => {
+    const card = document.createElement("div");
 
-    if(item.description)card.appendChild(makeText("p",item.description));
+    card.className = "link-editor";
 
-    card.appendChild(makeText("p",item.url));
+    card.appendChild(
+      makeText("strong", item.title)
+    );
 
-    const actions=document.createElement("div");
-    actions.className="actions";
+    if (item.description) {
+      card.appendChild(
+        makeText("p", item.description)
+      );
+    }
 
-    const up=makeText("button","↑ Move up");
-    up.type="button";
-    up.className="secondary";
-    up.disabled=index===0;
-    up.addEventListener("click",()=>moveOffer(index,-1));
+    card.appendChild(
+      makeText("p", item.url)
+    );
 
-    const down=makeText("button","↓ Move down");
-    down.type="button";
-    down.className="secondary";
-    down.disabled=index===offers.length-1;
-    down.addEventListener("click",()=>moveOffer(index,1));
+    const actions = document.createElement("div");
 
-    const remove=makeText("button","Delete");
-    remove.type="button";
-    remove.className="danger";
-    remove.addEventListener("click",()=>{
-      offers=offers.filter(offer=>offer.id!==item.id);
+    actions.className = "actions";
+
+    const up = makeText("button", "↑ Move up");
+
+    up.type = "button";
+    up.className = "secondary";
+    up.disabled = index === 0;
+
+    up.addEventListener("click", () => {
+      moveOffer(index, -1);
+    });
+
+    const down = makeText("button", "↓ Move down");
+
+    down.type = "button";
+    down.className = "secondary";
+    down.disabled = index === offers.length - 1;
+
+    down.addEventListener("click", () => {
+      moveOffer(index, 1);
+    });
+
+    const remove = makeText("button", "Delete");
+
+    remove.type = "button";
+    remove.className = "danger";
+
+    remove.addEventListener("click", () => {
+      offers = offers.filter(offer => offer.id !== item.id);
       render();
     });
 
-    actions.append(up,down,remove);
+    actions.append(up, down, remove);
+
     card.appendChild(actions);
     list.appendChild(card);
   });
 }
 
-function moveLink(index,direction){
-  const target=index+direction;
-  if(target<0||target>=links.length)return;
-  [links[index],links[target]]=[links[target],links[index]];
+function moveLink(index, direction) {
+  const target = index + direction;
+
+  if (target < 0 || target >= links.length) return;
+
+  [links[index], links[target]] =
+    [links[target], links[index]];
+
   render();
 }
 
-function moveOffer(index,direction){
-  const target=index+direction;
-  if(target<0||target>=offers.length)return;
-  [offers[index],offers[target]]=[offers[target],offers[index]];
+function moveOffer(index, direction) {
+  const target = index + direction;
+
+  if (target < 0 || target >= offers.length) return;
+
+  [offers[index], offers[target]] =
+    [offers[target], offers[index]];
+
   render();
 }
 
-function showStudio(user){
-  currentUser=user;
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+function showStudio(user) {
+  currentUser = user;
+
   $("authPanel").classList.add("hidden");
   $("studio").classList.remove("hidden");
   $("logoutButton").classList.remove("hidden");
 }
 
-function showLogin(){
-  currentUser=null;
+function showLogin() {
+  currentUser = null;
+
   $("studio").classList.add("hidden");
   $("authPanel").classList.remove("hidden");
   $("logoutButton").classList.add("hidden");
 }
 
-async function loadProfile(){
-  if(!currentUser)return;
+/* =========================================
+   LOAD PROFILE
+========================================= */
 
-  status("saveStatus","Loading your cloud profile...");
+async function loadProfile() {
+  if (!currentUser) return;
 
-  try{
-    const {data,error}=await supabase
+  status(
+    "saveStatus",
+    "Loading your cloud profile..."
+  );
+
+  try {
+    const { data, error } = await supabase
       .from("strezless_link_profiles")
-      .select("username,display_name,bio,avatar_url,theme,links,offers,affiliate_disclosure,is_published")
-      .eq("owner_id",currentUser.id)
+      .select(
+        "username,display_name,bio,avatar_url,theme,links,offers,affiliate_disclosure,is_published"
+      )
+      .eq("owner_id", currentUser.id)
       .maybeSingle();
 
-    if(error)throw error;
+    if (error) throw error;
 
-    if(data){
+    if (data) {
       setData({
-        displayName:data.display_name||"",
-        username:data.username||"",
-        avatarUrl:data.avatar_url||"",
-        bio:data.bio||"",
-        theme:data.theme||"ocean",
-        links:data.links||[],
-        offers:data.offers||[],
-        affiliateDisclosure:data.affiliate_disclosure||""
+        displayName: data.display_name || "",
+        username: data.username || "",
+        avatarUrl: data.avatar_url || "",
+        bio: data.bio || "",
+        theme: data.theme || "ocean",
+        links: data.links || [],
+        offers: data.offers || [],
+        affiliateDisclosure: data.affiliate_disclosure || ""
       });
 
-      profilePublished=data.is_published===true;
+      profilePublished = data.is_published === true;
+
       updatePublicLink();
 
       status(
         "saveStatus",
         profilePublished
-          ?"Your published profile has been loaded."
-          :"Your saved draft has been loaded."
+          ? "Your published profile has been loaded."
+          : "Your saved draft has been loaded."
       );
-    }else{
-      const saved=localStorage.getItem(STORAGE_KEY);
 
-      if(saved){
-        try{setData(JSON.parse(saved));}
-        catch{render();}
-      }else{
+    } else {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (saved) {
+        try {
+          setData(JSON.parse(saved));
+        } catch {
+          render();
+        }
+      } else {
         render();
       }
 
-      status("saveStatus","Create your profile and save your first draft.");
+      status(
+        "saveStatus",
+        "Create your profile and save your first draft."
+      );
     }
-  }catch(error){
-    status("saveStatus","Could not load profile: "+error.message,true);
+
+  } catch (error) {
+    status(
+      "saveStatus",
+      "Could not load profile: " + error.message,
+      true
+    );
   }
 
   await loadAnalytics();
 }
 
-async function saveProfile(publish){
-  if(!currentUser){
-    status("saveStatus","Please sign in again.",true);
+/* =========================================
+   SAVE AND PUBLISH
+========================================= */
+
+async function saveProfile(publish) {
+  if (!currentUser) {
+    status(
+      "saveStatus",
+      "Please sign in again.",
+      true
+    );
     return;
   }
 
-  const data=getData();
+  const data = getData();
 
-  if(!data.displayName){
-    status("saveStatus","Please enter your display name.",true);
+  if (!data.displayName) {
+    status(
+      "saveStatus",
+      "Please enter your display name.",
+      true
+    );
     return;
   }
 
-  if(!validateUsername(data.username)){
-    status("saveStatus","Username must contain 3–30 lowercase letters, numbers, underscores or hyphens.",true);
+  if (!validateUsername(data.username)) {
+    status(
+      "saveStatus",
+      "Username must contain 3–30 lowercase letters, numbers, underscores or hyphens.",
+      true
+    );
     return;
   }
 
-  if(data.avatarUrl&&!safeUrl(data.avatarUrl)){
-    status("saveStatus","Your profile image URL is invalid.",true);
+  if (data.avatarUrl && !safeUrl(data.avatarUrl)) {
+    status(
+      "saveStatus",
+      "Your profile image URL is invalid.",
+      true
+    );
     return;
   }
 
-  if(data.links.length>50){
-    status("saveStatus","You can add a maximum of 50 links.",true);
+  if (data.links.length > 50) {
+    status(
+      "saveStatus",
+      "You can add a maximum of 50 links.",
+      true
+    );
     return;
   }
 
-  if(data.offers.length>10){
-    status("saveStatus","You can add a maximum of 10 featured offers.",true);
+  if (data.offers.length > 10) {
+    status(
+      "saveStatus",
+      "You can add a maximum of 10 featured offers.",
+      true
+    );
     return;
   }
 
-  if(publish&&data.links.length===0&&data.offers.length===0){
-    status("saveStatus","Add at least one link or featured offer before publishing.",true);
+  if (
+    publish &&
+    data.links.length === 0 &&
+    data.offers.length === 0
+  ) {
+    status(
+      "saveStatus",
+      "Add at least one link or featured offer before publishing.",
+      true
+    );
     return;
   }
 
-  if(!["ocean","violet","sunset","light"].includes(data.theme)){
-    status("saveStatus","Please select a valid theme.",true);
+  if (!["ocean", "violet", "sunset", "light"].includes(data.theme)) {
+    status(
+      "saveStatus",
+      "Please select a valid theme.",
+      true
+    );
     return;
   }
 
-  const button=publish?$("publishProfile"):$("saveDraft");
-  button.disabled=true;
+  const button = publish
+    ? $("publishProfile")
+    : $("saveDraft");
+
+  button.disabled = true;
 
   status(
     "saveStatus",
-    publish?"Publishing your profile...":"Saving your draft..."
+    publish
+      ? "Publishing your profile..."
+      : "Saving your draft..."
   );
 
-  try{
-    const {error}=await supabase
+  try {
+    const { error } = await supabase
       .from("strezless_link_profiles")
       .upsert({
-        owner_id:currentUser.id,
-        username:data.username,
-        display_name:data.displayName,
-        bio:data.bio,
-        avatar_url:data.avatarUrl,
-        theme:data.theme,
-        links:data.links,
-        offers:data.offers,
-        affiliate_disclosure:data.affiliateDisclosure,
-        is_published:publish,
-        updated_at:new Date().toISOString()
-      },{onConflict:"owner_id"});
+        owner_id: currentUser.id,
+        username: data.username,
+        display_name: data.displayName,
+        bio: data.bio,
+        avatar_url: data.avatarUrl,
+        theme: data.theme,
+        links: data.links,
+        offers: data.offers,
+        affiliate_disclosure: data.affiliateDisclosure,
+        is_published: publish,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "owner_id"
+      });
 
-    if(error)throw error;
+    if (error) throw error;
 
-    profilePublished=publish;
+    profilePublished = publish;
 
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
 
     updatePublicLink();
 
     status(
       "saveStatus",
       publish
-        ?"Your profile is published! Your public link is ready."
-        :"Your draft has been saved securely to your account."
+        ? "Your profile is published! Your public link is ready."
+        : "Your draft has been saved securely to your account."
     );
-  }catch(error){
-    let message=error.message||"Unknown error";
 
-    if(message.toLowerCase().includes("duplicate")||
-       message.toLowerCase().includes("unique")){
-      message="That username is already taken. Please choose another.";
+  } catch (error) {
+    let message = error.message || "Unknown error";
+
+    if (
+      message.toLowerCase().includes("duplicate") ||
+      message.toLowerCase().includes("unique")
+    ) {
+      message =
+        "That username is already taken. Please choose another.";
     }
 
-    status("saveStatus","Save failed: "+message,true);
-  }finally{
-    button.disabled=false;
+    status(
+      "saveStatus",
+      "Save failed: " + message,
+      true
+    );
+
+  } finally {
+    button.disabled = false;
   }
 }
 
-function updatePublicLink(){
-  const area=$("publishedArea");
-  const username=getData().username;
+function updatePublicLink() {
+  const area = $("publishedArea");
+  const username = getData().username;
 
-  if(profilePublished&&username){
-    const url=`${location.origin}/p/${encodeURIComponent(username)}`;
-    $("publicProfileUrl").href=url;
-    $("publicProfileUrl").textContent=url;
+  if (profilePublished && username) {
+    const url =
+      `${location.origin}/p/${encodeURIComponent(username)}`;
+
+    $("publicProfileUrl").href = url;
+    $("publicProfileUrl").textContent = url;
+
     area.classList.remove("hidden");
-  }else{
+
+  } else {
     area.classList.add("hidden");
   }
 }
 
-function addAnalyticsMessage(container,message){
-  container.replaceChildren(makeText("p",message,"analytics-muted"));
+/* =========================================
+   ANALYTICS
+========================================= */
+
+function addAnalyticsMessage(container, message) {
+  container.replaceChildren(
+    makeText("p", message, "analytics-muted")
+  );
 }
 
-function addAnalyticsBar(container,label,count,maximum){
-  const row=document.createElement("div");
-  row.className="analytics-row";
+function addAnalyticsBar(container, label, count, maximum) {
+  const row = document.createElement("div");
 
-  const top=document.createElement("div");
-  top.className="analytics-row-top";
-  top.append(makeText("strong",label),makeText("span",String(count)));
+  row.className = "analytics-row";
 
-  const track=document.createElement("div");
-  track.className="bar-track";
+  const top = document.createElement("div");
 
-  const fill=document.createElement("div");
-  fill.className="bar-fill";
-  fill.style.width=Math.max(0,Math.min(100,maximum?count/maximum*100:0))+"%";
+  top.className = "analytics-row-top";
+
+  top.append(
+    makeText("strong", label),
+    makeText("span", String(count))
+  );
+
+  const track = document.createElement("div");
+
+  track.className = "bar-track";
+
+  const fill = document.createElement("div");
+
+  fill.className = "bar-fill";
+
+  fill.style.width =
+    Math.max(
+      0,
+      Math.min(100, maximum ? count / maximum * 100 : 0)
+    ) + "%";
 
   track.appendChild(fill);
-  row.append(top,track);
+
+  row.append(top, track);
+
   container.appendChild(row);
 }
 
-async function loadAnalytics(){
-  if(!currentUser)return;
+async function loadAnalytics() {
+  if (!currentUser) return;
 
-  const button=$("refreshAnalytics");
-  button.disabled=true;
+  const button = $("refreshAnalytics");
 
-  status("analyticsStatus","Loading your click analytics...");
+  button.disabled = true;
 
-  try{
-    const countResult=await supabase
+  status(
+    "analyticsStatus",
+    "Loading your click analytics..."
+  );
+
+  try {
+    const countResult = await supabase
       .from("strezless_link_clicks")
-      .select("*",{count:"exact",head:true})
-      .eq("owner_id",currentUser.id);
+      .select("*", {
+        count: "exact",
+        head: true
+      })
+      .eq("owner_id", currentUser.id);
 
-    if(countResult.error)throw countResult.error;
+    if (countResult.error) throw countResult.error;
 
-    const recordsResult=await supabase
+    const recordsResult = await supabase
       .from("strezless_link_clicks")
-      .select("link_index,link_title,referrer_host,clicked_at")
-      .eq("owner_id",currentUser.id)
-      .order("clicked_at",{ascending:false})
+      .select(
+        "link_index,link_title,referrer_host,clicked_at"
+      )
+      .eq("owner_id", currentUser.id)
+      .order("clicked_at", {
+        ascending: false
+      })
       .limit(1000);
 
-    if(recordsResult.error)throw recordsResult.error;
+    if (recordsResult.error) throw recordsResult.error;
 
-    const records=recordsResult.data||[];
-    const total=countResult.count??0;
+    const records = recordsResult.data || [];
+    const total = countResult.count ?? 0;
 
-    $("totalClicks").textContent=total.toLocaleString();
+    $("totalClicks").textContent =
+      total.toLocaleString();
 
-    const linkMap=new Map();
-    const sourceMap=new Map();
+    const linkMap = new Map();
+    const sourceMap = new Map();
 
-    records.forEach(record=>{
-      const title=String(record.link_title||"Untitled link");
-      const key=String(record.link_index)+":"+title;
+    records.forEach(record => {
+      const title = String(
+        record.link_title || "Untitled link"
+      );
 
-      linkMap.set(key,(linkMap.get(key)||0)+1);
+      const key =
+        String(record.link_index) + ":" + title;
 
-      const host=record.referrer_host||"Unknown / unavailable";
-      sourceMap.set(host,(sourceMap.get(host)||0)+1);
+      linkMap.set(
+        key,
+        (linkMap.get(key) || 0) + 1
+      );
+
+      const host =
+        record.referrer_host || "Unknown / unavailable";
+
+      sourceMap.set(
+        host,
+        (sourceMap.get(host) || 0) + 1
+      );
     });
 
-    const linkStats=[...linkMap.entries()]
-      .map(([key,count])=>({
-        title:key.slice(key.indexOf(":")+1),
+    const linkStats = [...linkMap.entries()]
+      .map(([key, count]) => ({
+        title: key.slice(key.indexOf(":") + 1),
         count
       }))
-      .sort((a,b)=>b.count-a.count);
+      .sort((a, b) => b.count - a.count);
 
-    const sourceStats=[...sourceMap.entries()]
-      .map(([host,count])=>({host,count}))
-      .sort((a,b)=>b.count-a.count);
+    const sourceStats = [...sourceMap.entries()]
+      .map(([host, count]) => ({
+        host,
+        count
+      }))
+      .sort((a, b) => b.count - a.count);
 
-    if(linkStats.length){
-      $("topLinkClicks").textContent=linkStats[0].count.toLocaleString();
-      $("topLinkName").textContent=linkStats[0].title;
-    }else{
-      $("topLinkClicks").textContent="—";
-      $("topLinkName").textContent="No link clicks recorded yet";
+    if (linkStats.length) {
+      $("topLinkClicks").textContent =
+        linkStats[0].count.toLocaleString();
+
+      $("topLinkName").textContent =
+        linkStats[0].title;
+
+    } else {
+      $("topLinkClicks").textContent = "—";
+      $("topLinkName").textContent =
+        "No link clicks recorded yet";
     }
 
-    $("sourceCount").textContent=String(
-      sourceStats.filter(item=>item.host!=="Unknown / unavailable").length
+    $("sourceCount").textContent = String(
+      sourceStats.filter(
+        item => item.host !== "Unknown / unavailable"
+      ).length
     );
 
-    const linkContainer=$("linkAnalytics");
+    const linkContainer = $("linkAnalytics");
+
     linkContainer.replaceChildren();
 
-    if(!linkStats.length){
-      addAnalyticsMessage(linkContainer,"No clicks recorded yet.");
-    }else{
-      linkStats.forEach(item=>
-        addAnalyticsBar(linkContainer,item.title,item.count,linkStats[0].count)
+    if (!linkStats.length) {
+      addAnalyticsMessage(
+        linkContainer,
+        "No clicks recorded yet."
       );
+    } else {
+      linkStats.forEach(item => {
+        addAnalyticsBar(
+          linkContainer,
+          item.title,
+          item.count,
+          linkStats[0].count
+        );
+      });
     }
 
-    const sourceContainer=$("sourceAnalytics");
+    const sourceContainer = $("sourceAnalytics");
+
     sourceContainer.replaceChildren();
 
-    if(!sourceStats.length){
-      addAnalyticsMessage(sourceContainer,"No traffic-source information is available yet.");
-    }else{
-      sourceStats.forEach(item=>
-        addAnalyticsBar(sourceContainer,item.host,item.count,sourceStats[0].count)
+    if (!sourceStats.length) {
+      addAnalyticsMessage(
+        sourceContainer,
+        "No traffic-source information is available yet."
       );
+    } else {
+      sourceStats.forEach(item => {
+        addAnalyticsBar(
+          sourceContainer,
+          item.host,
+          item.count,
+          sourceStats[0].count
+        );
+      });
     }
 
-    const recent=$("recentAnalytics");
+    const recent = $("recentAnalytics");
+
     recent.replaceChildren();
 
-    if(!records.length){
-      addAnalyticsMessage(recent,"No recent activity yet.");
-    }else{
-      records.slice(0,10).forEach(record=>{
-        const row=document.createElement("div");
-        row.className="analytics-row";
+    if (!records.length) {
+      addAnalyticsMessage(
+        recent,
+        "No recent activity yet."
+      );
+    } else {
+      records.slice(0, 10).forEach(record => {
+        const row = document.createElement("div");
 
-        row.appendChild(makeText("strong",record.link_title||"Untitled link"));
+        row.className = "analytics-row";
+
+        row.appendChild(
+          makeText(
+            "strong",
+            record.link_title || "Untitled link"
+          )
+        );
 
         row.appendChild(
           makeText(
             "div",
-            "Source: "+(record.referrer_host||"Unknown / unavailable"),
+            "Source: " +
+              (record.referrer_host || "Unknown / unavailable"),
             "analytics-muted"
           )
         );
 
-        let dateText="Date unavailable";
+        let dateText = "Date unavailable";
 
-        if(record.clicked_at){
-          const date=new Date(record.clicked_at);
+        if (record.clicked_at) {
+          const date = new Date(record.clicked_at);
 
-          if(!Number.isNaN(date.getTime())){
-            dateText=date.toLocaleString();
+          if (!Number.isNaN(date.getTime())) {
+            dateText = date.toLocaleString();
           }
         }
 
-        row.appendChild(makeText("div",dateText,"activity-date"));
+        row.appendChild(
+          makeText("div", dateText, "activity-date")
+        );
+
         recent.appendChild(row);
       });
     }
@@ -984,81 +1486,114 @@ async function loadAnalytics(){
       `Analytics updated. ${records.length.toLocaleString()} detailed records loaded.`
     );
 
-  }catch(error){
-    $("totalClicks").textContent="—";
-    $("topLinkClicks").textContent="—";
-    $("topLinkName").textContent="Analytics unavailable";
-    $("sourceCount").textContent="—";
+  } catch (error) {
+    $("totalClicks").textContent = "—";
+    $("topLinkClicks").textContent = "—";
+    $("topLinkName").textContent = "Analytics unavailable";
+    $("sourceCount").textContent = "—";
 
-    addAnalyticsMessage($("linkAnalytics"),"Could not load link statistics.");
-    addAnalyticsMessage($("sourceAnalytics"),"Could not load traffic sources.");
-    addAnalyticsMessage($("recentAnalytics"),"Could not load recent activity.");
+    addAnalyticsMessage(
+      $("linkAnalytics"),
+      "Could not load link statistics."
+    );
+
+    addAnalyticsMessage(
+      $("sourceAnalytics"),
+      "Could not load traffic sources."
+    );
+
+    addAnalyticsMessage(
+      $("recentAnalytics"),
+      "Could not load recent activity."
+    );
 
     status(
       "analyticsStatus",
-      "Could not load analytics: "+(error.message||"Unknown error"),
+      "Could not load analytics: " +
+        (error.message || "Unknown error"),
       true
     );
-  }finally{
-    button.disabled=false;
+
+  } finally {
+    button.disabled = false;
   }
 }
 
-async function login(){
-  const email=$("authEmail").value.trim();
-  const password=$("authPassword").value;
+/* =========================================
+   LOGIN AND REGISTRATION
+========================================= */
 
-  if(!email||!password){
-    status("authStatus","Enter your email and password.",true);
+async function login() {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  if (!email || !password) {
+    status(
+      "authStatus",
+      "Enter your email and password.",
+      true
+    );
     return;
   }
 
-  status("authStatus","Signing in...");
+  status("authStatus", "Signing in...");
 
-  const {data,error}=await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
+  const { data, error } =
+    await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if(error){
-    status("authStatus",error.message,true);
+  if (error) {
+    status("authStatus", error.message, true);
     return;
   }
 
   showStudio(data.user);
+
   await loadProfile();
 }
 
-async function signup(){
-  const email=$("authEmail").value.trim();
-  const password=$("authPassword").value;
+async function signup() {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
 
-  if(!email||!password){
-    status("authStatus","Enter your email and password.",true);
+  if (!email || !password) {
+    status(
+      "authStatus",
+      "Enter your email and password.",
+      true
+    );
     return;
   }
 
-  if(password.length<8){
-    status("authStatus","Use a password with at least 8 characters.",true);
+  if (password.length < 8) {
+    status(
+      "authStatus",
+      "Use a password with at least 8 characters.",
+      true
+    );
     return;
   }
 
-  status("authStatus","Creating your account...");
+  status("authStatus", "Creating your account...");
 
-  const {data,error}=await supabase.auth.signUp({
-    email,
-    password
-  });
+  const { data, error } =
+    await supabase.auth.signUp({
+      email,
+      password
+    });
 
-  if(error){
-    status("authStatus",error.message,true);
+  if (error) {
+    status("authStatus", error.message, true);
     return;
   }
 
-  if(data.session&&data.user){
+  if (data.session && data.user) {
     showStudio(data.user);
     await loadProfile();
-  }else{
+
+  } else {
     status(
       "authStatus",
       "Account created. Check your email to confirm your account, then sign in."
@@ -1066,20 +1601,32 @@ async function signup(){
   }
 }
 
-/* EVENT LISTENERS */
+/* =========================================
+   EVENT LISTENERS
+========================================= */
 
-$("loginButton").addEventListener("click",login);
-$("signupButton").addEventListener("click",signup);
-$("refreshAnalytics").addEventListener("click",loadAnalytics);
+$("loginButton").addEventListener("click", login);
 
-$("avatarFile").addEventListener("change",async()=>{
-  const file=$("avatarFile").files?.[0];
-  if(file)await uploadAvatar(file);
+$("signupButton").addEventListener("click", signup);
+
+$("refreshAnalytics").addEventListener(
+  "click",
+  loadAnalytics
+);
+
+/* Upload profile image from phone or computer. */
+$("avatarFile").addEventListener("change", async () => {
+  const file = $("avatarFile").files?.[0];
+
+  if (file) {
+    await uploadAvatar(file);
+  }
 });
 
-$("removeAvatar").addEventListener("click",()=>{
-  $("avatarUrl").value="";
-  $("avatarFile").value="";
+/* Restore the default STREZLESS Link logo. */
+$("removeAvatar").addEventListener("click", () => {
+  $("avatarUrl").value = "";
+  $("avatarFile").value = "";
 
   status(
     "avatarUploadStatus",
@@ -1089,165 +1636,246 @@ $("removeAvatar").addEventListener("click",()=>{
   render();
 });
 
-$("logoutButton").addEventListener("click",async()=>{
-  const {error}=await supabase.auth.signOut();
+/* Logout */
+$("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
 
-  if(error){
-    status("saveStatus",error.message,true);
+  if (error) {
+    status("saveStatus", error.message, true);
     return;
   }
 
-  profilePublished=false;
+  profilePublished = false;
+
   showLogin();
-  status("authStatus","You have signed out.");
+
+  status("authStatus", "You have signed out.");
 });
 
-$("addLink").addEventListener("click",()=>{
-  const title=$("linkTitle").value.trim();
-  const url=safeUrl($("linkUrl").value.trim());
+/* Add regular link */
+$("addLink").addEventListener("click", () => {
+  const title = $("linkTitle").value.trim();
 
-  if(!title){
-    status("linkStatus","Please enter a link title.",true);
+  const url = safeUrl(
+    $("linkUrl").value.trim()
+  );
+
+  if (!title) {
+    status(
+      "linkStatus",
+      "Please enter a link title.",
+      true
+    );
     return;
   }
 
-  if(!url){
-    status("linkStatus","Enter a valid HTTP or HTTPS URL.",true);
+  if (!url) {
+    status(
+      "linkStatus",
+      "Enter a valid HTTP or HTTPS URL.",
+      true
+    );
     return;
   }
 
-  if(links.length>=50){
-    status("linkStatus","You can add up to 50 links.",true);
+  if (links.length >= 50) {
+    status(
+      "linkStatus",
+      "You can add up to 50 links.",
+      true
+    );
     return;
   }
 
   links.push({
-    id:nextId++,
-    title:title.slice(0,70),
+    id: nextId++,
+    title: title.slice(0, 70),
     url
   });
 
-  $("linkTitle").value="";
-  $("linkUrl").value="";
+  $("linkTitle").value = "";
+  $("linkUrl").value = "";
 
-  status("linkStatus","Link added.");
+  status("linkStatus", "Link added.");
+
   render();
 });
 
-$("addOffer").addEventListener("click",()=>{
-  const title=$("offerTitle").value.trim();
-  const description=$("offerDescription").value.trim();
-  const url=safeUrl($("offerUrl").value.trim());
+/* Add featured offer */
+$("addOffer").addEventListener("click", () => {
+  const title = $("offerTitle").value.trim();
 
-  if(!title){
-    status("offerStatus","Please enter an offer title.",true);
+  const description =
+    $("offerDescription").value.trim();
+
+  const url = safeUrl(
+    $("offerUrl").value.trim()
+  );
+
+  if (!title) {
+    status(
+      "offerStatus",
+      "Please enter an offer title.",
+      true
+    );
     return;
   }
 
-  if(!url){
-    status("offerStatus","Enter a valid HTTP or HTTPS offer URL.",true);
+  if (!url) {
+    status(
+      "offerStatus",
+      "Enter a valid HTTP or HTTPS offer URL.",
+      true
+    );
     return;
   }
 
-  if(offers.length>=10){
-    status("offerStatus","You can add a maximum of 10 featured offers.",true);
+  if (offers.length >= 10) {
+    status(
+      "offerStatus",
+      "You can add a maximum of 10 featured offers.",
+      true
+    );
     return;
   }
 
   offers.push({
-    id:nextOfferId++,
-    title:title.slice(0,80),
-    description:description.slice(0,240),
+    id: nextOfferId++,
+    title: title.slice(0, 80),
+    description: description.slice(0, 240),
     url
   });
 
-  $("offerTitle").value="";
-  $("offerDescription").value="";
-  $("offerUrl").value="";
+  $("offerTitle").value = "";
+  $("offerDescription").value = "";
+  $("offerUrl").value = "";
 
-  status("offerStatus","Featured offer added.");
+  status("offerStatus", "Featured offer added.");
+
   render();
 });
 
-fields.forEach(field=>{
-  $(field).addEventListener("input",render);
-  $(field).addEventListener("change",render);
+/* Live preview updates */
+fields.forEach(field => {
+  $(field).addEventListener("input", render);
+  $(field).addEventListener("change", render);
 });
 
-$("affiliateDisclosure").addEventListener("input",render);
+$("affiliateDisclosure").addEventListener(
+  "input",
+  render
+);
 
-$("saveDraft").addEventListener("click",()=>saveProfile(false));
-$("publishProfile").addEventListener("click",()=>saveProfile(true));
+/* Save and publish */
+$("saveDraft").addEventListener(
+  "click",
+  () => saveProfile(false)
+);
 
-$("copyProfile").addEventListener("click",async()=>{
-  const url=$("publicProfileUrl").href;
+$("publishProfile").addEventListener(
+  "click",
+  () => saveProfile(true)
+);
 
-  try{
+/* Copy public profile URL */
+$("copyProfile").addEventListener("click", async () => {
+  const url = $("publicProfileUrl").href;
+
+  try {
     await navigator.clipboard.writeText(url);
-    status("saveStatus","Public profile link copied.");
-  }catch{
-    status("saveStatus","Could not copy automatically. Select the profile URL and copy it.");
+
+    status(
+      "saveStatus",
+      "Public profile link copied."
+    );
+
+  } catch {
+    status(
+      "saveStatus",
+      "Could not copy automatically. Select the profile URL and copy it."
+    );
   }
 });
 
-$("shareWhatsApp").addEventListener("click",()=>{
+/* WhatsApp sharing */
+$("shareWhatsApp").addEventListener("click", () => {
   window.open(
-    "https://wa.me/?text="+encodeURIComponent($("publicProfileUrl").href),
+    "https://wa.me/?text=" +
+      encodeURIComponent($("publicProfileUrl").href),
     "_blank",
     "noopener,noreferrer"
   );
 });
 
-$("shareFacebook").addEventListener("click",()=>{
+/* Facebook sharing */
+$("shareFacebook").addEventListener("click", () => {
   window.open(
-    "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent($("publicProfileUrl").href),
+    "https://www.facebook.com/sharer/sharer.php?u=" +
+      encodeURIComponent($("publicProfileUrl").href),
     "_blank",
     "noopener,noreferrer"
   );
 });
 
-$("shareTelegram").addEventListener("click",()=>{
+/* Telegram sharing */
+$("shareTelegram").addEventListener("click", () => {
   window.open(
-    "https://t.me/share/url?url="+encodeURIComponent($("publicProfileUrl").href),
+    "https://t.me/share/url?url=" +
+      encodeURIComponent($("publicProfileUrl").href),
     "_blank",
     "noopener,noreferrer"
   );
 });
 
-$("exportJson").addEventListener("click",()=>{
-  const blob=new Blob(
-    [JSON.stringify(getData(),null,2)],
-    {type:"application/json"}
+/* Export profile JSON */
+$("exportJson").addEventListener("click", () => {
+  const blob = new Blob(
+    [JSON.stringify(getData(), null, 2)],
+    { type: "application/json" }
   );
 
-  const url=URL.createObjectURL(blob);
-  const anchor=document.createElement("a");
+  const url = URL.createObjectURL(blob);
 
-  anchor.href=url;
-  anchor.download="strezless-link-studio-profile.json";
+  const anchor = document.createElement("a");
+
+  anchor.href = url;
+  anchor.download = "strezless-link-studio-profile.json";
+
   anchor.click();
 
   URL.revokeObjectURL(url);
 
-  status("saveStatus","Profile JSON exported.");
+  status(
+    "saveStatus",
+    "Profile JSON exported."
+  );
 });
 
-$("reset").addEventListener("click",()=>{
-  if(!confirm("Clear the current editor? This does not delete your cloud profile."))return;
+/* Reset editor */
+$("reset").addEventListener("click", () => {
+  if (!confirm(
+    "Clear the current editor? This does not delete your cloud profile."
+  )) {
+    return;
+  }
 
-  fields.forEach(field=>$(field).value="");
+  fields.forEach(field => {
+    $(field).value = "";
+  });
 
-  $("avatarFile").value="";
-  $("theme").value="ocean";
+  $("avatarFile").value = "";
+  $("theme").value = "ocean";
 
-  $("affiliateDisclosure").value=
+  $("affiliateDisclosure").value =
     "Some links on this page are affiliate links. I may earn a commission at no extra cost to you.";
 
-  links=[];
-  offers=[];
-  nextId=1;
-  nextOfferId=1;
-  profilePublished=false;
+  links = [];
+  offers = [];
+
+  nextId = 1;
+  nextOfferId = 1;
+
+  profilePublished = false;
 
   localStorage.removeItem(STORAGE_KEY);
 
@@ -1258,35 +1886,54 @@ $("reset").addEventListener("click",()=>{
     "Editor cleared. Your cloud profile has not been deleted."
   );
 
+  status(
+    "avatarUploadStatus",
+    "Default STREZLESS Link logo selected."
+  );
+
   render();
 });
 
-async function initialise(){
-  const {data,error}=await supabase.auth.getSession();
+/* =========================================
+   INITIALISE APPLICATION
+========================================= */
 
-  if(error){
+async function initialise() {
+  const { data, error } =
+    await supabase.auth.getSession();
+
+  if (error) {
     showLogin();
-    status("authStatus",error.message,true);
+
+    status(
+      "authStatus",
+      error.message,
+      true
+    );
+
     return;
   }
 
-  if(data.session?.user){
+  if (data.session?.user) {
     showStudio(data.session.user);
+
     await loadProfile();
-  }else{
+
+  } else {
     showLogin();
   }
 }
 
-supabase.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-    profilePublished=false;
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    profilePublished = false;
     showLogin();
   }
 });
 
 render();
 initialise();
+
 </script>
 </body>
 </html>
