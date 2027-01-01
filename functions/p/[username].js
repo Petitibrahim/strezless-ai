@@ -12,7 +12,74 @@ function escapeHtml(value) {
 function safeUrl(value) {
   try {
     const url = new URL(String(value || ""));
-    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+
+    if (!["https:", "http:"].includes(url.protocol)) return "";
+    if (url.username || url.password) return "";
+
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+const SOCIAL_PLATFORMS = {
+  instagram: {
+    name: "Instagram",
+    hosts: ["instagram.com", "www.instagram.com"]
+  },
+  tiktok: {
+    name: "TikTok",
+    hosts: ["tiktok.com", "www.tiktok.com"]
+  },
+  facebook: {
+    name: "Facebook",
+    hosts: ["facebook.com", "www.facebook.com", "m.facebook.com"]
+  },
+  youtube: {
+    name: "YouTube",
+    hosts: ["youtube.com", "www.youtube.com", "youtu.be"]
+  },
+  whatsapp: {
+    name: "WhatsApp",
+    hosts: ["wa.me", "whatsapp.com", "www.whatsapp.com"]
+  },
+  telegram: {
+    name: "Telegram",
+    hosts: ["t.me", "telegram.me", "www.telegram.me"]
+  },
+  x: {
+    name: "X",
+    hosts: ["x.com", "www.x.com", "twitter.com", "www.twitter.com"]
+  },
+  linkedin: {
+    name: "LinkedIn",
+    hosts: ["linkedin.com", "www.linkedin.com"]
+  },
+  snapchat: {
+    name: "Snapchat",
+    hosts: ["snapchat.com", "www.snapchat.com"]
+  }
+};
+
+function safeSocialUrl(platform, value) {
+  const config = SOCIAL_PLATFORMS[platform];
+  if (!config) return "";
+
+  const result = safeUrl(value);
+  if (!result) return "";
+
+  try {
+    const url = new URL(result);
+
+    if (!config.hosts.includes(url.hostname.toLowerCase())) {
+      return "";
+    }
+
+    if (url.port && !["80", "443"].includes(url.port)) {
+      return "";
+    }
+
+    return url.href;
   } catch {
     return "";
   }
@@ -60,7 +127,7 @@ export async function onRequestGet({ request, env, params }) {
 
   endpoint.searchParams.set(
     "select",
-    "username,display_name,bio,avatar_url,theme,links,offers,affiliate_disclosure,is_published"
+    "username,display_name,bio,avatar_url,theme,links,social_links,show_social_section,offers,affiliate_disclosure,is_published"
   );
   endpoint.searchParams.set("username", `eq.${username}`);
   endpoint.searchParams.set("is_published", "eq.true");
@@ -94,10 +161,14 @@ export async function onRequestGet({ request, env, params }) {
     );
   }
 
-  const displayName = String(profile.display_name || profile.username);
-  const bio = String(profile.bio || "Discover my links on STREZLESS.");
+  const displayName = String(
+    profile.display_name || profile.username
+  ).slice(0, 100);
 
-  // Use the user's uploaded image or the official STREZLESS Link logo.
+  const bio = String(
+    profile.bio || "Discover my links on STREZLESS."
+  );
+
   const uploadedAvatar = safeUrl(profile.avatar_url);
 
   const defaultAvatar = new URL(
@@ -119,7 +190,10 @@ export async function onRequestGet({ request, env, params }) {
   // Regular links retain their existing click-tracking route.
   const links = Array.isArray(profile.links)
     ? profile.links.slice(0, 50).map((link, index) => {
-        const title = String(link?.title || "Visit link").slice(0, 100);
+        const title = String(
+          link?.title || "Visit link"
+        ).slice(0, 100);
+
         const destination = safeUrl(link?.url);
 
         if (!destination) return "";
@@ -139,11 +213,62 @@ export async function onRequestGet({ request, env, params }) {
       }).filter(Boolean).join("")
     : "";
 
+  // Social accounts are validated against their selected platform.
+  // Only visible accounts are displayed.
+  const socialLinks = Array.isArray(profile.social_links)
+    ? profile.social_links.slice(0, 9).map((social) => {
+        const platform = String(social?.platform || "").toLowerCase();
+        const config = SOCIAL_PLATFORMS[platform];
+
+        if (!config || social?.visible === false) return "";
+
+        const destination = safeSocialUrl(platform, social?.url);
+
+        if (!destination) return "";
+
+        const label = String(
+          social?.label || config.name
+        ).slice(0, 60);
+
+        return `
+          <a class="social-link"
+             href="${escapeHtml(destination)}"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="${escapeHtml(label)} on ${escapeHtml(config.name)}">
+            <span class="social-platform">${escapeHtml(config.name)}</span>
+            <span class="social-label">${escapeHtml(label)}</span>
+            <span class="social-arrow" aria-hidden="true">↗</span>
+          </a>
+        `;
+      }).filter(Boolean).join("")
+    : "";
+
+  const showSocialSection =
+    profile.show_social_section !== false && Boolean(socialLinks);
+
+  const socialSection = showSocialSection
+    ? `
+      <section class="social-section" aria-label="Social media profiles">
+        <h2 class="section-title">CONNECT WITH ME</h2>
+        <div class="social-list">
+          ${socialLinks}
+        </div>
+      </section>
+    `
+    : "";
+
   // Featured offers are separately displayed on the public profile.
   const offers = Array.isArray(profile.offers)
     ? profile.offers.slice(0, 10).map((offer) => {
-        const title = String(offer?.title || "Featured offer").slice(0, 80);
-        const description = String(offer?.description || "").slice(0, 240);
+        const title = String(
+          offer?.title || "Featured offer"
+        ).slice(0, 80);
+
+        const description = String(
+          offer?.description || ""
+        ).slice(0, 240);
+
         const destination = safeUrl(offer?.url);
 
         if (!destination) return "";
@@ -286,6 +411,60 @@ export async function onRequestGet({ request, env, params }) {
       border-color: #38d9c2;
     }
 
+    .social-section {
+      margin-top: 32px;
+    }
+
+    .social-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+
+    .social-link {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      padding: 14px 35px 14px 14px;
+      border: 1px solid #25465b;
+      border-radius: 12px;
+      background: #102437;
+      color: #fff;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .social-link:hover {
+      border-color: #38d9c2;
+      transform: translateY(-2px);
+    }
+
+    .social-platform {
+      color: #38d9c2;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .social-label {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .social-arrow {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #38d9c2;
+    }
+
     .offers-section {
       margin-top: 34px;
       text-align: left;
@@ -387,66 +566,100 @@ export async function onRequestGet({ request, env, params }) {
     footer strong { color: #38d9c2; }
 
     body.violet { background: #160f2b; }
+
     body.violet .profile-link,
-    body.violet .offer-card {
+    body.violet .offer-card,
+    body.violet .social-link {
       background: #281b43;
       border-color: #49346d;
     }
+
     body.violet .avatar { border-color: #bd91ff; }
+
     body.violet .brand,
     body.violet .username,
-    body.violet .section-title {
+    body.violet .section-title,
+    body.violet .social-platform,
+    body.violet .social-arrow {
       color: #bd91ff;
     }
+
     body.violet .offer-button { background: #bd91ff; }
 
     body.sunset { background: #28140f; }
+
     body.sunset .profile-link,
-    body.sunset .offer-card {
+    body.sunset .offer-card,
+    body.sunset .social-link {
       background: #432319;
       border-color: #70402b;
     }
+
     body.sunset .avatar { border-color: #ffad70; }
+
     body.sunset .brand,
     body.sunset .username,
-    body.sunset .section-title {
+    body.sunset .section-title,
+    body.sunset .social-platform,
+    body.sunset .social-arrow {
       color: #ffad70;
     }
+
     body.sunset .offer-button { background: #ffad70; }
 
-    body.light { background: #f1f5f9; color: #142536; }
+    body.light {
+      background: #f1f5f9;
+      color: #142536;
+    }
+
     body.light .bio,
     body.light .offer-card p {
       color: #526477;
     }
+
     body.light .profile-link,
-    body.light .offer-card {
+    body.light .offer-card,
+    body.light .social-link {
       background: #fff;
       color: #142536;
       border-color: #d5e0e9;
     }
+
     body.light .shares a,
     body.light .shares button {
       background: #fff;
       color: #142536;
     }
+
     body.light footer { color: #65778a; }
+
     body.light .brand,
     body.light .username,
-    body.light .section-title {
+    body.light .section-title,
+    body.light .social-platform,
+    body.light .social-arrow {
       color: #087e80;
     }
+
     body.light .offer-button {
       background: #087e80;
       color: #fff;
     }
+
     body.light .affiliate-disclosure {
       background: #fff;
       color: #526477;
       border-color: #d5e0e9;
     }
+
     body.light .affiliate-disclosure strong {
       color: #087e80;
+    }
+
+    @media (max-width: 380px) {
+      .social-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 480px) {
@@ -455,7 +668,9 @@ export async function onRequestGet({ request, env, params }) {
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after {
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -466,9 +681,9 @@ export async function onRequestGet({ request, env, params }) {
 
     <img
       class="avatar"
+      id="profileAvatar"
       src="${escapeHtml(avatar)}"
       alt="${escapeHtml(displayName)}"
-      onerror="this.onerror=null;this.src='${escapeHtml(defaultAvatar)}';"
     >
 
     <h1>${escapeHtml(displayName)}</h1>
@@ -479,6 +694,8 @@ export async function onRequestGet({ request, env, params }) {
       ${links || "<p>No links have been added yet.</p>"}
     </section>
 
+    ${socialSection}
+
     ${offersSection}
 
     <div class="affiliate-disclosure">
@@ -488,26 +705,41 @@ export async function onRequestGet({ request, env, params }) {
 
     <div class="shares">
       <a href="https://wa.me/?text=${encodeURIComponent(pageUrl)}"
-         target="_blank" rel="noopener noreferrer">WhatsApp</a>
+         target="_blank"
+         rel="noopener noreferrer">WhatsApp</a>
 
       <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}"
-         target="_blank" rel="noopener noreferrer">Facebook</a>
+         target="_blank"
+         rel="noopener noreferrer">Facebook</a>
 
       <a href="https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}"
-         target="_blank" rel="noopener noreferrer">Telegram</a>
+         target="_blank"
+         rel="noopener noreferrer">Telegram</a>
 
       <button type="button" id="copyLink">Copy profile link</button>
     </div>
 
-    <footer>Created with <strong>STREZLESS Link Studio</strong></footer>
+    <footer>
+      Created with <strong>STREZLESS Link Studio</strong>
+    </footer>
   </main>
 
   <script>
+    const defaultAvatar = ${JSON.stringify(defaultAvatar)};
+    const pageUrl = ${JSON.stringify(pageUrl)};
+
+    const avatarElement = document.getElementById("profileAvatar");
+
+    avatarElement.addEventListener("error", () => {
+      avatarElement.onerror = null;
+      avatarElement.src = defaultAvatar;
+    });
+
     document.getElementById("copyLink").addEventListener("click", async () => {
       const button = document.getElementById("copyLink");
 
       try {
-        await navigator.clipboard.writeText(${JSON.stringify(pageUrl)});
+        await navigator.clipboard.writeText(pageUrl);
         button.textContent = "Link copied!";
       } catch {
         button.textContent = "Copy unavailable";
