@@ -29,7 +29,17 @@ function jsonResponse(message, status) {
 }
 
 export async function onRequestGet({ request, env, params }) {
-  const username = String(params.username || "").toLowerCase();
+  const pathParts = new URL(request.url).pathname.split("/").filter(Boolean);
+  const rawUsername =
+    params?.username || pathParts[pathParts.length - 1] || "";
+
+  let username = "";
+
+  try {
+    username = decodeURIComponent(String(rawUsername)).toLowerCase();
+  } catch {
+    return jsonResponse("Invalid profile username.", 400);
+  }
 
   if (!/^[a-z0-9_-]{3,30}$/.test(username)) {
     return jsonResponse("Invalid profile username.", 400);
@@ -74,17 +84,23 @@ export async function onRequestGet({ request, env, params }) {
   }
 
   if (!profile || !profile.is_published) {
-    return jsonResponse("This profile does not exist or is not published.", 404);
+    return jsonResponse(
+      "This profile does not exist or is not published.",
+      404
+    );
   }
 
   const displayName = String(profile.display_name || profile.username);
   const bio = String(profile.bio || "Discover my links on STREZLESS.");
   const avatar = safeUrl(profile.avatar_url);
+
   const theme = ["ocean", "violet", "sunset", "light"].includes(profile.theme)
     ? profile.theme
     : "ocean";
 
-  const pageUrl = new URL(request.url).origin + "/p/" +
+  const pageUrl =
+    new URL(request.url).origin +
+    "/p/" +
     encodeURIComponent(profile.username);
 
   const links = Array.isArray(profile.links)
