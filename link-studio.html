@@ -7,188 +7,85 @@
 <meta name="theme-color" content="#07111f">
 <meta name="description" content="Create and publish your personal link page with STREZLESS Link Studio.">
 <title>STREZLESS Link Studio</title>
-
 <style>
-:root {
-  --bg:#07111f;
-  --panel:#101e30;
-  --panel2:#14243a;
-  --text:#edf5ff;
-  --muted:#9aacc2;
-  --accent:#38d9c2;
-  --border:rgba(255,255,255,.1);
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14243a;--text:#edf5ff;--muted:#9aacc2;--accent:#38d9c2;--border:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 5%;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(7,17,31,.96);z-index:10}
+.brand{font-size:18px;font-weight:850}.brand span{color:var(--accent)}
+.container{width:min(1150px,92%);margin:28px auto}
+.hero{margin-bottom:22px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:18px;margin:0 0 15px}
+label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#091626;color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#07111f;font-weight:750}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.danger{background:#49232b;color:#ffdce1}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:22px;align-items:start}
+.preview{background:linear-gradient(145deg,#102d43,#101a30);border:1px solid var(--border);border-radius:20px;padding:25px 19px;text-align:center;position:sticky;top:90px;min-height:420px}
+.avatar{width:85px;height:85px;border-radius:50%;background:var(--accent);color:#07111f;display:grid;place-items:center;font-size:30px;font-weight:850;margin:0 auto 13px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.preview h2{margin:7px 0 3px;overflow-wrap:anywhere}
+.username{color:var(--accent);font-size:13px}
+.bio{color:#c0cede;font-size:14px;line-height:1.6;margin:13px auto 20px;white-space:pre-wrap}
+.preview-links{display:grid;gap:11px}
+.preview-link{display:block;text-decoration:none;background:var(--accent);color:#07111f;padding:14px 12px;border-radius:12px;font-weight:750;overflow-wrap:anywhere}
+.preview-footer{margin-top:25px;color:#9aacc2;font-size:11px}
+.status{font-size:13px;color:var(--accent);min-height:19px;line-height:1.5}
+.notice{background:rgba(56,217,194,.08);border:1px solid rgba(56,217,194,.25);padding:13px 15px;border-radius:12px;margin:18px 0;color:#c5fff5;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.link-editor{padding:13px;margin-top:12px;border:1px solid var(--border);border-radius:12px;background:#0b192a;overflow-wrap:anywhere}
+.link-editor p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.public-url{display:block;color:var(--accent);overflow-wrap:anywhere;margin-top:9px}
+.auth-box{max-width:650px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.hidden{display:none!important}
+
+/* Analytics dashboard */
+.analytics-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.analytics-heading h2{margin:0 0 5px}
+.analytics-heading p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
+.analytics-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat-card,.analytics-box{background:#0b192a;border:1px solid var(--border);border-radius:13px;padding:15px;min-width:0}
+.stat-card span{display:block;color:var(--muted);font-size:12px}
+.stat-card strong{display:block;font-size:25px;margin:7px 0;overflow-wrap:anywhere}
+.stat-card small{color:var(--muted);font-size:11px}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.analytics-box h3{font-size:15px;margin:0 0 13px}
+.analytics-row{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;overflow-wrap:anywhere}
+.analytics-row:last-child{border-bottom:0}
+.analytics-row-top{display:flex;justify-content:space-between;gap:10px}
+.analytics-row-top strong{overflow-wrap:anywhere}
+.analytics-row-top span{color:var(--accent);white-space:nowrap;font-weight:700}
+.bar-track{height:6px;background:#203149;border-radius:10px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;background:var(--accent);border-radius:10px}
+.analytics-muted{color:var(--muted);font-size:12px;line-height:1.6}
+.analytics-note{color:var(--muted);font-size:11px;line-height:1.6;margin:14px 0 0}
+.activity-date{color:var(--muted);font-size:11px;margin-top:4px}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr}
+.preview{position:static;grid-row:1}
+.container{margin:22px auto}
+.panel{padding:17px}
+.analytics-grid{grid-template-columns:1fr}
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-button,input,textarea,select {font:inherit}
-button {cursor:pointer}
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:17px 5%;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  background:rgba(7,17,31,.96);
-  z-index:10;
-}
-.brand {font-size:18px;font-weight:850}
-.brand span {color:var(--accent)}
-.container {width:min(1150px,92%);margin:28px auto}
-.hero {margin-bottom:22px}
-.hero h1 {font-size:clamp(27px,5vw,42px);margin:0 0 8px}
-.hero p {color:var(--muted);line-height:1.6;margin:0}
-.panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:18px;
-}
-.panel h2 {font-size:18px;margin:0 0 15px}
-label {
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  margin:14px 0 7px;
-}
-input,textarea,select {
-  width:100%;
-  padding:12px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#091626;
-  color:var(--text);
-  outline:none;
-}
-input:focus,textarea:focus,select:focus {
-  border-color:var(--accent);
-}
-textarea {min-height:85px;resize:vertical}
-button {
-  border:0;
-  border-radius:10px;
-  padding:11px 15px;
-  background:var(--accent);
-  color:#07111f;
-  font-weight:750;
-}
-button.secondary {
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-button.danger {background:#49232b;color:#ffdce1}
-button:disabled {opacity:.5;cursor:not-allowed}
-.actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.layout {
-  display:grid;
-  grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
-  gap:22px;
-  align-items:start;
-}
-.preview {
-  background:linear-gradient(145deg,#102d43,#101a30);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:25px 19px;
-  text-align:center;
-  position:sticky;
-  top:90px;
-  min-height:420px;
-}
-.avatar {
-  width:85px;height:85px;border-radius:50%;
-  background:var(--accent);color:#07111f;
-  display:grid;place-items:center;
-  font-size:30px;font-weight:850;
-  margin:0 auto 13px;overflow:hidden;
-}
-.avatar img {width:100%;height:100%;object-fit:cover}
-.preview h2 {margin:7px 0 3px;overflow-wrap:anywhere}
-.username {color:var(--accent);font-size:13px}
-.bio {
-  color:#c0cede;
-  font-size:14px;
-  line-height:1.6;
-  margin:13px auto 20px;
-  white-space:pre-wrap;
-}
-.preview-links {display:grid;gap:11px}
-.preview-link {
-  display:block;
-  text-decoration:none;
-  background:var(--accent);
-  color:#07111f;
-  padding:14px 12px;
-  border-radius:12px;
-  font-weight:750;
-  overflow-wrap:anywhere;
-}
-.preview-footer {margin-top:25px;color:#9aacc2;font-size:11px}
-.status {font-size:13px;color:var(--accent);min-height:19px;line-height:1.5}
-.notice {
-  background:rgba(56,217,194,.08);
-  border:1px solid rgba(56,217,194,.25);
-  padding:13px 15px;
-  border-radius:12px;
-  margin:18px 0;
-  color:#c5fff5;
-  font-size:13px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
-}
-.link-editor {
-  padding:13px;
-  margin-top:12px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#0b192a;
-  overflow-wrap:anywhere;
-}
-.link-editor p {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.public-url {
-  display:block;
-  color:var(--accent);
-  overflow-wrap:anywhere;
-  margin-top:9px;
-}
-.auth-box {max-width:650px}
-footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
-.hidden {display:none!important}
-@media(max-width:760px) {
-  .layout {grid-template-columns:1fr}
-  .preview {position:static;grid-row:1}
-  .container {margin:22px auto}
-  .panel {padding:17px}
-}
-@media(max-width:400px) {
-  .topbar {padding:14px 4%}
-  .brand {font-size:15px}
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {transition:none!important}
-}
+@media(max-width:500px){.analytics-stats{grid-template-columns:1fr}.stat-card strong{font-size:22px}}
+@media(max-width:400px){.topbar{padding:14px 4%}.brand{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
   <div class="brand">STREZLESS <span>LINK STUDIO</span></div>
   <button id="logoutButton" class="secondary hidden" type="button">Log out</button>
 </header>
 
 <main class="container">
-
   <section class="hero">
     <h1>Your links. Your identity.</h1>
     <p>Create, save and publish your own public profile page.</p>
@@ -206,23 +103,18 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
       Use the same STREZLESS account you use on the main website.
       New users can create an account here.
     </p>
-
     <label for="authEmail">Email address</label>
     <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-
     <label for="authPassword">Password</label>
     <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
-
     <div class="actions">
       <button id="loginButton" type="button">Sign in</button>
       <button id="signupButton" type="button" class="secondary">Create account</button>
     </div>
-
     <p id="authStatus" class="status" role="status" aria-live="polite"></p>
   </section>
 
   <section id="studio" class="hidden">
-
     <div class="notice">
       <strong>Account connected.</strong>
       Your Link Studio profile is linked to your STREZLESS account.
@@ -231,26 +123,17 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
     <div class="layout">
       <section>
-
         <div class="panel">
           <h2>01. Your profile</h2>
-
           <label for="displayName">Display name</label>
           <input id="displayName" maxlength="60" placeholder="Your name">
-
           <label for="username">Username</label>
           <input id="username" maxlength="30" placeholder="yourname">
-          <p style="color:var(--muted);font-size:12px">
-            Use 3–30 lowercase letters, numbers, underscores or hyphens.
-            Your public address will use this username.
-          </p>
-
+          <p style="color:var(--muted);font-size:12px">Use 3–30 lowercase letters, numbers, underscores or hyphens. Your public address will use this username.</p>
           <label for="avatarUrl">Profile image URL (optional)</label>
           <input id="avatarUrl" type="url" placeholder="https://example.com/photo.jpg">
-
           <label for="bio">Short biography</label>
           <textarea id="bio" maxlength="300" placeholder="Tell visitors who you are..."></textarea>
-
           <label for="theme">Choose a theme</label>
           <select id="theme">
             <option value="ocean">Ocean</option>
@@ -262,35 +145,25 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
         <div class="panel">
           <h2>02. Add your links</h2>
-
           <label for="linkTitle">Link title</label>
           <input id="linkTitle" maxlength="70" placeholder="My YouTube channel">
-
           <label for="linkUrl">Destination URL</label>
           <input id="linkUrl" type="url" placeholder="https://example.com">
-
-          <div class="actions">
-            <button id="addLink" type="button">+ Add link</button>
-          </div>
-
+          <div class="actions"><button id="addLink" type="button">+ Add link</button></div>
           <p id="linkStatus" class="status" role="status" aria-live="polite"></p>
           <div id="linkList"></div>
         </div>
 
         <div class="panel">
           <h2>03. Save and publish</h2>
-
           <div class="actions">
             <button id="saveDraft" type="button" class="secondary">Save draft</button>
             <button id="publishProfile" type="button">Publish profile</button>
           </div>
-
           <p id="saveStatus" class="status" role="status" aria-live="polite"></p>
-
           <div id="publishedArea" class="hidden">
             <strong>Your public profile link</strong>
             <a id="publicProfileUrl" class="public-url" href="#" target="_blank" rel="noopener noreferrer"></a>
-
             <div class="actions">
               <button id="copyProfile" type="button" class="secondary">Copy link</button>
               <button id="shareWhatsApp" type="button" class="secondary">WhatsApp</button>
@@ -298,7 +171,6 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
               <button id="shareTelegram" type="button" class="secondary">Telegram</button>
             </div>
           </div>
-
           <div class="actions">
             <button id="exportJson" type="button" class="secondary">Export JSON</button>
             <button id="reset" type="button" class="danger">Reset editor</button>
@@ -319,26 +191,72 @@ footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
         </div>
       </aside>
     </div>
+
+    <!-- Private owner analytics dashboard -->
+    <section class="panel" id="analyticsPanel">
+      <div class="analytics-heading">
+        <div>
+          <h2>04. Link analytics</h2>
+          <p>Understand how people interact with your published profile.</p>
+        </div>
+        <button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button>
+      </div>
+
+      <p id="analyticsStatus" class="status" role="status" aria-live="polite"></p>
+
+      <div class="analytics-stats">
+        <article class="stat-card">
+          <span>Total clicks</span>
+          <strong id="totalClicks">—</strong>
+          <small>All recorded clicks</small>
+        </article>
+        <article class="stat-card">
+          <span>Most-clicked link</span>
+          <strong id="topLinkClicks">—</strong>
+          <small id="topLinkName">No link data yet</small>
+        </article>
+        <article class="stat-card">
+          <span>Known traffic sources</span>
+          <strong id="sourceCount">—</strong>
+          <small>Referrer domains identified</small>
+        </article>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-box">
+          <h3>Clicks by link</h3>
+          <div id="linkAnalytics" class="analytics-muted">Analytics will appear here.</div>
+        </div>
+        <div class="analytics-box">
+          <h3>Traffic sources</h3>
+          <div id="sourceAnalytics" class="analytics-muted">Analytics will appear here.</div>
+        </div>
+      </div>
+
+      <div class="analytics-box">
+        <h3>Recent activity</h3>
+        <div id="recentAnalytics" class="analytics-muted">Analytics will appear here.</div>
+      </div>
+
+      <p class="analytics-note">
+        The total click count is exact. Link breakdowns, traffic sources and
+        recent activity are calculated from the latest 1,000 click records.
+        Some visits may have no referrer information because of browser or
+        app privacy settings.
+      </p>
+    </section>
   </section>
 </main>
 
 <footer>STREZLESS AI · Building digital opportunities for Africa.</footer>
 
 <script type="module">
-import { createClient } from
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
-
 const STORAGE_KEY = "strezless_link_studio_draft_v1";
 
 let links = [];
@@ -346,567 +264,516 @@ let nextId = 1;
 let currentUser = null;
 let profilePublished = false;
 
-const fields = [
-  "displayName",
-  "username",
-  "avatarUrl",
-  "bio",
-  "theme"
-];
+const fields = ["displayName","username","avatarUrl","bio","theme"];
 
-function status(id, message, error = false) {
-  $(id).textContent = message;
-  $(id).style.color = error ? "#ff9da8" : "#38d9c2";
+function status(id,message,error=false){
+  $(id).textContent=message;
+  $(id).style.color=error?"#ff9da8":"#38d9c2";
 }
 
-function safeUrl(value) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:"].includes(url.protocol)
-      ? url.href
-      : null;
-  } catch {
-    return null;
-  }
+function safeUrl(value){
+  try{
+    const url=new URL(value);
+    return ["https:","http:"].includes(url.protocol)?url.href:null;
+  }catch{return null;}
 }
 
-function cleanUsername(value) {
-  return value.toLowerCase().trim();
-}
+function cleanUsername(value){return value.toLowerCase().trim();}
+function validateUsername(value){return /^[a-z0-9_-]{3,30}$/.test(value);}
 
-function validateUsername(value) {
-  return /^[a-z0-9_-]{3,30}$/.test(value);
-}
-
-function getData() {
+function getData(){
   return {
-    displayName: $("displayName").value.trim(),
-    username: cleanUsername($("username").value),
-    avatarUrl: safeUrl($("avatarUrl").value.trim()) || "",
-    bio: $("bio").value.trim(),
-    theme: $("theme").value,
-    links: links.map(item => ({
-      title: item.title,
-      url: item.url
-    }))
+    displayName:$("displayName").value.trim(),
+    username:cleanUsername($("username").value),
+    avatarUrl:safeUrl($("avatarUrl").value.trim())||"",
+    bio:$("bio").value.trim(),
+    theme:$("theme").value,
+    links:links.map(item=>({title:item.title,url:item.url}))
   };
 }
 
-function setData(data) {
-  fields.forEach(field => {
-    if (typeof data[field] === "string") {
-      $(field).value = data[field];
-    }
+function setData(data){
+  fields.forEach(field=>{
+    if(typeof data[field]==="string") $(field).value=data[field];
   });
 
-  const allowedThemes = ["ocean", "violet", "sunset", "light"];
-  if (!allowedThemes.includes($("theme").value)) {
-    $("theme").value = "ocean";
-  }
+  const allowedThemes=["ocean","violet","sunset","light"];
+  if(!allowedThemes.includes($("theme").value)) $("theme").value="ocean";
 
-  links = Array.isArray(data.links)
-    ? data.links.slice(0, 50).filter(item =>
-        item &&
-        typeof item.title === "string" &&
-        typeof item.url === "string" &&
-        safeUrl(item.url)
-      ).map(item => ({
-        id: nextId++,
-        title: item.title.slice(0, 70),
-        url: safeUrl(item.url)
-      }))
-    : [];
+  links=Array.isArray(data.links)
+    ?data.links.slice(0,50).filter(item=>
+      item&&typeof item.title==="string"&&typeof item.url==="string"&&safeUrl(item.url)
+    ).map(item=>({id:nextId++,title:item.title.slice(0,70),url:safeUrl(item.url)}))
+    :[];
 
   render();
 }
 
-function makeText(tag, value, className = "") {
-  const element = document.createElement(tag);
-  element.textContent = value;
-  if (className) element.className = className;
+function makeText(tag,value,className=""){
+  const element=document.createElement(tag);
+  element.textContent=value;
+  if(className) element.className=className;
   return element;
 }
 
-function render() {
-  const data = getData();
+function render(){
+  const data=getData();
+  $("previewName").textContent=data.displayName||"Your Name";
+  $("previewUsername").textContent="@"+(data.username||"yourname");
+  $("previewBio").textContent=data.bio||"Your biography will appear here.";
 
-  $("previewName").textContent = data.displayName || "Your Name";
-  $("previewUsername").textContent = "@" + (data.username || "yourname");
-  $("previewBio").textContent = data.bio || "Your biography will appear here.";
-
-  const avatar = $("previewAvatar");
+  const avatar=$("previewAvatar");
   avatar.replaceChildren();
 
-  if (data.avatarUrl) {
-    const img = document.createElement("img");
-    img.src = data.avatarUrl;
-    img.alt = "Profile picture";
-    img.referrerPolicy = "no-referrer";
-    img.onerror = () => {
-      avatar.textContent = (data.displayName || "S").charAt(0).toUpperCase();
-    };
+  if(data.avatarUrl){
+    const img=document.createElement("img");
+    img.src=data.avatarUrl;
+    img.alt="Profile picture";
+    img.referrerPolicy="no-referrer";
+    img.onerror=()=>{avatar.textContent=(data.displayName||"S").charAt(0).toUpperCase();};
     avatar.appendChild(img);
-  } else {
-    avatar.textContent = (data.displayName || "S").charAt(0).toUpperCase();
+  }else{
+    avatar.textContent=(data.displayName||"S").charAt(0).toUpperCase();
   }
 
-  const previewLinks = $("previewLinks");
+  const previewLinks=$("previewLinks");
   previewLinks.replaceChildren();
 
-  if (!links.length) {
-    previewLinks.appendChild(
-      makeText("p", "Your links will appear here.")
-    );
-  }
+  if(!links.length) previewLinks.appendChild(makeText("p","Your links will appear here."));
 
-  links.forEach(item => {
-    const anchor = document.createElement("a");
-    anchor.className = "preview-link";
-    anchor.textContent = item.title;
-    anchor.href = item.url;
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
+  links.forEach(item=>{
+    const anchor=document.createElement("a");
+    anchor.className="preview-link";
+    anchor.textContent=item.title;
+    anchor.href=item.url;
+    anchor.target="_blank";
+    anchor.rel="noopener noreferrer";
     previewLinks.appendChild(anchor);
   });
 
-  const themes = {
-    ocean: ["#102d43", "#101a30", "#38d9c2", "#07111f", "#edf5ff"],
-    violet: ["#30204b", "#19152e", "#c4a0ff", "#211431", "#f7efff"],
-    sunset: ["#512b34", "#241b2a", "#ffb36b", "#40232d", "#fff2e9"],
-    light: ["#e6f4f5", "#f7fbff", "#087e80", "#ffffff", "#142638"]
+  const themes={
+    ocean:["#102d43","#101a30","#38d9c2","#07111f","#edf5ff"],
+    violet:["#30204b","#19152e","#c4a0ff","#211431","#f7efff"],
+    sunset:["#512b34","#241b2a","#ffb36b","#40232d","#fff2e9"],
+    light:["#e6f4f5","#f7fbff","#087e80","#ffffff","#142638"]
   };
-
-  const theme = themes[data.theme] || themes.ocean;
-
-  $("preview").style.background =
-    `linear-gradient(145deg,${theme[0]},${theme[1]})`;
-  $("preview").style.color = theme[4];
-
-  document.documentElement.style.setProperty("--accent", theme[2]);
+  const theme=themes[data.theme]||themes.ocean;
+  $("preview").style.background=`linear-gradient(145deg,${theme[0]},${theme[1]})`;
+  $("preview").style.color=theme[4];
+  document.documentElement.style.setProperty("--accent",theme[2]);
   renderLinkEditor();
 }
 
-function renderLinkEditor() {
-  const list = $("linkList");
+function renderLinkEditor(){
+  const list=$("linkList");
   list.replaceChildren();
 
-  links.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "link-editor";
+  links.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="link-editor";
+    card.appendChild(makeText("strong",item.title));
+    card.appendChild(makeText("p",item.url));
 
-    card.appendChild(makeText("strong", item.title));
-    card.appendChild(makeText("p", item.url));
+    const actions=document.createElement("div");
+    actions.className="actions";
 
-    const actions = document.createElement("div");
-    actions.className = "actions";
+    const up=makeText("button","↑ Move up");
+    up.type="button";up.className="secondary";up.disabled=index===0;
+    up.addEventListener("click",()=>moveLink(index,-1));
 
-    const up = makeText("button", "↑ Move up");
-    up.type = "button";
-    up.className = "secondary";
-    up.disabled = index === 0;
-    up.addEventListener("click", () => moveLink(index, -1));
+    const down=makeText("button","↓ Move down");
+    down.type="button";down.className="secondary";down.disabled=index===links.length-1;
+    down.addEventListener("click",()=>moveLink(index,1));
 
-    const down = makeText("button", "↓ Move down");
-    down.type = "button";
-    down.className = "secondary";
-    down.disabled = index === links.length - 1;
-    down.addEventListener("click", () => moveLink(index, 1));
+    const remove=makeText("button","Delete");
+    remove.type="button";remove.className="danger";
+    remove.addEventListener("click",()=>{links=links.filter(link=>link.id!==item.id);render();});
 
-    const remove = makeText("button", "Delete");
-    remove.type = "button";
-    remove.className = "danger";
-    remove.addEventListener("click", () => {
-      links = links.filter(link => link.id !== item.id);
-      render();
-    });
-
-    actions.append(up, down, remove);
+    actions.append(up,down,remove);
     card.appendChild(actions);
     list.appendChild(card);
   });
 }
 
-function moveLink(index, direction) {
-  const target = index + direction;
-  if (target < 0 || target >= links.length) return;
-
-  [links[index], links[target]] = [links[target], links[index]];
+function moveLink(index,direction){
+  const target=index+direction;
+  if(target<0||target>=links.length)return;
+  [links[index],links[target]]=[links[target],links[index]];
   render();
 }
 
-function showStudio(user) {
-  currentUser = user;
+function showStudio(user){
+  currentUser=user;
   $("authPanel").classList.add("hidden");
   $("studio").classList.remove("hidden");
   $("logoutButton").classList.remove("hidden");
 }
 
-function showLogin() {
-  currentUser = null;
+function showLogin(){
+  currentUser=null;
   $("studio").classList.add("hidden");
   $("authPanel").classList.remove("hidden");
   $("logoutButton").classList.add("hidden");
 }
 
-async function loadProfile() {
-  if (!currentUser) return;
+async function loadProfile(){
+  if(!currentUser)return;
+  status("saveStatus","Loading your cloud profile...");
 
-  status("saveStatus", "Loading your cloud profile...");
-
-  try {
-    const { data, error } = await supabase
+  try{
+    const {data,error}=await supabase
       .from("strezless_link_profiles")
       .select("username,display_name,bio,avatar_url,theme,links,is_published")
-      .eq("owner_id", currentUser.id)
+      .eq("owner_id",currentUser.id)
       .maybeSingle();
 
-    if (error) throw error;
+    if(error)throw error;
 
-    if (data) {
+    if(data){
       setData({
-        displayName: data.display_name || "",
-        username: data.username || "",
-        avatarUrl: data.avatar_url || "",
-        bio: data.bio || "",
-        theme: data.theme || "ocean",
-        links: data.links || []
+        displayName:data.display_name||"",
+        username:data.username||"",
+        avatarUrl:data.avatar_url||"",
+        bio:data.bio||"",
+        theme:data.theme||"ocean",
+        links:data.links||[]
       });
-
-      profilePublished = data.is_published === true;
+      profilePublished=data.is_published===true;
       updatePublicLink();
-      status(
-        "saveStatus",
-        profilePublished
-          ? "Your published profile has been loaded."
-          : "Your saved draft has been loaded."
-      );
-    } else {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          setData(JSON.parse(saved));
-        } catch {
-          render();
-        }
-      } else {
-        render();
-      }
-      status("saveStatus", "Create your profile and save your first draft.");
+      status("saveStatus",profilePublished?"Your published profile has been loaded.":"Your saved draft has been loaded.");
+    }else{
+      const saved=localStorage.getItem(STORAGE_KEY);
+      if(saved){
+        try{setData(JSON.parse(saved));}catch{render();}
+      }else{render();}
+      status("saveStatus","Create your profile and save your first draft.");
     }
-  } catch (error) {
-    status("saveStatus", "Could not load profile: " + error.message, true);
+  }catch(error){
+    status("saveStatus","Could not load profile: "+error.message,true);
   }
+
+  await loadAnalytics();
 }
 
-async function saveProfile(publish) {
-  if (!currentUser) {
-    status("saveStatus", "Please sign in again.", true);
-    return;
+async function saveProfile(publish){
+  if(!currentUser){status("saveStatus","Please sign in again.",true);return;}
+
+  const data=getData();
+  if(!data.displayName){status("saveStatus","Please enter your display name.",true);return;}
+  if(!validateUsername(data.username)){
+    status("saveStatus","Username must contain 3–30 lowercase letters, numbers, underscores or hyphens.",true);return;
   }
+  if(data.avatarUrl&&!safeUrl(data.avatarUrl)){status("saveStatus","Your profile image URL is invalid.",true);return;}
+  if(data.links.length>50){status("saveStatus","You can add a maximum of 50 links.",true);return;}
+  if(publish&&data.links.length===0){status("saveStatus","Add at least one link before publishing.",true);return;}
+  if(!["ocean","violet","sunset","light"].includes(data.theme)){status("saveStatus","Please select a valid theme.",true);return;}
 
-  const data = getData();
+  const button=publish?$("publishProfile"):$("saveDraft");
+  button.disabled=true;
+  status("saveStatus",publish?"Publishing your profile...":"Saving your draft...");
 
-  if (!data.displayName) {
-    status("saveStatus", "Please enter your display name.", true);
-    return;
-  }
+  try{
+    const {error}=await supabase.from("strezless_link_profiles").upsert({
+      owner_id:currentUser.id,
+      username:data.username,
+      display_name:data.displayName,
+      bio:data.bio,
+      avatar_url:data.avatarUrl,
+      theme:data.theme,
+      links:data.links,
+      is_published:publish,
+      updated_at:new Date().toISOString()
+    },{onConflict:"owner_id"});
 
-  if (!validateUsername(data.username)) {
-    status(
-      "saveStatus",
-      "Username must contain 3–30 lowercase letters, numbers, underscores or hyphens.",
-      true
-    );
-    return;
-  }
+    if(error)throw error;
 
-  if (data.avatarUrl && !safeUrl(data.avatarUrl)) {
-    status("saveStatus", "Your profile image URL is invalid.", true);
-    return;
-  }
-
-  if (data.links.length > 50) {
-    status("saveStatus", "You can add a maximum of 50 links.", true);
-    return;
-  }
-
-  if (publish && data.links.length === 0) {
-    status("saveStatus", "Add at least one link before publishing.", true);
-    return;
-  }
-
-  const validThemes = ["ocean", "violet", "sunset", "light"];
-  if (!validThemes.includes(data.theme)) {
-    status("saveStatus", "Please select a valid theme.", true);
-    return;
-  }
-
-  const button = publish ? $("publishProfile") : $("saveDraft");
-  button.disabled = true;
-  status("saveStatus", publish ? "Publishing your profile..." : "Saving your draft...");
-
-  try {
-    const { error } = await supabase
-      .from("strezless_link_profiles")
-      .upsert({
-        owner_id: currentUser.id,
-        username: data.username,
-        display_name: data.displayName,
-        bio: data.bio,
-        avatar_url: data.avatarUrl,
-        theme: data.theme,
-        links: data.links,
-        is_published: publish,
-        updated_at: new Date().toISOString()
-      }, {
-        onConflict: "owner_id"
-      });
-
-    if (error) throw error;
-
-    profilePublished = publish;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    profilePublished=publish;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
     updatePublicLink();
-
-    status(
-      "saveStatus",
-      publish
-        ? "Your profile is published! Your public link is ready."
-        : "Your draft has been saved securely to your account."
-    );
-  } catch (error) {
-    let message = error.message || "Unknown error";
-
-    if (message.toLowerCase().includes("duplicate") ||
-        message.toLowerCase().includes("unique")) {
-      message = "That username is already taken. Please choose another.";
+    status("saveStatus",publish?"Your profile is published! Your public link is ready.":"Your draft has been saved securely to your account.");
+  }catch(error){
+    let message=error.message||"Unknown error";
+    if(message.toLowerCase().includes("duplicate")||message.toLowerCase().includes("unique")){
+      message="That username is already taken. Please choose another.";
     }
-
-    status("saveStatus", "Save failed: " + message, true);
-  } finally {
-    button.disabled = false;
+    status("saveStatus","Save failed: "+message,true);
+  }finally{
+    button.disabled=false;
   }
 }
 
-function updatePublicLink() {
-  const area = $("publishedArea");
-  const username = getData().username;
-
-  if (profilePublished && username) {
-    const url = `${location.origin}/p/${encodeURIComponent(username)}`;
-    $("publicProfileUrl").href = url;
-    $("publicProfileUrl").textContent = url;
+function updatePublicLink(){
+  const area=$("publishedArea");
+  const username=getData().username;
+  if(profilePublished&&username){
+    const url=`${location.origin}/p/${encodeURIComponent(username)}`;
+    $("publicProfileUrl").href=url;
+    $("publicProfileUrl").textContent=url;
     area.classList.remove("hidden");
-  } else {
+  }else{
     area.classList.add("hidden");
   }
 }
 
-async function login() {
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
+/* Analytics helpers */
+function addAnalyticsMessage(container,message){
+  container.replaceChildren(makeText("p",message,"analytics-muted"));
+}
 
-  if (!email || !password) {
-    status("authStatus", "Enter your email and password.", true);
-    return;
+function addAnalyticsBar(container,label,count,maximum){
+  const row=document.createElement("div");
+  row.className="analytics-row";
+
+  const top=document.createElement("div");
+  top.className="analytics-row-top";
+  top.append(makeText("strong",label),makeText("span",String(count)));
+
+  const track=document.createElement("div");
+  track.className="bar-track";
+  const fill=document.createElement("div");
+  fill.className="bar-fill";
+  fill.style.width=Math.max(0,Math.min(100,maximum?count/maximum*100:0))+"%";
+  track.appendChild(fill);
+
+  row.append(top,track);
+  container.appendChild(row);
+}
+
+async function loadAnalytics(){
+  if(!currentUser)return;
+
+  const button=$("refreshAnalytics");
+  button.disabled=true;
+  status("analyticsStatus","Loading your click analytics...");
+
+  try{
+    // Exact total count, independent of the 1,000-row detail limit.
+    const countResult=await supabase
+      .from("strezless_link_clicks")
+      .select("*",{count:"exact",head:true})
+      .eq("owner_id",currentUser.id);
+
+    if(countResult.error)throw countResult.error;
+
+    // Explicit owner filter plus RLS protects private click records.
+    const recordsResult=await supabase
+      .from("strezless_link_clicks")
+      .select("link_index,link_title,referrer_host,clicked_at")
+      .eq("owner_id",currentUser.id)
+      .order("clicked_at",{ascending:false})
+      .limit(1000);
+
+    if(recordsResult.error)throw recordsResult.error;
+
+    const records=recordsResult.data||[];
+    const total=countResult.count??0;
+    $("totalClicks").textContent=total.toLocaleString();
+
+    const linkMap=new Map();
+    const sourceMap=new Map();
+
+    records.forEach(record=>{
+      const title=String(record.link_title||"Untitled link");
+      const key=String(record.link_index)+":"+title;
+      linkMap.set(key,(linkMap.get(key)||0)+1);
+
+      const host=record.referrer_host||"Unknown / unavailable";
+      sourceMap.set(host,(sourceMap.get(host)||0)+1);
+    });
+
+    const linkStats=[...linkMap.entries()]
+      .map(([key,count])=>({title:key.slice(key.indexOf(":")+1),count}))
+      .sort((a,b)=>b.count-a.count);
+
+    const sourceStats=[...sourceMap.entries()]
+      .map(([host,count])=>({host,count}))
+      .sort((a,b)=>b.count-a.count);
+
+    if(linkStats.length){
+      $("topLinkClicks").textContent=linkStats[0].count.toLocaleString();
+      $("topLinkName").textContent=linkStats[0].title;
+    }else{
+      $("topLinkClicks").textContent="—";
+      $("topLinkName").textContent="No link clicks recorded yet";
+    }
+
+    const knownSources=sourceStats.filter(item=>item.host!=="Unknown / unavailable");
+    $("sourceCount").textContent=String(knownSources.length);
+
+    const linkContainer=$("linkAnalytics");
+    linkContainer.replaceChildren();
+    if(!linkStats.length){
+      addAnalyticsMessage(linkContainer,"No clicks recorded yet. Clicks will appear here after visitors use your public profile links.");
+    }else{
+      linkStats.forEach(item=>addAnalyticsBar(linkContainer,item.title,item.count,linkStats[0].count));
+    }
+
+    const sourceContainer=$("sourceAnalytics");
+    sourceContainer.replaceChildren();
+    if(!sourceStats.length){
+      addAnalyticsMessage(sourceContainer,"No traffic-source information is available yet.");
+    }else{
+      sourceStats.forEach(item=>addAnalyticsBar(sourceContainer,item.host,item.count,sourceStats[0].count));
+    }
+
+    const recent=$("recentAnalytics");
+    recent.replaceChildren();
+    if(!records.length){
+      addAnalyticsMessage(recent,"No recent activity yet. Your first recorded link click will appear here.");
+    }else{
+      records.slice(0,10).forEach(record=>{
+        const row=document.createElement("div");
+        row.className="analytics-row";
+        row.appendChild(makeText("strong",record.link_title||"Untitled link"));
+        row.appendChild(makeText("div","Source: "+(record.referrer_host||"Unknown / unavailable"),"analytics-muted"));
+
+        let dateText="Date unavailable";
+        if(record.clicked_at){
+          const date=new Date(record.clicked_at);
+          if(!Number.isNaN(date.getTime()))dateText=date.toLocaleString();
+        }
+        row.appendChild(makeText("div",dateText,"activity-date"));
+        recent.appendChild(row);
+      });
+    }
+
+    status("analyticsStatus",`Analytics updated. ${records.length.toLocaleString()} detailed records loaded.`);
+  }catch(error){
+    $("totalClicks").textContent="—";
+    $("topLinkClicks").textContent="—";
+    $("topLinkName").textContent="Analytics unavailable";
+    $("sourceCount").textContent="—";
+    addAnalyticsMessage($("linkAnalytics"),"Could not load link statistics.");
+    addAnalyticsMessage($("sourceAnalytics"),"Could not load traffic sources.");
+    addAnalyticsMessage($("recentAnalytics"),"Could not load recent activity.");
+    status("analyticsStatus","Could not load analytics: "+(error.message||"Unknown error"),true);
+  }finally{
+    button.disabled=false;
   }
+}
 
-  status("authStatus", "Signing in...");
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    status("authStatus", error.message, true);
-    return;
-  }
-
+async function login(){
+  const email=$("authEmail").value.trim();
+  const password=$("authPassword").value;
+  if(!email||!password){status("authStatus","Enter your email and password.",true);return;}
+  status("authStatus","Signing in...");
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error){status("authStatus",error.message,true);return;}
   showStudio(data.user);
   await loadProfile();
 }
 
-async function signup() {
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-
-  if (!email || !password) {
-    status("authStatus", "Enter your email and password.", true);
-    return;
-  }
-
-  if (password.length < 8) {
-    status("authStatus", "Use a password with at least 8 characters.", true);
-    return;
-  }
-
-  status("authStatus", "Creating your account...");
-
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    status("authStatus", error.message, true);
-    return;
-  }
-
-  if (data.session && data.user) {
+async function signup(){
+  const email=$("authEmail").value.trim();
+  const password=$("authPassword").value;
+  if(!email||!password){status("authStatus","Enter your email and password.",true);return;}
+  if(password.length<8){status("authStatus","Use a password with at least 8 characters.",true);return;}
+  status("authStatus","Creating your account...");
+  const {data,error}=await supabase.auth.signUp({email,password});
+  if(error){status("authStatus",error.message,true);return;}
+  if(data.session&&data.user){
     showStudio(data.user);
     await loadProfile();
-  } else {
-    status(
-      "authStatus",
-      "Account created. Check your email to confirm your account, then sign in."
-    );
+  }else{
+    status("authStatus","Account created. Check your email to confirm your account, then sign in.");
   }
 }
 
-$("loginButton").addEventListener("click", login);
-$("signupButton").addEventListener("click", signup);
+$("loginButton").addEventListener("click",login);
+$("signupButton").addEventListener("click",signup);
+$("refreshAnalytics").addEventListener("click",loadAnalytics);
 
-$("logoutButton").addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
-
-  if (error) {
-    status("saveStatus", error.message, true);
-    return;
-  }
-
-  profilePublished = false;
+$("logoutButton").addEventListener("click",async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){status("saveStatus",error.message,true);return;}
+  profilePublished=false;
   showLogin();
-  status("authStatus", "You have signed out.");
+  status("authStatus","You have signed out.");
 });
 
-$("addLink").addEventListener("click", () => {
-  const title = $("linkTitle").value.trim();
-  const url = safeUrl($("linkUrl").value.trim());
-
-  if (!title) {
-    status("linkStatus", "Please enter a link title.", true);
-    return;
-  }
-
-  if (!url) {
-    status("linkStatus", "Enter a valid HTTP or HTTPS URL.", true);
-    return;
-  }
-
-  if (links.length >= 50) {
-    status("linkStatus", "You can add up to 50 links.", true);
-    return;
-  }
-
-  links.push({
-    id: nextId++,
-    title: title.slice(0, 70),
-    url
-  });
-
-  $("linkTitle").value = "";
-  $("linkUrl").value = "";
-  status("linkStatus", "Link added.");
+$("addLink").addEventListener("click",()=>{
+  const title=$("linkTitle").value.trim();
+  const url=safeUrl($("linkUrl").value.trim());
+  if(!title){status("linkStatus","Please enter a link title.",true);return;}
+  if(!url){status("linkStatus","Enter a valid HTTP or HTTPS URL.",true);return;}
+  if(links.length>=50){status("linkStatus","You can add up to 50 links.",true);return;}
+  links.push({id:nextId++,title:title.slice(0,70),url});
+  $("linkTitle").value="";
+  $("linkUrl").value="";
+  status("linkStatus","Link added.");
   render();
 });
 
-fields.forEach(field => {
-  $(field).addEventListener("input", render);
-  $(field).addEventListener("change", render);
+fields.forEach(field=>{
+  $(field).addEventListener("input",render);
+  $(field).addEventListener("change",render);
 });
 
-$("saveDraft").addEventListener("click", () => saveProfile(false));
-$("publishProfile").addEventListener("click", () => saveProfile(true));
+$("saveDraft").addEventListener("click",()=>saveProfile(false));
+$("publishProfile").addEventListener("click",()=>saveProfile(true));
 
-$("copyProfile").addEventListener("click", async () => {
-  const url = $("publicProfileUrl").href;
-
-  try {
+$("copyProfile").addEventListener("click",async()=>{
+  const url=$("publicProfileUrl").href;
+  try{
     await navigator.clipboard.writeText(url);
-    status("saveStatus", "Public profile link copied.");
-  } catch {
-    status("saveStatus", "Could not copy automatically. Select the profile URL and copy it.");
+    status("saveStatus","Public profile link copied.");
+  }catch{
+    status("saveStatus","Could not copy automatically. Select the profile URL and copy it.");
   }
 });
 
-$("shareWhatsApp").addEventListener("click", () => {
-  const url = $("publicProfileUrl").href;
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(url),
-    "_blank",
-    "noopener,noreferrer"
-  );
+$("shareWhatsApp").addEventListener("click",()=>{
+  window.open("https://wa.me/?text="+encodeURIComponent($("publicProfileUrl").href),"_blank","noopener,noreferrer");
+});
+$("shareFacebook").addEventListener("click",()=>{
+  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent($("publicProfileUrl").href),"_blank","noopener,noreferrer");
+});
+$("shareTelegram").addEventListener("click",()=>{
+  window.open("https://t.me/share/url?url="+encodeURIComponent($("publicProfileUrl").href),"_blank","noopener,noreferrer");
 });
 
-$("shareFacebook").addEventListener("click", () => {
-  const url = $("publicProfileUrl").href;
-  window.open(
-    "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url),
-    "_blank",
-    "noopener,noreferrer"
-  );
-});
-
-$("shareTelegram").addEventListener("click", () => {
-  const url = $("publicProfileUrl").href;
-  window.open(
-    "https://t.me/share/url?url=" + encodeURIComponent(url),
-    "_blank",
-    "noopener,noreferrer"
-  );
-});
-
-$("exportJson").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(getData(), null, 2)], {
-    type: "application/json"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = "strezless-link-studio-profile.json";
+$("exportJson").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(getData(),null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const anchor=document.createElement("a");
+  anchor.href=url;
+  anchor.download="strezless-link-studio-profile.json";
   anchor.click();
   URL.revokeObjectURL(url);
-  status("saveStatus", "Profile JSON exported.");
+  status("saveStatus","Profile JSON exported.");
 });
 
-$("reset").addEventListener("click", () => {
-  if (!confirm("Clear the current editor? This does not delete your cloud profile.")) {
-    return;
-  }
-
-  fields.forEach(field => $(field).value = "");
-  $("theme").value = "ocean";
-  links = [];
-  nextId = 1;
-  profilePublished = false;
+$("reset").addEventListener("click",()=>{
+  if(!confirm("Clear the current editor? This does not delete your cloud profile."))return;
+  fields.forEach(field=>$(field).value="");
+  $("theme").value="ocean";
+  links=[];
+  nextId=1;
+  profilePublished=false;
   localStorage.removeItem(STORAGE_KEY);
   updatePublicLink();
-  status("saveStatus", "Editor cleared. Your cloud profile has not been deleted.");
+  status("saveStatus","Editor cleared. Your cloud profile has not been deleted.");
   render();
 });
 
-async function initialise() {
-  const { data, error } = await supabase.auth.getSession();
-
-  if (error) {
+async function initialise(){
+  const {data,error}=await supabase.auth.getSession();
+  if(error){
     showLogin();
-    status("authStatus", error.message, true);
+    status("authStatus",error.message,true);
     return;
   }
-
-  if (data.session?.user) {
+  if(data.session?.user){
     showStudio(data.session.user);
     await loadProfile();
-  } else {
+  }else{
     showLogin();
   }
 }
 
-supabase.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    profilePublished = false;
+supabase.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    profilePublished=false;
     showLogin();
   }
 });
@@ -914,6 +781,5 @@ supabase.auth.onAuthStateChange((event, session) => {
 render();
 initialise();
 </script>
-
 </body>
 </html>
