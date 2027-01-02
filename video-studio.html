@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>STREZLESS AI VIDEO STUDIO — Creative Command Center</title>
+  <style>
+    :root {
+      --bg-main: #07111f;
+      --bg-panel: #101e30;
+      --bg-secondary: #14243a;
+      --bg-glass: rgba(16, 30, 48, 0.72);
+      --bg-glass-hover: rgba(20, 36, 58, 0.88);
+      --accent: #38d9c2;
+      --accent-soft: rgba(56, 217, 194, 0.14);
+      --accent-glow: rgba(56, 217, 194, 0.35);
+      --text-main: #edf5ff;
+      --text-muted: #9aacc2;
+      --border: rgba(56, 217, 194, 0.16);
+      --border-subtle: rgba(237, 245, 255, 0.08);
+      --warning: #f5b942;
+      --warning-soft: rgba(245, 185, 66, 0.14);
+      --danger: #f26d6d;
+      --danger-soft: rgba(242, 109, 109, 0.14);
+      --info: #5aa9ff;
+      --info-soft: rgba(90, 169, 255, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --sidebar-w: 264px;
+      --topbar-h: 66px;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated Particle Canvas Background */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-glow.one {
+      background: var(--accent);
+      top: -120px;
+      right: -100px;
+    }
+    .ambient-glow.two {
+      background: #1b6ca8;
+      bottom: -140px;
+      left: 10%;
+    }
+
+    /* App Layout */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: rgba(7, 17, 31, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transform: translateX(-100%);
+      transition: transform var(--transition);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      min-height: var(--topbar-h);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38d9c2 0%, #168ea6 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #07111f;
+      box-shadow: 0 0 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg-secondary) transparent;
+    }
+
+    .nav-group-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      opacity: 0.7;
+      padding: 12px 10px 6px;
+      font-weight: 600;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .nav-item:hover {
+      background: rgba(20, 36, 58, 0.75);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .nav-item .nav-icon {
+      width: 18px;
+      text-align: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-item.active .nav-badge {
+      background: rgba(56, 217, 194, 0.22);
+      color: var(--accent);
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(16, 30, 48, 0.45);
+    }
+
+    .mode-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
+      flex-shrink: 0;
+    }
+    .status-dot.ready {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Overlay for mobile drawer */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 16, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .sidebar-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Main Area */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: rgba(7, 17, 31, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .api-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--warning);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--bg-secondary), #1f3c5c);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Content Container */
+    .content {
+      padding: 18px 16px 48px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeSlide 0.25s ease forwards;
+    }
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      max-width: 72ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Cards & Glassmorphism */
+    .card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Notice Banner */
+    .dev-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      color: #ffe3a3;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    .dev-notice strong {
+      color: var(--warning);
+    }
+
+    .info-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--info-soft);
+      border: 1px solid rgba(90, 169, 255, 0.28);
+      color: #c8e1ff;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+    .grid-cols-2 { grid-template-columns: 1fr; }
+    .grid-cols-3 { grid-template-columns: 1fr; }
+    .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: linear-gradient(160deg, rgba(20, 36, 58, 0.85), rgba(16, 30, 48, 0.72));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      color: var(--text-main);
+    }
+    .kpi-meta {
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #25b3a0);
+      color: #05111d;
+      box-shadow: 0 4px 16px rgba(56, 217, 194, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 217, 194, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border);
+      background: #1b304d;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(245, 185, 66, 0.3); }
+    .badge-info { background: var(--info-soft); color: var(--info); border: 1px solid rgba(90, 169, 255, 0.3); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(242, 109, 109, 0.3); }
+    .badge-muted { background: rgba(154, 172, 194, 0.12); color: var(--text-muted); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 17, 31, 0.72);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 217, 194, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 98px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Action Tiles */
+    .quick-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .quick-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(20, 36, 58, 0.55);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .quick-tile:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .quick-tile span.icon {
+      font-size: 20px;
+    }
+    .quick-tile strong {
+      font-size: 13px;
+    }
+    .quick-tile small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Output Preview Panel */
+    .preview-box {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(7, 17, 31, 0.6);
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 220px;
+    }
+
+    .preview-box.has-content {
+      text-align: left;
+      align-items: stretch;
+      border-style: solid;
+    }
+
+    .json-preview {
+      background: #040b14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 11.5px;
+      color: #a8ffe9;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Character Cards */
+    .char-card {
+      background: rgba(20, 36, 58, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .char-avatar {
+      height: 110px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #12263d, #0d3a45);
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      border: 1px solid var(--border);
+    }
+
+    /* Editor Timeline Preview */
+    .editor-stage {
+      aspect-ratio: 16 / 9;
+      max-height: 290px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at center, #142a44 0%, #050c17 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+    }
+    .timeline-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(7, 17, 31, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      overflow-x: auto;
+    }
+    .track-label {
+      width: 90px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .track-clip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .clip-video { background: rgba(56, 217, 194, 0.2); border: 1px solid rgba(56, 217, 194, 0.45); color: var(--accent); }
+    .clip-audio { background: rgba(90, 169, 255, 0.2); border: 1px solid rgba(90, 169, 255, 0.45); color: var(--info); }
+    .clip-sub { background: rgba(245, 185, 66, 0.2); border: 1px solid rgba(245, 185, 66, 0.45); color: var(--warning); }
+
+    /* Calendar Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(40px, 1fr));
+      gap: 6px;
+    }
+    .cal-head {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+    .cal-day {
+      min-height: 62px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 17, 31, 0.55);
+      padding: 6px;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color var(--transition);
+    }
+    .cal-day:hover { border-color: var(--accent); }
+    .cal-day.empty { opacity: 0.25; pointer-events: none; }
+    .cal-dot {
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Bar Chart Preview */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 150px;
+      padding-top: 16px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 36px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--accent), rgba(56, 217, 194, 0.2));
+      transition: height 0.4s ease;
+    }
+    .bar-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      left: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(16, 30, 48, 0.96);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      font-size: 13px;
+      pointer-events: auto;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      #particles-canvas { display: none; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .quick-grid { grid-template-columns: repeat(4, 1fr); }
+      .api-chip { display: inline-flex; }
+      .toast-container { left: auto; max-width: 360px; }
+      .content { padding: 24px 24px 56px; }
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transform: translateX(0);
+      }
+      .menu-btn { display: none; }
+      .sidebar-overlay { display: none; }
+      .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .page-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow one" aria-hidden="true"></div>
+  <div class="ambient-glow two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          <strong>STREZLESS</strong>
+          <span>AI Video Studio</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">Command Center</div>
+        <button class="nav-item active" data-section="overview">
+          <span class="nav-icon">◈</span> Overview
+        </button>
+        <button class="nav-item" data-section="create-video">
+          <span class="nav-icon">▶</span> Create Video
+          <span class="nav-badge">Draft</span>
+        </button>
+
+        <div class="nav-group-label">Research &amp; Intelligence</div>
+        <button class="nav-item" data-section="link-analyzer">
+          <span class="nav-icon">⎋</span> Video Link Analyzer
+        </button>
+        <button class="nav-item" data-section="channel-intelligence">
+          <span class="nav-icon">◎</span> Channel Intelligence
+        </button>
+        <button class="nav-item" data-section="viral-intelligence">
+          <span class="nav-icon">⚡</span> Viral Intelligence
+        </button>
+
+        <div class="nav-group-label">Creative Assets</div>
+        <button class="nav-item" data-section="character-studio">
+          <span class="nav-icon">☺</span> Character Studio
+        </button>
+        <button class="nav-item" data-section="voice-studio">
+          <span class="nav-icon">🎙</span> Voice Studio
+        </button>
+        <button class="nav-item" data-section="video-editor">
+          <span class="nav-icon">✂</span> Advanced Video Editor
+        </button>
+        <button class="nav-item" data-section="content-factory">
+          <span class="nav-icon">⊞</span> Content Factory
+        </button>
+
+        <div class="nav-group-label">Distribution</div>
+        <button class="nav-item" data-section="social-accounts">
+          <span class="nav-icon">⇄</span> Social Accounts
+        </button>
+        <button class="nav-item" data-section="publishing-calendar">
+          <span class="nav-icon">▦</span> Publishing Calendar
+        </button>
+        <button class="nav-item" data-section="analytics">
+          <span class="nav-icon">▤</span> Analytics
+        </button>
+
+        <div class="nav-group-label">Platform</div>
+        <button class="nav-item" data-section="subscription">
+          <span class="nav-icon">◇</span> Subscription Management
+        </button>
+        <button class="nav-item" data-section="settings">
+          <span class="nav-icon">⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-pill">
+          <span class="status-dot"></span>
+          <span>Phase 1: Frontend Foundation<br><small style="opacity:0.75;">APIs awaiting backend hookup</small></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">☰</button>
+          <div class="topbar-title" id="topbarTitle">Overview</div>
+        </div>
+        <div class="topbar-right">
+          <span class="api-chip">● Backend APIs: Not Connected</span>
+          <button class="btn btn-primary btn-sm" data-goto="create-video">+ New Video Brief</button>
+          <button class="avatar-btn" data-goto="settings" title="Workspace Settings">ST</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. OVERVIEW -->
+        <section class="section-view active" id="section-overview">
+          <div class="page-header">
+            <div>
+              <h1>STREZLESS AI Video Command Center</h1>
+              <p>Unified frontend foundation for prompt-to-video workflows, authorized voice &amp; character profiles, link analysis, and multi-platform scheduling.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" data-goto="link-analyzer">Analyze a Video URL</button>
+              <button class="btn btn-primary" data-goto="create-video">Open Create Video</button>
+            </div>
+          </div>
+
+          <div class="dev-notice">
+            <span>⚠️</span>
+            <div><strong>Frontend Foundation Mode:</strong> This is a frontend prototype: there is no login, owner protection, backend, AI video generation, voice processing, or social publishing yet. External services (Cloudflare Workers, Supabase Auth/DB, R2 Storage, FFmpeg, video/voice providers, and official social APIs) are not connected. Non-sensitive workspace metadata is saved in this browser only; do not use this public prototype for confidential data or production customer accounts.</div>
+          </div>
+
+          <div class="grid grid-cols-4" style="margin-bottom: 18px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Saved Draft Briefs</div>
+              <div class="kpi-value" id="kpiDrafts">0</div>
+              <div class="kpi-meta">Saved on this browser</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Character Profiles</div>
+              <div class="kpi-value" id="kpiCharacters">2</div>
+              <div class="kpi-meta">Seed templates ready</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Voice Profiles</div>
+              <div class="kpi-value" id="kpiVoices">2</div>
+              <div class="kpi-meta">Awaiting cloning API</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Connected Channels</div>
+              <div class="kpi-value">0</div>
+              <div class="kpi-meta" style="color:var(--warning);">OAuth setup pending</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 18px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Quick Launch Workflows</div>
+                <div class="card-subtitle">Jump directly into any production module</div>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-tile" data-goto="create-video">
+                <span class="icon">▶</span>
+                <strong>Create Video</strong>
+                <small>Prompt-to-video job builder</small>
+              </button>
+              <button class="quick-tile" data-goto="content-factory">
+                <span class="icon">⊞</span>
+                <strong>Content Factory</strong>
+                <small>1 idea → 13 platform formats</small>
+              </button>
+              <button class="quick-tile" data-goto="character-studio">
+                <span class="icon">☺</span>
+                <strong>Character Studio</strong>
+                <small>Consistent AI personas</small>
+              </button>
+              <button class="quick-tile" data-goto="voice-studio">
+                <span class="icon">🎙</span>
+                <strong>Voice Studio</strong>
+                <small>EN / FR / AR narration</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Target Architecture Readiness</div>
+                <span class="badge badge-warn">Phase 1 of 4</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Layer</th>
+                      <th>Planned Stack</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Frontend UI</td>
+                      <td>HTML5 / CSS3 / JS (Cloudflare Pages)</td>
+                      <td><span class="badge badge-accent">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>Backend API</td>
+                      <td>Cloudflare Workers (Server-Side Secrets)</td>
+                      <td><span class="badge badge-muted">Planned</span></td>
+                    </tr>
+                    <tr>
+                      <td>Auth &amp; Database</td>
+                      <td>Supabase Auth + PostgreSQL (RLS)</td>
+                      <td><span class="badge badge-muted">Planned</span></td>
+                    </tr>
+                    <tr>
+                      <td>Storage &amp; Media</td>
+                      <td>Cloudflare R2 + FFmpeg Worker</td>
+                      <td><span class="badge badge-muted">Planned</span></td>
+                    </tr>
+                    <tr>
+                      <td>Video AI APIs</td>
+                      <td>fal.ai / Kling / Google Veo</td>
+                      <td><span class="badge badge-warn">Unconnected</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Recent Local Activity</div>
+                <button class="btn btn-outline btn-sm" id="clearActivityBtn">Clear</button>
+              </div>
+              <ul id="activityLog" style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:12.5px; color:var(--text-muted);">
+                <li>• Workspace initialized in <strong>Frontend Foundation Mode</strong>.</li>
+                <li>• Seeded 2 sample Character Profiles and 2 Voice Profiles for UI preview.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CREATE VIDEO -->
+        <section class="section-view" id="section-create-video">
+          <div class="page-header">
+            <div>
+              <h1>AI Video Creation Workspace</h1>
+              <p>Configure your prompt, visual style, character, voice, aspect ratio, and quality. Saves a structured job payload ready for your future Cloudflare Worker queue.</p>
+            </div>
+            <span class="badge badge-warn">Generation API Not Connected</span>
+          </div>
+
+          <div class="split-layout">
+            <form class="card" id="createVideoForm">
+              <div class="card-header">
+                <div class="card-title">Video Specification</div>
+                <span class="badge badge-info">Async Job Schema</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="vidPrompt">Video Description / Creative Prompt *</label>
+                <textarea id="vidPrompt" required placeholder="Describe the opening hook, scenes, lighting, camera movement, and call-to-action..."></textarea>
+              </div>
+
+              <div class="form-grid cols-2">
+                <div class="form-group">
+                  <label for="vidStyle">Visual Style</label>
+                  <select id="vidStyle">
+                    <option value="realistic-cinematic">Realistic Cinematic</option>
+                    <option value="3d-animation">3D Animation</option>
+                    <option value="cartoon-animation">Cartoon Animation</option>
+                    <option value="mixed-reality-animated">Mixed Realistic &amp; Animated</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vidProvider">Target AI Engine (Future API)</label>
+                  <select id="vidProvider">
+                    <option value="fal.ai">fal.ai (Pending API Key)</option>
+                    <option value="kling">Kling Video (Pending API Key)</option>
+                    <option value="veo">Google Veo (Pending Permissions)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vidCharacter">Character Profile</label>
+                  <select id="vidCharacter"></select>
+                </div>
+                <div class="form-group">
+                  <label for="vidVoice">Voice Profile</label>
+                  <select id="vidVoice"></select>
+                </div>
+                <div class="form-group">
+                  <label for="vidLang">Narration Language</label>
+                  <select id="vidLang">
+                    <option value="en">English (EN)</option>
+                    <option value="fr">French (FR)</option>
+                    <option value="ar">Arabic (AR)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vidDuration">Duration (seconds)</label>
+                  <input type="number" id="vidDuration" min="5" max="600" value="30" />
+                </div>
+                <div class="form-group">
+                  <label for="vidRatio">Aspect Ratio</label>
+                  <select id="vidRatio">
+                    <option value="9:16">9:16 Vertical (Shorts / Reels / TikTok)</option>
+                    <option value="16:9">16:9 Landscape (YouTube)</option>
+                    <option value="1:1">1:1 Square (Feed)</option>
+                    <option value="4:5">4:5 Portrait (Instagram/FB)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vidPlatform">Target Social Platform</label>
+                  <select id="vidPlatform">
+                    <option value="youtube">YouTube</option>
+                    <option value="tiktok">TikTok</option>
+                    <option value="instagram">Instagram Reels</option>
+                    <option value="facebook">Facebook Reels</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vidMusic">Background Music Mood</label>
+                  <select id="vidMusic">
+                    <option value="ambient-tech">Ambient Futuristic Tech</option>
+                    <option value="cinematic-pulse">Cinematic Pulse</option>
+                    <option value="upbeat-modern">Upbeat Modern</option>
+                    <option value="none">No Background Music</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="vidQuality">Visual Quality</label>
+                  <select id="vidQuality">
+                    <option value="1080p">1080p Full HD</option>
+                    <option value="4k">4K Ultra HD (Plan Tier)</option>
+                    <option value="720p-draft">720p Fast Draft</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="checkbox-row" style="margin-top:14px;">
+                <input type="checkbox" id="vidSubtitles" checked />
+                <label for="vidSubtitles">Enable burned-in dynamic subtitles (styled via FFmpeg post-processor once connected)</label>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+                <button type="submit" class="btn btn-primary">Prepare Video Job Payload</button>
+                <button type="button" class="btn btn-secondary" id="resetVideoFormBtn">Reset Form</button>
+              </div>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Job Queue Preview</div>
+                <span class="badge badge-muted">Local Draft</span>
+              </div>
+              <div class="preview-box" id="videoJobPreview">
+                <div style="font-size:28px;">🎬</div>
+                <strong>No Video Job Prepared Yet</strong>
+                <p style="font-size:12.5px; color:var(--text-muted); max-width:34ch;">Complete the specification and click <em>Prepare Video Job Payload</em>. No video will be falsely marked as generated until a server-side AI API is connected.</p>
+              </div>
+              <div style="margin-top:14px;">
+                <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:8px;">Saved Local Drafts</div>
+                <div id="savedDraftsList" style="font-size:12.5px; color:var(--text-muted);">No drafts saved in this session.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. VIDEO LINK ANALYZER -->
+        <section class="section-view" id="section-link-analyzer">
+          <div class="page-header">
+            <div>
+              <h1>Video Link Analyzer</h1>
+              <p>Submit a publicly accessible YouTube, TikTok, Instagram, or Facebook URL to structure an analysis framework for original creative inspiration.</p>
+            </div>
+            <span class="badge badge-warn">Extractor API Not Connected</span>
+          </div>
+
+          <div class="dev-notice">
+            <span>🛡️</span>
+            <div><strong>Originality &amp; Rights Policy:</strong> This tool analyses high-level storytelling techniques (hook, pacing, editing, transitions, captions). It must never copy copyrighted scripts, footage, creator identity, or unauthorized voices.</div>
+          </div>
+
+          <div class="split-layout">
+            <form class="card" id="analyzerForm">
+              <div class="card-header">
+                <div class="card-title">Submit Video URL</div>
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="analyzeUrl">Public Video URL *</label>
+                <input type="url" id="analyzeUrl" required placeholder="https://www.youtube.com/watch?v=..." />
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="analyzeFocus">Analysis Focus</label>
+                <select id="analyzeFocus">
+                  <option value="full-breakdown">Full Structural Breakdown</option>
+                  <option value="opening-hook">Opening Hook &amp; Retention (0–5s)</option>
+                  <option value="pacing-editing">Editing Pacing &amp; Transitions</option>
+                  <option value="narration-captions">Narration &amp; Caption Style</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Validate URL &amp; Queue Analysis Brief</button>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Analysis Framework Output</div>
+                <span class="badge badge-muted">Preview Schema</span>
+              </div>
+              <div class="preview-box" id="analyzerOutput">
+                <div style="font-size:26px;">⎋</div>
+                <strong>Awaiting URL Submission</strong>
+                <p style="font-size:12.5px; color:var(--text-muted);">Live video extraction requires server-side ingestion workers. Validating a URL prepares the exact checklist and original brief schema.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CHANNEL INTELLIGENCE -->
+        <section class="section-view" id="section-channel-intelligence">
+          <div class="page-header">
+            <div>
+              <h1>Channel Intelligence</h1>
+              <p>Identify content categories, recurring themes, publishing frequency, popular formats, and original content opportunities across channels.</p>
+            </div>
+            <span class="badge badge-warn">Channel API Pending</span>
+          </div>
+
+          <div class="grid grid-cols-3">
+            <div class="card">
+              <div class="card-title">Content Categories &amp; Themes</div>
+              <p class="card-subtitle" style="margin-top:8px;">Pending official YouTube Data API / platform analytics integration to cluster public titles and topics.</p>
+              <span class="badge badge-muted" style="margin-top:12px;">Requires Server Sync</span>
+            </div>
+            <div class="card">
+              <div class="card-title">Publishing Cadence</div>
+              <p class="card-subtitle" style="margin-top:8px;">Track weekly upload frequency, short-form vs. long-form ratio, and consistency windows.</p>
+              <span class="badge badge-muted" style="margin-top:12px;">Requires Server Sync</span>
+            </div>
+            <div class="card">
+              <div class="card-title">Original Opportunity Gaps</div>
+              <p class="card-subtitle" style="margin-top:8px;">Surface underserved questions and multilingual angles (EN / FR / AR) without duplicating existing creators.</p>
+              <span class="badge badge-muted" style="margin-top:12px;">Requires LLM Worker</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CHARACTER STUDIO -->
+        <section class="section-view" id="section-character-studio">
+          <div class="page-header">
+            <div>
+              <h1>Character Studio</h1>
+              <p>Design reusable male or female digital personas with consistent appearance, clothing, and visual style across projects.</p>
+            </div>
+            <span class="badge badge-accent">Local Profile Manager</span>
+          </div>
+
+          <div class="split-layout">
+            <form class="card" id="characterForm">
+              <div class="card-header">
+                <div class="card-title">Create Character Profile</div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="form-group">
+                  <label for="charName">Character Name *</label>
+                  <input type="text" id="charName" required placeholder="e.g., Amira Tech Host" />
+                </div>
+                <div class="form-group">
+                  <label for="charGender">Presentation</label>
+                  <select id="charGender">
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="charStyle">Render Style</label>
+                  <select id="charStyle">
+                    <option value="Realistic">Realistic</option>
+                    <option value="3D Animated">3D Animated</option>
+                    <option value="Cartoon">Cartoon</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="charClothing">Outfit / Wardrobe</label>
+                  <input type="text" id="charClothing" placeholder="e.g., Minimal dark blazer, teal accents" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:12px;">
+                <label for="charAppearance">Appearance &amp; Consistency Notes</label>
+                <textarea id="charAppearance" placeholder="Hair, facial structure, age range, expression style, lighting signature..."></textarea>
+              </div>
+              <div class="form-group" style="margin-top:12px;">
+                <label for="charRef">Authorized Reference Image (temporary preview only)</label>
+                <input type="file" id="charRef" accept="image/*" />
+              </div>
+              <div class="checkbox-row" style="margin-top:12px;">
+                <input type="checkbox" id="charConsent" required />
+                <label for="charConsent">I confirm I hold rights/authorization to use any uploaded likeness or reference image.</label>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:14px;">Save Character Locally</button>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Saved Characters</div>
+                <span class="badge badge-info" id="charCountBadge">2 Profiles</span>
+              </div>
+              <div class="grid grid-cols-2" id="characterGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. VOICE STUDIO -->
+        <section class="section-view" id="section-voice-studio">
+          <div class="page-header">
+            <div>
+              <h1>Voice Studio</h1>
+              <p>Manage authorized voice profiles, multilingual narration (English, French, Arabic), pronunciation, speed, tone, and emotion.</p>
+            </div>
+            <span class="badge badge-warn">Voice Cloning API Not Connected</span>
+          </div>
+
+          <div class="split-layout">
+            <form class="card" id="voiceForm">
+              <div class="card-header">
+                <div class="card-title">Authorized Voice &amp; TTS Config</div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="form-group">
+                  <label for="voiceName">Voice Profile Name *</label>
+                  <input type="text" id="voiceName" required placeholder="e.g., Founder Narration (FR)" />
+                </div>
+                <div class="form-group">
+                  <label for="voiceLang">Language</label>
+                  <select id="voiceLang">
+                    <option value="English">English</option>
+                    <option value="French">French</option>
+                    <option value="Arabic">Arabic</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="voiceTone">Tone / Emotion</label>
+                  <select id="voiceTone">
+                    <option value="Confident & Clear">Confident &amp; Clear</option>
+                    <option value="Calm Documentary">Calm Documentary</option>
+                    <option value="Energetic Social">Energetic Social</option>
+                    <option value="Warm Conversational">Warm Conversational</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="voiceSpeed">Speaking Speed: <span id="speedVal">1.0x</span></label>
+                  <input type="range" id="voiceSpeed" min="0.7" max="1.4" step="0.05" value="1.0" />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:12px;">
+                <label for="voiceSample">Authorized Audio/Video Sample (not uploaded in Phase 1)</label>
+                <input type="file" id="voiceSample" accept="audio/*,video/*" />
+              </div>
+
+              <div class="form-group" style="margin-top:12px;">
+                <label for="voiceText">Narration Text Draft</label>
+                <textarea id="voiceText" placeholder="Enter narration text in English, French, or Arabic..."></textarea>
+              </div>
+
+              <div class="checkbox-row" style="margin-top:12px;">
+                <input type="checkbox" id="voiceConsent" required />
+                <label for="voiceConsent">I confirm explicit speaker authorization/consent for this voice profile. Uploaded samples will be encrypted server-side in production.</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top:14px;">Save Voice Profile Locally</button>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Voice Library</div>
+                <span class="badge badge-info" id="voiceCountBadge">2 Voices</span>
+              </div>
+              <div id="voiceList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. ADVANCED VIDEO EDITOR -->
+        <section class="section-view" id="section-video-editor">
+          <div class="page-header">
+            <div>
+              <h1>Advanced Video Editor</h1>
+              <p>Timeline preview for subtitles, music, transitions, effects, and animations powered by server-side FFmpeg in future milestones.</p>
+            </div>
+            <span class="badge badge-warn">FFmpeg Worker Pending</span>
+          </div>
+
+          <div class="card">
+            <div class="editor-stage">
+              <div style="font-size:32px; margin-bottom:8px;">🎞️</div>
+              <strong>16:9 / 9:16 Composition Preview</strong>
+              <p style="font-size:12px; color:var(--text-muted); max-width:44ch; margin-top:4px;">Interactive timeline rendering will bind directly to Cloudflare R2 media assets and FFmpeg export pipelines.</p>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="timeline-track">
+                <span class="track-label">Video Track</span>
+                <span class="track-clip clip-video">Scene 01: Hook (0–5s)</span>
+                <span class="track-clip clip-video">Scene 02: Core Idea (5–22s)</span>
+                <span class="track-clip clip-video">Scene 03: CTA (22–30s)</span>
+              </div>
+              <div class="timeline-track">
+                <span class="track-label">Voice / Audio</span>
+                <span class="track-clip clip-audio">Narration Track (EN)</span>
+                <span class="track-clip clip-audio">Ambient Bed (-18dB)</span>
+              </div>
+              <div class="timeline-track">
+                <span class="track-label">Subtitles</span>
+                <span class="track-clip clip-sub">Auto-Captions Style A</span>
+                <span class="track-clip clip-sub">Kinetic Highlight Keywords</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. CONTENT FACTORY -->
+        <section class="section-view" id="section-content-factory">
+          <div class="page-header">
+            <div>
+              <h1>Content Factory</h1>
+              <p>Transform a single core content idea into a structured multi-platform production bundle (13 original outputs).</p>
+            </div>
+            <span class="badge badge-accent">Blueprint Generator</span>
+          </div>
+
+          <div class="split-layout">
+            <form class="card" id="factoryForm">
+              <div class="card-header">
+                <div class="card-title">Master Content Idea</div>
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="factoryTopic">Core Topic / Title *</label>
+                <input type="text" id="factoryTopic" required placeholder="e.g., 5 AI Workflows Saving Small Studios 10 Hours a Week" />
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="factoryLang">Primary Language</label>
+                <select id="factoryLang">
+                  <option value="English">English</option>
+                  <option value="French">French</option>
+                  <option value="Arabic">Arabic</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Generate 13-Output Production Matrix</button>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Repurposing Matrix (1 → 13)</div>
+                <span class="badge badge-muted">Blueprint Only</span>
+              </div>
+              <div id="factoryOutput" class="preview-box">
+                <div style="font-size:26px;">⊞</div>
+                <strong>Ready to Generate Bundle</strong>
+                <p style="font-size:12.5px; color:var(--text-muted);">Outputs: 1 Long YouTube Video + 3 YouTube Shorts + 3 TikToks + 3 Instagram Reels + 3 Facebook Reels.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. VIRAL INTELLIGENCE -->
+        <section class="section-view" id="section-viral-intelligence">
+          <div class="page-header">
+            <div>
+              <h1>Viral Intelligence</h1>
+              <p>Evidence-based publishing recommendations derived from actual audience activity, retention, and historical performance.</p>
+            </div>
+            <span class="badge badge-warn">Telemetry Pending</span>
+          </div>
+
+          <div class="info-notice">
+            <span>ℹ️</span>
+            <div><strong>No Guaranteed Virality:</strong> Recommendations will strictly use verified account metrics (active hours, regions, retention curves, historical engagement) once social APIs are connected.</div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Audience Activity Window (Illustrative Slot)</div>
+                <span class="badge badge-muted">Placeholder Data</span>
+              </div>
+              <div class="bar-chart">
+                <div class="bar-col"><div class="bar-fill" style="height:28%;"></div><span class="bar-label">06h</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:45%;"></div><span class="bar-label">09h</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:60%;"></div><span class="bar-label">12h</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:52%;"></div><span class="bar-label">15h</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:88%;"></div><span class="bar-label">18h</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:95%;"></div><span class="bar-label">20h</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height:42%;"></div><span class="bar-label">23h</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Planned Intelligence Signals</div>
+              </div>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-muted);">
+                <li>• Best publishing days &amp; time zones</li>
+                <li>• Geographic audience distribution</li>
+                <li>• Average view duration &amp; drop-off seconds</li>
+                <li>• Hook-to-retention correlation by format</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. SOCIAL ACCOUNTS -->
+        <section class="section-view" id="section-social-accounts">
+          <div class="page-header">
+            <div>
+              <h1>Social Accounts</h1>
+              <p>Connect official platform APIs securely via server-side OAuth. Tokens will be encrypted at rest in Supabase/Workers.</p>
+            </div>
+            <span class="badge badge-warn">OAuth Not Configured</span>
+          </div>
+
+          <div class="grid grid-cols-3">
+            <div class="card">
+              <div class="card-header"><strong>YouTube</strong><span class="badge badge-muted">Disconnected</span></div>
+              <p class="card-subtitle">YouTube Data API v3 — Long videos &amp; Shorts scheduling.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:12px;" data-connect="YouTube">Connect (Phase 3)</button>
+            </div>
+            <div class="card">
+              <div class="card-header"><strong>TikTok</strong><span class="badge badge-muted">Disconnected</span></div>
+              <p class="card-subtitle">TikTok Content Posting API (subject to app review).</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:12px;" data-connect="TikTok">Connect (Phase 3)</button>
+            </div>
+            <div class="card">
+              <div class="card-header"><strong>Instagram</strong><span class="badge badge-muted">Disconnected</span></div>
+              <p class="card-subtitle">Instagram Graph API — Business/Creator Reels.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:12px;" data-connect="Instagram">Connect (Phase 3)</button>
+            </div>
+            <div class="card">
+              <div class="card-header"><strong>Facebook</strong><span class="badge badge-muted">Disconnected</span></div>
+              <p class="card-subtitle">Meta Graph API — Page Reels &amp; insights.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:12px;" data-connect="Facebook">Connect (Phase 3)</button>
+            </div>
+            <div class="card">
+              <div class="card-header"><strong>WhatsApp</strong><span class="badge badge-muted">Disconnected</span></div>
+              <p class="card-subtitle">WhatsApp Business Cloud API where supported.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:12px;" data-connect="WhatsApp">Connect (Phase 3)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. PUBLISHING CALENDAR -->
+        <section class="section-view" id="section-publishing-calendar">
+          <div class="page-header">
+            <div>
+              <h1>Publishing Calendar</h1>
+              <p>Plan upcoming releases across platforms. Tap any day to schedule a local placeholder slot.</p>
+            </div>
+            <span class="badge badge-accent">Interactive Preview</span>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">January 2027 — Schedule Grid</div>
+              <span class="badge badge-muted">Local Browser State</span>
+            </div>
+            <div class="card-subtitle" id="calendarMonthLabel" style="margin-bottom:10px;"></div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+        </section>
+
+        <!-- 12. ANALYTICS -->
+        <section class="section-view" id="section-analytics">
+          <div class="page-header">
+            <div>
+              <h1>Analytics</h1>
+              <p>Track video performance, watch time, retention curves, and cross-platform engagement once social APIs are connected.</p>
+            </div>
+            <span class="badge badge-warn">No Live Metrics Yet</span>
+          </div>
+
+          <div class="card">
+            <div class="preview-box">
+              <div style="font-size:28px;">▤</div>
+              <strong>Waiting for Connected Account Data</strong>
+              <p style="font-size:12.5px; color:var(--text-muted); max-width:46ch;">Live views, completion rates, shares, and subscriber growth will populate here automatically after Supabase PostgreSQL ingestion and official platform OAuth are active.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. SUBSCRIPTION MANAGEMENT -->
+        <section class="section-view" id="section-subscription">
+          <div class="page-header">
+            <div>
+              <h1>Subscription Management</h1>
+              <p>Dual business model architecture supporting both a private owner studio and public SaaS tiers with usage limits.</p>
+            </div>
+            <span class="badge badge-info">SaaS Billing Pending</span>
+          </div>
+
+          <div class="grid grid-cols-3">
+            <div class="card">
+              <div class="card-header"><strong>Private Studio</strong><span class="badge badge-accent">Owner Mode</span></div>
+              <p class="card-subtitle">Direct access to connected APIs with custom quotas and no public checkout requirement.</p>
+            </div>
+            <div class="card">
+              <div class="card-header"><strong>Creator SaaS</strong><span class="badge badge-muted">Planned Tier</span></div>
+              <p class="card-subtitle">Monthly video credits, 1080p exports, saved character/voice limits, and calendar scheduling.</p>
+            </div>
+            <div class="card">
+              <div class="card-header"><strong>Agency SaaS</strong><span class="badge badge-muted">Planned Tier</span></div>
+              <p class="card-subtitle">4K exports, multi-account workspaces, team roles, Content Factory bulk queues, and priority jobs.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. SETTINGS -->
+        <section class="section-view" id="section-settings">
+          <div class="page-header">
+            <div>
+              <h1>Settings</h1>
+              <p>Security architecture overview and workspace defaults. Private API keys must never be stored in frontend JavaScript.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Security &amp; Environment Checklist</div>
+              <span class="badge badge-accent">Best Practice Enforced</span>
+            </div>
+            <div class="form-grid cols-2">
+              <div class="form-group">
+                <label>Workspace Name</label>
+                <input type="text" value="STREZLESS AI VIDEO STUDIO" readonly />
+              </div>
+              <div class="form-group">
+                <label>Hosting Target</label>
+                <input type="text" value="Cloudflare Pages + Workers" readonly />
+              </div>
+              <div class="form-group">
+                <label>Database / Auth Target</label>
+                <input type="text" value="Supabase PostgreSQL (RLS) + Auth" readonly />
+              </div>
+              <div class="form-group">
+                <label>Secret Key Handling</label>
+                <input type="text" value="Server-side Worker Env Vars Only" readonly />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         1. Particle Background Engine
+      ------------------------------ */
+      const canvas = document.getElementById("particles-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let w = 0, h = 0;
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let animationFrame = null;
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        resizeCanvas();
+        const count = Math.min(48, Math.floor((w * h) / 28000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          alpha: Math.random() * 0.45 + 0.15
+        }));
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(56, 217, 194, ${p.alpha})`;
+          ctx.fill();
+        }
+        animationFrame = requestAnimationFrame(animateParticles);
+      }
+
+      function startParticles() {
+        if (!reducedMotion && !document.hidden && animationFrame === null) {
+          animationFrame = requestAnimationFrame(animateParticles);
+        }
+      }
+      function stopParticles() {
+        if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+      window.addEventListener("resize", () => { initParticles(); });
+      document.addEventListener("visibilitychange", () => document.hidden ? stopParticles() : startParticles());
+      initParticles();
+      startParticles();
+
+      /* -----------------------------
+         2. Local Application State
+      ------------------------------ */
+      const STORAGE_KEY = "strezless-video-studio-v1";
+      const state = {
+        drafts: [],
+        characters: [
+          { name: "Nova Host", gender: "Female", style: "Realistic", clothing: "Slate blazer, cyan trim" },
+          { name: "Kairo 3D", gender: "Male", style: "3D Animated", clothing: "Techwear jacket" }
+        ],
+        voices: [
+          { name: "Studio Neutral EN", language: "English", tone: "Confident & Clear", speed: "1.0x" },
+          { name: "Narrateur Pro FR", language: "French", tone: "Calm Documentary", speed: "1.0x" }
+        ],
+        calendarEvents: {
+          5: "YT Short Draft",
+          12: "TikTok Slot",
+          19: "IG Reel Slot"
+        }
+      };
+      function loadSavedState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!saved || typeof saved !== "object") return;
+          if (Array.isArray(saved.drafts)) state.drafts = saved.drafts.slice(0, 100);
+          if (Array.isArray(saved.characters)) state.characters = saved.characters.slice(0, 100);
+          if (Array.isArray(saved.voices)) state.voices = saved.voices.slice(0, 100);
+          if (saved.calendarEvents && typeof saved.calendarEvents === "object") state.calendarEvents = saved.calendarEvents;
+        } catch (err) {
+          console.warn("STREZLESS local workspace data could not be loaded.", err);
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            drafts: state.drafts,
+            characters: state.characters,
+            voices: state.voices,
+            calendarEvents: state.calendarEvents
+          }));
+        } catch (err) {
+          showToast("Browser storage is unavailable or full. Your latest changes may not persist.");
+        }
+      }
+      loadSavedState();
+
+      /* -----------------------------
+         3. UI Helpers
+      ------------------------------ */
+      const toastContainer = document.getElementById("toastContainer");
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, ch => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[ch]);
+      }
+      function showToast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        toastContainer.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3200);
+      }
+
+      function addActivity(text) {
+        const log = document.getElementById("activityLog");
+        if (!log) return;
+        const li = document.createElement("li");
+        const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const stamp = document.createElement("span");
+        stamp.style.color = "var(--accent)";
+        stamp.textContent = `[${time}] `;
+        li.append("• ", stamp, document.createTextNode(String(text)));
+        log.prepend(li);
+      }
+
+      /* -----------------------------
+         4. Navigation & Mobile Drawer
+      ------------------------------ */
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      const menuBtn = document.getElementById("menuBtn");
+      const topbarTitle = document.getElementById("topbarTitle");
+      const navItems = document.querySelectorAll(".nav-item");
+      const sections = document.querySelectorAll(".section-view");
+
+      function closeDrawer() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function navigateTo(sectionId) {
+        const target = document.getElementById(`section-${sectionId}`);
+        if (!target) return;
+
+        sections.forEach(s => s.classList.remove("active"));
+        target.classList.add("active");
+
+        navItems.forEach(btn => {
+          const isMatch = btn.dataset.section === sectionId;
+          btn.classList.toggle("active", isMatch);
+          if (isMatch) {
+            topbarTitle.textContent = btn.childNodes[1] ? btn.childNodes[1].textContent.trim() : btn.textContent.trim();
+          }
+        });
+
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      menuBtn.setAttribute("aria-controls", "sidebar");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.addEventListener("click", () => {
+        const opening = !sidebar.classList.contains("open");
+        sidebar.classList.toggle("open", opening);
+        overlay.classList.toggle("open", opening);
+        menuBtn.setAttribute("aria-expanded", String(opening));
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+      overlay.addEventListener("click", closeDrawer);
+
+      navItems.forEach(btn => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.section));
+      });
+
+      document.querySelectorAll("[data-goto]").forEach(btn => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.goto));
+      });
+
+      document.getElementById("clearActivityBtn").addEventListener("click", () => {
+        const log = document.getElementById("activityLog");
+        log.replaceChildren();
+        const item = document.createElement("li");
+        item.textContent = "• Activity log cleared.";
+        log.appendChild(item);
+      });
+
+      /* -----------------------------
+         5. Render Characters & Voices
+      ------------------------------ */
+      function syncSelectOptions() {
+        const charSel = document.getElementById("vidCharacter");
+        const voiceSel = document.getElementById("vidVoice");
+        charSel.innerHTML = state.characters.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${escapeHtml(c.style)})</option>`).join("");
+        voiceSel.innerHTML = state.voices.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} — ${escapeHtml(v.language)}</option>`).join("");
+      }
+
+      function renderCharacters() {
+        const grid = document.getElementById("characterGrid");
+        grid.innerHTML = state.characters.map(c => `
+          <div class="char-card">
+            <div class="char-avatar">${c.gender === "Female" ? "👩" : "👨"}</div>
+            <strong>${escapeHtml(c.name)}</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="badge badge-accent">${escapeHtml(c.style)}</span>
+              <span class="badge badge-muted">${escapeHtml(c.gender)}</span>
+            </div>
+            <small style="color:var(--text-muted);">${escapeHtml(c.clothing || "Default wardrobe")}</small>
+            ${c.appearance ? `<small style="color:var(--text-muted);">${escapeHtml(c.appearance)}</small>` : ""}
+          </div>
+        `).join("");
+        document.getElementById("charCountBadge").textContent = `${state.characters.length} Profiles`;
+        document.getElementById("kpiCharacters").textContent = state.characters.length;
+        syncSelectOptions();
+      }
+
+      function renderVoices() {
+        const list = document.getElementById("voiceList");
+        list.innerHTML = state.voices.map(v => `
+          <div class="char-card" style="gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${escapeHtml(v.name)}</strong>
+              <span class="badge badge-info">${escapeHtml(v.language)}</span>
+            </div>
+            <small style="color:var(--text-muted);">${escapeHtml(v.tone)} · Speed ${escapeHtml(v.speed)}</small>
+          </div>
+        `).join("");
+        document.getElementById("voiceCountBadge").textContent = `${state.voices.length} Voices`;
+        document.getElementById("kpiVoices").textContent = state.voices.length;
+        syncSelectOptions();
+      }
+
+      /* -----------------------------
+         6. Create Video Form
+      ------------------------------ */
+      document.getElementById("createVideoForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = {
+          status: "queued_locally_api_unconnected",
+          createdAt: new Date().toISOString(),
+          prompt: document.getElementById("vidPrompt").value.trim(),
+          style: document.getElementById("vidStyle").value,
+          targetProvider: document.getElementById("vidProvider").value,
+          character: document.getElementById("vidCharacter").value,
+          voice: document.getElementById("vidVoice").value,
+          language: document.getElementById("vidLang").value,
+          durationSeconds: Number(document.getElementById("vidDuration").value),
+          aspectRatio: document.getElementById("vidRatio").value,
+          platform: document.getElementById("vidPlatform").value,
+          musicMood: document.getElementById("vidMusic").value,
+          quality: document.getElementById("vidQuality").value,
+          subtitlesEnabled: document.getElementById("vidSubtitles").checked
+        };
+
+        state.drafts.unshift(payload);
+        saveState();
+        document.getElementById("kpiDrafts").textContent = state.drafts.length;
+
+        const preview = document.getElementById("videoJobPreview");
+        preview.classList.add("has-content");
+        preview.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--accent);">Job Payload Ready (Not Rendered)</strong>
+            <span class="badge badge-warn">API Pending</span>
+          </div>
+          <pre class="json-preview">${escapeHtml(JSON.stringify(payload, null, 2))}</pre>
+        `;
+
+        document.getElementById("savedDraftsList").innerHTML = state.drafts.slice(0, 4).map((d, i) => `
+          <div style="padding:8px 0; border-bottom:1px solid var(--border-subtle);">
+            <strong>#${state.drafts.length - i}</strong> — ${escapeHtml(d.style)} · ${escapeHtml(d.aspectRatio)} · ${escapeHtml(d.platform)} (${escapeHtml(d.durationSeconds)}s)
+          </div>
+        `).join("");
+
+        addActivity(`Prepared local video job brief for ${payload.platform} (${payload.aspectRatio}).`);
+        showToast("Video job payload prepared locally (backend API pending).");
+      });
+
+      document.getElementById("resetVideoFormBtn").addEventListener("click", () => {
+        document.getElementById("createVideoForm").reset();
+        showToast("Video form reset.");
+      });
+
+      /* -----------------------------
+         7. Video Link Analyzer Form
+      ------------------------------ */
+      document.getElementById("analyzerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = document.getElementById("analyzeUrl").value.trim();
+        const focus = document.getElementById("analyzeFocus").value;
+        let parsed;
+        try { parsed = new URL(url); } catch (_) { showToast("Please enter a valid public video URL."); return; }
+        const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+        const allowed = ["youtube.com", "youtu.be", "tiktok.com", "instagram.com", "facebook.com", "fb.watch"];
+        if (parsed.protocol !== "https:" || parsed.username || parsed.password || !allowed.some(domain => host === domain || host.endsWith("." + domain))) {
+          showToast("Use a secure public URL from YouTube, TikTok, Instagram, or Facebook.");
+          return;
+        }
+        const out = document.getElementById("analyzerOutput");
+        out.classList.add("has-content");
+        out.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Analysis Blueprint Queued</strong>
+            <span class="badge badge-warn">Extractor Unconnected</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">URL: <span style="color:var(--accent); word-break:break-all;">${escapeHtml(parsed.href)}</span></p>
+          <p style="font-size:12px; color:var(--text-muted);">Focus: <strong>${escapeHtml(focus)}</strong></p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-main); margin-top:8px;">
+            <li>☐ Opening hook &amp; pattern interrupt (0–3s)</li>
+            <li>☐ Scene structure &amp; visual cut rhythm</li>
+            <li>☐ Narration pacing &amp; subtitle readability</li>
+            <li>☐ Original production brief (copyright-safe)</li>
+          </ul>
+        `;
+        addActivity(`Queued URL analysis framework for ${focus}.`);
+        showToast("URL validated. Server extractor required for live analysis.");
+      });
+
+      /* -----------------------------
+         8. Character & Voice Forms
+      ------------------------------ */
+      document.getElementById("characterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("charName").value.trim();
+        state.characters.unshift({
+          name,
+          gender: document.getElementById("charGender").value,
+          style: document.getElementById("charStyle").value,
+          clothing: document.getElementById("charClothing").value.trim(),
+          appearance: document.getElementById("charAppearance").value.trim()
+        });
+        saveState();
+        renderCharacters();
+        e.target.reset();
+        addActivity(`Saved character profile ${name} locally.`);
+        showToast(`Character "${name}" saved.`);
+      });
+
+      const speedInput = document.getElementById("voiceSpeed");
+      speedInput.addEventListener("input", () => {
+        document.getElementById("speedVal").textContent = `${Number(speedInput.value).toFixed(2)}x`;
+      });
+
+      document.getElementById("voiceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("voiceName").value.trim();
+        state.voices.unshift({
+          name,
+          language: document.getElementById("voiceLang").value,
+          tone: document.getElementById("voiceTone").value,
+          speed: `${Number(speedInput.value).toFixed(2)}x`
+        });
+        saveState();
+        renderVoices();
+        e.target.reset();
+        document.getElementById("speedVal").textContent = "1.0x";
+        addActivity(`Saved authorized voice profile ${name} locally.`);
+        showToast(`Voice profile "${name}" saved.`);
+      });
+
+      /* -----------------------------
+         9. Content Factory Blueprint
+      ------------------------------ */
+      document.getElementById("factoryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const topic = document.getElementById("factoryTopic").value.trim();
+        const lang = document.getElementById("factoryLang").value;
+        const out = document.getElementById("factoryOutput");
+        out.classList.add("has-content");
+        out.innerHTML = `
+          <strong style="color:var(--accent);">13-Output Production Matrix (${escapeHtml(lang)})</strong>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Source Idea: ${escapeHtml(topic)}</p>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+            <div>• <strong>1× Long YouTube Video</strong> (16:9) — Deep-dive master cut</div>
+            <div>• <strong>3× YouTube Shorts</strong> (9:16) — Hook highlights</div>
+            <div>• <strong>3× TikTok Videos</strong> (9:16) — Fast-paced vertical cuts</div>
+            <div>• <strong>3× Instagram Reels</strong> (9:16) — Captioned takeaways</div>
+            <div>• <strong>3× Facebook Reels</strong> (9:16) — Broad reach variations</div>
+          </div>
+        `;
+        addActivity(`Prepared a 13-output Content Factory blueprint for ${topic}.`);
+        showToast("13-output planning blueprint prepared. No videos were generated.");
+      });
+
+      /* -----------------------------
+         10. Social Connect Buttons
+      ------------------------------ */
+      document.querySelectorAll("[data-connect]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.connect;
+          showToast(`${p} OAuth will be enabled in Phase 3 (Cloudflare Worker backend).`);
+        });
+      });
+
+      /* -----------------------------
+         11. Publishing Calendar Grid
+      ------------------------------ */
+      function renderCalendar() {
+        const grid = document.getElementById("calendarGrid");
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        let html = days.map(d => `<div class="cal-head">${d}</div>`).join("");
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        document.getElementById("calendarMonthLabel").textContent = now.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+        for (let i = 0; i < firstDay; i++) {
+          html += `<div class="cal-day empty"></div>`;
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const evt = state.calendarEvents[day] ? `<span class="cal-dot">${escapeHtml(state.calendarEvents[day])}</span>` : "";
+          html += `<div class="cal-day" data-day="${day}"><strong>${day}</strong>${evt}</div>`;
+        }
+        grid.innerHTML = html;
+
+        grid.querySelectorAll(".cal-day[data-day]").forEach(cell => {
+          cell.addEventListener("click", () => {
+            const d = cell.dataset.day;
+            const current = state.calendarEvents[d];
+            if (current) {
+              delete state.calendarEvents[d];
+              saveState();
+              showToast(`Cleared local slot on ${now.toLocaleDateString(undefined, { month: "short" })} ${d}, ${year}.`);
+            } else {
+              state.calendarEvents[d] = "Draft Slot";
+              saveState();
+              showToast(`Added local Draft Slot on ${now.toLocaleDateString(undefined, { month: "short" })} ${d}, ${year}.`);
+            }
+            renderCalendar();
+          });
+        });
+      }
+
+      /* Init */
+      document.getElementById("kpiDrafts").textContent = state.drafts.length;
+      renderCharacters();
+      renderVoices();
+      renderCalendar();
+
+      // Reference media stays in memory only; no upload or browser-storage copy.
+      const charRefInput = document.getElementById("charRef");
+      const charPreview = document.createElement("div");
+      charPreview.className = "info-notice";
+      charPreview.style.marginTop = "10px";
+      charPreview.hidden = true;
+      charRefInput.parentElement.appendChild(charPreview);
+      let charPreviewUrl = null;
+      charRefInput.addEventListener("change", () => {
+        if (charPreviewUrl) URL.revokeObjectURL(charPreviewUrl);
+        const file = charRefInput.files && charRefInput.files[0];
+        if (!file) { charPreview.hidden = true; return; }
+        if (!file.type.startsWith("image/") || file.size > 8 * 1024 * 1024) {
+          charRefInput.value = "";
+          charPreview.textContent = "Choose an image file no larger than 8 MB.";
+          charPreview.hidden = false;
+          return;
+        }
+        charPreviewUrl = URL.createObjectURL(file);
+        charPreview.replaceChildren();
+        const previewImage = document.createElement("img");
+        previewImage.src = charPreviewUrl;
+        previewImage.alt = "Temporary character reference preview";
+        previewImage.style.cssText = "width:76px;height:76px;object-fit:cover;border-radius:10px;flex-shrink:0;";
+        const previewText = document.createElement("span");
+        previewText.textContent = `Selected reference: ${file.name} (${Math.round(file.size / 1024)} KB). Preview only; it is not uploaded or saved.`;
+        charPreview.append(previewImage, previewText);
+        charPreview.hidden = false;
+      });
+      document.getElementById("voiceSample").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (file) showToast(`Selected ${file.name}. Audio/video samples are not uploaded or stored in this version.`);
+      });
+    })();
+  </script>
+</body>
+</html>
