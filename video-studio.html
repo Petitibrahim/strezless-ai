@@ -1936,9 +1936,23 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
       "use strict";
+
+      /* -----------------------------
+         SUPABASE CONFIGURATION
+         Use the existing STREZLESS Supabase project.
+         The publishable/anon key is public; NEVER put the service-role key here.
+      ------------------------------ */
+      const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "PASTE_EXISTING_STREZLESS_PUBLISHABLE_KEY_HERE";
+      // Supabase client initialization will be enabled when the real public key is inserted.
+      const supabaseClient = (
+        window.supabase &&
+        SUPABASE_PUBLISHABLE_KEY !== "PASTE_EXISTING_STREZLESS_PUBLISHABLE_KEY_HERE"
+      ) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 
       /* -----------------------------
          1. Particle Background Engine
