@@ -1597,30 +1597,119 @@
           <div class="grid grid-cols-2">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Audience Activity Window (Illustrative Slot)</div>
-                <span class="badge badge-muted">Placeholder Data</span>
+                <div class="card-title">Audience Activity Window</div>
+                <span class="badge badge-warn">Live data pending</span>
               </div>
-              <div class="bar-chart">
-                <div class="bar-col"><div class="bar-fill" style="height:28%;"></div><span class="bar-label">06h</span></div>
-                <div class="bar-col"><div class="bar-fill" style="height:45%;"></div><span class="bar-label">09h</span></div>
-                <div class="bar-col"><div class="bar-fill" style="height:60%;"></div><span class="bar-label">12h</span></div>
-                <div class="bar-col"><div class="bar-fill" style="height:52%;"></div><span class="bar-label">15h</span></div>
-                <div class="bar-col"><div class="bar-fill" style="height:88%;"></div><span class="bar-label">18h</span></div>
-                <div class="bar-col"><div class="bar-fill" style="height:95%;"></div><span class="bar-label">20h</span></div>
-                <div class="bar-col"><div class="bar-fill" style="height:42%;"></div><span class="bar-label">23h</span></div>
+              <div class="preview-box" style="min-height:150px;">
+                <strong>Waiting for connected audience analytics</strong>
+                <p style="font-size:12px;color:var(--text-muted);">The activity chart will show the days and hours when your real viewers are most active. No sample figures are presented as real audience data.</p>
               </div>
             </div>
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Planned Intelligence Signals</div>
+                <div class="card-title">Intelligence Signals</div>
+                <span class="badge badge-info">Planned data inputs</span>
               </div>
               <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-muted);">
-                <li>• Best publishing days &amp; time zones</li>
-                <li>• Geographic audience distribution</li>
-                <li>• Average view duration &amp; drop-off seconds</li>
-                <li>• Hook-to-retention correlation by format</li>
+                <li>• Best publishing days and hours for each platform</li>
+                <li>• Viewer countries, regions and time zones</li>
+                <li>• Watch time, retention and engagement quality</li>
+                <li>• Hook-to-retention performance by content format</li>
+                <li>• Local-time recommendations for each target audience</li>
               </ul>
             </div>
+          </div>
+
+          <div class="grid grid-cols-2" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Best Posting Times by Platform</div>
+                  <div class="card-subtitle">Recommendations will be calculated from each connected account's own audience activity.</div>
+                </div>
+                <span class="badge badge-warn">Awaiting analytics</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Platform</th><th>Best day</th><th>Peak time</th><th>Audience time zone</th><th>Confidence</th></tr></thead>
+                  <tbody id="postingTimeRows"><tr><td colspan="5" style="color:var(--text-muted);">Connect a social account and sync its insights to generate verified posting-time recommendations.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Valuable Views Zones</div>
+                  <div class="card-subtitle">Identify where viewers contribute meaningful watch time and engagement, not only high view counts.</div>
+                </div>
+                <span class="badge badge-warn">Awaiting analytics</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Country / region</th><th>Audience share</th><th>Watch time</th><th>Engagement</th><th>Data status</th></tr></thead>
+                  <tbody id="valuableViewsZoneRows"><tr><td colspan="5" style="color:var(--text-muted);">Geographic audience data will appear after supported platform insights are connected. No countries or audience percentages are assumed.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Posting Time &amp; Audience Zone Planner</div>
+                <div class="card-subtitle">Create a manual planning draft while live platform recommendations are being connected.</div>
+              </div>
+              <span class="badge badge-muted">Local planning draft</span>
+            </div>
+            <form id="postingPlanForm" class="form-grid cols-2">
+              <div class="form-group">
+                <label for="postingPlatform">Social platform</label>
+                <select id="postingPlatform" required>
+                  <option value="YouTube">YouTube</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Instagram Reels">Instagram Reels</option>
+                  <option value="Facebook Reels">Facebook Reels</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="audienceZone">Target audience time zone</label>
+                <select id="audienceZone" required>
+                  <option value="Africa/Douala">Cameroon / West-Central Africa (Africa/Douala)</option>
+                  <option value="Africa/Lagos">Nigeria (Africa/Lagos)</option>
+                  <option value="Africa/Accra">Ghana (Africa/Accra)</option>
+                  <option value="Europe/London">United Kingdom (Europe/London)</option>
+                  <option value="Europe/Paris">Central Europe (Europe/Paris)</option>
+                  <option value="America/New_York">US Eastern (America/New_York)</option>
+                  <option value="America/Los_Angeles">US Pacific (America/Los_Angeles)</option>
+                  <option value="Asia/Dubai">Gulf region (Asia/Dubai)</option>
+                  <option value="Asia/Kolkata">India (Asia/Kolkata)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="postingDate">Planned posting date</label>
+                <input type="date" id="postingDate" required />
+              </div>
+              <div class="form-group">
+                <label for="postingTime">Planned posting time (target audience local time)</label>
+                <input type="time" id="postingTime" required value="18:00" />
+              </div>
+              <div class="form-group">
+                <label for="postingFormat">Content format</label>
+                <select id="postingFormat" required>
+                  <option value="Short video / Reel">Short video / Reel</option>
+                  <option value="Long-form video">Long-form video</option>
+                  <option value="Live stream">Live stream</option>
+                  <option value="Carousel / image post">Carousel / image post</option>
+                </select>
+              </div>
+              <div class="form-group" style="justify-content:end;">
+                <button type="submit" class="btn btn-primary">Save Posting Plan</button>
+              </div>
+            </form>
+            <div id="postingPlans" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+              <p style="font-size:12px;color:var(--text-muted);">No manual posting plans saved yet.</p>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Important: saved plans are local drafts only. They do not publish content or prove that the selected time is optimal. Verified recommendations require platform analytics and audience time-zone data.</p>
           </div>
         </section>
 
@@ -1855,7 +1944,8 @@
           5: "YT Short Draft",
           12: "TikTok Slot",
           19: "IG Reel Slot"
-        }
+        },
+        postingPlans: []
       };
       function loadSavedState() {
         try {
@@ -1865,6 +1955,7 @@
           if (Array.isArray(saved.characters)) state.characters = saved.characters.slice(0, 100);
           if (Array.isArray(saved.voices)) state.voices = saved.voices.slice(0, 100);
           if (saved.calendarEvents && typeof saved.calendarEvents === "object") state.calendarEvents = saved.calendarEvents;
+          if (Array.isArray(saved.postingPlans)) state.postingPlans = saved.postingPlans.slice(0, 100);
         } catch (err) {
           console.warn("STREZLESS local workspace data could not be loaded.", err);
         }
@@ -1875,7 +1966,8 @@
             drafts: state.drafts,
             characters: state.characters,
             voices: state.voices,
-            calendarEvents: state.calendarEvents
+            calendarEvents: state.calendarEvents,
+            postingPlans: state.postingPlans
           }));
         } catch (err) {
           showToast("Browser storage is unavailable or full. Your latest changes may not persist.");
@@ -2182,7 +2274,68 @@
       });
 
       /* -----------------------------
-         11. Publishing Calendar Grid
+         11. Posting Time & Audience Zone Planner
+      ------------------------------ */
+      function renderPostingPlans() {
+        const container = document.getElementById("postingPlans");
+        if (!container) return;
+        if (!state.postingPlans.length) {
+          container.innerHTML = '<p style="font-size:12px;color:var(--text-muted);">No manual posting plans saved yet.</p>';
+          return;
+        }
+        container.innerHTML = state.postingPlans.map((plan, index) => `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:10px;background:rgba(7,17,31,.42);">
+            <div style="min-width:0;">
+              <strong>${escapeHtml(plan.platform)} · ${escapeHtml(plan.format)}</strong>
+              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(plan.date)} at ${escapeHtml(plan.time)} · ${escapeHtml(plan.zone)}</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-remove-posting-plan="${index}" aria-label="Remove posting plan ${index + 1}">Remove</button>
+          </div>
+        `).join("");
+        container.querySelectorAll("[data-remove-posting-plan]").forEach(button => {
+          button.addEventListener("click", () => {
+            const index = Number(button.dataset.removePostingPlan);
+            if (!Number.isInteger(index) || index < 0 || index >= state.postingPlans.length) return;
+            state.postingPlans.splice(index, 1);
+            saveState();
+            renderPostingPlans();
+            showToast("Posting plan removed.");
+          });
+        });
+      }
+
+      const postingDateInput = document.getElementById("postingDate");
+      if (postingDateInput) {
+        const localToday = new Date();
+        const localDate = `${localToday.getFullYear()}-${String(localToday.getMonth() + 1).padStart(2, "0")}-${String(localToday.getDate()).padStart(2, "0")}`;
+        postingDateInput.min = localDate;
+        postingDateInput.value = localDate;
+      }
+
+      document.getElementById("postingPlanForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const plan = {
+          platform: document.getElementById("postingPlatform").value,
+          zone: document.getElementById("audienceZone").value,
+          date: document.getElementById("postingDate").value,
+          time: document.getElementById("postingTime").value,
+          format: document.getElementById("postingFormat").value
+        };
+        if (!plan.date || !plan.time) {
+          showToast("Choose a posting date and time first.");
+          return;
+        }
+        state.postingPlans.unshift(plan);
+        state.postingPlans = state.postingPlans.slice(0, 100);
+        saveState();
+        renderPostingPlans();
+        addActivity(`Saved a ${plan.platform} posting plan for ${plan.date} at ${plan.time} (${plan.zone}).`);
+        showToast("Posting plan saved locally. It has not been published.");
+      });
+      renderPostingPlans();
+
+      /* -----------------------------
+         12. Publishing Calendar Grid
       ------------------------------ */
       function renderCalendar() {
         const grid = document.getElementById("calendarGrid");
