@@ -82,6 +82,19 @@
       left: 10%;
     }
 
+    /* Authentication gate */
+    .auth-gate[hidden] { display: none !important; }
+    .auth-gate { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(3, 9, 18, .94); backdrop-filter: blur(16px); }
+    .auth-card { width: min(100%, 440px); padding: 26px; border: 1px solid var(--border); border-radius: 18px; background: #101e30; box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+    .auth-card h2 { margin-bottom: 8px; font-size: 23px; }
+    .auth-card p { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; }
+    .auth-card label { display:block; margin: 12px 0 6px; color:var(--text-muted); font-size:12px; }
+    .auth-card input { width:100%; padding:12px; border:1px solid var(--border); border-radius:9px; background:#07111f; color:var(--text-main); }
+    .auth-card button { width:100%; margin-top:14px; }
+    .auth-message { min-height:20px; margin-top:12px; color:var(--warning); font-size:12px; overflow-wrap:anywhere; }
+    .auth-account { color:var(--accent); font-size:11px; margin-right:8px; }
+    .app-shell[ inert] { pointer-events:none; user-select:none; }
+
     /* App Layout */
     .app-shell {
       position: relative;
@@ -933,7 +946,23 @@
   <div class="ambient-glow one" aria-hidden="true"></div>
   <div class="ambient-glow two" aria-hidden="true"></div>
 
-  <div class="app-shell">
+  <section class="auth-gate" id="authGate" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="brand-mark" style="margin-bottom:16px;">S</div>
+      <h2 id="authTitle">STREZLESS Video Studio</h2>
+      <p id="authDescription">Sign in with your STREZLESS account. Access is granted only after the server verifies an active founder entitlement.</p>
+      <form id="studioLoginForm">
+        <label for="studioEmail">Email address</label>
+        <input id="studioEmail" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com" />
+        <label for="studioPassword">Password</label>
+        <input id="studioPassword" type="password" autocomplete="current-password" required minlength="6" />
+        <button class="btn btn-primary" id="studioLoginButton" type="submit">Sign in securely</button>
+      </form>
+      <div class="auth-message" id="authMessage" role="status" aria-live="polite">Authentication required.</div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="studioAppShell" inert>
     <!-- Mobile Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -1005,7 +1034,7 @@
       <div class="sidebar-footer">
         <div class="mode-pill">
           <span class="status-dot"></span>
-          <span>Phase 2: Backend Foundation<br><small style="opacity:0.75;">Frontend integration still pending</small></span>
+          <span>Phase 2: Backend Foundation<br><small style="opacity:0.75;">Sign-in verification connected</small></span>
         </div>
       </div>
     </aside>
@@ -1018,6 +1047,8 @@
           <div class="topbar-title" id="topbarTitle">Overview</div>
         </div>
         <div class="topbar-right">
+          <span class="auth-account" id="authAccountLabel">Not signed in</span>
+          <button class="btn btn-outline btn-sm" id="studioSignOutButton" type="button" hidden>Sign out</button>
           <span class="api-chip">● Backend Foundation: Deployed</span>
           <button class="btn btn-primary btn-sm" data-goto="create-video">+ New Video Brief</button>
           <button class="avatar-btn" data-goto="settings" title="Workspace Settings">ST</button>
@@ -1040,7 +1071,7 @@
 
           <div class="dev-notice">
             <span>⚠️</span>
-            <div><strong>Backend Foundation — Integration In Progress:</strong> The Cloudflare Pages API foundation is deployed, including an authenticated profile/entitlement endpoint, and the Supabase Video Studio database tables have been created with row-level security. However, this page's sign-in flow and workspace data operations are not yet connected to those services, so this is not a complete authenticated owner dashboard. AI video generation, voice processing, R2 media storage, FFmpeg processing, and official social publishing integrations are not connected yet. Workspace drafts and planning data on this page remain browser-local. Do not use this public page for confidential information or production customer workflows until end-to-end authentication, authorization, storage, and payment/security testing are complete.</div>
+            <div><strong>Backend Foundation — Integration In Progress:</strong> The Cloudflare Pages API foundation is deployed, including an authenticated profile/entitlement endpoint, and the Supabase Video Studio database tables have been created with row-level security. The page now uses Supabase Auth and the Cloudflare endpoint to verify active founder access before unlocking the workspace. Workspace data operations are still browser-local and are not yet synced to Supabase. AI video generation, voice processing, R2 media storage, FFmpeg processing, and official social publishing integrations are not connected yet. Workspace drafts and planning data on this page remain browser-local. Do not use this public page for confidential information or production customer workflows until end-to-end authentication, authorization, storage, and payment/security testing are complete.</div>
           </div>
 
           <div class="grid grid-cols-4" style="margin-bottom: 18px;">
@@ -1942,17 +1973,117 @@
       "use strict";
 
       /* -----------------------------
-         SUPABASE CONFIGURATION
-         Use the existing STREZLESS Supabase project.
-         The publishable/anon key is public; NEVER put the service-role key here.
+         SUPABASE AUTH + FOUNDER VERIFICATION
+         Publishable key is safe for browser use. Never place service-role keys here.
       ------------------------------ */
       const SUPABASE_URL = "https://irmeakzndaszehoowecf.supabase.co";
       const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
-      // Supabase client initialization will be enabled when the real public key is inserted.
-      const supabaseClient = (
-        window.supabase &&
-        SUPABASE_PUBLISHABLE_KEY !== "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ"
-      ) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+      const supabaseClient = (window.supabase && window.supabase.createClient)
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
+      const authGate = document.getElementById("authGate");
+      const appShell = document.getElementById("studioAppShell");
+      const authMessage = document.getElementById("authMessage");
+      const loginForm = document.getElementById("studioLoginForm");
+      const loginButton = document.getElementById("studioLoginButton");
+      const signOutButton = document.getElementById("studioSignOutButton");
+      const authAccountLabel = document.getElementById("authAccountLabel");
+      let founderAccessGranted = false;
+      let authCheckInProgress = false;
+
+      function setAuthMessage(message) {
+        if (authMessage) authMessage.textContent = String(message || "");
+      }
+      function lockStudio(message) {
+        founderAccessGranted = false;
+        appShell.setAttribute("inert", "");
+        authGate.hidden = false;
+        signOutButton.hidden = true;
+        authAccountLabel.textContent = "Not verified";
+        setAuthMessage(message || "Sign in with an active founder account to continue.");
+      }
+      function unlockStudio(email) {
+        founderAccessGranted = true;
+        appShell.removeAttribute("inert");
+        authGate.hidden = true;
+        signOutButton.hidden = false;
+        authAccountLabel.textContent = email || "Founder verified";
+      }
+      async function verifyFounderSession(session) {
+        if (!session || !session.access_token) {
+          lockStudio("Please sign in to continue.");
+          return false;
+        }
+        authCheckInProgress = true;
+        lockStudio("Checking your account permissions securely…");
+        try {
+          const response = await fetch("/api/video-studio/me", {
+            method: "GET",
+            headers: { "Authorization": "Bearer " + session.access_token, "Accept": "application/json" },
+            cache: "no-store"
+          });
+          let result = {};
+          try { result = await response.json(); } catch (_) {}
+          const isFounder = result.is_founder === true || (result.entitlement && result.entitlement.account_role === "founder");
+          const isActive = result.is_active === true || (result.entitlement && result.entitlement.is_active === true);
+          if (!response.ok || result.success === false || !isFounder || !isActive) {
+            lockStudio(result.error || "This account does not have active founder access to Video Studio.");
+            return false;
+          }
+          unlockStudio(session.user && session.user.email ? session.user.email : "Founder verified");
+          setAuthMessage("");
+          return true;
+        } catch (error) {
+          lockStudio("Could not verify access with the server. Check your connection and try again.");
+          return false;
+        } finally {
+          authCheckInProgress = false;
+        }
+      }
+
+      if (!supabaseClient) {
+        lockStudio("Supabase could not load. Refresh the page and check your internet connection.");
+        loginButton.disabled = true;
+      } else {
+        loginForm.addEventListener("submit", async event => {
+          event.preventDefault();
+          if (authCheckInProgress) return;
+          loginButton.disabled = true;
+          loginButton.textContent = "Signing in…";
+          setAuthMessage("Authenticating with Supabase…");
+          try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+              email: document.getElementById("studioEmail").value.trim(),
+              password: document.getElementById("studioPassword").value
+            });
+            if (error) throw error;
+            const verified = await verifyFounderSession(data.session);
+            if (!verified) await supabaseClient.auth.signOut();
+          } catch (error) {
+            lockStudio(error && error.message ? error.message : "Sign-in failed. Please try again.");
+          } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "Sign in securely";
+          }
+        });
+        signOutButton.addEventListener("click", async () => {
+          lockStudio("Signing out…");
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) setAuthMessage("Sign-out error: " + error.message);
+          else setAuthMessage("You have signed out.");
+        });
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_OUT") lockStudio("You have signed out. Sign in to continue.");
+          else if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED")) {
+            setTimeout(() => verifyFounderSession(session), 0);
+          }
+        });
+        supabaseClient.auth.getSession().then(({ data, error }) => {
+          if (error) lockStudio("Could not restore your session. Please sign in again.");
+          else if (data.session) verifyFounderSession(data.session);
+          else lockStudio("Sign in with your STREZLESS founder account to continue.");
+        });
+      }
 
       /* -----------------------------
          1. Particle Background Engine
