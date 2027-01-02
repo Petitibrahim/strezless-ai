@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STREZLESS — fal.ai Connection Test</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #07111f;
+      color: #edf5ff;
+      font: 16px system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    main {
+      width: min(100%, 520px);
+      background: #101e30;
+      border: 1px solid rgba(56,217,194,.25);
+      border-radius: 18px;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 22px; }
+    p { color: #9aacc2; line-height: 1.55; }
+    button {
+      background: #38d9c2;
+      color: #07111f;
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    button:disabled { opacity: .55; }
+    #result {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #07111f;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 16px;
+      min-height: 55px;
+    }
+    .note { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>STREZLESS fal.ai Connection Test</h1>
+
+    <p>
+      This checks your existing STREZLESS login and
+      the server-side fal.ai connection. It does not
+      generate a video or submit a paid job.
+    </p>
+
+    <button id="checkButton" type="button">
+      Check fal.ai connection
+    </button>
+
+    <div id="result" role="status" aria-live="polite">
+      Ready. Tap the button to begin.
+    </div>
+
+    <p class="note">
+      Your fal.ai secret remains on Cloudflare.
+      This page never requests or displays it.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SUPABASE_URL =
+        "https://irmeakzndaszehoowecf.supabase.co";
+
+      const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_0Vph1Q6tV9rnfTEnkG3BTA_q0duWkgZ";
+
+      const resultBox = document.getElementById("result");
+      const button = document.getElementById("checkButton");
+
+      button.addEventListener("click", async function () {
+        button.disabled = true;
+        resultBox.textContent = "Checking your saved login…";
+
+        try {
+          if (!window.supabase || !window.supabase.createClient) {
+            throw new Error(
+              "Supabase library did not load. Refresh and try again."
+            );
+          }
+
+          const client = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+          );
+
+          const sessionResult = await client.auth.getSession();
+
+          if (sessionResult.error) {
+            throw sessionResult.error;
+          }
+
+          const session =
+            sessionResult.data && sessionResult.data.session;
+
+          if (!session || !session.access_token) {
+            throw new Error(
+              "No active login found. Open Video Studio, sign in, then return here."
+            );
+          }
+
+          resultBox.textContent =
+            "Checking Founder access and fal.ai…";
+
+          const response = await fetch(
+            "/api/video-studio/fal-check",
+            {
+              method: "GET",
+              headers: {
+                "Authorization": "Bearer " + session.access_token,
+                "Accept": "application/json"
+              },
+              cache: "no-store"
+            }
+          );
+
+          let data = {};
+
+          try {
+            data = await response.json();
+          } catch (_) {}
+
+          if (!response.ok || data.success !== true) {
+            throw new Error(
+              data.error ||
+              ("Connection check failed (HTTP " + response.status + ").")
+            );
+          }
+
+          resultBox.textContent =
+            "SUCCESS\n\n" +
+            "Supabase login: verified\n" +
+            "Founder Premium: verified\n" +
+            "fal.ai: connected\n" +
+            "Generation submitted: no\n\n" +
+            (data.message || "Connection check completed.");
+
+        } catch (error) {
+          resultBox.textContent =
+            "CHECK NOT COMPLETED\n\n" +
+            (
+              error && error.message
+                ? error.message
+                : "Unexpected error. Please try again."
+            );
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
