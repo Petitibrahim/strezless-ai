@@ -1048,6 +1048,7 @@
         </div>
         <div class="topbar-right">
           <span class="auth-account" id="authAccountLabel">Not signed in</span>
+          <span class="auth-account" id="cloudSyncLabel" aria-live="polite">Cloud sync: waiting</span>
           <button class="btn btn-outline btn-sm" id="studioSignOutButton" type="button" hidden>Sign out</button>
           <span class="api-chip">● Backend Foundation: Deployed</span>
           <button class="btn btn-primary btn-sm" data-goto="create-video">+ New Video Brief</button>
@@ -1071,14 +1072,14 @@
 
           <div class="dev-notice">
             <span>⚠️</span>
-            <div><strong>Backend Foundation — Integration In Progress:</strong> The Cloudflare Pages API foundation is deployed, including an authenticated profile/entitlement endpoint, and the Supabase Video Studio database tables have been created with row-level security. The page now uses Supabase Auth and the Cloudflare endpoint to verify active founder access before unlocking the workspace. Workspace data operations are still browser-local and are not yet synced to Supabase. AI video generation, voice processing, R2 media storage, FFmpeg processing, and official social publishing integrations are not connected yet. Workspace drafts and planning data on this page remain browser-local. Do not use this public page for confidential information or production customer workflows until end-to-end authentication, authorization, storage, and payment/security testing are complete.</div>
+            <div><strong>Backend Foundation — Integration In Progress:</strong> Supabase Auth and the Cloudflare founder-entitlement endpoint are connected. Video brief drafts are being synchronized to the owner’s Supabase workspace and project records, with Row Level Security enabled. Character and voice profiles, calendar slots, and posting plans still use this browser’s local storage. Asset uploads and social-account OAuth records are not yet connected to their database workflows. AI video generation, voice processing, R2 media storage, FFmpeg processing, and official social publishing are not connected yet. Do not use this page for confidential customer workflows until cloud synchronization, storage, authorization, and end-to-end security testing are complete.</div>
           </div>
 
           <div class="grid grid-cols-4" style="margin-bottom: 18px;">
             <div class="kpi-card">
               <div class="kpi-label">Saved Draft Briefs</div>
               <div class="kpi-value" id="kpiDrafts">0</div>
-              <div class="kpi-meta">Saved on this browser</div>
+              <div class="kpi-meta">Supabase cloud + local copy</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">Character Profiles</div>
@@ -1157,7 +1158,7 @@
                     <tr>
                       <td>Auth &amp; Database</td>
                       <td>Supabase Auth + Video Studio PostgreSQL tables (RLS)</td>
-                      <td><span class="badge badge-warn">DB/RLS Deployed; UI Auth Pending</span></td>
+                      <td><span class="badge badge-accent">Founder Auth + Draft Sync In Progress</span></td>
                     </tr>
                     <tr>
                       <td>Storage &amp; Media</td>
@@ -1316,7 +1317,7 @@
                 <p style="font-size:12.5px; color:var(--text-muted); max-width:34ch;">Complete the specification and click <em>Prepare Video Job Payload</em>. No video will be falsely marked as generated until a server-side AI API is connected.</p>
               </div>
               <div style="margin-top:14px;">
-                <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:8px;">Saved Local Drafts</div>
+                <div style="font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:8px;">Saved Video Briefs</div>
                 <div id="savedDraftsList" style="font-size:12.5px; color:var(--text-muted);">No drafts saved in this session.</div>
               </div>
             </div>
@@ -1875,7 +1876,7 @@
           <div class="card">
             <div class="card-header">
               <div class="card-title">January 2027 — Schedule Grid</div>
-              <span class="badge badge-muted">Local Browser State</span>
+              <span class="badge badge-muted">Calendar slots: browser-local</span>
             </div>
             <div class="card-subtitle" id="calendarMonthLabel" style="margin-bottom:10px;"></div>
               <div class="calendar-grid" id="calendarGrid"></div>
@@ -1990,12 +1991,22 @@
       const authAccountLabel = document.getElementById("authAccountLabel");
       let founderAccessGranted = false;
       let authCheckInProgress = false;
+      let activeFounderSession = null;
+      let cloudWorkspaceId = null;
+      let cloudSyncReady = false;
+      let cloudSyncPromise = Promise.resolve();
+      const cloudSyncLabel = document.getElementById("cloudSyncLabel");
+      function setCloudSyncStatus(message) { if (cloudSyncLabel) cloudSyncLabel.textContent = "Cloud sync: " + message; }
 
       function setAuthMessage(message) {
         if (authMessage) authMessage.textContent = String(message || "");
       }
       function lockStudio(message) {
         founderAccessGranted = false;
+        activeFounderSession = null;
+        cloudSyncReady = false;
+        cloudWorkspaceId = null;
+        setCloudSyncStatus("signed out");
         appShell.setAttribute("inert", "");
         authGate.hidden = false;
         signOutButton.hidden = true;
@@ -2031,7 +2042,15 @@
             return false;
           }
           unlockStudio(session.user && session.user.email ? session.user.email : "Founder verified");
+          activeFounderSession = session;
           setAuthMessage("");
+          setCloudSyncStatus("starting…");
+          initializeCloudWorkspace(session).catch(error => {
+            console.error("Video Studio cloud synchronization could not start.", error);
+            setCloudSyncStatus("needs attention");
+            addActivity("Cloud sync could not start. Local workspace data remains available; check the connection and reload.");
+            showToast("Cloud sync could not start. Your local data has not been deleted.");
+          });
           return true;
         } catch (error) {
           lockStudio("Could not verify access with the server. Check your connection and try again.");
@@ -2185,6 +2204,29 @@
         }
       }
       function saveState() {
+        persistLocalStateOnly();
+        queueCloudDraftSync();
+      }
+      loadSavedState();
+
+      /* -----------------------------
+         2A. Supabase Workspace + Project Draft Synchronization
+         RLS remains the database authorization boundary. No service-role key is used here.
+      ------------------------------ */
+      const PROJECT_DESCRIPTION_PREFIX = "STREZLESS_VIDEO_DRAFT:";
+      function makeLocalId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+          const bytes = new Uint8Array(16);
+          window.crypto.getRandomValues(bytes);
+          bytes[6] = (bytes[6] & 0x0f) | 0x40;
+          bytes[8] = (bytes[8] & 0x3f) | 0x80;
+          const hex = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+          return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+        }
+        throw new Error("Secure UUID generation is unavailable in this browser.");
+      }
+      function persistLocalStateOnly() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             drafts: state.drafts,
@@ -2194,10 +2236,125 @@
             postingPlans: state.postingPlans
           }));
         } catch (err) {
-          showToast("Browser storage is unavailable or full. Your latest changes may not persist.");
+          console.warn("STREZLESS local workspace data could not be saved.", err);
+          showToast("Browser storage is unavailable or full. Your latest changes may not persist locally.");
         }
       }
-      loadSavedState();
+      function decodeCloudProject(project) {
+        const description = String(project.description || "");
+        if (!description.startsWith(PROJECT_DESCRIPTION_PREFIX)) return null;
+        try {
+          const payload = JSON.parse(description.slice(PROJECT_DESCRIPTION_PREFIX.length));
+          if (!payload || payload._strezless_type !== "video_draft") return null;
+          return { ...payload, cloudProjectId: project.id, createdAt: project.created_at || payload.createdAt };
+        } catch (_) { return null; }
+      }
+      async function ensureCloudWorkspace(session) {
+        const userId = session && session.user && session.user.id;
+        if (!userId) throw new Error("Authenticated user ID is missing.");
+        const { data: existing, error: readError } = await supabaseClient
+          .from("video_studio_workspaces")
+          .select("id,workspace_name,created_at")
+          .eq("user_id", userId)
+          .order("created_at", { ascending: true })
+          .limit(1);
+        if (readError) throw readError;
+        if (existing && existing.length) return existing[0].id;
+        const { data: created, error: createError } = await supabaseClient
+          .from("video_studio_workspaces")
+          .insert({ user_id: userId, workspace_name: "STREZLESS AI Video Studio" })
+          .select("id")
+          .single();
+        if (createError) throw createError;
+        return created.id;
+      }
+      async function syncDraftsToCloud() {
+        if (!cloudSyncReady || !cloudWorkspaceId || !activeFounderSession) return;
+        const userId = activeFounderSession.user.id;
+        const rows = state.drafts.slice(0, 100).map(draft => {
+          if (!draft.cloudProjectId) draft.cloudProjectId = makeLocalId();
+          const payload = { ...draft, _strezless_type: "video_draft" };
+          return {
+            id: draft.cloudProjectId,
+            workspace_id: cloudWorkspaceId,
+            user_id: userId,
+            title: String(draft.prompt || "Untitled Video Brief").trim().slice(0, 120) || "Untitled Video Brief",
+            description: PROJECT_DESCRIPTION_PREFIX + JSON.stringify(payload),
+            status: "draft",
+            video_url: null,
+            duration_seconds: Number.isFinite(Number(draft.durationSeconds)) ? Math.max(0, Math.floor(Number(draft.durationSeconds))) : null
+          };
+        });
+        if (!rows.length) return;
+        const { error } = await supabaseClient.from("video_studio_projects").upsert(rows, { onConflict: "id" });
+        if (error) throw error;
+        persistLocalStateOnly();
+      }
+      function queueCloudDraftSync() {
+        if (!cloudSyncReady) return;
+        setCloudSyncStatus("saving…");
+        cloudSyncPromise = cloudSyncPromise
+          .then(() => syncDraftsToCloud())
+          .then(() => setCloudSyncStatus("synced"))
+          .catch(error => {
+            console.error("Video Studio project sync failed.", error);
+            setCloudSyncStatus("sync error");
+            showToast("Cloud save failed. Your local copy is still available.");
+          });
+      }
+      async function initializeCloudWorkspace(session) {
+        if (!supabaseClient || !session || !session.user) return;
+        cloudSyncReady = false;
+        setCloudSyncStatus("connecting…");
+        cloudWorkspaceId = await ensureCloudWorkspace(session);
+        // Give pre-existing browser drafts stable UUIDs and migrate them before loading cloud rows.
+        state.drafts.forEach(draft => { if (!draft.cloudProjectId) draft.cloudProjectId = makeLocalId(); });
+        if (state.drafts.length) {
+          const userId = session.user.id;
+          const rows = state.drafts.slice(0, 100).map(draft => ({
+            id: draft.cloudProjectId,
+            workspace_id: cloudWorkspaceId,
+            user_id: userId,
+            title: String(draft.prompt || "Untitled Video Brief").trim().slice(0, 120) || "Untitled Video Brief",
+            description: PROJECT_DESCRIPTION_PREFIX + JSON.stringify({ ...draft, _strezless_type: "video_draft" }),
+            status: "draft",
+            video_url: null,
+            duration_seconds: Number.isFinite(Number(draft.durationSeconds)) ? Math.max(0, Math.floor(Number(draft.durationSeconds))) : null
+          }));
+          const { error: migrationError } = await supabaseClient.from("video_studio_projects").upsert(rows, { onConflict: "id" });
+          if (migrationError) throw migrationError;
+        }
+        const { data: cloudProjects, error: projectsError } = await supabaseClient
+          .from("video_studio_projects")
+          .select("id,title,description,status,created_at,updated_at")
+          .eq("workspace_id", cloudWorkspaceId)
+          .eq("user_id", session.user.id)
+          .order("created_at", { ascending: false })
+          .limit(100);
+        if (projectsError) throw projectsError;
+        const cloudDrafts = (cloudProjects || []).map(decodeCloudProject).filter(Boolean);
+        state.drafts = cloudDrafts;
+        cloudSyncReady = true;
+        persistLocalStateOnly();
+        document.getElementById("kpiDrafts").textContent = state.drafts.length;
+        const list = document.getElementById("savedDraftsList");
+        if (list) list.innerHTML = state.drafts.slice(0, 4).map((draft, index) => `
+          <div style="padding:8px 0;border-bottom:1px solid var(--border-subtle);">
+            <strong>#${state.drafts.length - index}</strong> — ${escapeHtml(draft.style || "Video brief")} · ${escapeHtml(draft.aspectRatio || "—")} · ${escapeHtml(draft.platform || "—")} (${escapeHtml(draft.durationSeconds ?? "—")}s)
+          </div>`).join("") || "No cloud drafts saved yet.";
+        setCloudSyncStatus("connected · " + state.drafts.length + " drafts");
+        addActivity("Supabase workspace connected; video brief drafts loaded from cloud storage.");
+      }
+      async function saveCloudActivity(action) {
+        if (!cloudSyncReady || !cloudWorkspaceId || !activeFounderSession) return;
+        const { error } = await supabaseClient.from("video_studio_activity_logs").insert({
+          workspace_id: cloudWorkspaceId,
+          user_id: activeFounderSession.user.id,
+          action: String(action).slice(0, 500),
+          details: { source: "video_studio_frontend" }
+        });
+        if (error) console.warn("Cloud activity log was not saved.", error);
+      }
 
       /* -----------------------------
          3. UI Helpers
@@ -2226,6 +2383,7 @@
         stamp.textContent = `[${time}] `;
         li.append("• ", stamp, document.createTextNode(String(text)));
         log.prepend(li);
+        if (cloudSyncReady) saveCloudActivity(String(text));
       }
 
       /* -----------------------------
@@ -2378,7 +2536,7 @@
         `).join("");
 
         addActivity(`Prepared local video job brief for ${payload.platform} (${payload.aspectRatio}).`);
-        showToast("Video job payload prepared locally (backend API pending).");
+        showToast("Video brief prepared. Saving to your Supabase workspace…");
       });
 
       document.getElementById("resetVideoFormBtn").addEventListener("click", () => {
@@ -2554,7 +2712,7 @@
         saveState();
         renderPostingPlans();
         addActivity(`Saved a ${plan.platform} posting plan for ${plan.date} at ${plan.time} (${plan.zone}).`);
-        showToast("Posting plan saved locally. It has not been published.");
+        showToast("Posting plan saved on this browser. It has not been published.");
       });
       renderPostingPlans();
 
