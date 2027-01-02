@@ -1005,7 +1005,7 @@
       <div class="sidebar-footer">
         <div class="mode-pill">
           <span class="status-dot"></span>
-          <span>Phase 1: Frontend Foundation<br><small style="opacity:0.75;">APIs awaiting backend hookup</small></span>
+          <span>Phase 2: Backend Foundation<br><small style="opacity:0.75;">Frontend integration still pending</small></span>
         </div>
       </div>
     </aside>
@@ -1018,7 +1018,7 @@
           <div class="topbar-title" id="topbarTitle">Overview</div>
         </div>
         <div class="topbar-right">
-          <span class="api-chip">● Backend APIs: Not Connected</span>
+          <span class="api-chip">● Backend Foundation: Deployed</span>
           <button class="btn btn-primary btn-sm" data-goto="create-video">+ New Video Brief</button>
           <button class="avatar-btn" data-goto="settings" title="Workspace Settings">ST</button>
         </div>
@@ -1040,7 +1040,7 @@
 
           <div class="dev-notice">
             <span>⚠️</span>
-            <div><strong>Frontend Foundation Mode:</strong> This is a frontend prototype: there is no login, owner protection, backend, AI video generation, voice processing, or social publishing yet. External services (Cloudflare Workers, Supabase Auth/DB, R2 Storage, FFmpeg, video/voice providers, and official social APIs) are not connected. Non-sensitive workspace metadata is saved in this browser only; do not use this public prototype for confidential data or production customer accounts.</div>
+            <div><strong>Backend Foundation — Integration In Progress:</strong> The Cloudflare Pages API foundation is deployed, including an authenticated profile/entitlement endpoint, and the Supabase Video Studio database tables have been created with row-level security. However, this page's sign-in flow and workspace data operations are not yet connected to those services, so this is not a complete authenticated owner dashboard. AI video generation, voice processing, R2 media storage, FFmpeg processing, and official social publishing integrations are not connected yet. Workspace drafts and planning data on this page remain browser-local. Do not use this public page for confidential information or production customer workflows until end-to-end authentication, authorization, storage, and payment/security testing are complete.</div>
           </div>
 
           <div class="grid grid-cols-4" style="margin-bottom: 18px;">
@@ -1100,8 +1100,8 @@
           <div class="grid grid-cols-2">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Target Architecture Readiness</div>
-                <span class="badge badge-warn">Phase 1 of 4</span>
+                <div class="card-title">Architecture &amp; Integration Readiness</div>
+                <span class="badge badge-warn">Phase 2: Foundation</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -1120,23 +1120,33 @@
                     </tr>
                     <tr>
                       <td>Backend API</td>
-                      <td>Cloudflare Workers (Server-Side Secrets)</td>
-                      <td><span class="badge badge-muted">Planned</span></td>
+                      <td>Cloudflare Pages Function (server-side secrets)</td>
+                      <td><span class="badge badge-accent">Endpoint Deployed</span></td>
                     </tr>
                     <tr>
                       <td>Auth &amp; Database</td>
-                      <td>Supabase Auth + PostgreSQL (RLS)</td>
-                      <td><span class="badge badge-muted">Planned</span></td>
+                      <td>Supabase Auth + Video Studio PostgreSQL tables (RLS)</td>
+                      <td><span class="badge badge-warn">DB/RLS Deployed; UI Auth Pending</span></td>
                     </tr>
                     <tr>
                       <td>Storage &amp; Media</td>
-                      <td>Cloudflare R2 + FFmpeg Worker</td>
-                      <td><span class="badge badge-muted">Planned</span></td>
+                      <td>Cloudflare R2 + FFmpeg media processing</td>
+                      <td><span class="badge badge-muted">Not Connected</span></td>
                     </tr>
                     <tr>
                       <td>Video AI APIs</td>
                       <td>fal.ai / Kling / Google Veo</td>
-                      <td><span class="badge badge-warn">Unconnected</span></td>
+                      <td><span class="badge badge-warn">Not Connected</span></td>
+                    </tr>
+                    <tr>
+                      <td>Voice APIs</td>
+                      <td>Authorized voice generation / processing provider</td>
+                      <td><span class="badge badge-warn">Not Connected</span></td>
+                    </tr>
+                    <tr>
+                      <td>Social Publishing</td>
+                      <td>Official platform OAuth and publishing APIs</td>
+                      <td><span class="badge badge-warn">Not Connected</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -1149,7 +1159,7 @@
                 <button class="btn btn-outline btn-sm" id="clearActivityBtn">Clear</button>
               </div>
               <ul id="activityLog" style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:12.5px; color:var(--text-muted);">
-                <li>• Workspace initialized in <strong>Frontend Foundation Mode</strong>.</li>
+                <li>• Frontend workspace with Cloudflare entitlement endpoint and Supabase RLS database foundation.</li>
                 <li>• Seeded 2 sample Character Profiles and 2 Voice Profiles for UI preview.</li>
               </ul>
             </div>
@@ -1470,7 +1480,7 @@
               </div>
 
               <div class="form-group" style="margin-top:12px;">
-                <label for="voiceSample">Authorized Audio/Video Sample (not uploaded in Phase 1)</label>
+                <label for="voiceSample">Authorized Audio/Video Sample (upload integration not connected yet)</label>
                 <input type="file" id="voiceSample" accept="audio/*,video/*" />
               </div>
 
@@ -1710,6 +1720,75 @@
               <p style="font-size:12px;color:var(--text-muted);">No manual posting plans saved yet.</p>
             </div>
             <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Important: saved plans are local drafts only. They do not publish content or prove that the selected time is optimal. Verified recommendations require platform analytics and audience time-zone data.</p>
+          </div>
+
+          <!-- Smart Hashtag Intelligence: local, transparent suggestions; no live trend claims. -->
+          <div class="card" id="smartHashtagCard" style="margin-top:16px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title"># Smart Hashtag Intelligence</div>
+                <div class="card-subtitle">Build platform-aware hashtag sets from your topic, language and target audience.</div>
+              </div>
+              <span class="badge badge-info">Local suggestions</span>
+            </div>
+            <form id="hashtagForm" class="form-grid cols-2">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label for="hashtagTopic">Video topic / caption / keywords *</label>
+                <textarea id="hashtagTopic" rows="3" maxlength="1200" required placeholder="Example: How young entrepreneurs in Cameroon can start an online business with a smartphone"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="hashtagPlatform">Target platform</label>
+                <select id="hashtagPlatform">
+                  <option value="TikTok">TikTok</option>
+                  <option value="YouTube Shorts">YouTube Shorts</option>
+                  <option value="YouTube Long-form">YouTube Long-form</option>
+                  <option value="Instagram Reels">Instagram Reels</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="X">X</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hashtagLanguage">Content language</label>
+                <select id="hashtagLanguage">
+                  <option value="auto">Auto-detect / mixed</option>
+                  <option value="en">English</option>
+                  <option value="fr">French</option>
+                  <option value="ar">Arabic</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hashtagAudience">Target audience</label>
+                <select id="hashtagAudience">
+                  <option value="cameroon">Cameroon</option>
+                  <option value="africa" selected>Pan-African</option>
+                  <option value="nigeria">Nigeria</option>
+                  <option value="ghana">Ghana</option>
+                  <option value="francophone">Francophone Africa</option>
+                  <option value="global">Global audience</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hashtagCount">Hashtag set size</label>
+                <select id="hashtagCount">
+                  <option value="8">8 focused hashtags</option>
+                  <option value="12" selected>12 balanced hashtags</option>
+                  <option value="18">18 extended hashtags</option>
+                </select>
+              </div>
+              <div class="form-group" style="justify-content:end;">
+                <button type="submit" class="btn btn-primary">Generate Hashtag Set</button>
+              </div>
+            </form>
+            <div id="hashtagResults" class="preview-box" style="margin-top:14px;min-height:110px;">
+              <strong>Ready to build your hashtag set</strong>
+              <p style="font-size:12px;color:var(--text-muted);">Enter a topic or caption, choose a platform and audience, then generate suggestions.</p>
+            </div>
+            <div id="hashtagActions" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-outline btn-sm" id="copyHashtagsBtn">Copy all hashtags</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyHashtagCaptionBtn">Copy topic + hashtags</button>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Transparency: these are locally generated relevance suggestions, not verified live trends, search-volume rankings or competition scores. No social platform trend or audience API is connected. Review every tag for accuracy before publishing; avoid unrelated, misleading or restricted tags.</p>
           </div>
         </section>
 
@@ -2333,6 +2412,145 @@
         showToast("Posting plan saved locally. It has not been published.");
       });
       renderPostingPlans();
+
+      /* -----------------------------
+         11A. Smart Hashtag Intelligence
+         Suggestions are generated locally; no live trend data is claimed.
+      ------------------------------ */
+      const hashtagForm = document.getElementById("hashtagForm");
+      const hashtagResults = document.getElementById("hashtagResults");
+      const hashtagActions = document.getElementById("hashtagActions");
+      let currentHashtagSet = [];
+      let currentHashtagTopic = "";
+
+      const hashtagStopWords = new Set((
+        "the and for with from that this your you are can how why what when where into about pour avec dans des les une un est sont comment pourquoi pour sur aux cette ces " +
+        "de du la le les un une des et est sont comment pourquoi avec dans pour qui que quoi sur aux " +
+        "من في على إلى عن هذا هذه ذلك التي الذي كيف لماذا مع و أو"
+      ).split(/\s+/));
+
+      function hashtagSlug(value) {
+        return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\p{L}\p{N}]+/gu, "").trim();
+      }
+
+      function detectHashtagLanguage(text, selected) {
+        if (selected !== "auto") return selected;
+        if (/[\u0600-\u06FF]/.test(text)) return "ar";
+        if (/\b(comment|pourquoi|entreprise|affaires|réussir|argent|apprendre|conseils| Cameroun)\b/i.test(text)) return "fr";
+        return "en";
+      }
+
+      function buildHashtagSet(topic, platform, language, audience, count) {
+        const lang = detectHashtagLanguage(topic, language);
+        const tokens = topic.toLocaleLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || [];
+        const keywords = [];
+        tokens.forEach(word => {
+          if (!hashtagStopWords.has(word) && !keywords.includes(word) && hashtagSlug(word).length >= 3) keywords.push(word);
+        });
+        const topicTags = keywords.slice(0, 5).map(word => "#" + hashtagSlug(word));
+        const dictionaries = {
+          en: {broad:["#ContentCreator","#LearnSomethingNew","#DigitalSkills","#CreatorCommunity"], africa:["#Africa","#AfricanCreators","#MadeInAfrica","#AfricaRising"], cameroon:["#Cameroon","#237","#Yaounde","#Douala"], nigeria:["#Nigeria","#NaijaCreators"], ghana:["#Ghana","#GhanaCreators"], francophone:["#FrancophoneAfrica","#AfriqueFrancophone"], global:["#GlobalCommunity","#Worldwide"], niche:["#PracticalTips","#StepByStep","#RealWorldSkills"]},
+          fr: {broad:["#CreateurDeContenu","#ApprendreAutrement","#CompetencesNumeriques","#CommunauteDesCreateurs"], africa:["#Afrique","#CreateursAfricains","#FierteAfricaine","#AfriqueEnAction"], cameroon:["#Cameroun","#237","#Yaounde","#Douala"], nigeria:["#Nigeria","#CreateursNigeria"], ghana:["#Ghana","#CreateursGhana"], francophone:["#AfriqueFrancophone","#Francophonie"], global:["#CommunauteMondiale","#PartoutDansLeMonde"], niche:["#ConseilsPratiques","#Tutoriel","#AstucesUtiles"]},
+          ar: {broad:["#صناعة_المحتوى","#تعلم","#مهارات_رقمية","#مجتمع_المبدعين"], africa:["#أفريقيا","#صناع_المحتوى","#شباب_أفريقيا"], cameroon:["#الكاميرون","#ياوندي","#دوالا"], nigeria:["#نيجيريا"], ghana:["#غانا"], francophone:["#أفريقيا_الفرنكوفونية"], global:["#العالم","#مجتمع_عالمي"], niche:["#نصائح_عملية","#خطوة_بخطوة","#تعلم_مهارة"]}
+        };
+        const d = dictionaries[lang] || dictionaries.en;
+        let pool = [];
+        pool.push(...topicTags);
+        pool.push(...d.niche.slice(0, 2));
+        if (audience === "cameroon") pool.push(...d.cameroon, ...d.africa.slice(0, 2));
+        else if (audience === "nigeria") pool.push(...d.nigeria, ...d.africa.slice(0, 2));
+        else if (audience === "ghana") pool.push(...d.ghana, ...d.africa.slice(0, 2));
+        else if (audience === "francophone") pool.push(...d.francophone, ...d.africa.slice(0, 2));
+        else if (audience === "global") pool.push(...d.global, ...d.broad.slice(0, 2));
+        else pool.push(...d.africa.slice(0, 3));
+        const platformTags = {
+          "TikTok": ["#TikTok","#TikTokCreator","#TikTokTips"],
+          "YouTube Shorts": ["#Shorts","#YouTubeShorts","#ShortsFeed"],
+          "YouTube Long-form": ["#YouTube","#YouTubeCreator","#VideoEssay"],
+          "Instagram Reels": ["#InstagramReels","#Reels","#ReelsVideo"],
+          "Facebook": ["#FacebookReels","#FacebookVideo","#WatchOnFacebook"],
+          "X": ["#X","#TwitterCommunity","#Thread"],
+          "LinkedIn": ["#LinkedIn","#ProfessionalDevelopment","#CareerGrowth"]
+        };
+        pool.push(...(platformTags[platform] || []));
+        pool.push(...d.broad);
+        const unique = [...new Set(pool.filter(tag => /^#[\p{L}\p{N}_]+$/u.test(tag)))];
+        // Platform fit: X and LinkedIn use a smaller, more focused set.
+        const platformLimit = ["X", "LinkedIn"].includes(platform) ? Math.min(count, 8) : count;
+        return unique.slice(0, platformLimit);
+      }
+
+      function renderHashtagSet(tags, platform, audience, language) {
+        const groups = [
+          {name:"Topic relevance", tags:tags.slice(0, 5)},
+          {name:"Audience & discovery", tags:tags.slice(5, Math.min(10, tags.length))},
+          {name:"Platform fit", tags:tags.slice(10)}
+        ].filter(group => group.tags.length);
+        hashtagResults.innerHTML = "";
+        const heading = document.createElement("div");
+        heading.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;";
+        const strong = document.createElement("strong");
+        strong.textContent = `${tags.length} suggestions for ${platform}`;
+        const meta = document.createElement("span");
+        meta.className = "badge badge-muted";
+        meta.textContent = `${language.toUpperCase()} · ${audience}`;
+        heading.append(strong, meta);
+        hashtagResults.appendChild(heading);
+        groups.forEach(group => {
+          const block = document.createElement("div");
+          block.style.marginTop = "10px";
+          const label = document.createElement("div");
+          label.style.cssText = "font-size:11px;color:var(--text-muted);margin-bottom:7px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;";
+          label.textContent = group.name;
+          const chips = document.createElement("div");
+          chips.style.cssText = "display:flex;flex-wrap:wrap;gap:7px;";
+          group.tags.forEach(tag => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "btn btn-outline btn-sm";
+            chip.textContent = tag;
+            chip.title = "Copy this hashtag";
+            chip.addEventListener("click", async () => {
+              try { await navigator.clipboard.writeText(tag); showToast(`Copied ${tag}`); }
+              catch (_) { showToast("Clipboard access unavailable. Use Copy all hashtags instead."); }
+            });
+            chips.appendChild(chip);
+          });
+          block.append(label, chips);
+          hashtagResults.appendChild(block);
+        });
+      }
+
+      if (hashtagForm) {
+        hashtagForm.addEventListener("submit", event => {
+          event.preventDefault();
+          const topic = document.getElementById("hashtagTopic").value.trim();
+          if (!topic) { showToast("Enter a video topic or caption first."); return; }
+          const platform = document.getElementById("hashtagPlatform").value;
+          const selectedLanguage = document.getElementById("hashtagLanguage").value;
+          const language = detectHashtagLanguage(topic, selectedLanguage);
+          const audience = document.getElementById("hashtagAudience").value;
+          const count = Number(document.getElementById("hashtagCount").value) || 12;
+          currentHashtagSet = buildHashtagSet(topic, platform, selectedLanguage, audience, count);
+          currentHashtagTopic = topic;
+          renderHashtagSet(currentHashtagSet, platform, audience, language);
+          hashtagActions.style.display = "flex";
+          addActivity(`Generated a local hashtag suggestion set for ${platform}.`);
+          showToast("Hashtag suggestions generated. Review before publishing.");
+        });
+      }
+
+      document.getElementById("copyHashtagsBtn").addEventListener("click", async () => {
+        if (!currentHashtagSet.length) return;
+        try { await navigator.clipboard.writeText(currentHashtagSet.join(" ")); showToast("Hashtag set copied."); }
+        catch (_) { showToast("Clipboard access unavailable in this browser context."); }
+      });
+      document.getElementById("copyHashtagCaptionBtn").addEventListener("click", async () => {
+        if (!currentHashtagSet.length) return;
+        try { await navigator.clipboard.writeText(`${currentHashtagTopic}\n\n${currentHashtagSet.join(" ")}`); showToast("Topic and hashtags copied."); }
+        catch (_) { showToast("Clipboard access unavailable in this browser context."); }
+      });
 
       /* -----------------------------
          12. Publishing Calendar Grid
